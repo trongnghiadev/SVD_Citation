@@ -1,0 +1,12 @@
+# Bí mật
+.env
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Kết quả trung gian lớn, tạo lại được
+results/*.npz
+results/*.npy
+*.tam

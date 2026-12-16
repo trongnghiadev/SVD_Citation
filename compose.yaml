@@ -1,0 +1,41 @@
+name: svd-citation
+
+# Dữ liệu nằm NGOÀI repo (thư mục LAB2), gắn vào container:
+#   /data/goc      55 file CSV gốc, chỉ đọc
+#   /data/nho      docs.json, chỉ đọc
+#   /data/day_du   Parquet do src/extract.py tạo từ 103 GB
+#   /data/tham_do  kết quả thăm dò để đối chiếu, chỉ đọc
+#   /data/tom_tat  tóm tắt tải từ OpenAlex (không đưa lên repo vì có thể còn bản quyền)
+x-chung: &chung
+  working_dir: /lab
+  volumes:
+    - .:/lab
+    - ../DATA:/data/goc:ro
+    - ../du_lieu_nho:/data/nho:ro
+    - ../parquet_103gb:/data/day_du
+    - ../du_lieu_day_du:/data/tham_do/day_du:ro
+    - ../thuc_nghiem_tham_do:/data/tham_do/ma:ro
+    - ../tom_tat:/data/tom_tat
+  environment:
+    OPENALEX_KEY: ${OPENALEX_KEY:-}   # đặt trong file .env, không đưa lên repo
+  mem_limit: 6g
+
+services:
+  lab:
+    <<: *chung
+    build: {context: ., target: cpu}
+    image: svd-citation:cpu
+
+  demo:
+    <<: *chung
+    image: svd-citation:cpu
+    command: streamlit run app/app.py --server.address=0.0.0.0 --server.port=8501
+    ports: ["127.0.0.1:8501:8501"]
+    profiles: [demo]
+
+  gpu:
+    <<: *chung
+    build: {context: ., target: gpu}
+    image: svd-citation:gpu
+    gpus: all
+    profiles: [gpu]
