@@ -1,0 +1,63 @@
+ Container svd_extract Creating 
+ Container svd_extract Created 
+55 file CSV, 4 tiến trình
+1/55 1 Billion Citation Dataset, v1 (104).csv: 4,542,729 dòng (đã có) | đã đọc 0.0 GB, 0 s
+2/55 1 Billion Citation Dataset, v1 (105).csv: 4,503,652 dòng, 79.2 s, RAM đỉnh 192 MB | đã đọc 2.0 GB, 79 s
+3/55 1 Billion Citation Dataset, v1 (107).csv: 4,550,396 dòng, 80.0 s, RAM đỉnh 191 MB | đã đọc 4.0 GB, 80 s
+4/55 1 Billion Citation Dataset, v1 (149).csv: 4,511,401 dòng, 80.0 s, RAM đỉnh 204 MB | đã đọc 6.0 GB, 80 s
+5/55 1 Billion Citation Dataset, v1 (106).csv: 4,530,141 dòng, 81.2 s, RAM đỉnh 192 MB | đã đọc 8.0 GB, 81 s
+6/55 1 Billion Citation Dataset, v1 (151).csv: 4,516,057 dòng, 73.1 s, RAM đỉnh 253 MB | đã đọc 10.0 GB, 153 s
+7/55 1 Billion Citation Dataset, v1 (15).csv: 4,517,668 dòng, 74.3 s, RAM đỉnh 254 MB | đã đọc 12.0 GB, 154 s
+8/55 1 Billion Citation Dataset, v1 (150).csv: 4,538,038 dòng, 75.6 s, RAM đỉnh 255 MB | đã đọc 14.0 GB, 156 s
+9/55 1 Billion Citation Dataset, v1 (193).csv: 4,530,224 dòng, 76.8 s, RAM đỉnh 254 MB | đã đọc 16.1 GB, 158 s
+10/55 1 Billion Citation Dataset, v1 (195).csv: 4,502,138 dòng, 79.2 s, RAM đỉnh 262 MB | đã đọc 18.1 GB, 233 s
+11/55 1 Billion Citation Dataset, v1 (194).csv: 4,531,688 dòng, 80.7 s, RAM đỉnh 257 MB | đã đọc 20.0 GB, 234 s
+12/55 1 Billion Citation Dataset, v1 (196).csv: 4,533,311 dòng, 79.4 s, RAM đỉnh 257 MB | đã đọc 22.0 GB, 235 s
+13/55 1 Billion Citation Dataset, v1 (4).csv: 4,548,913 dòng, 81.9 s, RAM đỉnh 255 MB | đã đọc 24.1 GB, 240 s
+14/55 1 Billion Citation Dataset, v1 (40).csv: 4,523,898 dòng, 79.4 s, RAM đỉnh 262 MB | đã đọc 26.1 GB, 312 s
+15/55 1 Billion Citation Dataset, v1 (42).csv: 4,498,889 dòng, 80.1 s, RAM đỉnh 261 MB | đã đọc 28.1 GB, 315 s
+16/55 1 Billion Citation Dataset, v1 (41).csv: 4,558,369 dòng, 82.3 s, RAM đỉnh 269 MB | đã đọc 30.1 GB, 316 s
+17/55 1 Billion Citation Dataset, v1 (64).csv: 4,542,660 dòng, 82.6 s, RAM đỉnh 263 MB | đã đọc 32.1 GB, 323 s
+18/55 1 Billion Citation Dataset, v1 (65).csv: 4,528,611 dòng, 80.6 s, RAM đỉnh 266 MB | đã đọc 34.1 GB, 393 s
+19/55 1 Billion Citation Dataset, v1 (66).csv: 4,523,887 dòng, 79.1 s, RAM đỉnh 261 MB | đã đọc 36.1 GB, 394 s
+20/55 1 Billion Citation Dataset, v1 (67).csv: 4,530,142 dòng, 78.5 s, RAM đỉnh 276 MB | đã đọc 38.1 GB, 395 s
+21/55 1 Billion Citation Dataset, v1 (68).csv: 4,531,787 dòng, 78.6 s, RAM đỉnh 264 MB | đã đọc 40.1 GB, 401 s
+22/55 1 Billion Citation Dataset, v1 (7).csv: 4,509,759 dòng, 74.7 s, RAM đỉnh 262 MB | đã đọc 42.1 GB, 469 s
+23/55 1 Billion Citation Dataset, v1 (69).csv: 4,526,940 dòng, 78.1 s, RAM đỉnh 276 MB | đã đọc 44.1 GB, 471 s
+24/55 1 Billion Citation Dataset, v1 (70).csv: 4,527,113 dòng, 78.0 s, RAM đỉnh 276 MB | đã đọc 46.1 GB, 473 s
+25/55 1 Billion Citation Dataset, v1 (71).csv: 4,530,116 dòng, 77.8 s, RAM đỉnh 265 MB | đã đọc 48.2 GB, 479 s
+26/55 1 Billion Citation Dataset, v1 (72).csv: 4,556,730 dòng, 79.5 s, RAM đỉnh 266 MB | đã đọc 50.2 GB, 549 s
+27/55 1 Billion Citation Dataset, v1 (73).csv: 4,548,930 dòng, 80.3 s, RAM đỉnh 278 MB | đã đọc 52.2 GB, 551 s
+28/55 1 Billion Citation Dataset, v1 (74).csv: 4,530,347 dòng, 80.3 s, RAM đỉnh 278 MB | đã đọc 54.2 GB, 553 s
+29/55 1 Billion Citation Dataset, v1 (75).csv: 4,519,252 dòng, 77.1 s, RAM đỉnh 265 MB | đã đọc 56.2 GB, 556 s
+30/55 1 Billion Citation Dataset, v1 (76).csv: 4,544,314 dòng, 74.9 s, RAM đỉnh 268 MB | đã đọc 58.2 GB, 624 s
+31/55 1 Billion Citation Dataset, v1 (77).csv: 4,505,132 dòng, 74.8 s, RAM đỉnh 283 MB | đã đọc 60.3 GB, 626 s
+32/55 1 Billion Citation Dataset, v1 (78).csv: 4,547,237 dòng, 74.0 s, RAM đỉnh 278 MB | đã đọc 62.3 GB, 627 s
+33/55 1 Billion Citation Dataset, v1 (79).csv: 4,531,690 dòng, 73.9 s, RAM đỉnh 265 MB | đã đọc 64.3 GB, 630 s
+34/55 1 Billion Citation Dataset, v1 (8).csv: 4,530,210 dòng, 83.7 s, RAM đỉnh 268 MB | đã đọc 66.3 GB, 707 s
+35/55 1 Billion Citation Dataset, v1 (80).csv: 4,522,457 dòng, 84.0 s, RAM đỉnh 286 MB | đã đọc 68.3 GB, 710 s
+36/55 1 Billion Citation Dataset, v1 (82).csv: 4,495,707 dòng, 80.1 s, RAM đỉnh 284 MB | đã đọc 70.3 GB, 710 s
+37/55 1 Billion Citation Dataset, v1 (81).csv: 4,531,687 dòng, 83.9 s, RAM đỉnh 278 MB | đã đọc 72.3 GB, 711 s
+38/55 1 Billion Citation Dataset, v1 (83).csv: 4,527,086 dòng, 74.8 s, RAM đỉnh 268 MB | đã đọc 74.3 GB, 782 s
+39/55 1 Billion Citation Dataset, v1 (85).csv: 4,517,682 dòng, 72.7 s, RAM đỉnh 284 MB | đã đọc 76.3 GB, 783 s
+40/55 1 Billion Citation Dataset, v1 (84).csv: 4,545,848 dòng, 75.8 s, RAM đỉnh 286 MB | đã đọc 78.3 GB, 786 s
+41/55 1 Billion Citation Dataset, v1 (86).csv: 4,530,129 dòng, 75.6 s, RAM đỉnh 278 MB | đã đọc 80.3 GB, 787 s
+42/55 1 Billion Citation Dataset, v1 (87).csv: 4,544,304 dòng, 77.5 s, RAM đỉnh 268 MB | đã đọc 82.3 GB, 860 s
+43/55 1 Billion Citation Dataset, v1 (88).csv: 4,514,565 dòng, 77.6 s, RAM đỉnh 284 MB | đã đọc 84.4 GB, 861 s
+44/55 1 Billion Citation Dataset, v1 (9).csv: 4,508,243 dòng, 76.4 s, RAM đỉnh 278 MB | đã đọc 86.4 GB, 863 s
+45/55 1 Billion Citation Dataset, v1 (89).csv: 4,556,733 dòng, 79.4 s, RAM đỉnh 286 MB | đã đọc 88.4 GB, 866 s
+46/55 1 Billion Citation Dataset, v1 (91).csv: 4,544,256 dòng, 79.9 s, RAM đỉnh 284 MB | đã đọc 90.4 GB, 941 s
+47/55 1 Billion Citation Dataset, v1 (90).csv: 4,516,179 dòng, 81.1 s, RAM đỉnh 272 MB | đã đọc 92.4 GB, 941 s
+48/55 1 Billion Citation Dataset, v1 (92).csv: 4,502,151 dòng, 78.3 s, RAM đỉnh 278 MB | đã đọc 94.4 GB, 942 s
+49/55 1 Billion Citation Dataset, v1 (93).csv: 4,511,478 dòng, 78.4 s, RAM đỉnh 286 MB | đã đọc 96.4 GB, 944 s
+50/55 1 Billion Citation Dataset, v1 (96).csv: 4,544,303 dòng, 74.5 s, RAM đỉnh 278 MB | đã đọc 98.4 GB, 1016 s
+51/55 1 Billion Citation Dataset, v1 (94).csv: 4,525,428 dòng, 76.3 s, RAM đỉnh 315 MB | đã đọc 100.5 GB, 1017 s
+52/55 1 Billion Citation Dataset, v1 (95).csv: 4,541,188 dòng, 76.6 s, RAM đỉnh 273 MB | đã đọc 102.5 GB, 1018 s
+53/55 1 Billion Citation Dataset, v1 (97).csv: 4,508,400 dòng, 74.1 s, RAM đỉnh 288 MB | đã đọc 104.5 GB, 1018 s
+54/55 1 Billion Citation Dataset, v1 (99).csv: 4,528,648 dòng, 56.1 s, RAM đỉnh 315 MB | đã đọc 106.5 GB, 1073 s
+55/55 1 Billion Citation Dataset, v1 (98).csv: 4,544,338 dòng, 57.9 s, RAM đỉnh 278 MB | đã đọc 108.6 GB, 1074 s
+XONG: 55 file, 249,063,179 dòng, 1074 s
+
+real	17m56.923s
+user	0m0.076s
+sys	0m0.091s
