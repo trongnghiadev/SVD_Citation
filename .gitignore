@@ -1,12 +1,25 @@
-# Bí mật
+# Bí mật: khoá API, token
 .env
+.env.*
+!.env.example
 
 # Python
 __pycache__/
 *.pyc
 .pytest_cache/
 
-# Kết quả trung gian lớn, tạo lại được
+# Kết quả trung gian lớn, tạo lại được (mọi cấp thư mục trong results/)
 results/*.npz
 results/*.npy
+results/**/*.npz
+results/**/*.npy
 *.tam
+
+# Dữ liệu: luôn nằm ngoài repo, đề phòng lỡ chép vào
+*.parquet
+docs.json
+tom_tat/
+**/tom_tat_*.jsonl
+
+# Nhật ký làm việc hằng ngày: chỉ giữ trên máy, không đẩy lên GitHub
+results/nhat_ky/
