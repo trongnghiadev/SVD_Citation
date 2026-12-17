@@ -1,5 +1,5 @@
-"""SVD rút gọn cho LSA: nghiệm tham chiếu S0, lặp không gian con S1, Golub–Kahan–Lanczos S2 và các chỉ số chất
-lượng (đề cương 4.3–4.4, 5.2).
+"""SVD rút gọn cho LSA: nghiệm tham chiếu S0, lặp không gian con S1, Golub–Kahan–Lanczos S2, SVD ngẫu nhiên S3,
+Block Krylov S6 và các chỉ số chất lượng (đề cương 4.3–4.4, 4.12, 5.2).
 
 Quy ước như ``src/weighting.py``: :math:`A` cỡ :math:`m \\times n`, hàng là từ, cột là tài liệu. Kết quả
 một thuật toán là bộ ba :math:`(\\tilde U, \\tilde\\sigma, \\tilde V^T)` với :math:`\\tilde U` cỡ
@@ -37,6 +37,17 @@ hai phép QR Householder (:math:`O((m+n) l^2)`). Với ma trận thưa, :math:`A
 **S2 (Golub–Kahan–Lanczos, GKL).** Hàm :func:`golub_kahan_lanczos`; nhận một **toán tử** (hai hàm
 :math:`x \\mapsto Ax`, :math:`y \\mapsto A^Ty`, lớp :class:`ToanTu`) thay vì ma trận, để dùng lại cho phân tích
 tương ứng (đề cương 4.11) khi ma trận đặc không được dựng ra. Xem docstring của hàm.
+
+**S3 (SVD ngẫu nhiên, Halko và cộng sự [9]).** Hàm :func:`svd_ngau_nhien`: phác thảo :math:`A\\Omega`,
+:math:`q` vòng luỹ thừa có QR sau **mỗi** phép nhân, rồi Rayleigh–Ritz. :math:`\\Omega` là ma trận Gauss hoặc
+CountSketch (:func:`ma_tran_countsketch`).
+
+**S6 (Block Krylov ngẫu nhiên, Musco & Musco [58]).** Hàm :func:`block_krylov`: giữ **mọi** khối
+:math:`A\\Omega, (AA^T)A\\Omega, \\dots, (AA^T)^qA\\Omega` (khối :math:`b` cột), trực giao hoá từng khối mới với
+mọi khối cũ, rồi Rayleigh–Ritz trên toàn bộ cơ sở.
+
+S3 và S6 nhân :math:`A` với **khối** nhiều cột; :class:`ToanTu` có thêm ``matmat``/``rmatmat`` (nếu thiếu thì
+nhân từng cột bằng ``matvec``/``rmatvec``).
 
 **Chỉ số chất lượng** (đề cương mục 5.2), hàm :func:`do_chat_luong`.
 """
@@ -170,7 +181,9 @@ class ToanTu:
     """Ma trận :math:`A` (:math:`m \\times n`) chỉ được biết qua hai phép nhân.
 
     ``matvec(x)`` trả :math:`Ax` (:math:`x` cỡ :math:`n`), ``rmatvec(y)`` trả :math:`A^Ty` (:math:`y` cỡ
-    :math:`m`). S2 chỉ gọi hai hàm này với **vector** một chiều. Dùng khi :math:`A` không được dựng ra, ví dụ
+    :math:`m`). S2 chỉ gọi hai hàm này với **vector** một chiều; S3, S6 gọi
+    ``matmat``/``rmatmat`` (khối nhiều cột) nếu có, nếu không thì gọi ``matvec``/``rmatvec`` cho từng cột.
+    Dùng khi :math:`A` không được dựng ra, ví dụ
     ma trận phân tích tương ứng :math:`D_r^{-1/2}(P-rc^T)D_c^{-1/2}` (đề cương 4.11): đặc nếu dựng, nhưng nhân
     được bằng một phép nhân thưa trừ một số hạng hạng 1.
     """
@@ -178,6 +191,8 @@ class ToanTu:
     matvec: Callable[[np.ndarray], np.ndarray]
     rmatvec: Callable[[np.ndarray], np.ndarray]
     dtype: np.dtype = np.dtype(np.float64)
+    matmat: Callable[[np.ndarray], np.ndarray] | None = None    # AX với X cỡ n × c (S3, S6); None: từng cột
+    rmatmat: Callable[[np.ndarray], np.ndarray] | None = None   # AᵀY với Y cỡ m × c
 
 
 def toan_tu(A) -> ToanTu:
@@ -197,16 +212,17 @@ def toan_tu(A) -> ToanTu:
         if not np.issubdtype(A.dtype, np.floating):
             A = A.astype(np.float64)
         At = A.T.tocsr()
-        return ToanTu(tuple(A.shape), A.__matmul__, At.__matmul__, A.dtype)
+        return ToanTu(tuple(A.shape), A.__matmul__, At.__matmul__, A.dtype, A.__matmul__, At.__matmul__)
     if hasattr(A, "matvec") and hasattr(A, "rmatvec"):
         dt = np.dtype(A.dtype) if getattr(A, "dtype", None) is not None else np.dtype(np.float64)
-        return ToanTu(tuple(A.shape), A.matvec, A.rmatvec, dt)
+        return ToanTu(tuple(A.shape), A.matvec, A.rmatvec, dt, getattr(A, "matmat", None),
+                      getattr(A, "rmatmat", None))
     D = np.asarray(A)
     if D.ndim != 2:
         raise ValueError("A phải là ma trận hai chiều")
     if not np.issubdtype(D.dtype, np.floating):
         D = D.astype(np.float64)
-    return ToanTu(D.shape, D.__matmul__, D.T.__matmul__, D.dtype)
+    return ToanTu(D.shape, D.__matmul__, D.T.__matmul__, D.dtype, D.__matmul__, D.T.__matmul__)
 
 
 # --------------------------------------------------------------------------- S2: Golub–Kahan–Lanczos
@@ -338,7 +354,7 @@ def golub_kahan_lanczos(A, k: int, so_buoc_toi_da: int | None = None, tol: float
     if m < n:
         # Ma trận ngang: chạy trên Aᵀ (cao) rồi đổi U ↔ V. Trên A ngang, U cạn sau m bước trong khi V chưa
         # cạn, nên dừng ở trần J = m với B_m vuông sẽ bỏ mất số hạng β_m e_m và cho σ sai.
-        opT = ToanTu((n, m), op.rmatvec, op.matvec, op.dtype)
+        opT = ToanTu((n, m), op.rmatvec, op.matvec, op.dtype, op.rmatmat, op.matmat)
         r = golub_kahan_lanczos(opT, k, so_buoc_toi_da=so_buoc_toi_da, tol=tol, tai_truc_giao=tai_truc_giao,
                                 seed=seed, v1=v1, kiem_tra_moi=kiem_tra_moi, giu_co_so=giu_co_so)
         r.U, r.Vt = np.ascontiguousarray(r.Vt.T), np.ascontiguousarray(r.U.T)
@@ -470,6 +486,290 @@ def phan_tich_sigma_ma(theta: np.ndarray, k: int = 100, s_tham_chieu: np.ndarray
             da_dung.add(l)
     ra.update(ban_sao=ban_sao, khong_khop=khong_khop, sigma_that_tim_duoc=len(da_dung))
     return ra
+
+
+# --------------------------------------------------------------------------- S3, S6: phần dùng chung
+
+KIEU_PHAC_THAO = ("gauss", "countsketch")
+
+
+def _nhan_khoi(f_khoi, f_vec, X: np.ndarray) -> np.ndarray:
+    """Nhân toán tử với khối ``X`` (mỗi cột một vector): dùng ``f_khoi(X)`` nếu có, nếu không gọi ``f_vec``
+    cho từng cột. Kết quả luôn là mảng đặc **float64** hai chiều."""
+    if X.shape[1] == 0:
+        raise ValueError("khối rỗng")
+    if f_khoi is not None:
+        Y = f_khoi(X)
+        Y = Y.toarray() if sp.issparse(Y) else np.asarray(Y)
+    else:
+        Y = np.column_stack([np.asarray(f_vec(X[:, i])).ravel() for i in range(X.shape[1])])
+    return np.asarray(Y, dtype=np.float64).reshape(-1, X.shape[1])
+
+
+def _ma_tran_float64(A):
+    """Đổi ma trận thưa/đặc không phải float64 (float32, số nguyên) sang float64 **một lần** ở đầu S3/S6.
+
+    Nếu để nguyên float32 thì mỗi phép nhân với khối float64 sẽ tạo một bản float64 tạm của :math:`A` (cỡ
+    nnz với ma trận thưa), lặp lại ở mọi vòng. Đổi một lần tốn đúng một bản sao float64 suốt lần gọi. Toán tử
+    (``LinearOperator``, :class:`ToanTu`) giữ nguyên; kết quả nhân của nó được ép float64 ở :func:`_nhan_khoi`.
+    """
+    if sp.issparse(A):
+        return A if A.dtype == np.float64 else A.astype(np.float64)
+    if isinstance(A, np.ndarray) and A.dtype != np.float64:
+        return A.astype(np.float64)
+    return A
+
+
+def ma_tran_countsketch(n: int, l: int, rng: np.random.Generator) -> sp.csr_matrix:
+    """Ma trận CountSketch :math:`\\Omega` cỡ :math:`n \\times l` (Clarkson & Woodruff [59]), dạng CSR.
+
+    Hàng :math:`i` có **đúng một** phần tử khác 0, bằng :math:`s_i \\in \\{-1, +1\\}` (dấu đều, độc lập), ở cột
+    :math:`h(i)` chọn đều trong :math:`\\{0, \\dots, l-1\\}`. Vậy :math:`A\\Omega` có cột :math:`c` bằng
+    :math:`\\sum_{i:h(i)=c} s_i a_i` (:math:`a_i` là cột :math:`i` của :math:`A`): mỗi tài liệu rơi vào một ô với
+    một dấu ngẫu nhiên. Với :math:`A` thưa, tích :math:`A\\Omega` tốn :math:`O(\\mathrm{nnz}(A))`, không phụ
+    thuộc :math:`l`, so với :math:`O(\\mathrm{nnz}(A)\\,l)` của ma trận Gauss. :math:`\\Omega` chỉ chiếm
+    :math:`n` phần tử, không bao giờ dựng đặc khi :math:`A` là ma trận.
+    """
+    if n < 1 or l < 1:
+        raise ValueError("n, l phải >= 1")
+    cot = rng.integers(0, l, n)
+    dau = rng.choice(np.array([-1.0, 1.0]), n)
+    return sp.csr_matrix((dau, cot, np.arange(n + 1)), shape=(n, l))
+
+
+def _phac_thao(A, op: ToanTu, l: int, kieu: str, rng: np.random.Generator) -> np.ndarray:
+    """:math:`A\\Omega` (cỡ :math:`m \\times l`, float64) với :math:`\\Omega` kiểu ``kieu``.
+
+    CountSketch: nếu :math:`A` là ma trận thưa thì nhân thưa × thưa (một lượt qua phần tử khác 0); nếu đặc
+    thì :math:`(\\Omega^T A^T)^T` (thưa × đặc); chỉ khi :math:`A` là toán tử mới dựng :math:`\\Omega` đặc.
+    """
+    n = op.shape[1]
+    if kieu == "gauss":
+        return _nhan_khoi(op.matmat, op.matvec, rng.standard_normal((n, l)))
+    S = ma_tran_countsketch(n, l, rng)
+    if sp.issparse(A):
+        Y = sp.csr_matrix(A) @ S
+        return np.asarray(Y.toarray(), dtype=np.float64)
+    if isinstance(A, np.ndarray):
+        return np.asarray((S.T @ A.T).T, dtype=np.float64)
+    return _nhan_khoi(op.matmat, op.matvec, S.toarray())
+
+
+def _rayleigh_ritz(op: ToanTu, Q: np.ndarray, k: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Rayleigh–Ritz trên cơ sở trực chuẩn :math:`Q` (:math:`m \\times c`) của không gian cột.
+
+    :math:`A^TQ = Q_bR` (QR); :math:`R = W S Z^T` (SVD, ma trận nhỏ). Khi đó :math:`Q^TA = Z S (Q_bW)^T`, nên
+    :math:`QQ^TA = (QZ)\\,S\\,(Q_bW)^T` – đúng giả mã S3 ở đề cương 4.4. Lấy :math:`k` bộ đầu: đó là xấp xỉ hạng
+    :math:`k` tốt nhất của :math:`QQ^TA` (Eckart–Young cho ma trận nhỏ). Trả ít hơn :math:`k` bộ nếu
+    :math:`\\min(n, c) < k`.
+    """
+    Qb, R = _qr(_nhan_khoi(op.rmatmat, op.rmatvec, Q))
+    Wr, s, Zt = sl.svd(R, full_matrices=False, lapack_driver="gesdd", check_finite=False)
+    kk = min(k, s.size)
+    return Q @ Zt[:kk].T, s[:kk].copy(), (Qb @ Wr[:, :kk]).T.copy()
+
+
+def _kiem_tra_chung(op: ToanTu, k: int, q: int, kieu: str) -> tuple[int, int]:
+    m, n = op.shape
+    if not 1 <= k <= min(m, n):
+        raise ValueError(f"k phải nằm trong [1, {min(m, n)}], nhận {k}")
+    if q < 0:
+        raise ValueError("q phải >= 0")
+    if kieu not in KIEU_PHAC_THAO:
+        raise ValueError(f"kieu phải là một trong {KIEU_PHAC_THAO}, nhận {kieu!r}")
+    return m, n
+
+
+@dataclass
+class KetQuaNgauNhien:
+    """Kết quả của :func:`svd_ngau_nhien` (S3) và :func:`block_krylov` (S6).
+
+    ``l``: số cột của cơ sở cuối dùng cho Rayleigh–Ritz (S3: :math:`k+p`; S6: :math:`\\le b(q+1)`).
+    ``so_lan_nhan``: số lần nhân :math:`A` hoặc :math:`A^T` với một **khối**; ``so_cot_nhan``: tổng số cột đã
+    nhân (đơn vị "số cột nhân với :math:`A` hoặc :math:`A^T`" của đề cương 5.6j; tính cả bước Rayleigh–Ritz).
+    ``so_vong``: số vòng luỹ thừa (S3) hoặc số khối mới đã thêm (S6) thực sự chạy. ``ly_do_dung``:
+    ``"du_so_vong"`` (chạy đủ :math:`q`), ``"het_krylov"`` (S6: khối mới suy biến hoàn toàn, không gian Krylov
+    đã bất biến) hoặc ``"het_chieu"`` (S6: cơ sở đã đủ :math:`m` cột). S3, S6 không có tiêu chí hội tụ: số vòng
+    do người gọi chọn, nên ``hoi_tu`` không áp dụng (chất lượng đo bằng :func:`do_chat_luong`).
+    """
+    U: np.ndarray
+    s: np.ndarray
+    Vt: np.ndarray
+    thuat_toan: str
+    kieu: str
+    l: int
+    q: int
+    b: int | None
+    so_lan_nhan: int
+    so_cot_nhan: int
+    so_vong: int
+    ly_do_dung: str
+
+
+# --------------------------------------------------------------------------- S3: SVD ngẫu nhiên
+
+def svd_ngau_nhien(A, k: int, p: int = P_MAC_DINH, q: int = 0, seed: int = 0,
+                   kieu: str = "gauss") -> KetQuaNgauNhien:
+    """S3: SVD ngẫu nhiên có lặp luỹ thừa (Halko, Martinsson & Tropp [9]; giả mã đề cương 4.4).
+
+    .. code-block:: text
+
+        Q = qr(A Ω),  Ω ngẫu nhiên n × l,  l = k + p
+        lặp q lần:  Z = qr(Aᵀ Q);  Q = qr(A Z)        # QR sau MỖI phép nhân
+        Q_b, R = qr(Aᵀ Q);  W, S, Zᵀ = svd(R)          # Rayleigh–Ritz
+        trả Q Z[:, :k], S[:k], (Q_b W[:, :k])ᵀ
+
+    Về toán, :math:`q` vòng cho :math:`Q` là cơ sở của :math:`(AA^T)^qA\\Omega`: giá trị kỳ dị thứ :math:`j`
+    được nhân :math:`\\sigma_j^{2q+1}`, nên các hướng đuôi (:math:`j>k`) bị lấn át mạnh hơn. QR sau **mỗi**
+    phép nhân là bắt buộc trong số học dấu phẩy động: không có nó, sau vài vòng mọi cột cùng hướng về
+    :math:`u_1` và các hướng có :math:`\\sigma_j < \\varepsilon_{\\text{máy}}^{1/(2q+1)}\\sigma_1` bị làm tròn mất
+    (Halko [9], mục 4.5). Đây chính là S1 với số vòng **cố định** :math:`q` (không có tiêu chí dừng).
+
+    Chi phí: :math:`2q+2` lần nhân với khối :math:`l` cột, :math:`2q+2` QR cỡ :math:`m\\times l` hoặc
+    :math:`n\\times l` và một SVD :math:`l \\times l`.
+
+    Tham số
+    -------
+    A : ma trận thưa/đặc (không phải float64 thì đổi sang float64 một lần, xem :func:`_ma_tran_float64`),
+        ``LinearOperator`` hoặc :class:`ToanTu`.
+    k : số bộ ba cần. p : số cột dư, :math:`l=\\min(k+p, m, n)`. q : số vòng luỹ thừa, :math:`\\ge 0`.
+    seed : hạt giống của :math:`\\Omega` (``numpy.random.default_rng``); cùng seed cho cùng kết quả.
+    kieu : ``"gauss"`` (phần tử chuẩn tắc) hoặc ``"countsketch"`` (:func:`ma_tran_countsketch`).
+
+    Không cần xử lý riêng ma trận ngang: :math:`Q` nằm trong :math:`\\mathbb R^m`, :math:`Q_b` trong
+    :math:`\\mathbb R^n`, và :math:`l \\le \\min(m,n)`.
+    """
+    A = _ma_tran_float64(A)
+    op = toan_tu(A)
+    m, n = _kiem_tra_chung(op, k, q, kieu)
+    if p < 0:
+        raise ValueError("p phải >= 0")
+    l = min(k + p, m, n)
+    rng = np.random.default_rng(seed)
+    Q, _ = _qr(_phac_thao(A, op, l, kieu, rng))
+    so_lan = 1
+    for _ in range(q):
+        Z, _ = _qr(_nhan_khoi(op.rmatmat, op.rmatvec, Q))
+        Q, _ = _qr(_nhan_khoi(op.matmat, op.matvec, Z))
+        so_lan += 2
+    U, s, Vt = _rayleigh_ritz(op, Q, k)
+    so_lan += 1
+    return KetQuaNgauNhien(U=U, s=s, Vt=Vt, thuat_toan="S3", kieu=kieu, l=l, q=q, b=None, so_lan_nhan=so_lan,
+                           so_cot_nhan=so_lan * l, so_vong=q, ly_do_dung="du_so_vong")
+
+
+# --------------------------------------------------------------------------- S6: Block Krylov
+
+NGUONG_KHOI_SUY_BIEN = 1e-12   # |R_ii| ≤ ngưỡng·(chuẩn cột lớn nhất của khối trước khi chiếu) thì bỏ cột
+
+
+def _truc_giao_khoi(B: np.ndarray | None, Y: np.ndarray) -> np.ndarray:
+    """Trực chuẩn hoá khối mới :math:`Y` với cơ sở cũ :math:`B` (trực chuẩn), bỏ các cột suy biến.
+
+    1. CGS2 theo khối: :math:`Y \\leftarrow Y - B(B^TY)`, làm **hai lần** ("twice is enough": lần một để lại
+       sai số cỡ :math:`\\varepsilon\\|Y\\|\\kappa`, lần hai đưa về cỡ :math:`\\varepsilon\\|Y\\|`).
+    2. QR **có chọn trụ** của phần còn lại; giữ :math:`r` cột đầu với :math:`|R_{ii}| >`
+       ``NGUONG_KHOI_SUY_BIEN`` :math:`\\cdot\\max_j\\|y_j\\|` (chuẩn trước khi chiếu). Cột bị bỏ là hướng đã
+       nằm trong span cũ (không gian Krylov không lớn thêm theo hướng đó) – QR Householder thường sẽ biến
+       chúng thành vector tuỳ ý **không** trực giao với :math:`B`.
+    3. Vì cột giữ lại có thể có chuẩn nhỏ (:math:`|R_{ii}|` sát ngưỡng) nên sau khi chuẩn hoá, phần dư dọc
+       :math:`B` có thể phóng to tới :math:`\\varepsilon\\max\\|y_j\\|/|R_{ii}|`; chiếu thêm một lần và QR lại
+       để đưa về cỡ :math:`\\varepsilon`.
+
+    Trả khối :math:`m \\times r` (có thể :math:`r=0`).
+    """
+    thang = float(np.max(np.linalg.norm(Y, axis=0))) if Y.size else 0.0
+    if not thang > 0:
+        return Y[:, :0]
+    if B is not None and B.shape[1]:
+        for _ in range(2):
+            Y = Y - B @ (B.T @ Y)
+    Qy, R, _ = sl.qr(Y, mode="economic", pivoting=True, check_finite=False)
+    d = np.abs(np.diag(R))
+    r = int(np.sum(d > NGUONG_KHOI_SUY_BIEN * thang))
+    Qy = Qy[:, :r]
+    if r and B is not None and B.shape[1]:
+        Qy, _ = _qr(Qy - B @ (B.T @ Qy))
+    return Qy
+
+
+def block_krylov(A, k: int, b: int, q: int, seed: int = 0, kieu: str = "gauss") -> KetQuaNgauNhien:
+    """S6: Block Krylov ngẫu nhiên (Musco & Musco [58]; đề cương 4.4, 4.12).
+
+    .. code-block:: text
+
+        X_0 = trực chuẩn(A Ω),  Ω ngẫu nhiên n × b;   K = [X_0]
+        với t = 1..q:
+            Y = A (Aᵀ X_{t-1})                         # khối tiếp theo của (AAᵀ)^t AΩ
+            Y = Y − K (Kᵀ Y), làm hai lần                # trực giao với MỌI khối cũ (CGS2)
+            X_t = QR có chọn trụ của Y, bỏ cột suy biến   # (xem _truc_giao_khoi)
+            K = [K, X_t]
+        Rayleigh–Ritz trên K (m × b(q+1)): như S3
+
+    Khác S3: S3 chỉ giữ khối **cuối** :math:`(AA^T)^qA\\Omega`, S6 giữ **mọi** khối, nên span của :math:`K` là
+    không gian Krylov khối :math:`\\mathcal K_{q+1} = \\mathrm{span}\\{A\\Omega, (AA^T)A\\Omega, \\dots,
+    (AA^T)^qA\\Omega\\}`. Không gian này chứa :math:`P(AA^T)A\\Omega` với **mọi** đa thức :math:`P` bậc
+    :math:`\\le q`, trong đó có đa thức Chebyshev tách các :math:`\\sigma_i \\ge \\sigma_k` khỏi phần đuôi tốt hơn
+    nhiều so với đơn thức :math:`x^q` mà S3 dùng; Rayleigh–Ritz chọn được tổ hợp tốt nhất trong không gian đó
+    mà không cần biết :math:`P` (Musco & Musco [58]).
+
+    Vì :math:`X_{t-1}` đã trực chuẩn, :math:`Y` là cơ sở của khối kế tiếp sai khác một phép biến đổi khả nghịch
+    trong khối, nên span không đổi so với :math:`(AA^T)^tA\\Omega` (khi không có cột suy biến); chuẩn hoá từng
+    khối tránh tràn số và tránh các cột cùng tiến về :math:`u_1`.
+
+    Chi phí: :math:`2q+1` lần nhân với khối :math:`b` cột cộng một lần nhân :math:`A^T` với :math:`b(q+1)` cột
+    (Rayleigh–Ritz): :math:`b(3q+2)` cột, ví dụ :math:`b=20, q=18`: 1.120 cột (như đề cương 5.6j). Bộ nhớ
+    :math:`8\\,m\\,b(q+1)` byte cho cơ sở và :math:`8\\,n\\,b(q+1)` cho :math:`A^TK`.
+
+    Tham số
+    -------
+    A : như :func:`svd_ngau_nhien`.
+    k : số bộ ba cần, phải :math:`\\le b(q+1)`.
+    b : số cột mỗi khối, :math:`1 \\le b \\le \\min(m,n)`. q : số khối thêm sau khối đầu, :math:`\\ge 0`.
+    seed, kieu : như :func:`svd_ngau_nhien` (kiểu chỉ áp dụng cho :math:`\\Omega`).
+
+    **Khối suy biến.** Nếu :math:`A` có hạng thấp hoặc :math:`b(q+1) > \\mathrm{rank}(A)`, khối mới có thể chỉ
+    còn :math:`r<b` hướng mới: các cột suy biến bị bỏ, vòng sau nhân với khối nhỏ hơn; nếu :math:`r=0`
+    (không gian Krylov đã bất biến dưới :math:`AA^T`, Ritz là giá trị kỳ dị đúng) thì dừng với
+    ``ly_do_dung="het_krylov"``. Khi đó có thể trả ít hơn :math:`k` bộ ba nếu hạng của :math:`A` nhỏ hơn
+    :math:`k`.
+    """
+    A = _ma_tran_float64(A)
+    op = toan_tu(A)
+    m, n = _kiem_tra_chung(op, k, q, kieu)
+    if not 1 <= b <= min(m, n):
+        raise ValueError(f"b phải nằm trong [1, {min(m, n)}], nhận {b}")
+    if b * (q + 1) < k:
+        raise ValueError(f"cơ sở Krylov b(q+1) = {b * (q + 1)} phải >= k = {k}")
+    rng = np.random.default_rng(seed)
+    X = _truc_giao_khoi(None, _phac_thao(A, op, b, kieu, rng))
+    so_lan, so_cot = 1, b
+    if X.shape[1] == 0:
+        raise ValueError("A Ω = 0: A bằng 0")
+    khoi = [X]
+    c = X.shape[1]
+    ly_do, so_vong = "du_so_vong", 0
+    for _ in range(q):
+        if c >= m:
+            ly_do = "het_chieu"
+            break
+        Y = _nhan_khoi(op.matmat, op.matvec, _nhan_khoi(op.rmatmat, op.rmatvec, X))
+        so_lan += 2
+        so_cot += 2 * X.shape[1]
+        K = np.hstack(khoi) if len(khoi) > 1 else khoi[0]
+        X = _truc_giao_khoi(K, Y)
+        if X.shape[1] == 0:
+            ly_do = "het_krylov"
+            break
+        khoi.append(X)
+        c += X.shape[1]
+        so_vong += 1
+    K = np.hstack(khoi) if len(khoi) > 1 else khoi[0]
+    U, s, Vt = _rayleigh_ritz(op, K, k)
+    so_lan += 1
+    so_cot += K.shape[1]
+    return KetQuaNgauNhien(U=U, s=s, Vt=Vt, thuat_toan="S6", kieu=kieu, l=K.shape[1], q=q, b=b,
+                           so_lan_nhan=so_lan, so_cot_nhan=so_cot, so_vong=so_vong, ly_do_dung=ly_do)
 
 
 # --------------------------------------------------------------------------- chỉ số chất lượng

@@ -1,5 +1,5 @@
-"""Kiểm tra src/svd.py: S0, S1 (lặp không gian con), S2 (Golub–Kahan–Lanczos) và các chỉ số chất lượng
-(đề cương 4.3–4.4, 5.2, 5.5)."""
+"""Kiểm tra src/svd.py: S0, S1 (lặp không gian con), S2 (Golub–Kahan–Lanczos), S3 (SVD ngẫu nhiên, Gauss và
+CountSketch), S6 (Block Krylov) và các chỉ số chất lượng (đề cương 4.3–4.4, 4.12, 5.2, 5.5)."""
 import numpy as np
 import pytest
 import scipy.linalg as sl
@@ -7,8 +7,9 @@ import scipy.sparse as sp
 
 from scipy.sparse.linalg import aslinearoperator
 
-from src.svd import (ToanTu, do_chat_luong, frobenius_binh_phuong, golub_kahan_lanczos, hai_duong_cheo,
-                     lap_khong_gian_con, phan_tich_sigma_ma, s0_tham_chieu, toan_tu, uoc_luong_phan_du)
+from src.svd import (ToanTu, block_krylov, do_chat_luong, frobenius_binh_phuong, golub_kahan_lanczos,
+                     hai_duong_cheo, lap_khong_gian_con, ma_tran_countsketch, phan_tich_sigma_ma, s0_tham_chieu,
+                     svd_ngau_nhien, toan_tu, uoc_luong_phan_du)
 
 # Ma trận đếm từ × tài liệu 12 × 9 của Deerwester và cộng sự [1] (đề cương mục 2.4).
 # Hàng: human, interface, computer, user, system, response, time, EPS, survey, trees, graph, minors.
@@ -471,3 +472,255 @@ def test_s2_lich_su_chi_so_max(pho_giam):
     r = golub_kahan_lanczos(A, 10, tol=1e-9, kiem_tra_moi=5)
     assert r.lich_su_chi_so_max.shape == r.lich_su_buoc.shape
     assert np.all((1 <= r.lich_su_chi_so_max) & (r.lich_su_chi_so_max <= 10))
+
+
+
+# =========================================================================== S3 (SVD ngẫu nhiên) và S6 (Block Krylov)
+
+@pytest.fixture(scope="module")
+def pho_giam_nhanh():
+    """300 × 200, σ_i = 0,8^i: phổ giảm nhanh, S3 với q vừa phải và S6 đạt độ chính xác máy."""
+    s = 0.8 ** np.arange(200)
+    return _dung_pho(300, 200, s, seed=3), s
+
+
+@pytest.fixture(scope="module")
+def pho_giam_cham():
+    """400 × 300, σ_i = (i+1)^(-0,3): phổ giảm chậm như ma trận văn bản (σ_100/σ_1 ≈ 0,25)."""
+    s = (1.0 + np.arange(300)) ** -0.3
+    return _dung_pho(400, 300, s, seed=4), s
+
+
+def _vuot(A, r, s_ref):
+    return do_chat_luong(A, r.U, r.s, r.Vt, s_ref)["do_vuot_toi_uu"]
+
+
+def test_s3_s6_deerwester():
+    """🔢 σ₁ = 3,34; σ₂ = 2,54 với S3 (l = 6, q = 10: (σ₇/σ₂)^21 ≈ 1e-10) và S6 (b = 3: sau 3 khối
+    cơ sở phủ không gian cột hạng 9, khối thứ tư suy biến)."""
+    s_ref = np.linalg.svd(DEERWESTER, compute_uv=False)
+    for r in (svd_ngau_nhien(sp.csr_matrix(DEERWESTER), 2, p=4, q=10),
+              block_krylov(sp.csr_matrix(DEERWESTER), 2, b=3, q=3)):
+        assert np.round(r.s, 2).tolist() == [3.34, 2.54]
+        q = do_chat_luong(DEERWESTER, r.U, r.s, r.Vt, s_ref)
+        assert q["sai_so_sigma"] < 1e-10 and q["mat_truc_giao"] < 1e-13
+    assert r.ly_do_dung == "het_krylov" and r.l == 9
+
+
+@pytest.mark.parametrize("kieu", ["gauss", "countsketch"])
+def test_s3_so_voi_lapack_pho_giam_nhanh(pho_giam_nhanh, kieu):
+    """Phổ giảm nhanh, k = 10, p = 10, q = 6: (σ₂₁/σ₁₀)^(2q+1) = 0,8^143 ≈ 1e-14 → khớp LAPACK < 1e-10."""
+    A, s = pho_giam_nhanh
+    r = svd_ngau_nhien(A, 10, p=10, q=6, kieu=kieu)
+    q = do_chat_luong(A, r.U, r.s, r.Vt, s)
+    assert q["sai_so_sigma"] < 1e-10 and q["phan_du"] < 1e-10 and q["mat_truc_giao"] < 1e-13
+    assert abs(q["do_vuot_toi_uu"]) < 1e-10
+    assert r.so_lan_nhan == 2 * 6 + 2 and r.so_cot_nhan == (2 * 6 + 2) * 20 and r.ly_do_dung == "du_so_vong"
+
+
+def test_s6_so_voi_lapack_pho_giam_nhanh(pho_giam_nhanh):
+    A, s = pho_giam_nhanh
+    r = block_krylov(A, 10, b=10, q=6)
+    q = do_chat_luong(A, r.U, r.s, r.Vt, s)
+    assert q["sai_so_sigma"] < 1e-10 and q["phan_du"] < 1e-10 and q["mat_truc_giao"] < 1e-13
+    assert abs(q["do_vuot_toi_uu"]) < 1e-10
+    assert r.l == 70 and r.so_vong == 6 and r.ly_do_dung == "du_so_vong"
+
+
+def test_s3_sai_so_giam_khi_q_tang(pho_giam_cham):
+    """Phổ giảm chậm: độ vượt tối ưu trung bình 5 seed giảm ngặt khi q = 0, 1, 2, 4; q = 0 còn lớn."""
+    A, s = pho_giam_cham
+    tb = [np.mean([_vuot(A, svd_ngau_nhien(A, 20, q=q, seed=sd), s) for sd in range(5)]) for q in (0, 1, 2, 4)]
+    assert all(a > b for a, b in zip(tb, tb[1:]))
+    assert tb[0] > 10 * tb[-1] and tb[-1] > 0
+
+
+def test_s6_tot_hon_s3_cung_so_cot_nhan(pho_giam_cham):
+    """Cùng 400 cột nhân với A hoặc Aᵀ (S3: l = 40, q = 4 → 10·40; S6: b = 20, q = 6 → 20·(3·6+2)),
+    S6 có độ vượt tối ưu trung bình (5 seed) nhỏ hơn S3."""
+    A, s = pho_giam_cham
+    r3 = [svd_ngau_nhien(A, 20, p=20, q=4, seed=sd) for sd in range(5)]
+    r6 = [block_krylov(A, 20, b=20, q=6, seed=sd) for sd in range(5)]
+    assert r3[0].so_cot_nhan == r6[0].so_cot_nhan == 400
+    assert np.mean([_vuot(A, r, s) for r in r6]) < 0.5 * np.mean([_vuot(A, r, s) for r in r3])
+
+
+def test_s6_so_cot_nhan_dem_that():
+    """so_cot_nhan khớp số cột thực sự đi qua toán tử; b = 20, q = 18 → 1.120 (như đề cương 5.6j)."""
+    A = np.random.default_rng(0).standard_normal((500, 450))
+    dem = [0]
+
+    def mm(X):
+        dem[0] += X.shape[1]
+        return A @ X
+
+    def rmm(Y):
+        dem[0] += Y.shape[1]
+        return A.T @ Y
+
+    op = ToanTu(A.shape, A.__matmul__, A.T.__matmul__, A.dtype, mm, rmm)
+    r = block_krylov(op, 100, b=20, q=18)
+    assert r.so_cot_nhan == dem[0] == 1120 and r.l == 380
+    dem[0] = 0
+    r = svd_ngau_nhien(op, 100, p=20, q=2)
+    assert r.so_cot_nhan == dem[0] == 720
+
+
+def test_countsketch_dung_phan_phoi():
+    """Mỗi hàng đúng một phần tử khác 0, bằng ±1; cột và dấu phân bố đều (kiểm định χ², mức rất chặt)."""
+    n, l = 60000, 40
+    S = ma_tran_countsketch(n, l, np.random.default_rng(7))
+    assert S.shape == (n, l) and sp.isspmatrix_csr(S)
+    assert np.all(np.diff(S.indptr) == 1)
+    assert set(np.unique(S.data).tolist()) == {-1.0, 1.0}
+    dem = np.bincount(S.indices, minlength=l)
+    ky_vong = n / l
+    chi2 = float(((dem - ky_vong) ** 2 / ky_vong).sum())
+    assert chi2 < 90                               # bậc tự do 39: P(χ² > 90) ≈ 1e-5
+    ti_le_duong = float((S.data > 0).mean())
+    assert abs(ti_le_duong - 0.5) < 5 * 0.5 / np.sqrt(n)
+    # cùng rng cho cùng ma trận
+    assert (ma_tran_countsketch(n, l, np.random.default_rng(7)) != S).nnz == 0
+
+
+def test_countsketch_gan_gauss():
+    """Ma trận thưa ngẫu nhiên phổ giảm chậm: q = 0, độ vượt tối ưu trung bình 10 seed của CountSketch và Gauss
+    cùng l lệch nhau dưới 25% (lý thuyết: phép nhúng cùng cỡ cho cùng bậc sai số)."""
+    rng = np.random.default_rng(11)
+    A = sp.random(600, 2000, density=0.01, random_state=rng, format="csr")
+    A.data = rng.random(A.nnz) + 0.5
+    s = np.linalg.svd(A.toarray(), compute_uv=False)
+    g = np.mean([_vuot(A, svd_ngau_nhien(A, 20, q=0, seed=sd), s) for sd in range(10)])
+    c = np.mean([_vuot(A, svd_ngau_nhien(A, 20, q=0, seed=sd, kieu="countsketch"), s) for sd in range(10)])
+    assert g > 0 and c > 0 and abs(c / g - 1) < 0.25
+
+
+@pytest.mark.parametrize("ham", [svd_ngau_nhien, block_krylov])
+def test_countsketch_thua_dac_toan_tu_cung_ket_qua(ham):
+    """CountSketch đi ba nhánh (thưa × thưa, thưa × đặc, Ω đặc qua toán tử) nhưng cùng Ω: cùng kết quả."""
+    rng = np.random.default_rng(5)
+    A = sp.random(80, 150, density=0.1, random_state=rng, format="csr")
+    kw = dict(q=2, seed=3, kieu="countsketch")
+    if ham is block_krylov:
+        kw["b"] = 10
+    a = ham(A, 8, **kw)
+    b = ham(A.toarray(), 8, **kw)
+    c = ham(aslinearoperator(A), 8, **kw)
+    for r in (b, c):
+        assert np.allclose(r.s, a.s, rtol=1e-12)
+        assert np.allclose(np.abs(r.U.T @ a.U), np.eye(8), atol=1e-8)
+
+
+@pytest.mark.parametrize("ham,kw", [(svd_ngau_nhien, dict(p=10, q=8)), (block_krylov, dict(b=8, q=6))])
+@pytest.mark.parametrize("m,n", [(40, 120), (120, 40)])
+def test_s3_s6_ma_tran_ngang_va_cao(ham, kw, m, n):
+    s = 0.7 ** np.arange(40)
+    A = _dung_pho(m, n, s, seed=2)
+    r = ham(A, 8, **kw)
+    q = do_chat_luong(A, r.U, r.s, r.Vt, s)
+    assert r.U.shape == (m, 8) and r.Vt.shape == (8, n)
+    assert q["sai_so_sigma"] < 1e-10 and q["mat_truc_giao"] < 1e-13
+
+
+def test_s3_s6_k_bang_min_mn():
+    """k = min(m, n) = 30 trên ma trận ngang 30 × 200: S3 với l = 30 là toàn bộ không gian cột (chính xác
+    ngay với q = 0); S6 dừng khi cơ sở đủ 30 cột (``het_chieu``)."""
+    A = np.random.default_rng(1).standard_normal((30, 200))
+    s = np.linalg.svd(A, compute_uv=False)
+    r3 = svd_ngau_nhien(A, 30, q=0)
+    r6 = block_krylov(A, 30, b=10, q=5)
+    assert r6.ly_do_dung == "het_chieu" and r6.l == 30 and r6.so_vong == 2
+    for r in (r3, r6):
+        assert np.allclose(r.s, s, rtol=1e-12)
+        assert do_chat_luong(A, r.U, r.s, r.Vt)["mat_truc_giao"] < 1e-13
+
+
+def test_s6_khoi_suy_bien_hang_thap():
+    """Hạng 5, b = 4, q = 5: khối thứ hai chỉ có 1 hướng mới, khối thứ ba suy biến → dừng ``het_krylov``;
+    σ đúng tới độ chính xác máy, cơ sở vẫn trực chuẩn; k = 8 > hạng thì trả 5 bộ."""
+    s = np.array([5.0, 4, 3, 2, 1])
+    A = _dung_pho(60, 50, s, seed=6)
+    r = block_krylov(A, 5, b=4, q=5)
+    assert r.ly_do_dung == "het_krylov" and r.l == 5 and r.so_vong == 1
+    q = do_chat_luong(A, r.U, r.s, r.Vt, s)
+    assert q["sai_so_sigma"] < 1e-12 and q["mat_truc_giao"] < 1e-13 and q["phan_du"] < 1e-12
+    r8 = block_krylov(A, 8, b=4, q=5)
+    assert r8.s.size == 5 and np.allclose(r8.s, s, rtol=1e-12)
+    # S3 với l > hạng: Householder bù hướng tuỳ ý nhưng vẫn trực chuẩn, k = 5 bộ đầu đúng.
+    r3 = svd_ngau_nhien(A, 5, p=10, q=1)
+    q3 = do_chat_luong(A, r3.U, r3.s, r3.Vt, s)
+    assert q3["sai_so_sigma"] < 1e-12 and q3["mat_truc_giao"] < 1e-13
+
+
+def test_s6_thay_sigma_boi():
+    """A = I + P có σ = 2, 1, 1: S2 (một vector) chỉ thấy (2, 1); S6 với khối b = 2 thấy đủ σ bội."""
+    A = np.array([[1, 1, 0], [0, 1, 1], [1, 0, 1]], dtype=float)
+    r = block_krylov(A, 3, b=2, q=1)
+    assert np.allclose(r.s, [2, 1, 1], atol=1e-12)
+
+
+@pytest.mark.parametrize("ham,kw", [(svd_ngau_nhien, dict(q=2)), (block_krylov, dict(b=10, q=4))])
+def test_s3_s6_xac_dinh_theo_seed(ngau_nhien, ham, kw):
+    A = ngau_nhien[0]
+    a, b, c = ham(A, 10, seed=4, **kw), ham(A, 10, seed=4, **kw), ham(A, 10, seed=5, **kw)
+    assert np.array_equal(a.s, b.s) and np.array_equal(a.U, b.U) and np.array_equal(a.Vt, b.Vt)
+    assert not np.array_equal(a.s, c.s)
+
+
+@pytest.mark.parametrize("ham,kw", [(svd_ngau_nhien, dict(q=3)), (block_krylov, dict(b=6, q=4))])
+def test_s3_s6_toan_tu_ham_bang_ma_tran(pho_giam, ham, kw):
+    """Cùng seed: ma trận, ``LinearOperator`` và :class:`ToanTu` chỉ có ``matvec``/``rmatvec`` (nhân từng cột)
+    cho cùng kết quả tới sai số làm tròn."""
+    A, _ = pho_giam
+    a = ham(A, 6, seed=2, **kw)
+    op_vec = ToanTu(A.shape, lambda x: A @ x, lambda y: A.T @ y)
+    for B in (aslinearoperator(A), op_vec, sp.csr_matrix(A)):
+        r = ham(B, 6, seed=2, **kw)
+        assert np.allclose(r.s, a.s, rtol=1e-12)
+        assert np.allclose(np.abs(np.sum(r.U * a.U, axis=0)), 1, atol=1e-8)
+
+
+@pytest.mark.parametrize("ham,kw", [(svd_ngau_nhien, dict(q=2)), (block_krylov, dict(b=10, q=3))])
+def test_s3_s6_float32(pho_giam, ham, kw):
+    """Đầu vào float32 (đặc và thưa): đổi sang float64 một lần rồi tính, σ lệch bản float64 cỡ sai số làm tròn
+    của A."""
+    A, _ = pho_giam
+    a = ham(A, 10, **kw)
+    for B in (A.astype(np.float32), sp.csr_matrix(A.astype(np.float32))):
+        r = ham(B, 10, **kw)
+        assert r.U.dtype == np.float64 and r.Vt.dtype == np.float64
+        assert np.allclose(r.s, a.s, rtol=1e-5)
+
+
+def test_ma_tran_float64_doi_mot_lan():
+    """S3/S6 đổi ma trận float32/số nguyên sang float64 một lần; ma trận float64 giữ nguyên đối tượng."""
+    from src.svd import _ma_tran_float64
+    A = sp.random(30, 20, density=0.3, random_state=0, format="csr")
+    assert _ma_tran_float64(A) is A
+    assert _ma_tran_float64(A.astype(np.float32)).dtype == np.float64
+    D = np.arange(12).reshape(3, 4)
+    assert _ma_tran_float64(D).dtype == np.float64
+    op = aslinearoperator(A)
+    assert _ma_tran_float64(op) is op
+
+
+def test_s3_s6_tham_so_sai(ngau_nhien):
+    A = ngau_nhien[0]
+    with pytest.raises(ValueError):
+        svd_ngau_nhien(A, 0)
+    with pytest.raises(ValueError):
+        svd_ngau_nhien(A, 101)
+    with pytest.raises(ValueError):
+        svd_ngau_nhien(A, 5, q=-1)
+    with pytest.raises(ValueError):
+        svd_ngau_nhien(A, 5, p=-1)
+    with pytest.raises(ValueError):
+        svd_ngau_nhien(A, 5, kieu="rademacher")
+    with pytest.raises(ValueError):
+        block_krylov(A, 10, b=3, q=2)               # b(q+1) = 9 < k
+    with pytest.raises(ValueError):
+        block_krylov(A, 5, b=0, q=2)
+    with pytest.raises(ValueError):
+        block_krylov(A, 5, b=101, q=0)
+    with pytest.raises(ValueError):
+        block_krylov(np.zeros((20, 10)), 2, b=2, q=1)   # A = 0

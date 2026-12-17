@@ -1,0 +1,132 @@
+16:24:38 bat dau ['chinh', 'tham_do'] Laptop Intel Core i5-10300H (4 nhân, 8 luồng), Docker Desktop WSL2, mem_limit 6g; lúc bắt đầu đo không có container nào khác đang chạy (docker ps rỗng)
+16:24:38 == ma tran tham do 103 GB (thu tu co dinh)
+16:24:43 ma tran (39339, 157173) nnz 1062415 9042f5a3045c8618 lech 1.4210854715202004e-14
+16:25:17   tham chieu S2 seed 0: 33.7s 350 buoc phan_du phan du 1.2e-12
+16:25:55   tham chieu S2 seed 1: 37.3s 350 buoc phan_du phan du 2.2e-12
+16:26:03   tham do k=100 S3_gauss_q0 seed 0: 7.27s vuot 4.2547% sigma lech 52.814% cot 240
+16:26:10   tham do k=100 S3_gauss_q0 seed 1: 6.68s vuot 4.2526% sigma lech 53.041% cot 240
+16:26:18   tham do k=100 S3_gauss_q0 seed 2: 6.59s vuot 4.2793% sigma lech 52.873% cot 240
+16:26:24   tham do k=100 S3_gauss_q0 seed 3: 6.32s vuot 4.2644% sigma lech 53.160% cot 240
+16:26:33   tham do k=100 S3_gauss_q0 seed 4: 8.35s vuot 4.2562% sigma lech 52.930% cot 240
+16:26:48   tham do k=100 S3_gauss_q1 seed 0: 13.96s vuot 1.0701% sigma lech 19.631% cot 480
+16:27:01   tham do k=100 S3_gauss_q1 seed 1: 11.66s vuot 1.0718% sigma lech 19.399% cot 480
+16:27:18   tham do k=100 S3_gauss_q1 seed 2: 15.87s vuot 1.0810% sigma lech 19.134% cot 480
+16:27:35   tham do k=100 S3_gauss_q1 seed 3: 16.68s vuot 1.0772% sigma lech 19.940% cot 480
+16:27:51   tham do k=100 S3_gauss_q1 seed 4: 15.54s vuot 1.0701% sigma lech 19.162% cot 480
+16:28:15   tham do k=100 S3_gauss_q2 seed 0: 22.64s vuot 0.4179% sigma lech 10.303% cot 720
+16:28:39   tham do k=100 S3_gauss_q2 seed 1: 23.41s vuot 0.4188% sigma lech 10.582% cot 720
+16:29:03   tham do k=100 S3_gauss_q2 seed 2: 23.16s vuot 0.4236% sigma lech 10.262% cot 720
+16:29:27   tham do k=100 S3_gauss_q2 seed 3: 23.80s vuot 0.4213% sigma lech 10.422% cot 720
+16:29:51   tham do k=100 S3_gauss_q2 seed 4: 23.86s vuot 0.4206% sigma lech 10.309% cot 720
+16:30:31   tham do k=100 S3_gauss_q4 seed 0: 38.93s vuot 0.1159% sigma lech 4.366% cot 1200
+16:31:09   tham do k=100 S3_gauss_q4 seed 1: 37.28s vuot 0.1177% sigma lech 4.545% cot 1200
+16:31:49   tham do k=100 S3_gauss_q4 seed 2: 39.59s vuot 0.1230% sigma lech 4.631% cot 1200
+16:32:31   tham do k=100 S3_gauss_q4 seed 3: 40.69s vuot 0.1202% sigma lech 4.680% cot 1200
+16:33:20   tham do k=100 S3_gauss_q4 seed 4: 48.30s vuot 0.1227% sigma lech 4.931% cot 1200
+16:34:08   tham do k=100 S3_gauss_q5 seed 0: 48.15s vuot 0.0710% sigma lech 3.171% cot 1440
+16:34:54   tham do k=100 S3_gauss_q5 seed 1: 45.04s vuot 0.0727% sigma lech 3.242% cot 1440
+16:35:42   tham do k=100 S3_gauss_q5 seed 2: 47.31s vuot 0.0768% sigma lech 3.486% cot 1440
+16:36:31   tham do k=100 S3_gauss_q5 seed 3: 48.87s vuot 0.0742% sigma lech 3.430% cot 1440
+16:37:16   tham do k=100 S3_gauss_q5 seed 4: 44.05s vuot 0.0769% sigma lech 3.662% cot 1440
+16:37:40   tham do k=100 S6_b20_q18 seed 0: 22.94s vuot 0.0006% sigma lech 0.116% cot 1120
+16:38:02   tham do k=100 S6_b20_q18 seed 1: 21.99s vuot 0.0007% sigma lech 0.248% cot 1120
+16:38:25   tham do k=100 S6_b20_q18 seed 2: 22.59s vuot 0.0007% sigma lech 0.118% cot 1120
+16:38:50   tham do k=100 S6_b20_q18 seed 3: 23.36s vuot 0.0008% sigma lech 0.205% cot 1120
+16:39:14   tham do k=100 S6_b20_q18 seed 4: 23.75s vuot 0.0007% sigma lech 0.143% cot 1120
+16:39:22   tham do k=100 CS_q0 seed 0: 6.96s vuot 4.2373% sigma lech 52.820% cot 240
+16:39:29   tham do k=100 CS_q0 seed 1: 7.02s vuot 4.2726% sigma lech 53.167% cot 240
+16:39:39   tham do k=100 CS_q0 seed 2: 9.04s vuot 4.2387% sigma lech 52.948% cot 240
+16:39:48   tham do k=100 CS_q0 seed 3: 8.82s vuot 4.2606% sigma lech 53.149% cot 240
+16:39:57   tham do k=100 CS_q0 seed 4: 8.38s vuot 4.2490% sigma lech 52.770% cot 240
+16:40:22   tham do k=100 CS_q2 seed 0: 22.96s vuot 0.4242% sigma lech 10.050% cot 720
+16:40:45   tham do k=100 CS_q2 seed 1: 22.83s vuot 0.4238% sigma lech 10.276% cot 720
+16:41:08   tham do k=100 CS_q2 seed 2: 21.48s vuot 0.4194% sigma lech 9.893% cot 720
+16:41:31   tham do k=100 CS_q2 seed 3: 22.48s vuot 0.4195% sigma lech 10.110% cot 720
+16:41:54   tham do k=100 CS_q2 seed 4: 22.75s vuot 0.4136% sigma lech 10.115% cot 720
+16:41:54 == tap chinh (chinh thuc)
+16:42:04 ma tran (11155, 5496) nnz 259640
+16:42:04   chinh k=100 S3_gauss_q0 seed 0: 0.29s vuot 4.7216% sigma lech 41.021% cot 240
+16:42:05   chinh k=100 S3_gauss_q0 seed 1: 0.30s vuot 4.7459% sigma lech 40.772% cot 240
+16:42:05   chinh k=100 S3_gauss_q0 seed 2: 0.34s vuot 4.7240% sigma lech 41.716% cot 240
+16:42:06   chinh k=100 S3_gauss_q0 seed 3: 0.30s vuot 4.7351% sigma lech 41.957% cot 240
+16:42:07   chinh k=100 S3_gauss_q0 seed 4: 0.84s vuot 4.7417% sigma lech 41.939% cot 240
+16:42:07   chinh k=100 S3_gauss_q1 seed 0: 0.50s vuot 1.5494% sigma lech 19.115% cot 480
+16:42:10   chinh k=100 S3_gauss_q1 seed 1: 2.52s vuot 1.5404% sigma lech 19.009% cot 480
+16:42:11   chinh k=100 S3_gauss_q1 seed 2: 0.55s vuot 1.5491% sigma lech 19.109% cot 480
+16:42:11   chinh k=100 S3_gauss_q1 seed 3: 0.55s vuot 1.5418% sigma lech 18.837% cot 480
+16:42:13   chinh k=100 S3_gauss_q1 seed 4: 1.43s vuot 1.5531% sigma lech 18.959% cot 480
+16:42:14   chinh k=100 S3_gauss_q2 seed 0: 0.79s vuot 0.6671% sigma lech 10.843% cot 720
+16:42:15   chinh k=100 S3_gauss_q2 seed 1: 0.82s vuot 0.6663% sigma lech 11.308% cot 720
+16:42:17   chinh k=100 S3_gauss_q2 seed 2: 2.19s vuot 0.6685% sigma lech 11.246% cot 720
+16:42:18   chinh k=100 S3_gauss_q2 seed 3: 0.78s vuot 0.6577% sigma lech 10.874% cot 720
+16:42:19   chinh k=100 S3_gauss_q2 seed 4: 0.81s vuot 0.6679% sigma lech 11.318% cot 720
+16:42:21   chinh k=100 S3_gauss_q4 seed 0: 2.02s vuot 0.2017% sigma lech 5.136% cot 1200
+16:42:22   chinh k=100 S3_gauss_q4 seed 1: 1.17s vuot 0.2074% sigma lech 5.432% cot 1200
+16:42:23   chinh k=100 S3_gauss_q4 seed 2: 1.20s vuot 0.2035% sigma lech 5.148% cot 1200
+16:42:25   chinh k=100 S3_gauss_q4 seed 3: 1.21s vuot 0.1992% sigma lech 5.023% cot 1200
+16:42:27   chinh k=100 S3_gauss_q4 seed 4: 1.89s vuot 0.2077% sigma lech 5.235% cot 1200
+16:42:28   chinh k=100 S3_gauss_q5 seed 0: 1.48s vuot 0.1275% sigma lech 3.765% cot 1440
+16:42:31   chinh k=100 S3_gauss_q5 seed 1: 2.66s vuot 0.1327% sigma lech 4.023% cot 1440
+16:42:33   chinh k=100 S3_gauss_q5 seed 2: 2.09s vuot 0.1288% sigma lech 3.911% cot 1440
+16:42:35   chinh k=100 S3_gauss_q5 seed 3: 1.45s vuot 0.1260% sigma lech 3.674% cot 1440
+16:42:38   chinh k=100 S3_gauss_q5 seed 4: 2.58s vuot 0.1336% sigma lech 3.787% cot 1440
+16:42:43   chinh k=100 S6_b20_q18 seed 0: 5.15s vuot 0.0027% sigma lech 0.302% cot 1120
+16:42:47   chinh k=100 S6_b20_q18 seed 1: 3.72s vuot 0.0032% sigma lech 0.359% cot 1120
+16:42:51   chinh k=100 S6_b20_q18 seed 2: 4.51s vuot 0.0039% sigma lech 0.505% cot 1120
+16:42:54   chinh k=100 S6_b20_q18 seed 3: 2.99s vuot 0.0034% sigma lech 0.327% cot 1120
+16:42:58   chinh k=100 S6_b20_q18 seed 4: 3.74s vuot 0.0050% sigma lech 0.540% cot 1120
+16:42:59   chinh k=100 CS_q0 seed 0: 0.31s vuot 4.7445% sigma lech 40.914% cot 240
+16:43:00   chinh k=100 CS_q0 seed 1: 1.21s vuot 4.7552% sigma lech 39.496% cot 240
+16:43:01   chinh k=100 CS_q0 seed 2: 0.72s vuot 4.7306% sigma lech 40.085% cot 240
+16:43:01   chinh k=100 CS_q0 seed 3: 0.31s vuot 4.7708% sigma lech 40.959% cot 240
+16:43:03   chinh k=100 CS_q0 seed 4: 1.74s vuot 4.7437% sigma lech 40.879% cot 240
+16:43:04   chinh k=100 CS_q2 seed 0: 0.76s vuot 0.6748% sigma lech 11.169% cot 720
+16:43:05   chinh k=100 CS_q2 seed 1: 1.28s vuot 0.6628% sigma lech 10.985% cot 720
+16:43:07   chinh k=100 CS_q2 seed 2: 1.21s vuot 0.6678% sigma lech 11.311% cot 720
+16:43:08   chinh k=100 CS_q2 seed 3: 0.79s vuot 0.6577% sigma lech 11.103% cot 720
+16:43:10   chinh k=100 CS_q2 seed 4: 2.42s vuot 0.6522% sigma lech 11.080% cot 720
+16:43:13   chinh k=300 S3_gauss_q0 seed 0: 2.09s vuot 9.1528% sigma lech 37.318% cot 640
+16:43:14   chinh k=300 S3_gauss_q0 seed 1: 0.96s vuot 9.1612% sigma lech 37.345% cot 640
+16:43:15   chinh k=300 S3_gauss_q0 seed 2: 0.80s vuot 9.1243% sigma lech 37.257% cot 640
+16:43:16   chinh k=300 S3_gauss_q0 seed 3: 0.83s vuot 9.1415% sigma lech 37.252% cot 640
+16:43:18   chinh k=300 S3_gauss_q0 seed 4: 1.90s vuot 9.1490% sigma lech 37.241% cot 640
+16:43:22   chinh k=300 S3_gauss_q1 seed 0: 3.25s vuot 3.0456% sigma lech 18.447% cot 1280
+16:43:25   chinh k=300 S3_gauss_q1 seed 1: 2.81s vuot 3.0613% sigma lech 18.710% cot 1280
+16:43:28   chinh k=300 S3_gauss_q1 seed 2: 3.00s vuot 3.0319% sigma lech 18.599% cot 1280
+16:43:32   chinh k=300 S3_gauss_q1 seed 3: 3.66s vuot 3.0626% sigma lech 18.722% cot 1280
+16:43:36   chinh k=300 S3_gauss_q1 seed 4: 3.50s vuot 3.0503% sigma lech 18.654% cot 1280
+16:43:38   chinh k=300 S3_gauss_q2 seed 0: 2.36s vuot 1.3551% sigma lech 11.432% cot 1920
+16:43:47   chinh k=300 S3_gauss_q2 seed 1: 8.44s vuot 1.3655% sigma lech 11.472% cot 1920
+16:43:49   chinh k=300 S3_gauss_q2 seed 2: 2.19s vuot 1.3415% sigma lech 11.379% cot 1920
+16:43:53   chinh k=300 S3_gauss_q2 seed 3: 3.27s vuot 1.3674% sigma lech 11.456% cot 1920
+16:43:55   chinh k=300 S3_gauss_q2 seed 4: 2.16s vuot 1.3567% sigma lech 11.420% cot 1920
+16:43:59   chinh k=300 S3_gauss_q4 seed 0: 4.04s vuot 0.4437% sigma lech 5.833% cot 3200
+16:44:05   chinh k=300 S3_gauss_q4 seed 1: 5.25s vuot 0.4466% sigma lech 5.947% cot 3200
+16:44:09   chinh k=300 S3_gauss_q4 seed 2: 3.96s vuot 0.4382% sigma lech 5.832% cot 3200
+16:44:15   chinh k=300 S3_gauss_q4 seed 3: 5.81s vuot 0.4508% sigma lech 5.905% cot 3200
+16:44:21   chinh k=300 S3_gauss_q4 seed 4: 5.58s vuot 0.4422% sigma lech 5.930% cot 3200
+16:44:27   chinh k=300 S3_gauss_q5 seed 0: 5.29s vuot 0.2920% sigma lech 4.560% cot 3840
+16:44:32   chinh k=300 S3_gauss_q5 seed 1: 4.87s vuot 0.2934% sigma lech 4.627% cot 3840
+16:44:37   chinh k=300 S3_gauss_q5 seed 2: 4.66s vuot 0.2890% sigma lech 4.541% cot 3840
+16:44:44   chinh k=300 S3_gauss_q5 seed 3: 7.70s vuot 0.2981% sigma lech 4.544% cot 3840
+16:44:50   chinh k=300 S3_gauss_q5 seed 4: 5.19s vuot 0.2902% sigma lech 4.569% cot 3840
+16:45:05   chinh k=300 S6_b60_q18 seed 0: 14.49s vuot 0.0010% sigma lech 0.103% cot 3360
+16:45:24   chinh k=300 S6_b60_q18 seed 1: 18.44s vuot 0.0009% sigma lech 0.082% cot 3360
+16:45:47   chinh k=300 S6_b60_q18 seed 2: 22.93s vuot 0.0009% sigma lech 0.087% cot 3360
+16:46:02   chinh k=300 S6_b60_q18 seed 3: 14.52s vuot 0.0011% sigma lech 0.163% cot 3360
+16:46:17   chinh k=300 S6_b60_q18 seed 4: 14.92s vuot 0.0009% sigma lech 0.092% cot 3360
+16:46:18   chinh k=300 CS_q0 seed 0: 0.78s vuot 9.1376% sigma lech 37.281% cot 640
+16:46:19   chinh k=300 CS_q0 seed 1: 0.81s vuot 9.1531% sigma lech 37.232% cot 640
+16:46:24   chinh k=300 CS_q0 seed 2: 4.08s vuot 9.1550% sigma lech 37.412% cot 640
+16:46:25   chinh k=300 CS_q0 seed 3: 0.77s vuot 9.1449% sigma lech 37.404% cot 640
+16:46:27   chinh k=300 CS_q0 seed 4: 2.52s vuot 9.1036% sigma lech 37.486% cot 640
+16:46:30   chinh k=300 CS_q2 seed 0: 2.14s vuot 1.3497% sigma lech 11.471% cot 1920
+16:46:32   chinh k=300 CS_q2 seed 1: 2.40s vuot 1.3545% sigma lech 11.359% cot 1920
+16:46:35   chinh k=300 CS_q2 seed 2: 2.06s vuot 1.3615% sigma lech 11.465% cot 1920
+16:46:38   chinh k=300 CS_q2 seed 3: 3.21s vuot 1.3603% sigma lech 11.355% cot 1920
+16:46:41   chinh k=300 CS_q2 seed 4: 2.57s vuot 1.3381% sigma lech 11.559% cot 1920
+16:46:42 da ve results/svd/s3_s6_vuot_theo_q.png
+16:46:42 xong
+16:50:51 da ve results/svd/s3_s6_vuot_theo_q.png
+16:51:09 da ve results/svd/s3_s6_vuot_theo_q.png
+17:11:50 da them trung vi seed 0-2 (khong do lai)
