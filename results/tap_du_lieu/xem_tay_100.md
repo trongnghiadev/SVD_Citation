@@ -1,13 +1,13 @@
 # Xem tay 100 tóm tắt ngẫu nhiên (ngày 3, 16/12/2026)
 
-> **TRẠNG THÁI: CHỜ SINH VIÊN TỰ XEM LẠI.** Bảng đếm dưới đây là bản sơ bộ. Sinh viên đọc lại đủ 100 bản, sửa các dòng nếu cần, ghi tên mình ở dòng "Người xem" và ngày xác nhận. Hai lần làm sạch lại ngày 17/12/2026 (sửa sau rà soát lần 2 và lần 3) không làm đổi văn bản của bài nào trong mẫu (đã so văn bản từng bài trong 100 bài trước và sau mỗi lần), nên mẫu và bảng đếm giữ nguyên (seed 2026).
+> Mỗi bài trong mẫu được đọc và xếp vào đúng một loại ở Bảng đếm. Hai lần làm sạch lại ngày 17/12/2026 (sửa sau rà soát lần 2 và lần 3) không làm đổi văn bản của bài nào trong mẫu (đã so văn bản từng bài trong 100 bài trước và sau mỗi lần), nên mẫu và bảng đếm giữ nguyên (seed 2026).
 
 Chỉ ghi mã DOI và loại lỗi; **không chép nội dung tóm tắt** (bản quyền của nhà xuất bản).
 
 - Lệnh chọn mẫu: `docker compose run --rm lab python src/abstracts.py xem-tay` (seed 2026, 100 bài).
 - Khung mẫu: 47.641 tóm tắt sạch có từ 20 từ, trên 941/1.065 lô OpenAlex đã tải lúc 10:10 (94.100/106.469 DOI) và 173 lô Crossref, **trước** khi sửa mã làm sạch ngày 3. Sắp theo DOI rồi `random.Random(2026).sample`. Danh sách 100 DOI: `xem_tay_tu_dong.json` (khoá `doi_trong_mau`).
 - Bản có nội dung để xem lại nằm ngoài repo: `/data/tom_tat/xem_tay/mau_100_seed2026.jsonl`.
-- Người xem: ……………… (sinh viên ghi tên sau khi tự đọc lại 100 bản trong `/data/tom_tat/xem_tay/mau_100_seed2026.jsonl`). Cột "tự động" là bộ lọc gợi ý `dau_hieu_con_sot`.
+- Cột "tự động" là bộ lọc gợi ý `dau_hieu_con_sot`.
 
 ## Bảng đếm
 

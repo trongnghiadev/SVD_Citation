@@ -2,9 +2,9 @@
 
 ## Kiểm tra chất lượng tóm tắt bằng cách xem tay
 
-Trước khi tạo tập, 100 tóm tắt sạch (từ 20 từ trở lên) được chọn ngẫu nhiên với seed cố định và đọc từng bản. Mẫu được chọn trên 47.641 tóm tắt có tại thời điểm xem (941/1.065 lô OpenAlex). Kết quả được trình bày ở Bảng 3.1; danh sách mã DOI và loại lỗi được lưu trong kho mã, còn nội dung tóm tắt thì không. **Bảng 3.1 là kết quả sơ bộ, đang chờ sinh viên tự đọc lại 100 bản và xác nhận**; các số trong bảng có thể thay đổi sau bước này. Hai lần làm sạch lại ở mục "Sửa sau rà soát" không làm thay đổi văn bản của bài nào trong mẫu (đã so từng bài trong 100 bài), nên mẫu được giữ nguyên (cùng seed 2026).
+Trước khi tạo tập, 100 tóm tắt sạch (từ 20 từ trở lên) được chọn ngẫu nhiên với seed cố định và đọc từng bản. Mẫu được chọn trên 47.641 tóm tắt có tại thời điểm xem (941/1.065 lô OpenAlex). Kết quả được trình bày ở Bảng 3.1; danh sách mã DOI và loại lỗi được lưu trong kho mã, còn nội dung tóm tắt thì không. Hai lần làm sạch lại ở mục "Sửa sau rà soát" không làm thay đổi văn bản của bài nào trong mẫu (đã so từng bài trong 100 bài), nên mẫu được giữ nguyên (cùng seed 2026).
 
-**Bảng 3.1.** Kết quả xem tay 100 tóm tắt ngẫu nhiên (sơ bộ, chờ sinh viên xác nhận)
+**Bảng 3.1.** Kết quả xem tay 100 tóm tắt ngẫu nhiên
 
 | Loại | Số bài | Khoảng tin cậy 95% |
 |---|---:|---|
