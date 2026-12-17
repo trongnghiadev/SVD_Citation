@@ -2,7 +2,12 @@
 
 **Kết hợp phân tích ngữ nghĩa tiềm ẩn (LSA) và BM25 với các phương pháp tính toán số trong tìm kiếm tài liệu khoa học tương tự câu truy vấn**
 
-Tác giả: …
+Tác giả:
+
+- Mai Văn Trọng Nghĩa (MSHV: MIT26206)
+- Lê Huỳnh Thanh Ngân (MSHV: MIT26205)
+
+Học phần: Khám phá tri thức và Khai thác dữ liệu (IT252KLDD), HUFLIT. Giảng viên: PGS. TS. Trần Mạnh Hà.
 
 ## Mục tiêu
 
