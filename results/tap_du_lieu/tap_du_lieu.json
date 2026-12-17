@@ -1,0 +1,154 @@
+{
+ "nhan": "CHÍNH THỨC 17/12/2026 (sửa sau rà soát lần 3)",
+ "ngay": "2026-12-17 02:03",
+ "dau_vao": {
+  "docs": "/data/nho/docs.json",
+  "tom_tat": "/data/tom_tat/tom_tat_sach.jsonl",
+  "sha256_tom_tat": "0ae64cb86b1ddd9dca4c3060c6dfaaa5aa6c38ec810fe31b93de7fd291c419d9",
+  "truy_van_tham_do": "results/tap_du_lieu/doi_truy_van_tham_do.txt",
+  "so_doi_tham_do": 3660
+ },
+ "bai_sau_bo_da_nganh": 101674,
+ "bai_chua_hoi_openalex": 0,
+ "lo_openalex": 1065,
+ "lo_crossref": 1065,
+ "bai_khong_tom_tat_chua_hoi_crossref": 0,
+ "pheu": [
+  {
+   "buoc": "DOI khác nhau",
+   "so_bai": 159141,
+   "so_tap_chi": null
+  },
+  {
+   "buoc": "Bài tạp chí",
+   "so_bai": 120810,
+   "so_tap_chi": 24267
+  },
+  {
+   "buoc": "Có tiêu đề và tên tạp chí",
+   "so_bai": 119137,
+   "so_tap_chi": 24113
+  },
+  {
+   "buoc": "Tiêu đề từ 4 từ",
+   "so_bai": 106738,
+   "so_tap_chi": 23139
+  },
+  {
+   "buoc": "Khử trùng theo tiêu đề",
+   "so_bai": 106469,
+   "so_tap_chi": 23132
+  },
+  {
+   "buoc": "Bỏ nguồn đa ngành",
+   "so_bai": 101674,
+   "so_tap_chi": 23118
+  },
+  {
+   "buoc": "Có tóm tắt từ 20 từ",
+   "so_bai": 52292,
+   "so_tap_chi": 16163
+  }
+ ],
+ "tap": {
+  "chinh": {
+   "nguong": 50,
+   "ha_nguong": true,
+   "so_bai": 6496,
+   "so_tap_chi": 71,
+   "bai_moi_tap_chi": [
+    50,
+    70.0,
+    288
+   ],
+   "so_tu_tom_tat_trung_vi": 138.0,
+   "o_nguong_80": {
+    "so_bai": 3598,
+    "so_tap_chi": 25
+   },
+   "so_truy_van_moi_phan": 500,
+   "so_kho": 5496,
+   "kiem_thu_bi_loai_vi_tham_do": 1043
+  },
+  "mo_rong": {
+   "nguong": 20,
+   "ha_nguong": false,
+   "so_bai": 13677,
+   "so_tap_chi": 320,
+   "bai_moi_tap_chi": [
+    20,
+    30.0,
+    288
+   ],
+   "so_tu_tom_tat_trung_vi": 151.0,
+   "so_truy_van_moi_phan": 1000,
+   "so_kho": 11677,
+   "kiem_thu_bi_loai_vi_tham_do": 1625
+  }
+ },
+ "kiem_tra": {
+  "chinh": {
+   "kho_giao_truy_van": 0,
+   "phat_trien_giao_kiem_thu": 0,
+   "kiem_thu_giao_tham_do": 0,
+   "kiem_thu_giao_phat_trien_moi_tap": 0,
+   "truy_van_ngoai_tap": 0,
+   "so_kho": 5496
+  },
+  "mo_rong": {
+   "kho_giao_truy_van": 0,
+   "phat_trien_giao_kiem_thu": 0,
+   "kiem_thu_giao_tham_do": 0,
+   "kiem_thu_giao_phat_trien_moi_tap": 0,
+   "truy_van_ngoai_tap": 0,
+   "so_kho": 11677
+  },
+  "kiem_thu_chinh_giao_mo_rong": 0
+ },
+ "ti_le_chung": 0.5143,
+ "ti_le_theo_thap_ky": {
+  "1670–1679": 1.0,
+  "1680–1689": 1.0,
+  "1710–1719": 1.0,
+  "1720–1729": 0.5,
+  "1730–1739": 1.0,
+  "1740–1749": 1.0,
+  "1770–1779": 1.0,
+  "1780–1789": 1.0,
+  "1790–1799": 0.5,
+  "1800–1809": 0.3333,
+  "1810–1819": 0.0,
+  "1820–1829": 0.2381,
+  "1830–1839": 0.2,
+  "1840–1849": 0.1515,
+  "1850–1859": 0.2,
+  "1860–1869": 0.2535,
+  "1870–1879": 0.1579,
+  "1880–1889": 0.2312,
+  "1890–1899": 0.2131,
+  "1900–1909": 0.2194,
+  "1910–1919": 0.1928,
+  "1920–1929": 0.1149,
+  "1930–1939": 0.1835,
+  "1940–1949": 0.1884,
+  "1950–1959": 0.2454,
+  "1960–1969": 0.3205,
+  "1970–1979": 0.376,
+  "1980–1989": 0.4024,
+  "1990–1999": 0.4467,
+  "2000–2009": 0.5347,
+  "2010–2019": 0.6404,
+  "2020–2029": 0.0,
+  "2100–2109": 0.0
+ },
+ "truy_van": {
+  "chinh": {
+   "file": "configs/truy_van_chinh_v2.csv",
+   "sha256": "2ff40cb65f8dd4a0b72992cf1e79ce4d2f076c240532249ce9f7cfa5a99356a1"
+  },
+  "mo_rong": {
+   "file": "configs/truy_van_mo_rong_v2.csv",
+   "sha256": "6c04d4470bc5847cf38138cc90df55cda0345f0ae0c660f0b519f0ed30b4635b"
+  }
+ }
+}

@@ -15,9 +15,13 @@ Mỗi bước là một lệnh con (``python src/abstracts.py <lệnh>``):
 ``tai-crossref`` (+)
     Với các lô OpenAlex đã tải, hỏi Crossref (tuần tự, 40 DOI mỗi lần) cho
     các bài chưa có tóm tắt sạch từ 20 từ; lưu ``/data/tom_tat/crossref/``.
+``bo-sung-crossref`` (+)
+    Hỏi Crossref cho các bài không còn tóm tắt hợp lệ sau khi bộ lọc chặt hơn mà lô
+    Crossref chưa hỏi; gộp vào file lô sẵn có.
 ``lam-sach``
-    Dựng tóm tắt sạch cho mọi lô đã tải, ghi ``/data/tom_tat/tom_tat_sach.jsonl``;
-    thống kê độ phủ (chỉ số đếm, không có nội dung) ghi vào ``results/du_lieu/``.
+    Dựng tóm tắt sạch cho mọi lô đã tải, bỏ văn bản lặp nguyên văn ở từ 3 DOI, ghi
+    ``/data/tom_tat/tom_tat_sach.jsonl``; thống kê độ phủ (chỉ số đếm, không có nội dung)
+    ghi vào ``results/du_lieu/``.
 
 Khoá OpenAlex (nếu có) đọc từ biến môi trường ``OPENALEX_KEY`` và không bao giờ
 được in ra. Không gửi email hay thông tin cá nhân nào: User-Agent là chuỗi chung.
@@ -146,15 +150,137 @@ RE_GIA_TOM_TAT = re.compile(r"^\(\d{4}\)\.\s.*\bVol\.\s*\d+.*\bpp\.\s*[\dA-Za-z]
 RE_GIA_OXFORD = re.compile(r"\bGet access\b.*\bPublished:", re.S)
 # Dòng đầu số của Project MUSE: "<Tạp chí> - Volume 79, Number 1, Spring 1990" (chỉ khi văn bản ngắn)
 RE_GIA_SO_TAP_CHI = re.compile(r"\bVolume\s+\S+,\s*(?:Issue|Number)\s+\S+")
+# Trang đích của nhà xuất bản (Silverchair, ACM, OSA, Wolters Kluwer, AHA) và văn bản mẫu của
+# ChemInform: không có tóm tắt thật, chứa tên tạp chí viết tắt cùng số tập, số trang (thêm ngày 3,
+# sau khi xem tay 100 tóm tắt; đặt trước khi có điểm truy hồi nào).
+#
+# (ngày 3, sửa sau rà soát, trước mọi điểm truy hồi) Thêm các mẫu trang không phải tóm tắt tìm được
+# khi rà lại: trang tìm kiếm của NASA ADS ("Search Bar to Enter New Query", gặp ở The Astronomical
+# Journal và PASP; trang này chứa "ApJ"), trang đăng nhập Wolters Kluwer ("Subscribe to journal"),
+# lời giới thiệu kho HAL, dòng bản quyền tiếng Pháp/Đan Mạch của Érudit, Numdam, tidsskrift.dk,
+# và trang danh sách ban biên tập của IEEE.
+#
+# (ngày 3, rà soát lần 3, trước mọi điểm truy hồi) Trang đích Atypon (Annals of Internal Medicine,
+# Psychiatric News, J Urol, JACS...) dựng lại từ chỉ mục ngược của OpenAlex làm các nút trên trang
+# dính liền chữ: "...ToolsAdd to favoritesDownload CitationsTrack CitationsPermissions...". Vì vậy
+# các mẫu nút bấm không dùng ``\b`` mà cho phép khoảng trắng tuỳ ý (``\s*``). Để không bắt nhầm câu
+# thường ("we download citations from Scopus", "users add to favorites"), các mẫu này phân biệt hoa
+# thường: ``(?-i:...)`` tắt cờ ``re.I`` của cả biểu thức trong phạm vi nhóm.
+MAU_TRANG_DICH = {
+    "trang_dich_nxb": r"(?-i:Download\s*[Cc]itations?)|\bExport Citation|\bSearch for other works by this author\b"
+                      r"|\bSave to Binder|\bArticle Tools\b",
+    "trang_dich_atypon": r"(?-i:Track\s*[Cc]itations?|Add\s*[Tt]o\s*[Ff]avou?rites"
+                         r"|Search for more (?:papers|articles) by this author|More articles by this author"
+                         r"|Back to table of contents|Other access options)",
+    "cheminform": r"\bChemInform is a weekly Abstracting Service",
+    "tim_kiem_ads": r"\bSearch Bar to Enter New Query\b",
+    "dang_nhap_wolters_kluwer": r"\bSubscribe to journal",
+    "gioi_thieu_hal": r"\bHAL is a multi-disciplinary open access archive\b",
+    "ban_quyen_khong_tieng_anh": r"\bCe document est prot[ée]g[ée] par la loi sur le droit d.auteur"
+                                 r"|\bimplique l.accord avec les conditions g[ée]n[ée]rales d.utilisation"
+                                 r"|\bBetingelser for brug af denne artikel",
+    "danh_sach_ban_bien_tap": r"\bPresents a listing of the editorial board\b",
+}
+RE_GIA_TRANG_DICH = re.compile("|".join(f"(?P<{k}>{p})" for k, p in MAU_TRANG_DICH.items()), re.I)
+# Một văn bản sạch giống hệt nhau ở từ ngần này DOI trở lên là văn bản mẫu (trang đăng nhập, lời
+# giới thiệu kho, danh sách ban biên tập...), không phải tóm tắt; xem ``van_ban_lap``.
+NGUONG_LAP = 3
 # Các đoạn trích dẫn lẫn trong tóm tắt, chứa tên tạp chí viết tắt hoặc mã tạp chí:
 RE_DOAN_TRICH_DAN = [
-    re.compile(r"\bCitation Format:.*$", re.S),                       # khối trích dẫn cuối tóm tắt AACR
+    # Khối trích dẫn cuối tóm tắt AACR: "Citation Format: ..." và (rà soát lần 3) "Citation Information:
+    # Cancer Res 2010;70(24 Suppl):Abstract nr P1-17-02." (Cancer Research, Mol Cancer Ther); bỏ đến hết văn bản.
+    re.compile(r"\bCitation (?:Format|Information)\s*:.*$", re.S),
     # URL, tên miền, DOI có tiền tố hoặc DOI trần (mã tạp chí nằm trong DOI, ví dụ 10.1002/jmor.20654)
     re.compile(r"https?://\S+|\bwww\.\S+|\bdoi:\s*\S+|\b10\.\d{4,9}/\S+", re.I),
     # "J. Morphol. 278:574-591, 2017." (Wiley ghi trích dẫn viết tắt ở cuối)
     re.compile(r"(?:\b[A-Z][A-Za-z]*\.?\s+){1,6}\d+\s*:\s*\d+\s*[-–‐]\s*\d+,\s*(?:1[89]|20)\d\d\.?"),
     # Persée: "In: Revue des études slaves, tome 49, 1973. ... pp. 159-171."
     re.compile(r"\bIn\s*:\s[^.]*?\b(?:tome|vol\.?|n°)\s*\S+.*?\bpp\.\s*\d+\s*[-–]\s*\d+\.?", re.S),
+    # (ngày 3) Trích dẫn viết tắt lẫn trong câu: "Phys. Rev. B 66, 045305 (2002)", "J. Biol. Chem. 273,
+    # 13552-13562", "Phys. Med. Biol. 50 4097-109". Cần ít nhất một chữ viết tắt dài từ 2 chữ cái để
+    # không bắt nhầm tên viết tắt của tác giả ("M. F. 1967").
+    re.compile(r"(?<![\w.])(?=(?:[A-Z]\.\s*)*[A-Z][a-z]{1,8}\.)(?:[A-Z][a-z]{0,8}\.\s*){2,}(?:[A-Z]\s+)?"
+               r"\d{1,4}\s*[,:]?\s*[A-Z]?\d+(?:\s*[-–]\s*\d+)?(?:\s*\(\d{4}\))?"),
+    # (ngày 3) Dòng số tập ở cuối: "Vol.20 No.62 2014; 29-31", "Vol. 6, No. 1: January 2015, Pages 5-9"
+    re.compile(r"(?:\b[A-Z][A-Za-z]*\.?\s+){0,6}\bVol\.\s*\d+\s*,?\s*(?:No|Issue)\.?\s*\d+.{0,80}$", re.S),
+    # (ngày 3) Dấu trang của bản quét AAPG: "End_Page 962-----", "End_of_Article - Last_Page 963----"
+    re.compile(r"\bEnd_of_Article\b\s*-?\s*|\b(?:End|Last)_Page\s*\d*\s*-*"),
+    # (ngày 3) Lịch sử biên tập: "[Received 29 November 2006; Revised ...; Accepted 27 May 2007]"
+    re.compile(r"\[\s*Received\b[^\]]{0,200}\]"),
+    # (rà soát lần 3) Trích dẫn viết tắt có số tập dính vào chữ cuối: "Ann Intern Med72:419-422, 1970".
+    # Bắt buộc đủ số tập, dải trang và năm, vì dạng "chữ+số: số" ngắn hơn khớp nhầm nội dung
+    # ("LC50: 11 715 mg", "NHS2: 1-14 years", "FiO2 : 0.145").
+    re.compile(r"\b(?:[A-Z][a-z]+\.?\s){1,5}[A-Z][a-z]+\.?\d{1,4}\s*:\s*\d+\s*[-–‐]\s*\d+,\s*(?:1[89]|20)\d\d\.?"),
+]
+# (ngày 3, rà soát lần 3, trước mọi điểm truy hồi) Câu và khối khuôn mẫu lặp lại trong một tạp chí, không
+# phải nội dung khoa học. Mỗi mẫu bị bỏ (thay bằng khoảng trắng), phần còn lại của tóm tắt giữ nguyên.
+# Văn bản dựng từ chỉ mục ngược có thể có khoảng trắng trước dấu hai chấm ("Received : June 19, 2014"),
+# nên mọi dấu ":" trong mẫu đều cho phép khoảng trắng đứng trước.
+_NGAY = r"[A-Z][a-z]+\s+\d{1,2},?\s+\d{4}"
+MAU_KHUON_MAU = {
+    # Khối đầu bài kiểu Oncotarget: tác giả, nơi làm việc, "* These authors have contributed equally...",
+    # "Correspondence to: ..., email: ...", "Keywords: ...", "Received: ... Accepted: ... Published: <ngày>",
+    # rồi nhãn "ABSTRACT". Chỉ bỏ khi khối nằm ở đầu văn bản và kết thúc bằng ngày "Published:".
+    "khoi_dau_bai": re.compile(rf"^.{{0,4000}}?\bReceived\s*:\s*{_NGAY}\s*(?:Revised\s*:\s*{_NGAY}\s*)?"
+                               rf"(?:Accepted\s*:\s*{_NGAY}\s*)?Published\s*:\s*{_NGAY}\s*(?:ABSTRACT\b|Abstract\b)?",
+                               re.S),
+    # Phần còn sót của khối trên khi không có dòng ngày: "These authors (have) contributed equally to this work"
+    "dong_gop_nhu_nhau": re.compile(r"\*?\s*\b(?:These|The)\s+(?:two\s+|first\s+two\s+)?authors\s+(?:have\s+)?"
+                                    r"contributed\s+equally(?:\s+to\s+this\s+(?:work|study|article|paper))?\.?"),
+    # "Correspondence to: Min Soo Kim, e-mail: kimms@..." (tên ngắn, ngay sau là e-mail)
+    "dia_chi_lien_he": re.compile(r"\bCorrespondence(?:\s+to)?\s*:\s*(?:[A-Z][\w.'’-]*\s*){1,5},\s*e-?mail\s*:\s*"
+                                  r"(?:[\w.+-]+@[\w.-]+\w|//)?"),
+    # Journal of Vision: "Meeting abstract presented at VSS 2016"
+    "hoi_nghi_vss": re.compile(r"\bMeeting abstract presented at\b[^.]{0,80}?(?:19|20)\d\d\b\.?"),
+    # JASA: lời cảm ơn tài trợ trong ngoặc vuông "[Work supported by ONR.]", "[P. M. was supported in part by ...]"
+    "tai_tro_ngoac_vuong": re.compile(r"\[[^\[\]]{0,300}?\b(?:[Ss]upported|[Ff]unded|[Ss]ponsored)\b"
+                                      r"(?:\s+in\s+part|\s+partially|\s+partly)?\s+by\b[^\[\]]{0,400}\]"),
+    # Journal of Clinical Oncology: "No significant financial relationships to disclose."
+    "khai_bao_tai_chinh": re.compile(r"\bNo significant financial relationships to disclose\.?"),
+    # European Psychiatry: "Disclosure of interest The authors have not supplied their declaration of competing interest."
+    "khai_bao_loi_ich": re.compile(r"\b(?:Disclosure of interest\s*:?\s*)?The authors? ha(?:ve|s) not supplied "
+                                   r"(?:their|his|her) declaration of competing interests?\.?"),
+    # Các mẫu dưới thêm sau bước rà cụm 6 từ (``cum_lap_theo_tap_chi``), cùng lần rà soát thứ ba:
+    # JCO: bảng khai báo ở cuối "Author Disclosure Employment or Leadership Consultant or Advisory Role Stock
+    # Ownership Honoraria Research Funding Expert Testimony Other Remuneration <tên công ty>"; bỏ đến hết văn bản.
+    "bang_khai_bao_jco": re.compile(r"\bAuthor Disclosure\s+Employment or Leadership\b.*$", re.S),
+    # Rheumatology, Annals of Oncology (OUP): "Disclosure statement: The authors have declared no conflicts of
+    # interest.", "All other authors have declared no conflicts of interest."
+    "khai_bao_xung_dot": re.compile(r"\b(?:Disclosure(?:\s+statement)?\s*:?\s*)?(?:The|All(?:\s+other)?)\s+authors\s+"
+                                    r"have\s+declared\s+no\s+conflicts?\s+of\s+interests?\.?"),
+    # OUP: "Supplementary data are available at Bioinformatics online.", "available at Rheumatology Online":
+    # chứa tên tạp chí một từ (``bo_ten_tap_chi`` cố ý không xoá tên một từ) hoặc tên viết tắt ("IJE").
+    "tai_lieu_bo_sung": re.compile(r"(?:\b[Ss]upplementary (?:data|information|materials?|figures?)\s+(?:are|is)\s+)?"
+                                   r"\bavailable at\s+(?:[A-Z][\w&-]*\s+){1,5}[Oo]nline\b\.?"),
+}
+# (ngày 3, sửa sau rà soát) Tên tạp chí viết tắt liền chữ (ApJ, A&A, MNRAS, JASA...) trong trích dẫn.
+# Các chữ này cũng là từ viết tắt thường gặp (PRL = prolactin, PASP = áp lực động mạch phổi, "AJ" trong
+# tên tác giả "Forster AJ" hay mã chủng "AJ 9463"), nên chỉ bỏ khi đi kèm số tập và số trang, hoặc đứng
+# sau "published in"; riêng ApJ, ApJL, ApJS, MNRAS, JASA không có nghĩa nào khác nên bỏ cả khi đứng một mình.
+VIET_TAT_TAP_CHI = r"ApJL|ApJS|ApJ|A&AS|A&A|AJ|MNRAS|JASA|PASP|PRL|PRA|PRB|PRC|PRD|PRE|APL|JCP|JGR|GRL"
+_NAM = r"(?:1[89]|20)\d\d[a-z]?"
+_SO_TAP = r"\d{1,4}(?:\s*\(\d{1,3}\))?"
+_TRANG = r"[A-Z]?\d+(?:\s*[-–]\s*[A-Z]?\d+)?"
+_DUOI_TRICH = (rf"(?:\s*,?\s*(?:v(?:ol)?\.\s*)?{_SO_TAP}(?:\s*,\s*(?:p\.\s*)?{_TRANG})*"
+               rf"(?:\s*\(\d{{4}}\))?)?")
+RE_DOAN_TRICH_DAN += [
+    # "(2005, A&A, 444, 337)", "JASA 132, 3018-3029", "JASA 78:427-434", "MNRAS, 2014, 441"
+    re.compile(rf"(?:{_NAM}\s*,\s*)?(?<![\w&.])(?:{VIET_TAT_TAP_CHI})(?![\w&])\s*,?\s*(?:{_NAM}\s*,\s*)?"
+               rf"{_SO_TAP}\s*[,:]\s*{_TRANG}(?:\s*\(\d{{4}}\))?"),
+    # "published in MNRAS", "accepted for ApJ, 2014, 441"
+    re.compile(rf"\b(?:published|accepted|submitted|appeared|to appear)\s+(?:in|to|for)\s+(?:the\s+)?"
+               rf"(?:{VIET_TAT_TAP_CHI})(?![\w&])(?:\s*,\s*{_NAM})?(?:\s*,\s*{_SO_TAP}(?:\s*[,:]\s*{_TRANG})?)?"),
+    # Tên viết tắt không có nghĩa khác, đứng một mình: "as in ApJ", "MNRAS"
+    re.compile(r"(?<![\w&.])(?:ApJL|ApJS|ApJ|MNRAS|JASA)(?![\w&])"),
+    # Viết tắt có dấu chấm chỉ gồm chữ cái đơn: "A. J. 62, 4" (cần số tập và số trang, để không bắt tên
+    # tác giả "Williams, A. J. 1980")
+    re.compile(r"(?<![\w.])A\.\s?J\.\s*\d{1,3}\s*,\s*\d+(?:\s*[-–]\s*\d+)?"),
+    # Tên tạp chí viết tắt có dấu chấm, đứng một mình hoặc kèm phần số: "Phys. Rev. Lett.",
+    # "Phys. Rev. Lett., v. 113, 254101 (2014)", "Astrophys. J.", "J. Acoust. Soc. Am."
+    re.compile(r"\b(?:Phys\.\s*Rev\.\s*(?:Lett\.?|[A-EX]\b\.?)|Astrophys\.\s*J\b\.?|Ap\.\s*J\b\.?"
+               r"|Astron\.\s*J\b\.?|Astron\.\s*Astrophys\.|Mon\.\s*Not\.\s*R\.\s*Astron\.\s*Soc\."
+               r"|Publ\.\s*Astron\.\s*Soc\.\s*Pac\.|J\.\s*Acoust\.\s*Soc\.\s*Am\.|J\.\s*Chem\.\s*Phys\."
+               r"|Appl\.\s*Phys\.\s*Lett\.|J\.\s*Appl\.\s*Phys\.)" + _DUOI_TRICH),
 ]
 # Số từ tối đa của phần đuôi được coi là dòng bản quyền.
 DUOI_TOI_DA = 40
@@ -276,35 +402,71 @@ def bo_ten_tap_chi(s: str, tap_chi: str) -> tuple[str, int]:
     return s, tong
 
 
+def loai_tom_tat_gia(s: str) -> str | None:
+    """Tên loại nếu ``s`` (đã bỏ thẻ, gộp khoảng trắng) không phải tóm tắt mà là trích dẫn hoặc trang web.
+
+    Các loại: ``trich_dan_taylor_francis``, ``trang_oxford``, ``dong_so_tap_chi`` (chỉ khi văn
+    bản không quá ``DUOI_TOI_DA`` từ) và các khoá của ``MAU_TRANG_DICH``. ``None`` nếu không thuộc loại nào.
+    """
+    if RE_GIA_TOM_TAT.match(s):
+        return "trich_dan_taylor_francis"
+    if RE_GIA_OXFORD.search(s):
+        return "trang_oxford"
+    m = RE_GIA_TRANG_DICH.search(s)
+    if m:
+        return m.lastgroup
+    if RE_GIA_SO_TAP_CHI.search(s) and len(s.split()) <= DUOI_TOI_DA:
+        return "dong_so_tap_chi"
+    return None
+
+
 def lam_sach(text: str, tap_chi: str = "") -> tuple[str, dict]:
     """Làm sạch một tóm tắt; trả về ``(van_ban, dau_vet)``.
 
     1. Bỏ tiêu đề mục ``<jats:title>Abstract</jats:title>``, rồi mọi thẻ JATS/HTML,
        giải mã ký tự HTML, gộp khoảng trắng; bỏ nhãn "Abstract"/"Summary" ở đầu.
        "Tóm tắt" chỉ là trích dẫn hoặc trang đích (Taylor & Francis, Oxford, Project
-       MUSE) thì trả về rỗng. Bỏ các đoạn trích dẫn lẫn trong tóm tắt (URL, tên
-       miền, DOI, "J. Morphol. 278:574-591, 2017.", khối "Citation Format:",
-       "In: ... pp. x-y") vì chúng chứa tên hoặc mã tạp chí.
+       MUSE; từ ngày 3 thêm Silverchair, ACM, OSA, Wolters Kluwer, văn bản mẫu
+       ChemInform, trang tìm kiếm NASA ADS, lời giới thiệu HAL...; rà soát lần 3 thêm trang đích
+       Atypon có chữ dính liền; xem ``loai_tom_tat_gia``)
+       thì trả về rỗng, ``dau_vet["loai_gia"]`` ghi tên loại. Bỏ các đoạn trích dẫn lẫn trong tóm tắt (URL,
+       tên miền, DOI, "J. Morphol. 278:574-591, 2017.", khối "Citation Format:",
+       "In: ... pp. x-y"; từ ngày 3 thêm "Phys. Rev. B 66, 045305 (2002)", dòng
+       "Vol. 6, No. 1 ..." ở cuối, dấu trang AAPG, "[Received ...]"; sau rà soát thêm tên
+       viết tắt liền chữ kèm số "(2005, A&A, 444, 337)", "JASA 132, 3018-3029", "published
+       in MNRAS", "A. J. 62, 4", "Phys. Rev. Lett."; rà soát lần 3 thêm khối "Citation Information:"
+       và "Ann Intern Med72:419-422, 1970") vì chúng chứa tên hoặc mã tạp chí. Trước bước đó, bỏ
+       các câu và khối khuôn mẫu của ``MAU_KHUON_MAU`` (rà soát lần 3: khối đầu bài kiểu Oncotarget,
+       "Meeting abstract presented at VSS 2016", "[Work supported by ONR.]", câu khai báo tài chính,
+       khai báo lợi ích): chúng lặp lại trong một tạp chí nên cũng làm lộ nhãn.
     2. Cắt dòng bản quyền ở cuối (``cat_duoi_ban_quyen``); sau đó tách câu và bỏ
        các câu còn lại thoả ``dau_hieu_ban_quyen``.
     3. Xoá tên tạp chí của chính bài (``bo_ten_tap_chi``) và đúng cụm tên nhà xuất
        bản còn sót (không bỏ cả câu).
 
     ``dau_vet`` đếm số câu bản quyền (tổng và theo từng mẫu trong ``mau_ban_quyen``),
-    số lần xoá tên tạp chí, tên nhà xuất bản, số tóm tắt giả, để thống kê mà
-    không phải lưu nội dung.
+    số câu khuôn mẫu (tổng và theo từng mẫu trong ``mau_khuon_mau``), số lần xoá tên tạp
+    chí, tên nhà xuất bản, số tóm tắt giả, để thống kê mà không phải lưu nội dung.
     """
     dau_vet = {"cau_ban_quyen": 0, "ten_tap_chi": 0, "ten_nxb": 0, "tom_tat_gia": 0, "doan_trich_dan": 0,
-               "mau_ban_quyen": {}}
+               "cau_khuon_mau": 0, "mau_ban_quyen": {}, "mau_khuon_mau": {}, "loai_gia": None}
     s = RE_JATS_TITLE.sub(" ", text or "")
     s = RE_THE.sub(" ", s)
     s = html.unescape(s)
     s = re.sub(r"\s+", " ", s).strip()
     s = RE_NHAN_DAU.sub("", s)
-    if (RE_GIA_TOM_TAT.match(s) or RE_GIA_OXFORD.search(s)
-            or (RE_GIA_SO_TAP_CHI.search(s) and len(s.split()) <= DUOI_TOI_DA)):
+    loai = loai_tom_tat_gia(s)
+    if loai:
         dau_vet["tom_tat_gia"] = 1
+        dau_vet["loai_gia"] = loai
         return "", dau_vet
+    # Câu, khối khuôn mẫu (rà soát lần 3): làm trước khi bỏ trích dẫn, vì khối đầu bài được nhận ra
+    # nhờ cấu trúc nguyên vẹn của nó (bắt đầu từ đầu văn bản, kết thúc ở ngày "Published:").
+    for ten, mau in MAU_KHUON_MAU.items():
+        s, n = mau.subn(" ", s)
+        if n:
+            dau_vet["cau_khuon_mau"] += n
+            dau_vet["mau_khuon_mau"][ten] = n
     for mau in RE_DOAN_TRICH_DAN:
         s, n = mau.subn(" ", s)
         dau_vet["doan_trich_dan"] += n
@@ -565,15 +727,101 @@ def tai_crossref(bai: list[tuple[str, str, str]], thu_muc: str, nghi: float, so_
     return tk
 
 
-def lam_sach_tat_ca(bai: list[tuple[str, str, str]], thu_muc: str, ra: str) -> dict:
+def bo_sung_crossref(bai: list[tuple[str, str, str]], thu_muc: str, nghi: float, log_tien_do: str,
+                     co_nhom: int = 40) -> dict:
+    """Hỏi Crossref cho các bài không còn tóm tắt hợp lệ mà lô Crossref chưa hỏi (giữ quy tắc 1).
+
+    Khi bộ lọc tóm tắt chặt hơn (ví dụ thêm mẫu trang tìm kiếm, quy tắc văn bản lặp), một số
+    bài trước có tóm tắt OpenAlex từ 20 từ nay không còn, nhưng ``tai_crossref`` đã bỏ qua
+    chúng. Hàm này tìm các bài đó bằng ``lam_sach_tat_ca(..., ra=None)``, hỏi Crossref tuần
+    tự rồi gộp vào file lô Crossref sẵn có (thêm vào ``dois_hoi`` và ``tom_tat``).
+
+    Như ``tai_crossref``: lỗi 4xx (``LoiYeuCau``) ở một lô thì ghi log, bỏ qua lô đó (không
+    ghi file, ``dois_hoi`` không đổi) và chạy tiếp; ``tk["lo_bo_qua"]`` liệt kê các lô này. Các bài
+    của lô bị bỏ qua vẫn được ``lam_sach_tat_ca`` báo trong ``chua_hoi_crossref``, và
+    ``data.py tao-tap`` từ chối ghi truy vấn cho tới khi chạy lại lệnh này thành công.
+    """
+    can: list = []
+    lam_sach_tat_ca(bai, thu_muc, None, can)
+    ra_dir = os.path.join(thu_muc, "crossref")
+    theo_lo: dict[int, list[str]] = {}
+    for i, d in can:
+        theo_lo.setdefault(i, []).append(d)
+    tk = {"bai_can_hoi": len(can), "so_lo": len(theo_lo), "so_lan_hoi": 0, "co_tom_tat": 0, "lo_bo_qua": []}
+    with open(log_tien_do, "a", encoding="utf8") as log:
+        log.write(f"# {time.strftime('%Y-%m-%d %H:%M:%S')} Crossref bổ sung: {len(can)} bài ở {len(theo_lo)} lô\n")
+        for i, ds_doi in sorted(theo_lo.items()):
+            f = ten_file_lo(ra_dir, i)
+            ban = (json.load(open(f, encoding="utf8")) if os.path.exists(f)
+                   else {"lo": i, "nguon": "crossref", "ngay": time.strftime("%Y-%m-%d"), "dois_hoi": [],
+                         "tom_tat": {}})
+            hoi_map = {doi_de_hoi(d): d for d in ds_doi}
+            moi: dict[str, str | None] = {d: None for d in ds_doi}
+            ds = list(hoi_map)
+            try:
+                for k in range(0, len(ds), co_nhom):
+                    j, _ = hoi(url_crossref(ds[k:k + co_nhom]))
+                    tk["so_lan_hoi"] += 1
+                    for w in j.get("message", {}).get("items", []):
+                        d = hoi_map.get((w.get("DOI") or "").lower())
+                        if d is not None:
+                            moi[d] = w.get("abstract") or ""
+                    time.sleep(nghi)
+            except LoiYeuCau as e:
+                # Không ghi file lô này: các bài vẫn "chưa hỏi", lần chạy sau hỏi lại.
+                tk["lo_bo_qua"].append(i)
+                log.write(f"{time.strftime('%H:%M:%S')} Crossref bổ sung lô {i}: BỎ QUA do {e}\n")
+                log.flush()
+                continue
+            ban["dois_hoi"] = list(ban["dois_hoi"]) + [d for d in ds_doi if d not in ban["dois_hoi"]]
+            ban["tom_tat"].update(moi)
+            ban["bo_sung"] = time.strftime("%Y-%m-%d")
+            with open(f + ".tam", "w", encoding="utf8") as g:
+                json.dump(ban, g, ensure_ascii=False)
+            os.replace(f + ".tam", f)
+            co = sum(1 for v in moi.values() if v)
+            tk["co_tom_tat"] += co
+            log.write(f"{time.strftime('%H:%M:%S')} Crossref bổ sung lô {i}: hỏi {len(ds_doi)}, có tóm tắt {co}\n")
+            log.flush()
+        log.write(f"# Crossref bổ sung kết thúc: {json.dumps(tk, ensure_ascii=False)}\n")
+    return tk
+
+
+def van_ban_lap(van_ban: dict[str, list[str]], nguong: int = NGUONG_LAP) -> set[str]:
+    """Các văn bản sạch (khác rỗng) xuất hiện ở từ ``nguong`` DOI khác nhau trở lên.
+
+    ``van_ban``: ``{doi: [văn bản sạch của từng nguồn]}``; một DOI có cùng văn bản ở cả
+    OpenAlex và Crossref chỉ tính một lần. Tóm tắt thật của một bài không lặp nguyên văn ở
+    ba bài khác nhau; văn bản lặp là trang đăng nhập, lời giới thiệu kho, danh sách ban biên
+    tập..., và thường chỉ gặp trong một tạp chí, nên giữ lại sẽ làm lộ nhãn "cùng tạp chí".
+    """
+    dem: dict[str, int] = {}
+    for ds in van_ban.values():
+        for t in {x for x in ds if x}:
+            dem[t] = dem.get(t, 0) + 1
+    return {t for t, n in dem.items() if n >= nguong}
+
+
+def lam_sach_tat_ca(bai: list[tuple[str, str, str]], thu_muc: str, ra: str | None,
+                    doi_chua_hoi: list | None = None) -> dict:
     """Làm sạch mọi tóm tắt đã tải, ghi JSONL ``{doi, nguon, tom_tat, so_tu}``; trả về thống kê.
 
-    Với mỗi bài trong các lô OpenAlex đã tải: dùng tóm tắt OpenAlex nếu sau khi
-    làm sạch còn từ 20 từ; nếu không, dùng Crossref (khi lô đó đã hỏi Crossref).
-    Thống kê chỉ gồm số đếm, không chứa nội dung tóm tắt. Có hai loại số đếm:
-    ``bai_co_*`` đếm số **bài (DOI)** khác nhau (một bài làm sạch cả bản OpenAlex
-    lẫn Crossref vẫn chỉ tính một lần); ``lan_*`` đếm số **lần** trên mọi
-    **văn bản** đã làm sạch (``so_van_ban_lam_sach``, gồm cả hai nguồn).
+    Bước 1: làm sạch mọi văn bản OpenAlex và Crossref đã tải. Bước 2: tìm văn bản sạch
+    lặp nguyên văn ở từ ``NGUONG_LAP`` DOI (``van_ban_lap``) và coi là không có tóm tắt.
+    Bước 3: với mỗi bài, dùng tóm tắt OpenAlex nếu còn từ 20 từ và không lặp; nếu không,
+    dùng Crossref (khi bài đã được hỏi Crossref) với cùng điều kiện.
+
+    Thống kê chỉ gồm số đếm, không chứa nội dung tóm tắt. ``bai_co_*`` đếm số **bài (DOI)**
+    khác nhau; ``lan_*`` đếm số **lần** trên mọi **văn bản** đã làm sạch
+    (``so_van_ban_lam_sach``, gồm cả hai nguồn). ``bai_tom_tat_gia_theo_loai`` đếm số bài
+    có ít nhất một văn bản thuộc từng loại của ``loai_tom_tat_gia``; ``bai_tom_tat_lap`` đếm
+    số bài **cuối cùng không có** tóm tắt từ 20 từ mà có ít nhất một văn bản từ 20 từ bị bỏ vì
+    quy tắc lặp (bài mất văn bản lặp ở OpenAlex nhưng vẫn lấy được tóm tắt từ Crossref thì không
+    tính); ``bai_theo_mau_khuon_mau`` đếm số bài có ít nhất một văn bản bị bỏ câu theo từng mẫu
+    của ``MAU_KHUON_MAU``. ``chua_hoi_crossref`` liệt kê số bài không có
+    tóm tắt hợp lệ mà chưa được hỏi Crossref (phải bằng 0 để đúng quy tắc 1 của mục 3.6).
+    Nếu ``ra`` là ``None`` thì chỉ tính thống kê, không ghi file. Nếu có ``doi_chua_hoi``
+    (danh sách) thì thêm vào đó các cặp ``(số lô, doi)`` của những bài chưa hỏi Crossref.
     """
     tap_chi = {d: c for d, _, c in bai}
     oa = doc_lo(os.path.join(thu_muc, "openalex"))
@@ -581,11 +829,12 @@ def lam_sach_tat_ca(bai: list[tuple[str, str, str]], thu_muc: str, ra: str) -> d
     tk = {"so_lo_openalex": len(oa), "so_lo_crossref": len(cr), "so_bai_da_hoi": 0, "tim_thay_openalex": 0,
           "co_tom_tat_tho_openalex": 0, "co_tom_tat_tu_20_openalex": 0, "them_tu_crossref": 0,
           "co_tom_tat_tu_20": 0, "so_van_ban_lam_sach": 0}
-    LOAI = ("cau_ban_quyen", "ten_tap_chi", "ten_nxb", "tom_tat_gia", "doan_trich_dan")
+    LOAI = ("cau_ban_quyen", "ten_tap_chi", "ten_nxb", "tom_tat_gia", "doan_trich_dan", "cau_khuon_mau")
     lan = {k: 0 for k in LOAI}
     bai_co = {k: set() for k in LOAI}
+    gia_theo_loai: dict[str, set] = {}
+    khuon_mau_theo_mau: dict[str, set] = {}
     mau_ban_quyen: dict[str, int] = {}
-    do_dai = []
 
     def _sach(tho, d):
         s, dv = lam_sach(tho, tap_chi.get(d, ""))
@@ -594,38 +843,80 @@ def lam_sach_tat_ca(bai: list[tuple[str, str, str]], thu_muc: str, ra: str) -> d
             lan[k] += dv[k]
             if dv[k]:
                 bai_co[k].add(d)
+        if dv["loai_gia"]:
+            gia_theo_loai.setdefault(dv["loai_gia"], set()).add(d)
         for m, n in dv["mau_ban_quyen"].items():
             mau_ban_quyen[m] = mau_ban_quyen.get(m, 0) + n
+        for m in dv["mau_khuon_mau"]:
+            khuon_mau_theo_mau.setdefault(m, set()).add(d)
         return s
 
-    with open(ra + ".tam", "w", encoding="utf8") as g:
-        for i in sorted(oa):
-            b = oa[i]
-            tk["so_bai_da_hoi"] += len(b["dois"])
-            tk["tim_thay_openalex"] += len(b["tim_thay"])
-            for d in b["dois"]:
-                nguon, s = "openalex", ""
-                tho = b["tom_tat"].get(d)
-                if tho:
-                    tk["co_tom_tat_tho_openalex"] += 1
-                    s = _sach(tho, d)
-                if so_tu(s) >= NGUONG_TU:
-                    tk["co_tom_tat_tu_20_openalex"] += 1
-                else:
-                    tho_cr = cr.get(i, {}).get("tom_tat", {}).get(d)
-                    if tho_cr:
-                        s_cr = _sach(tho_cr, d)
-                        if so_tu(s_cr) >= NGUONG_TU:
-                            nguon, s = "crossref", s_cr
-                            tk["them_tu_crossref"] += 1
-                n = so_tu(s)
-                if n >= NGUONG_TU:
-                    tk["co_tom_tat_tu_20"] += 1
-                    do_dai.append(n)
-                if n:
-                    g.write(json.dumps({"doi": d, "nguon": nguon, "tom_tat": s, "so_tu": n},
-                                       ensure_ascii=False) + "\n")
-    os.replace(ra + ".tam", ra)
+    # Bước 1: làm sạch mọi văn bản, giữ trong bộ nhớ (khoảng 55 nghìn văn bản).
+    sach: dict[str, list[tuple[str, str]]] = {}
+    thu_tu: list[tuple[int, str]] = []
+    da_hoi_cr: set[str] = set()
+    for i in sorted(oa):
+        b = oa[i]
+        tk["so_bai_da_hoi"] += len(b["dois"])
+        tk["tim_thay_openalex"] += len(b["tim_thay"])
+        lo_cr = cr.get(i, {})
+        da_hoi_cr.update(lo_cr.get("dois_hoi", []))
+        for d in b["dois"]:
+            thu_tu.append((i, d))
+            ung_vien = []
+            tho = b["tom_tat"].get(d)
+            if tho:
+                tk["co_tom_tat_tho_openalex"] += 1
+                ung_vien.append(("openalex", _sach(tho, d)))
+            tho_cr = lo_cr.get("tom_tat", {}).get(d)
+            if tho_cr:
+                ung_vien.append(("crossref", _sach(tho_cr, d)))
+            sach[d] = ung_vien
+
+    # Bước 2: văn bản lặp.
+    lap = van_ban_lap({d: [s for _, s in uv] for d, uv in sach.items()})
+    bai_lap = set()
+
+    # Bước 3: chọn nguồn và ghi.
+    do_dai = []
+    chua_hoi_cr = 0
+    g = open(ra + ".tam", "w", encoding="utf8") if ra else None
+    try:
+        for _i, d in thu_tu:
+            nguon, s, bi_lap = "openalex", "", False
+            for ng, x in sach[d]:
+                if so_tu(x) < NGUONG_TU:
+                    continue
+                if x in lap:
+                    bi_lap = True
+                    continue
+                nguon, s = ng, x
+                break
+            n = so_tu(s)
+            if bi_lap and n < NGUONG_TU:
+                bai_lap.add(d)      # chỉ tính bài cuối cùng không còn tóm tắt từ 20 từ
+            if n >= NGUONG_TU:
+                tk["co_tom_tat_tu_20"] += 1
+                tk["co_tom_tat_tu_20_openalex" if nguon == "openalex" else "them_tu_crossref"] += 1
+                do_dai.append(n)
+            else:
+                if d not in da_hoi_cr:
+                    chua_hoi_cr += 1
+                    if doi_chua_hoi is not None:
+                        doi_chua_hoi.append((_i, d))
+                # văn bản ngắn (không lặp) vẫn ghi để biết bài có văn bản nhưng dưới ngưỡng
+                ngan = [(ng, x) for ng, x in sach[d] if x and x not in lap]
+                if ngan:
+                    nguon, s = ngan[0]
+                    n = so_tu(s)
+            if n and g:
+                g.write(json.dumps({"doi": d, "nguon": nguon, "tom_tat": s, "so_tu": n},
+                                   ensure_ascii=False) + "\n")
+    finally:
+        if g:
+            g.close()
+    if ra:
+        os.replace(ra + ".tam", ra)
     do_dai.sort()
     tk["do_dai_trung_vi"] = do_dai[len(do_dai) // 2] if do_dai else 0
     n = max(tk["so_bai_da_hoi"], 1)
@@ -635,13 +926,153 @@ def lam_sach_tat_ca(bai: list[tuple[str, str, str]], thu_muc: str, ra: str) -> d
     for k in LOAI:
         tk[f"lan_{k}"] = lan[k]
         tk[f"bai_co_{k}"] = len(bai_co[k])
+    tk["bai_tom_tat_gia_theo_loai"] = {k: len(v) for k, v in sorted(gia_theo_loai.items())}
+    tk["bai_theo_mau_khuon_mau"] = {k: len(v) for k, v in sorted(khuon_mau_theo_mau.items())}
+    tk["nguong_lap"] = NGUONG_LAP
+    tk["so_van_ban_lap"] = len(lap)
+    tk["bai_tom_tat_lap"] = len(bai_lap)
+    tk["chua_hoi_crossref"] = chua_hoi_cr
     tk["mau_ban_quyen_lan"] = dict(sorted(mau_ban_quyen.items()))
     return tk
 
 
+# ---------------------------------------------------------------------------
+# Xem tay và rà tự động phần còn sót (ngày 3)
+# ---------------------------------------------------------------------------
+
+# Từ chức năng tiếng Anh: văn bản tiếng Anh thật có khoảng 25–40% số từ thuộc nhóm này.
+TU_CHUC_NANG_ANH = {"the", "of", "and", "in", "to", "a", "is", "for", "with", "that", "on", "by", "are", "this",
+                    "we", "as", "from", "be", "was", "were", "an", "at", "which", "these", "it", "or", "has",
+                    "have", "been", "its", "their", "between", "than", "not", "can", "also", "our"}
+# Trích dẫn viết tắt trong câu: "Phys. Med. Biol. 50 4097", "J. Chem. Phys. 112, 33"
+RE_TRICH_VIET_TAT = re.compile(r"\b(?:[A-Z][a-z]{0,8}\.\s*){2,}\s*(?:[A-Z]\s+)?\d{1,4}\b[,:\s]+\d")
+RE_URL_DOI = re.compile(r"https?://|\bwww\.|\bdoi\s*:|\b10\.\d{4,9}/", re.I)
+RE_BAN_QUYEN_SOT = re.compile(r"©|\bcopyright\b|\ball rights reserved\b|\(c\)\s*(?:19|20)\d\d", re.I)
+
+
+def ti_le_tu_chuc_nang_anh(text: str) -> float:
+    """Tỉ lệ số từ (chữ cái, viết thường) thuộc ``TU_CHUC_NANG_ANH``; 0 nếu không có từ nào."""
+    tu = re.findall(r"[^\W\d_]+", text.lower())
+    return sum(w in TU_CHUC_NANG_ANH for w in tu) / len(tu) if tu else 0.0
+
+
+def dau_hieu_con_sot(text: str, tap_chi: str = "") -> list[str]:
+    """Rà tự động một tóm tắt **đã làm sạch**; trả về danh sách loại dấu hiệu còn sót.
+
+    Các loại: ``ban_quyen`` (©, copyright, all rights reserved, "(c) 1995"),
+    ``url_doi``, ``ten_tap_chi`` (tên đầy đủ của chính tạp chí, không phân biệt
+    hoa thường, chỉ với tên từ 2 từ), ``ten_nxb``, ``trich_dan_viet_tat``
+    ("Phys. Rev. B 45, 1234"), ``nghi_khong_tieng_anh`` (tỉ lệ từ chức năng tiếng
+    Anh dưới 8%). Đây chỉ là bộ lọc gợi ý để xem tay, không dùng để xoá.
+    """
+    ra = []
+    if RE_BAN_QUYEN_SOT.search(text):
+        ra.append("ban_quyen")
+    if RE_URL_DOI.search(text):
+        ra.append("url_doi")
+    tc = html.unescape(tap_chi or "").strip()
+    if len(tc.split()) >= 2:
+        ten = [tc] + ([tc[4:]] if tc.lower().startswith("the ") else [])
+        if any(re.search(r"(?<!\w)" + re.escape(t) + r"(?!\w)", text, re.I) for t in ten):
+            ra.append("ten_tap_chi")
+    if RE_NXB.search(text):
+        ra.append("ten_nxb")
+    if RE_TRICH_VIET_TAT.search(text):
+        ra.append("trich_dan_viet_tat")
+    if ti_le_tu_chuc_nang_anh(text) < 0.08:
+        ra.append("nghi_khong_tieng_anh")
+    return ra
+
+
+def cum_lap_theo_tap_chi(van_ban: dict[str, str], tap_chi: dict[str, str], n: int = 6, toi_thieu_bai: int = 6,
+                         ti_le: float = 0.9) -> list[dict]:
+    """Rà cụm ``n`` từ liên tiếp lặp lại gần như chỉ trong một tạp chí (dấu hiệu câu khuôn mẫu lộ nhãn).
+
+    Từ là chuỗi ``\\w+`` viết thường. Một cụm bị đánh dấu khi xuất hiện ở từ ``toi_thieu_bai`` bài
+    (mỗi bài tính một lần) và từ ``ti_le`` số bài đó thuộc cùng một tạp chí. Một câu khuôn mẫu dài
+    sinh ra nhiều cụm chồng nhau, nên các cụm bị đánh dấu đứng **liền nhau** trong cùng một bài được
+    gộp thành một nhóm (hợp nhất theo vị trí kề nhau).
+
+    Trả về danh sách nhóm, sắp theo số bài giảm dần: ``{"tap_chi", "so_bai", "so_bai_cung_tap_chi",
+    "so_cum", "cum_dau", "doi"}`` với ``cum_dau`` là cụm ``n`` từ đầu tiên của nhóm trong bài có DOI
+    nhỏ nhất và ``doi`` là danh sách DOI đã sắp xếp. Chỉ là công cụ gợi ý để xem tay, không dùng để xoá.
+    """
+    from collections import Counter
+
+    def _cum(s):
+        tu = re.findall(r"\w+", s.lower())
+        return [" ".join(tu[i:i + n]) for i in range(len(tu) - n + 1)]
+
+    dem: Counter = Counter()
+    for s in van_ban.values():
+        dem.update(set(_cum(s)))
+    ung_vien = {c for c, k in dem.items() if k >= toi_thieu_bai}
+    del dem
+    bai_cua: dict[str, set] = {}
+    for d, s in van_ban.items():
+        for c in set(_cum(s)) & ung_vien:
+            bai_cua.setdefault(c, set()).add(d)
+    danh_dau = {}
+    for c, ds in bai_cua.items():
+        tc, k = Counter(tap_chi.get(d, "") for d in ds).most_common(1)[0]
+        if k / len(ds) >= ti_le:
+            danh_dau[c] = (tc, k)
+    # hợp nhất các cụm kề nhau trong cùng một bài
+    cha = {c: c for c in danh_dau}
+
+    def goc(c):
+        while cha[c] != c:
+            cha[c] = cha[cha[c]]
+            c = cha[c]
+        return c
+
+    vi_tri_dau: dict[str, tuple[str, int]] = {}
+    for d in sorted(van_ban):
+        ds = _cum(van_ban[d])
+        for i, c in enumerate(ds):
+            if c not in danh_dau:
+                continue
+            vi_tri_dau.setdefault(c, (d, i))
+            if i and ds[i - 1] in danh_dau:
+                a, b = goc(ds[i - 1]), goc(c)
+                if a != b:
+                    cha[max(a, b)] = min(a, b)
+    nhom: dict[str, list[str]] = {}
+    for c in danh_dau:
+        nhom.setdefault(goc(c), []).append(c)
+    ra = []
+    for ds_cum in nhom.values():
+        doi = sorted(set().union(*(bai_cua[c] for c in ds_cum)))
+        tc, _ = Counter(tap_chi.get(d, "") for d in doi).most_common(1)[0]
+        dau = min(ds_cum, key=lambda c: vi_tri_dau[c])
+        ra.append({"tap_chi": tc, "so_bai": len(doi), "so_bai_cung_tap_chi": sum(tap_chi.get(d) == tc for d in doi),
+                   "so_cum": len(ds_cum), "cum_dau": dau, "doi": doi})
+    return sorted(ra, key=lambda x: (-x["so_bai"], x["tap_chi"], x["cum_dau"]))
+
+
+def doc_tom_tat_sach(duong_dan: str) -> list[dict]:
+    """Đọc ``tom_tat_sach.jsonl`` (mỗi dòng ``{doi, nguon, tom_tat, so_tu}``)."""
+    with open(duong_dan, encoding="utf8") as g:
+        return [json.loads(x) for x in g if x.strip()]
+
+
+def mau_xem_tay(ban_ghi: list[dict], n: int, seed: int, nguong: int = NGUONG_TU) -> list[dict]:
+    """Chọn ngẫu nhiên ``n`` tóm tắt có từ ``nguong`` từ, theo seed cố định.
+
+    Sắp theo DOI trước khi chọn, nên kết quả không phụ thuộc thứ tự dòng trong
+    file (thứ tự lô tải). Dùng ``random.Random(seed).sample``.
+    """
+    import random
+    du = sorted((b for b in ban_ghi if b["so_tu"] >= nguong), key=lambda b: b["doi"])
+    return random.Random(seed).sample(du, min(n, len(du)))
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    p.add_argument("lenh", choices=["danh-sach", "tai", "tai-crossref", "lam-sach"])
+    p.add_argument("lenh", choices=["danh-sach", "tai", "tai-crossref", "bo-sung-crossref", "lam-sach",
+                                    "xem-tay"])
+    p.add_argument("--seed", type=int, default=2026, help="seed chọn mẫu xem tay")
+    p.add_argument("--so-mau", type=int, default=100)
     p.add_argument("--docs", default=DOCS)
     p.add_argument("--thu-muc", default=THU_MUC)
     p.add_argument("--so-lo", type=int, default=0, help="chỉ tải tối đa N lô (thử: 2 lô = 200 DOI)")
@@ -666,6 +1097,38 @@ def main(argv=None) -> int:
         khoa = os.environ.get("OPENALEX_KEY") or None
         tk = tai_openalex(bai, os.path.join(a.thu_muc, "openalex"), khoa, a.du_phong, a.nghi, a.so_lo,
                           os.path.join(a.ket_qua, "tai_openalex_tien_do.log"))
+        print(json.dumps(tk, ensure_ascii=False))
+    elif a.lenh == "xem-tay":
+        # Mẫu có nội dung tóm tắt -> chỉ ghi ngoài repo (/data/tom_tat/xem_tay/).
+        # Số đếm rà tự động trên toàn bộ (không có nội dung) -> in ra để ghi vào results/.
+        bg = doc_tom_tat_sach(os.path.join(a.thu_muc, "tom_tat_sach.jsonl"))
+        info = {d: (t, c) for d, t, c in bai}
+        nam = {d: v[3] for d, v in json.load(open(a.docs, encoding="utf8")).items()}
+        mau = mau_xem_tay(bg, a.so_mau, a.seed)
+        os.makedirs(os.path.join(a.thu_muc, "xem_tay"), exist_ok=True)
+        f = os.path.join(a.thu_muc, "xem_tay", f"mau_{a.so_mau}_seed{a.seed}.jsonl")
+        with open(f, "w", encoding="utf8") as g:
+            for i, b in enumerate(mau, 1):
+                t, c = info.get(b["doi"], ("", ""))
+                g.write(json.dumps({"stt": i, "doi": b["doi"], "tap_chi": c, "nam": nam.get(b["doi"], ""),
+                                    "tieu_de": t, "nguon": b["nguon"], "so_tu": b["so_tu"],
+                                    "tu_dong": dau_hieu_con_sot(b["tom_tat"], c),
+                                    "ti_le_tu_chuc_nang": round(ti_le_tu_chuc_nang_anh(b["tom_tat"]), 3),
+                                    "tom_tat": b["tom_tat"]}, ensure_ascii=False) + "\n")
+        dem_mau, dem_tat_ca = {}, {}
+        du = [b for b in bg if b["so_tu"] >= NGUONG_TU]
+        for b in du:
+            for k in dau_hieu_con_sot(b["tom_tat"], info.get(b["doi"], ("", ""))[1]):
+                dem_tat_ca[k] = dem_tat_ca.get(k, 0) + 1
+        for b in mau:
+            for k in dau_hieu_con_sot(b["tom_tat"], info.get(b["doi"], ("", ""))[1]):
+                dem_mau[k] = dem_mau.get(k, 0) + 1
+        print(json.dumps({"file_mau_ngoai_repo": f, "so_mau": len(mau), "seed": a.seed,
+                          "tu_dong_trong_mau": dict(sorted(dem_mau.items())),
+                          "so_tom_tat_tu_20": len(du), "tu_dong_tat_ca": dict(sorted(dem_tat_ca.items())),
+                          "doi_trong_mau": [b["doi"] for b in mau]}, ensure_ascii=False))
+    elif a.lenh == "bo-sung-crossref":
+        tk = bo_sung_crossref(bai, a.thu_muc, a.nghi, os.path.join(a.ket_qua, "tai_crossref_tien_do.log"))
         print(json.dumps(tk, ensure_ascii=False))
     elif a.lenh == "tai-crossref":
         tk = tai_crossref(bai, a.thu_muc, a.nghi, a.so_lo, os.path.join(a.ket_qua, "tai_crossref_tien_do.log"))

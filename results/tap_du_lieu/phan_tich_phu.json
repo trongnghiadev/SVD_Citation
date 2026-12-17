@@ -1,0 +1,167 @@
+{
+ "nguong_80": {
+  "so_bai": 3598,
+  "so_tap_chi": 25,
+  "bai_moi_tap_chi": [
+   82,
+   141.0,
+   288
+  ],
+  "so_tu_tom_tat_trung_vi": 138.0
+ },
+ "nguong_50": {
+  "so_bai": 6496,
+  "so_tap_chi": 71,
+  "bai_moi_tap_chi": [
+   50,
+   70.0,
+   288
+  ],
+  "so_tu_tom_tat_trung_vi": 138.0
+ },
+ "tu_dong_chinh": {
+  "ban_quyen": [
+   2,
+   0.0003
+  ],
+  "nghi_khong_tieng_anh": [
+   69,
+   0.0106
+  ],
+  "ten_tap_chi": [
+   6,
+   0.0009
+  ]
+ },
+ "tap_chi_nhieu_khong_tieng_anh_chinh": [
+  [
+   "Angewandte Chemie",
+   67
+  ],
+  [
+   "The Astrophysical Journal",
+   1
+  ],
+  [
+   "Journal of The Electrochemical Society",
+   1
+  ]
+ ],
+ "tu_dong_mo_rong": {
+  "ban_quyen": [
+   4,
+   0.0003
+  ],
+  "nghi_khong_tieng_anh": [
+   265,
+   0.0194
+  ],
+  "ten_tap_chi": [
+   7,
+   0.0005
+  ]
+ },
+ "tap_chi_nhieu_khong_tieng_anh_mo_rong": [
+  [
+   "Angewandte Chemie",
+   67
+  ],
+  [
+   "DMW - Deutsche Medizinische Wochenschrift",
+   39
+  ],
+  [
+   "Chemischer Informationsdienst. Organische Chemie",
+   33
+  ],
+  [
+   "RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren",
+   31
+  ],
+  [
+   "Zeitschrift f�r anorganische und allgemeine Chemie",
+   22
+  ],
+  [
+   "Chemische Berichte",
+   21
+  ],
+  [
+   "Zeitschrift für Gastroenterologie",
+   17
+  ],
+  [
+   "Endoscopy",
+   6
+  ]
+ ],
+ "tap_chinh_cu": {
+  "so_tap_chi": 65,
+  "ti_le_trung_vi": 0.7333,
+  "thap_nhat": [
+   [
+    0.0,
+    "American Journal of Obstetrics and Gynecology",
+    108
+   ],
+   [
+    0.0,
+    "Chest",
+    98
+   ],
+   [
+    0.0,
+    "IFAC Proceedings Volumes",
+    90
+   ],
+   [
+    0.0,
+    "International Journal of Radiation Oncology*Biology*Physics",
+    87
+   ],
+   [
+    0.0,
+    "International Journal of Rock Mechanics and Mining Sciences & Geomechanics Abstracts",
+    82
+   ],
+   [
+    0.0,
+    "Journal of Chromatography A",
+    94
+   ]
+  ],
+  "cao_nhat": [
+   [
+    0.9936,
+    "Journal of Biological Chemistry",
+    156
+   ],
+   [
+    0.9948,
+    "Applied Mechanics and Materials",
+    191
+   ],
+   [
+    1.0,
+    "Acta Horticulturae",
+    93
+   ],
+   [
+    1.0,
+    "Cancer Research",
+    151
+   ],
+   [
+    1.0,
+    "Journal of Physics: Conference Series",
+    126
+   ],
+   [
+    1.0,
+    "Physical Review D",
+    141
+   ]
+  ],
+  "con_tu_80_sau_loc": 25
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "giao_nhau": {
+  "chinh": {
+   "so_truy_van": {
+    "phat_trien": 500,
+    "kiem_thu": 500
+   },
+   "so_kho": 5496,
+   "kho_va_truy_van": 0,
+   "phat_trien_va_kiem_thu": 0,
+   "kiem_thu_va_tham_do_3660": 0,
+   "kiem_thu_va_phat_trien_hai_tap": 0,
+   "truy_van_ngoai_tap": 0
+  },
+  "mo_rong": {
+   "so_truy_van": {
+    "phat_trien": 1000,
+    "kiem_thu": 1000
+   },
+   "so_kho": 11677,
+   "kho_va_truy_van": 0,
+   "phat_trien_va_kiem_thu": 0,
+   "kiem_thu_va_tham_do_3660": 0,
+   "kiem_thu_va_phat_trien_hai_tap": 0,
+   "truy_van_ngoai_tap": 0
+  },
+  "kiem_thu_chinh_va_kiem_thu_mo_rong": 0
+ },
+ "truy_van_khong_co_bai_cung_tap_chi_trong_kho": {
+  "chinh": {
+   "phat_trien": 0,
+   "kiem_thu": 0,
+   "it_bai_nhat_trong_kho": 40
+  },
+  "mo_rong": {
+   "phat_trien": 0,
+   "kiem_thu": 0,
+   "it_bai_nhat_trong_kho": 13
+  }
+ },
+ "truy_van_rong": {
+  "chinh": {
+   "so_tu_vung_kho": 11242,
+   "phat_trien": {
+    "buoc_2_5": {
+     "0_tu": 0,
+     "duoi_2_tu": 1
+    },
+    "them_buoc_6": {
+     "0_tu": 2,
+     "duoi_2_tu": 6
+    }
+   },
+   "kiem_thu": {
+    "buoc_2_5": {
+     "0_tu": 0,
+     "duoi_2_tu": 0
+    },
+    "them_buoc_6": {
+     "0_tu": 0,
+     "duoi_2_tu": 7
+    }
+   }
+  },
+  "mo_rong": {
+   "so_tu_vung_kho": 20722,
+   "phat_trien": {
+    "buoc_2_5": {
+     "0_tu": 0,
+     "duoi_2_tu": 0
+    },
+    "them_buoc_6": {
+     "0_tu": 1,
+     "duoi_2_tu": 10
+    }
+   },
+   "kiem_thu": {
+    "buoc_2_5": {
+     "0_tu": 0,
+     "duoi_2_tu": 0
+    },
+    "them_buoc_6": {
+     "0_tu": 1,
+     "duoi_2_tu": 8
+    }
+   }
+  }
+ },
+ "cum_6_tu": {
+  "tham_so": {
+   "n": 6,
+   "toi_thieu_bai": 6,
+   "ti_le_cung_tap_chi": 0.9
+  },
+  "chinh": {
+   "so_nhom": 1,
+   "nhom": [
+    {
+     "tap_chi": "Physical Review B",
+     "so_bai": 8,
+     "so_bai_cung_tap_chi": 8,
+     "so_cum": 5,
+     "cum_dau": "_ 2 mathrm cu _ 3",
+     "phan_loai": "lenh_latex_aps",
+     "ghi_chu": "công thức hoá học (YBa2Cu3O7-δ, CuCl3) viết bằng lệnh LaTeX của APS; lệnh LaTeX là dấu hiệu nhà xuất bản (chung cho các tạp chí APS), xử lý ở bước tiền xử lý ngày 4, không đổi tập"
+    }
+   ]
+  },
+  "mo_rong": {
+   "so_nhom": 1,
+   "nhom": [
+    {
+     "tap_chi": "Physical Review B",
+     "so_bai": 8,
+     "so_bai_cung_tap_chi": 8,
+     "so_cum": 5,
+     "cum_dau": "_ 2 mathrm cu _ 3",
+     "phan_loai": "lenh_latex_aps",
+     "ghi_chu": "công thức hoá học (YBa2Cu3O7-δ, CuCl3) viết bằng lệnh LaTeX của APS; lệnh LaTeX là dấu hiệu nhà xuất bản (chung cho các tạp chí APS), xử lý ở bước tiền xử lý ngày 4, không đổi tập"
+    }
+   ]
+  },
+  "nhom_phai_sua_hoac_chua_phan_loai": 0
+ },
+ "tom_tat_con_sot": {
+  "Search Bar to Enter New Query": 0,
+  "Subscribe to journal": 0,
+  "Download Citations": 0,
+  "Download citations": 0,
+  "favoritesDownload": 0,
+  "Track Citations": 0,
+  "Add to favorites": 0,
+  "Back to table of contents": 0,
+  "Search for more papers by this author": 0,
+  "Citation Information:": 0,
+  "Citation Information :": 0,
+  "Citation Format:": 0,
+  "Author Disclosure Employment": 0,
+  "Meeting abstract presented at": 0,
+  "have not supplied their declaration of competing interest": 0,
+  "No significant financial relationships to disclose": 0,
+  "[Work supported by": 0,
+  "have declared no conflicts of interest": 0,
+  "These authors have contributed equally": 0,
+  "available at Bioinformatics online": 0,
+  "Received : ": 0
+ },
+ "sha256": {
+  "chinh": "2ff40cb65f8dd4a0b72992cf1e79ce4d2f076c240532249ce9f7cfa5a99356a1",
+  "mo_rong": "6c04d4470bc5847cf38138cc90df55cda0345f0ae0c660f0b519f0ed30b4635b"
+ },
+ "loi": [],
+ "dat": true
+}
