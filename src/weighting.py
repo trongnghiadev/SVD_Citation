@@ -1,4 +1,4 @@
-"""Trọng số của ma trận từ × tài liệu (đề cương mục 4.1; phần BM25 mục 4.2 thêm sau).
+"""Trọng số của ma trận từ × tài liệu: tf×idf (đề cương mục 4.1) và BM25 (mục 4.2, lớp ``BM25`` ở cuối file).
 
 Quy ước (đề cương mục 4.1): ma trận :math:`A` có :math:`m` hàng là **từ** và :math:`n` cột là **tài
 liệu** của kho. Với logarit tự nhiên,
@@ -180,3 +180,158 @@ class TfIdf:
                 "so_tu_df_0": int((self.df == 0).sum()), "so_cot_0": int((do_dai_cot(self.A) == 0).sum()),
                 "frobenius_binh_phuong": float((self.A.data ** 2).sum()),
                 "bo_nho_csr_mb": (self.A.data.nbytes + self.A.indices.nbytes + self.A.indptr.nbytes) / 2**20}
+
+
+# ---------------------------------------------------------------------------
+# BM25 (đề cương mục 2.3 và 4.2)
+# ---------------------------------------------------------------------------
+
+K1_MAC_DINH = 1.2
+B_MAC_DINH = 0.75
+
+
+def tinh_idf_bm25(df: np.ndarray, n: int) -> np.ndarray:
+    """IDF của BM25, dạng không âm (đề cương mục 4.2), logarit tự nhiên:
+
+    .. math::
+
+        idf_i = \\log\\left(1 + \\frac{n - df_i + 0{,}5}{df_i + 0{,}5}\\right).
+
+    Với :math:`0 < df_i \\le n` phân số luôn dương nên :math:`idf_i > 0` (dạng Robertson–Spärck Jones gốc
+    :math:`\\log\\frac{n-df+0{,}5}{df+0{,}5}` thì âm khi :math:`df > n/2`; số hạng ``1 +`` loại bỏ điều đó).
+    :math:`idf_i` giảm ngặt theo :math:`df_i`. Từ có :math:`df_i = 0` (có trong từ vựng bước 6 nhưng mọi
+    tài liệu chứa nó bị bỏ ở bước 7) đặt :math:`idf_i = 0`, cùng quy ước với tf×idf; hàng của nó trong
+    :math:`W` rỗng nên giá trị này không ảnh hưởng điểm.
+    """
+    df = np.asarray(df, dtype=KIEU)
+    idf = np.zeros_like(df)
+    co = df > 0
+    idf[co] = np.log1p((n - df[co] + 0.5) / (df[co] + 0.5))
+    return idf
+
+
+def do_dai_tai_lieu(X: sp.csr_matrix) -> np.ndarray:
+    """:math:`|d_j| = \\sum_i tf_{ij}`: tổng tần số của cột :math:`j`, chỉ tính các từ thuộc từ vựng.
+
+    Tức độ dài đếm **sau bước 6–7** (từ đã lọc theo df), đếm cả từ lặp, giống ``dl = N.sum(1)`` của mã
+    thăm dò (``7_do_bm25.py``, ``9_vi_du_minh_hoa.py``), đúng như đề cương mục 4.2 quy định.
+    """
+    X = X.tocsr()
+    return np.bincount(X.indices, weights=X.data, minlength=X.shape[1]).astype(KIEU)
+
+
+def nhi_phan(X: sp.csr_matrix) -> sp.csr_matrix:
+    """Bản sao của :math:`X` với mọi phần tử khác 0 thay bằng 1 (vector 0/1 của truy vấn)."""
+    Q = X.astype(KIEU, copy=True).tocsr()
+    Q.data[:] = 1.0
+    return Q
+
+
+class BM25:
+    """Ma trận BM25 :math:`W` (từ × tài liệu, CSR) của một kho (đề cương mục 4.2):
+
+    .. math::
+
+        w_{ij} = idf_i \\cdot \\frac{tf_{ij}(k_1+1)}{tf_{ij} + k_1\\left(1 - b + b\\,|d_j|/\\text{avgdl}\\right)},
+        \\qquad s = W^T q,
+
+    với :math:`q` là vector 0/1 của các từ trong truy vấn.
+
+    **Dạng ma trận, tính lại nhanh.** ``hoc`` tính một lần những gì không phụ thuộc :math:`(k_1, b)`:
+    :math:`X` (tf), :math:`idf_i`, :math:`|d_j|`, avgdl, và ba mảng song song với ``X.data``: tf, idf của
+    hàng và :math:`|d_j|/\\text{avgdl}` của cột của từng phần tử. ``tinh_W(k1, b)`` chỉ tính lại mảng
+    ``data`` bằng phép toán vector trên các mảng này (không vòng lặp Python) và dùng lại ``indices``,
+    ``indptr`` của :math:`X`, nên :math:`W` có đúng cấu trúc thưa của :math:`X` (mọi :math:`w_{ij} > 0` khi
+    :math:`k_1 \\ge 0`). Đổi :math:`(k_1, b)` trên lưới 20 cấu hình không phải dựng lại ma trận.
+
+    **Ranh giới kho / truy vấn.** :math:`n`, :math:`df`, :math:`idf`, :math:`|d_j|`, avgdl chỉ tính trong
+    ``hoc`` trên kho (sau bước 7). Truy vấn chỉ được chiếu lên từ vựng thành vector 0/1; không đổi gì
+    của kho. Truy vấn rỗng (hoặc chỉ có từ ngoài từ vựng) cho điểm 0 ở mọi tài liệu.
+    """
+
+    def __init__(self, k1: float = K1_MAC_DINH, b: float = B_MAC_DINH):
+        self.k1, self.b = float(k1), float(b)
+        self.W: sp.csr_matrix | None = None
+
+    def hoc(self, tai_lieu: Sequence[Sequence[str]], tu_vung: Sequence[str]) -> "BM25":
+        """Tính :math:`X`, :math:`df`, :math:`idf`, :math:`|d_j|`, avgdl và :math:`W` trên **kho**."""
+        self.tu_vung = list(tu_vung)
+        self.chi_so = {w: i for i, w in enumerate(self.tu_vung)}
+        if len(self.chi_so) != len(self.tu_vung):
+            raise ValueError("từ vựng có từ trùng")
+        return self._tu_tf(dem_tf(tai_lieu, self.chi_so, len(self.tu_vung)))
+
+    def _tu_tf(self, X: sp.csr_matrix) -> "BM25":
+        self.X = X
+        self.n = X.shape[1]
+        self.df = tinh_df(X)
+        self.idf = tinh_idf_bm25(self.df, self.n)
+        self.dl = do_dai_tai_lieu(X)
+        self.avgdl = float(self.dl.mean()) if self.n else 0.0
+        hang = np.repeat(np.arange(X.shape[0]), np.diff(X.indptr))
+        self._tf = X.data.astype(KIEU)
+        self._idf_pt = self.idf[hang]
+        self._dl_tl = self.dl[X.indices] / self.avgdl if self.avgdl > 0 else np.zeros_like(self._tf)
+        self.W = self.tinh_W(self.k1, self.b)
+        return self
+
+    @classmethod
+    def tu_tien_xu_ly(cls, m, k1: float = K1_MAC_DINH, b: float = B_MAC_DINH) -> "BM25":
+        """Dựng từ một ``preprocess.TienXuLy`` đã ``hoc``: kho sau bước 7 (``m.tu_kho``), từ vựng ``m.tu_vung``."""
+        if m.tu_vung is None:
+            raise RuntimeError("TienXuLy chưa hoc()")
+        return cls(k1, b).hoc(m.tu_kho, m.tu_vung)
+
+    @classmethod
+    def tu_tf_idf(cls, m: TfIdf, k1: float = K1_MAC_DINH, b: float = B_MAC_DINH) -> "BM25":
+        """Dùng lại ma trận tf :math:`X` và từ vựng của một ``TfIdf`` đã ``hoc`` (cùng kho, không đếm lại)."""
+        if m.A is None:
+            raise RuntimeError("TfIdf chưa hoc()")
+        o = cls(k1, b)
+        o.tu_vung, o.chi_so = m.tu_vung, m.chi_so
+        return o._tu_tf(m.X)
+
+    def tinh_W(self, k1: float, b: float) -> sp.csr_matrix:
+        """:math:`W` cho :math:`(k_1, b)` bất kỳ, dùng tf, idf, :math:`|d_j|/\\text{avgdl}` đã lưu. Không đổi ``self.W``."""
+        if not (k1 >= 0 and 0 <= b <= 1):
+            raise ValueError("cần k1 >= 0 và 0 <= b <= 1")
+        tf = self._tf
+        data = self._idf_pt * tf * (k1 + 1.0) / (tf + k1 * (1.0 - b + b * self._dl_tl))
+        return sp.csr_matrix((data, self.X.indices.copy(), self.X.indptr.copy()), shape=self.X.shape)
+
+    def dat_tham_so(self, k1: float, b: float) -> "BM25":
+        """Đổi :math:`(k_1, b)` và tính lại ``self.W`` (nhanh, không đếm lại tf)."""
+        self.W = self.tinh_W(k1, b)
+        self.k1, self.b = float(k1), float(b)
+        return self
+
+    def bien_doi_truy_van(self, truy_van: Sequence[Sequence[str]]) -> sp.csr_matrix:
+        """Ma trận 0/1 ``m × số truy vấn`` (CSR): :math:`q_{iq} = 1` nếu từ :math:`i` có trong truy vấn.
+
+        Từ lặp trong truy vấn chỉ tính một lần; từ ngoài từ vựng bị bỏ qua. Không đổi gì của kho.
+        """
+        if self.W is None:
+            raise RuntimeError("phải gọi hoc() trên kho trước")
+        return nhi_phan(dem_tf(truy_van, self.chi_so, len(self.tu_vung)))
+
+    def diem(self, Q: sp.csr_matrix, W: sp.csr_matrix | None = None) -> np.ndarray:
+        """Điểm :math:`S = Q^T W` (số truy vấn × số tài liệu, mảng đặc); hàng :math:`q` là :math:`(W^Tq)^T`.
+
+        ``Q`` là kết quả của ``bien_doi_truy_van``; ``W`` mặc định là ``self.W``.
+        """
+        W = self.W if W is None else W
+        return np.asarray((Q.T.tocsr() @ W).toarray())
+
+    def thong_ke(self) -> dict:
+        """Vài số đo của :math:`W` để ghi log."""
+        m, n = self.W.shape
+        co = self.df > 0
+        return {"so_tu": m, "so_tai_lieu": n, "phan_tu_khac_0": int(self.W.nnz), "k1": self.k1, "b": self.b,
+                "ti_le_tf_lon_hon_1": float((self.X.data > 1).mean()) if self.X.nnz else 0.0,
+                "tf_max": float(self.X.data.max()) if self.X.nnz else 0.0,
+                "avgdl": self.avgdl, "dl_min": float(self.dl.min()), "dl_trung_vi": float(np.median(self.dl)),
+                "dl_max": float(self.dl.max()),
+                "idf_min": float(self.idf[co].min()), "idf_max": float(self.idf[co].max()),
+                "w_min": float(self.W.data.min()), "w_max": float(self.W.data.max()),
+                "phan_tu_0_tuong_minh": int((self.W.data == 0).sum()),
+                "co_nan_inf": bool(~np.isfinite(self.W.data).all())}
