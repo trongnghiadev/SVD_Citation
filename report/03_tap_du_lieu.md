@@ -70,7 +70,7 @@ Giai đoạn thăm dò còn một thí nghiệm khác dùng 1.000 tài liệu l�
 
 ## Truy vấn rỗng
 
-Truy vấn là tiêu đề, nên có thể sau tiền xử lý không còn từ nào thuộc từ vựng của kho. Danh sách truy vấn **không** được lọc lại vì lý do này: năm quy tắc ở mục 3.6 không có bước lọc truy vấn, và lọc truy vấn khó sẽ làm điểm trung bình đẹp hơn thực tế. Bảng 3.5 đếm số truy vấn có 0 từ và dưới 2 từ theo tiền xử lý dự kiến ở mục 3.4: (a) chữ thường, chuỗi chữ cái từ 3 ký tự, bỏ stop word (giữ lại 21 từ chuyên ngành như khi thăm dò), stemming Snowball; (b) thêm bước giữ các từ có trong từ vựng của kho, tức xuất hiện trong ít nhất 2 tài liệu và không quá 10% số tài liệu của kho (tiêu đề kèm tóm tắt). Số ở cột (b) là dự kiến; mã tiền xử lý chính thức sẽ được viết ở bước sau.
+Truy vấn là tiêu đề, nên có thể sau tiền xử lý không còn từ nào thuộc từ vựng của kho. Danh sách truy vấn **không** được lọc lại vì lý do này: năm quy tắc ở mục 3.6 không có bước lọc truy vấn, và lọc truy vấn khó sẽ làm điểm trung bình đẹp hơn thực tế. Bảng 3.5 đếm số truy vấn có 0 từ và dưới 2 từ theo tiền xử lý dự kiến ở mục 3.4: (a) chữ thường, chuỗi chữ cái từ 3 ký tự, bỏ stop word (giữ lại 20 từ chuyên ngành như khi thăm dò), stemming Snowball; (b) thêm bước giữ các từ có trong từ vựng của kho, tức xuất hiện trong ít nhất 2 tài liệu và không quá 10% số tài liệu của kho (tiêu đề kèm tóm tắt). Số ở cột (b) là dự kiến; mã tiền xử lý chính thức sẽ được viết ở bước sau.
 
 **Bảng 3.5.** Số truy vấn có ít từ sau tiền xử lý dự kiến
 
@@ -81,7 +81,9 @@ Truy vấn là tiêu đề, nên có thể sau tiền xử lý không còn từ 
 | Tập mở rộng, phát triển | 1.000 | 0 | 0 | 1 | 10 |
 | Tập mở rộng, kiểm thử | 1.000 | 0 | 0 | 1 | 8 |
 
-Quy tắc đánh giá, cố định trước khi có điểm truy hồi: **mọi truy vấn đều được tính** vào trung bình. Truy vấn không còn từ nào trong từ vựng cho vector 0; cosine với vector 0 được định nghĩa bằng 0 (không chia cho 0, không sinh NaN), nên mọi tài liệu có điểm 0, không tài liệu liên quan nào được xếp lên, và truy vấn đó có nDCG@10 = R@100 = 0. Truy vấn không bị bỏ khỏi mẫu số. Quy tắc này áp dụng như nhau cho mọi phương pháp (tf×idf, BM25, LSA, kết hợp) và sẽ có kiểm tra tự động khi viết mã đánh giá. Với tối đa 2/500 truy vấn rỗng ở tập chính, điểm trung bình bị kéo xuống nhiều nhất 2/500 = 0,004 so với khi bỏ các truy vấn này.
+Các số trên là dự kiến, tính trước khi chốt bước 1 và danh sách stop word tiếng Đức ở chương tiếp theo. Số của quy trình chính thức (`src/preprocess.py`) nằm ở Bảng 4.6; ở chế độ tiêu đề kèm tóm tắt, cột (a) 0 từ / dưới 2 từ và (b) 0 từ / dưới 2 từ lần lượt là 1/2 và 3/7 (tập chính, phát triển), 0/0 và 2/10 (tập chính, kiểm thử), 0/0 và 2/12 (tập mở rộng, phát triển), 0/0 và 1/10 (tập mở rộng, kiểm thử). Số tăng chủ yếu do bỏ stop word tiếng Đức và tiền tố cố định khiến vài tiêu đề ngắn không còn từ nội dung. Ví dụ, tiêu đề tiếng Anh "To die or not to die" trở thành rỗng vì "die" nằm trong danh sách stop word tiếng Đức (mục 4.1, bước 4). Tỉ lệ truy vấn dưới 2 từ vẫn không quá 2%.
+
+Quy tắc đánh giá, cố định trước khi có điểm truy hồi: **mọi truy vấn đều được tính** vào trung bình. Truy vấn không còn từ nào trong từ vựng cho vector 0; cosine với vector 0 được định nghĩa bằng 0 (không chia cho 0, không sinh NaN), nên mọi tài liệu có điểm 0, không tài liệu liên quan nào được xếp lên, và truy vấn đó có nDCG@10 = R@100 = 0. Truy vấn không bị bỏ khỏi mẫu số. Quy tắc này áp dụng như nhau cho mọi phương pháp (tf×idf, BM25, LSA, kết hợp) và sẽ có kiểm tra tự động khi viết mã đánh giá. Với tối đa 3/500 truy vấn rỗng ở tập chính (Bảng 4.6), điểm trung bình bị kéo xuống nhiều nhất 3/500 = 0,006 so với khi bỏ các truy vấn này.
 
 ## Sửa sau rà soát
 

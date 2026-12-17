@@ -1,0 +1,114 @@
+{
+ "so_bai_tap_chinh_cu": 8299,
+ "so_tap_chi": 65,
+ "so_tham_do": {
+  "tai_lieu": 8171,
+  "tu_vung": 5607,
+  "phan_tu_khac_0": 60478,
+  "kho_tai_lieu": 6164,
+  "kho_tu_vung": 4679
+ },
+ "giu_lai": {
+  "so_tu": 20,
+  "tat_ca_trong_stop_word_sklearn": true,
+  "computer_trong_stop_word_sklearn": false
+ },
+ "bien_the": {
+  "A_tham_do": {
+   "so_tai_lieu_vao": 8299,
+   "so_tai_lieu_giu": 8171,
+   "so_tai_lieu_bo_buoc_7": 128,
+   "so_tu_truoc_buoc_6": 14166,
+   "so_tu_vung": 5607,
+   "phan_tu_khac_0": 60478,
+   "so_bai_doi_so_voi_A": 0
+  },
+  "B_giu_20": {
+   "so_tai_lieu_vao": 8299,
+   "so_tai_lieu_giu": 8173,
+   "so_tai_lieu_bo_buoc_7": 126,
+   "so_tu_truoc_buoc_6": 14172,
+   "so_tu_vung": 5614,
+   "phan_tu_khac_0": 60804,
+   "so_bai_doi_so_voi_A": 327
+  },
+  "C_buoc1_cu": {
+   "so_tai_lieu_vao": 8299,
+   "so_tai_lieu_giu": 8173,
+   "so_tai_lieu_bo_buoc_7": 126,
+   "so_tu_truoc_buoc_6": 14144,
+   "so_tu_vung": 5585,
+   "phan_tu_khac_0": 60578,
+   "so_bai_doi_so_voi_A": 439
+  },
+  "D_chinh_thuc": {
+   "so_tai_lieu_vao": 8299,
+   "so_tai_lieu_giu": 8104,
+   "so_tai_lieu_bo_buoc_7": 195,
+   "so_tu_truoc_buoc_6": 14092,
+   "so_tu_vung": 5552,
+   "phan_tu_khac_0": 59994,
+   "so_bai_doi_so_voi_A": 740
+  },
+  "E_buoc1_khong_giu": {
+   "so_tai_lieu_vao": 8299,
+   "so_tai_lieu_giu": 8167,
+   "so_tai_lieu_bo_buoc_7": 132,
+   "so_tu_truoc_buoc_6": 14130,
+   "so_tu_vung": 5575,
+   "phan_tu_khac_0": 60103,
+   "so_bai_doi_so_voi_A": 255
+  }
+ },
+ "countvectorizer_A": {
+  "so_tai_lieu_giu": 8171,
+  "so_tu_vung": 5607,
+  "phan_tu_khac_0": 60478,
+  "tu_vung_trung_A": true
+ },
+ "bai_doi_vi_buoc1_cu_C_vs_B": 112,
+ "bai_doi_vi_latex_email_url_D_vs_C": 315,
+ "tieu_de_co": {
+  "&rt;": 119,
+  "\\": 4,
+  "$": 100,
+  "@": 4,
+  "http_www": 5
+ },
+ "kho_cu": {
+  "so_doi_truy_van_cu": 2000,
+  "so_kho_truoc_buoc_7": 6299,
+  "B_giu_20": {
+   "so_tai_lieu_vao": 6299,
+   "so_tai_lieu_giu": 6164,
+   "so_tai_lieu_bo_buoc_7": 135,
+   "so_tu_truoc_buoc_6": 12099,
+   "so_tu_vung": 4679,
+   "phan_tu_khac_0": 45186
+  },
+  "D_chinh_thuc": {
+   "so_tai_lieu_vao": 6299,
+   "so_tai_lieu_giu": 6109,
+   "so_tai_lieu_bo_buoc_7": 190,
+   "so_tu_truoc_buoc_6": 12024,
+   "so_tu_vung": 4618,
+   "phan_tu_khac_0": 44540
+  },
+  "df_vi_du_D": {
+   "scale": 47,
+   "insul": 17,
+   "superconductor": 18,
+   "transit": 84,
+   "ultrathin": 5,
+   "amorph": 24,
+   "film": 104
+  }
+ },
+ "tu_ital_o_A": {
+  "df": 87,
+  "tap_chi_nhieu_nhat": "The American Historical Review",
+  "so_bai_tap_chi_do": 86,
+  "con_trong_D": false
+ },
+ "thoi_gian_s": 2.9
+}

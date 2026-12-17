@@ -1,0 +1,5504 @@
+{
+ "tham_so": {
+  "df_toi_thieu": 2,
+  "ti_le_df_toi_da": 0.1,
+  "so_tu_toi_thieu": 2,
+  "so_tu_giu_lai": 20,
+  "so_stop_word": 513
+ },
+ "sha256_truy_van": {
+  "chinh": "2ff40cb65f8dd4a0",
+  "mo_rong": "6c04d4470bc5847c"
+ },
+ "tap": {
+  "chinh": {
+   "so_bai": 6496,
+   "so_kho": 5496,
+   "che_do": {
+    "tieu_de": {
+     "chinh_thuc": {
+      "kho": {
+       "so_tai_lieu": 5496,
+       "so_tu_truoc_buoc_6": 9603,
+       "so_tu_vung": 3959,
+       "so_bo_buoc_7": 50,
+       "so_tai_lieu_con": 5446,
+       "phan_tu_khac_0": 41080,
+       "tu_moi_tai_lieu_tb": 7.54,
+       "tu_moi_tai_lieu_trung_vi": 7.0
+      },
+      "truy_van": {
+       "phat_trien": {
+        "so_truy_van": 500,
+        "a_buoc_1_5": {
+         "0_tu": 1,
+         "duoi_2_tu": 2,
+         "duoi_2_tu_dem_lap": 2
+        },
+        "b_sau_tu_vung": {
+         "0_tu": 4,
+         "duoi_2_tu": 9,
+         "duoi_2_tu_dem_lap": 9
+        }
+       },
+       "kiem_thu": {
+        "so_truy_van": 500,
+        "a_buoc_1_5": {
+         "0_tu": 0,
+         "duoi_2_tu": 0,
+         "duoi_2_tu_dem_lap": 0
+        },
+        "b_sau_tu_vung": {
+         "0_tu": 5,
+         "duoi_2_tu": 12,
+         "duoi_2_tu_dem_lap": 12
+        }
+       }
+      },
+      "tu_cam_trong_tu_vung": {
+       "mathrm": false,
+       "ensuremath": false,
+       "ifmmode": false,
+       "texttimes": false,
+       "http": false,
+       "www": false,
+       "com": false,
+       "org": false
+      },
+      "df_kho_truoc_buoc_6": {
+       "mathrm": 0,
+       "ensuremath": 0,
+       "ifmmode": 0,
+       "texttimes": 0,
+       "textpm": 0,
+       "textdegree": 0,
+       "mathit": 0,
+       "mathbb": 0,
+       "mathcal": 0,
+       "mathfrak": 0,
+       "mathbf": 0,
+       "rightarrow": 0,
+       "overline": 0,
+       "infty": 0,
+       "varphi": 0,
+       "stackrel": 0,
+       "phantom": 5,
+       "else": 0,
+       "http": 0,
+       "www": 0,
+       "com": 0,
+       "org": 0
+      },
+      "tu_chua_uctn_trong_kho": [],
+      "tu_kiem_tra_trong_tu_vung": {
+       "cheminform": false,
+       "und": false,
+       "mit": false,
+       "für": false,
+       "sieh": false,
+       "zuschrift": false,
+       "ital": false,
+       "mitt": false
+      },
+      "df_vi_du": {
+       "scale": 42,
+       "insul": 21,
+       "superconductor": 16,
+       "transit": 93,
+       "ultrathin": 7,
+       "amorph": 34,
+       "film": 135
+      },
+      "tu_tap_trung_mot_tap_chi": [
+       [
+        "exercis",
+        21,
+        0.952,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "adjuv",
+        11,
+        0.909,
+        "Journal of Clinical Oncology"
+       ],
+       [
+        "hear",
+        8,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "auditori",
+        7,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "athlet",
+        6,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "dosimetri",
+        6,
+        1.0,
+        "Medical Physics"
+       ],
+       [
+        "nhs",
+        6,
+        1.0,
+        "Nursing Standard"
+       ],
+       [
+        "vowel",
+        6,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "metalorgan",
+        5,
+        1.0,
+        "Applied Physics Letters"
+       ],
+       [
+        "voic",
+        5,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "alder",
+        4,
+        1.0,
+        "The Journal of Organic Chemistry"
+       ],
+       [
+        "candida",
+        4,
+        1.0,
+        "Antimicrobial Agents and Chemotherapy"
+       ],
+       [
+        "carboplatin",
+        4,
+        1.0,
+        "Journal of Clinical Oncology"
+       ],
+       [
+        "cisplatin",
+        4,
+        1.0,
+        "Journal of Clinical Oncology"
+       ],
+       [
+        "diel",
+        4,
+        1.0,
+        "The Journal of Organic Chemistry"
+       ],
+       [
+        "flavor",
+        4,
+        1.0,
+        "Physical Review D"
+       ],
+       [
+        "imrt",
+        4,
+        1.0,
+        "Medical Physics"
+       ],
+       [
+        "interaur",
+        4,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "penil",
+        4,
+        1.0,
+        "Journal of Urology"
+       ],
+       [
+        "stromal",
+        4,
+        1.0,
+        "Cancer Research"
+       ],
+       [
+        "syllabl",
+        4,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "tomato",
+        4,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "tree",
+        4,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "triangular",
+        4,
+        1.0,
+        "Physical Review B"
+       ],
+       [
+        "trust",
+        4,
+        1.0,
+        "Nursing Standard"
+       ],
+       [
+        "adam",
+        3,
+        1.0,
+        "Journal of Biological Chemistry"
+       ],
+       [
+        "altimet",
+        3,
+        1.0,
+        "Journal of Geophysical Research"
+       ],
+       [
+        "atz",
+        3,
+        1.0,
+        "Monthly Notices of the Royal Astronomical Society"
+       ],
+       [
+        "aureus",
+        3,
+        1.0,
+        "Antimicrobial Agents and Chemotherapy"
+       ],
+       [
+        "binaur",
+        3,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "biofilm",
+        3,
+        1.0,
+        "Antimicrobial Agents and Chemotherapy"
+       ],
+       [
+        "cherri",
+        3,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "chromaffin",
+        3,
+        1.0,
+        "Journal of Neurochemistry"
+       ],
+       [
+        "collegi",
+        3,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "creativ",
+        3,
+        1.0,
+        "Academy of Management Proceedings"
+       ],
+       [
+        "deuteron",
+        3,
+        1.0,
+        "Physical Review C"
+       ],
+       [
+        "diastereoselect",
+        3,
+        1.0,
+        "The Journal of Organic Chemistry"
+       ],
+       [
+        "distal",
+        3,
+        1.0,
+        "Journal of Urology"
+       ],
+       [
+        "escal",
+        3,
+        1.0,
+        "Journal of Clinical Oncology"
+       ],
+       [
+        "gamow",
+        3,
+        1.0,
+        "Physical Review C"
+       ],
+       [
+        "hypothalamus",
+        3,
+        1.0,
+        "Endocrinology"
+       ],
+       [
+        "imidazolium",
+        3,
+        1.0,
+        "The Journal of Physical Chemistry B"
+       ],
+       [
+        "interplanetari",
+        3,
+        1.0,
+        "Journal of Geophysical Research"
+       ],
+       [
+        "jump",
+        3,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "listen",
+        3,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "maser",
+        3,
+        1.0,
+        "The Astrophysical Journal"
+       ],
+       [
+        "matlab",
+        3,
+        1.0,
+        "Applied Mechanics and Materials"
+       ],
+       [
+        "metabolom",
+        3,
+        1.0,
+        "Analytical Chemistry"
+       ],
+       [
+        "ofp",
+        3,
+        1.0,
+        "Bulletin of the Chemical Society of Japan"
+       ],
+       [
+        "oncolog",
+        3,
+        1.0,
+        "Journal of Clinical Oncology"
+       ],
+       [
+        "orchard",
+        3,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "organiz",
+        3,
+        1.0,
+        "Academy of Management Proceedings"
+       ],
+       [
+        "peach",
+        3,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "polyacryl",
+        3,
+        1.0,
+        "Journal of Applied Polymer Science"
+       ],
+       [
+        "poster",
+        3,
+        1.0,
+        "Medical Physics"
+       ],
+       [
+        "rcn",
+        3,
+        1.0,
+        "Nursing Standard"
+       ],
+       [
+        "rootstock",
+        3,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "server",
+        3,
+        1.0,
+        "Nucleic Acids Research"
+       ],
+       [
+        "soccer",
+        3,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "spacetim",
+        3,
+        1.0,
+        "Physical Review D"
+       ],
+       [
+        "staphylococcus",
+        3,
+        1.0,
+        "Antimicrobial Agents and Chemotherapy"
+       ],
+       [
+        "strang",
+        3,
+        1.0,
+        "Physical Review C"
+       ],
+       [
+        "styren",
+        3,
+        1.0,
+        "Journal of Applied Polymer Science"
+       ],
+       [
+        "supersymmetr",
+        3,
+        1.0,
+        "Physical Review D"
+       ],
+       [
+        "taylor",
+        3,
+        1.0,
+        "Physical Review E"
+       ],
+       [
+        "telomer",
+        3,
+        1.0,
+        "Cancer Research"
+       ],
+       [
+        "tryptophan",
+        3,
+        1.0,
+        "Biochemistry"
+       ],
+       [
+        "urethra",
+        3,
+        1.0,
+        "Journal of Urology"
+       ],
+       [
+        "urg",
+        3,
+        1.0,
+        "Nursing Standard"
+       ]
+      ]
+     },
+     "khong_latex_email_url": {
+      "kho": {
+       "so_tai_lieu": 5496,
+       "so_tu_truoc_buoc_6": 9637,
+       "so_tu_vung": 3983,
+       "so_bo_buoc_7": 39,
+       "so_tai_lieu_con": 5457,
+       "phan_tu_khac_0": 41287,
+       "tu_moi_tai_lieu_tb": 7.57,
+       "tu_moi_tai_lieu_trung_vi": 7
+      },
+      "truy_van": {
+       "phat_trien": {
+        "so_truy_van": 500,
+        "a_buoc_1_5": {
+         "0_tu": 0,
+         "duoi_2_tu": 2,
+         "duoi_2_tu_dem_lap": 1
+        },
+        "b_sau_tu_vung": {
+         "0_tu": 2,
+         "duoi_2_tu": 9,
+         "duoi_2_tu_dem_lap": 8
+        }
+       },
+       "kiem_thu": {
+        "so_truy_van": 500,
+        "a_buoc_1_5": {
+         "0_tu": 0,
+         "duoi_2_tu": 0,
+         "duoi_2_tu_dem_lap": 0
+        },
+        "b_sau_tu_vung": {
+         "0_tu": 2,
+         "duoi_2_tu": 8,
+         "duoi_2_tu_dem_lap": 8
+        }
+       }
+      },
+      "tu_cam_trong_tu_vung": {
+       "mathrm": false,
+       "ensuremath": false,
+       "ifmmode": false,
+       "texttimes": false,
+       "http": true,
+       "www": true,
+       "com": false,
+       "org": true
+      },
+      "df_kho_truoc_buoc_6": {
+       "mathrm": 0,
+       "ensuremath": 0,
+       "ifmmode": 0,
+       "texttimes": 0,
+       "textpm": 0,
+       "textdegree": 0,
+       "mathit": 0,
+       "mathbb": 0,
+       "mathcal": 0,
+       "mathfrak": 0,
+       "mathbf": 0,
+       "rightarrow": 0,
+       "overline": 0,
+       "infty": 0,
+       "varphi": 0,
+       "stackrel": 0,
+       "phantom": 5,
+       "else": 0,
+       "http": 2,
+       "www": 3,
+       "com": 0,
+       "org": 2
+      },
+      "tu_chua_uctn_trong_kho": [],
+      "tu_kiem_tra_trong_tu_vung": {
+       "cheminform": false,
+       "und": true,
+       "mit": true,
+       "für": true,
+       "sieh": false,
+       "zuschrift": false,
+       "ital": false,
+       "mitt": false
+      },
+      "df_vi_du": {
+       "scale": 42,
+       "insul": 21,
+       "superconductor": 16,
+       "transit": 93,
+       "ultrathin": 7,
+       "amorph": 34,
+       "film": 135
+      },
+      "tu_tap_trung_mot_tap_chi": null
+     },
+     "ma_gach_duoi": {
+      "so_chuoi_ma": 1,
+      "kho_tai_lieu_co_ma": 1,
+      "truy_van_co_ma": {
+       "phat_trien": 0,
+       "kiem_thu": 0
+      }
+     },
+     "so_sanh": {
+      "kho_tai_lieu_doi_sau_buoc_5": 155,
+      "kho_tai_lieu_doi_sau_buoc_6": 153,
+      "truy_van_doi_sau_buoc_5": {
+       "phat_trien": 15,
+       "kiem_thu": 17
+      },
+      "tu_vung_bi_bo": 24,
+      "tu_vung_them": 0,
+      "vi_du_tu_vung_bi_bo_df_cao_nhat": [
+       [
+        "und",
+        11
+       ],
+       [
+        "der",
+        8
+       ],
+       [
+        "die",
+        7
+       ],
+       [
+        "angew",
+        6
+       ],
+       [
+        "chem",
+        6
+       ],
+       [
+        "von",
+        6
+       ],
+       [
+        "ein",
+        5
+       ],
+       [
+        "int",
+        5
+       ],
+       [
+        "für",
+        4
+       ],
+       [
+        "einen",
+        3
+       ],
+       [
+        "frontispiz",
+        3
+       ],
+       [
+        "pictur",
+        3
+       ],
+       [
+        "www",
+        3
+       ],
+       [
+        "auf",
+        2
+       ],
+       [
+        "aus",
+        2
+       ],
+       [
+        "bar",
+        2
+       ],
+       [
+        "bei",
+        2
+       ],
+       [
+        "des",
+        2
+       ],
+       [
+        "einem",
+        2
+       ],
+       [
+        "http",
+        2
+       ],
+       [
+        "mit",
+        2
+       ],
+       [
+        "org",
+        2
+       ],
+       [
+        "rsc",
+        2
+       ],
+       [
+        "suppdata",
+        2
+       ]
+      ]
+     }
+    },
+    "tieu_de_tom_tat": {
+     "chinh_thuc": {
+      "kho": {
+       "so_tai_lieu": 5496,
+       "so_tu_truoc_buoc_6": 25938,
+       "so_tu_vung": 11155,
+       "so_bo_buoc_7": 0,
+       "so_tai_lieu_con": 5496,
+       "phan_tu_khac_0": 259640,
+       "tu_moi_tai_lieu_tb": 47.24,
+       "tu_moi_tai_lieu_trung_vi": 43.0
+      },
+      "truy_van": {
+       "phat_trien": {
+        "so_truy_van": 500,
+        "a_buoc_1_5": {
+         "0_tu": 1,
+         "duoi_2_tu": 2,
+         "duoi_2_tu_dem_lap": 2
+        },
+        "b_sau_tu_vung": {
+         "0_tu": 3,
+         "duoi_2_tu": 7,
+         "duoi_2_tu_dem_lap": 7
+        }
+       },
+       "kiem_thu": {
+        "so_truy_van": 500,
+        "a_buoc_1_5": {
+         "0_tu": 0,
+         "duoi_2_tu": 0,
+         "duoi_2_tu_dem_lap": 0
+        },
+        "b_sau_tu_vung": {
+         "0_tu": 2,
+         "duoi_2_tu": 10,
+         "duoi_2_tu_dem_lap": 10
+        }
+       }
+      },
+      "tu_cam_trong_tu_vung": {
+       "mathrm": false,
+       "ensuremath": false,
+       "ifmmode": false,
+       "texttimes": false,
+       "http": false,
+       "www": false,
+       "com": false,
+       "org": false
+      },
+      "df_kho_truoc_buoc_6": {
+       "mathrm": 0,
+       "ensuremath": 0,
+       "ifmmode": 0,
+       "texttimes": 0,
+       "textpm": 0,
+       "textdegree": 0,
+       "mathit": 0,
+       "mathbb": 0,
+       "mathcal": 0,
+       "mathfrak": 0,
+       "mathbf": 0,
+       "rightarrow": 0,
+       "overline": 0,
+       "infty": 0,
+       "varphi": 0,
+       "stackrel": 0,
+       "phantom": 25,
+       "else": 0,
+       "http": 0,
+       "www": 0,
+       "com": 1,
+       "org": 0
+      },
+      "tu_chua_uctn_trong_kho": [],
+      "tu_kiem_tra_trong_tu_vung": {
+       "cheminform": false,
+       "und": false,
+       "mit": false,
+       "für": false,
+       "sieh": false,
+       "zuschrift": false,
+       "ital": false,
+       "mitt": false
+      },
+      "df_vi_du": {
+       "scale": 314,
+       "insul": 70,
+       "superconductor": 35,
+       "transit": 393,
+       "ultrathin": 12,
+       "amorph": 77,
+       "film": 295
+      },
+      "tu_tap_trung_mot_tap_chi": [
+       [
+        "cultivar",
+        17,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "urolog",
+        16,
+        0.938,
+        "Journal of Urology"
+       ],
+       [
+        "listen",
+        15,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "komplex",
+        13,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "vowel",
+        13,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "mic",
+        12,
+        0.917,
+        "Antimicrobial Agents and Chemotherapy"
+       ],
+       [
+        "knee",
+        11,
+        0.909,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "thrombocytopenia",
+        11,
+        1.0,
+        "Journal of Clinical Oncology"
+       ],
+       [
+        "bout",
+        10,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "orchard",
+        10,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "vocal",
+        10,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "wurd",
+        10,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "supersymmetr",
+        9,
+        1.0,
+        "Physical Review D"
+       ],
+       [
+        "imrt",
+        8,
+        1.0,
+        "Medical Physics"
+       ],
+       [
+        "rcn",
+        8,
+        1.0,
+        "Nursing Standard"
+       ],
+       [
+        "reverber",
+        8,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "varian",
+        8,
+        1.0,
+        "Medical Physics"
+       ],
+       [
+        "ergomet",
+        7,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "erhalten",
+        7,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "gamow",
+        7,
+        1.0,
+        "Physical Review C"
+       ],
+       [
+        "phonet",
+        7,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "ripen",
+        7,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "squat",
+        7,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "tongu",
+        7,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "collegi",
+        6,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "geomagnet",
+        6,
+        1.0,
+        "Journal of Geophysical Research"
+       ],
+       [
+        "interaur",
+        6,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "masker",
+        6,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "organell",
+        6,
+        1.0,
+        "Journal of Biological Chemistry"
+       ],
+       [
+        "penil",
+        6,
+        1.0,
+        "Journal of Urology"
+       ],
+       [
+        "rootstock",
+        6,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "soccer",
+        6,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "spl",
+        6,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "struktur",
+        6,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "tomato",
+        6,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "treadmil",
+        6,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "annexin",
+        5,
+        1.0,
+        "Cancer Research"
+       ],
+       [
+        "bevacizumab",
+        5,
+        1.0,
+        "Journal of Clinical Oncology"
+       ],
+       [
+        "conson",
+        5,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "dosimet",
+        5,
+        1.0,
+        "Medical Physics"
+       ],
+       [
+        "einfach",
+        5,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "emg",
+        5,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "entrepreneurship",
+        5,
+        1.0,
+        "Academy of Management Proceedings"
+       ],
+       [
+        "fluorouracil",
+        5,
+        1.0,
+        "Journal of Clinical Oncology"
+       ],
+       [
+        "hydrophon",
+        5,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "lip",
+        5,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "lösung",
+        5,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "manova",
+        5,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "maser",
+        5,
+        1.0,
+        "The Astrophysical Journal"
+       ],
+       [
+        "neel",
+        5,
+        1.0,
+        "Physical Review B"
+       ],
+       [
+        "ptv",
+        5,
+        1.0,
+        "Medical Physics"
+       ],
+       [
+        "realis",
+        5,
+        1.0,
+        "Electronics Letters"
+       ],
+       [
+        "thirteen",
+        5,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "vibron",
+        5,
+        1.0,
+        "The Journal of Chemical Physics"
+       ],
+       [
+        "zwei",
+        5,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "altimet",
+        4,
+        1.0,
+        "Journal of Geophysical Research"
+       ],
+       [
+        "antarct",
+        4,
+        1.0,
+        "Geophysical Research Letters"
+       ],
+       [
+        "anthropomorph",
+        4,
+        1.0,
+        "Medical Physics"
+       ],
+       [
+        "apricot",
+        4,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "articulatori",
+        4,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "bicep",
+        4,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "binaur",
+        4,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "biologisch",
+        4,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "biomechan",
+        4,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "cardiorespiratori",
+        4,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "casimir",
+        4,
+        1.0,
+        "Physical Review A"
+       ],
+       [
+        "diastereoselect",
+        4,
+        1.0,
+        "The Journal of Organic Chemistry"
+       ],
+       [
+        "dusti",
+        4,
+        1.0,
+        "The Astrophysical Journal"
+       ],
+       [
+        "dvh",
+        4,
+        1.0,
+        "Medical Physics"
+       ],
+       [
+        "earphon",
+        4,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "eastward",
+        4,
+        1.0,
+        "Journal of Geophysical Research"
+       ],
+       [
+        "encephalopathi",
+        4,
+        1.0,
+        "Neurology"
+       ],
+       [
+        "farfield",
+        4,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "farmer",
+        4,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "festkörper",
+        4,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "flesh",
+        4,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "formant",
+        4,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "gerüst",
+        4,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "gtpase",
+        4,
+        1.0,
+        "Journal of Biological Chemistry"
+       ],
+       [
+        "inflationari",
+        4,
+        1.0,
+        "Physical Review D"
+       ],
+       [
+        "interplanetari",
+        4,
+        1.0,
+        "Journal of Geophysical Research"
+       ],
+       [
+        "katalysiert",
+        4,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "methoden",
+        4,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "molekül",
+        4,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "monograph",
+        4,
+        1.0,
+        "JAMA: The Journal of the American Medical Association"
+       ],
+       [
+        "mood",
+        4,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "mossbauer",
+        4,
+        1.0,
+        "Physical Review B"
+       ],
+       [
+        "neue",
+        4,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "orthotop",
+        4,
+        1.0,
+        "Cancer Research"
+       ],
+       [
+        "penicillin",
+        4,
+        1.0,
+        "Antimicrobial Agents and Chemotherapy"
+       ],
+       [
+        "plum",
+        4,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "rash",
+        4,
+        1.0,
+        "Journal of Clinical Oncology"
+       ],
+       [
+        "reversibel",
+        4,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "thigh",
+        4,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "umwandlung",
+        4,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "vibrate",
+        4,
+        1.0,
+        "The Journal of Chemical Physics"
+       ],
+       [
+        "vomit",
+        4,
+        1.0,
+        "Journal of Clinical Oncology"
+       ],
+       [
+        "wurden",
+        4,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "yukawa",
+        4,
+        1.0,
+        "Physical Review D"
+       ],
+       [
+        "zeigt",
+        4,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "überraschend",
+        4,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "aapm",
+        3,
+        1.0,
+        "Medical Physics"
+       ],
+       [
+        "abduct",
+        3,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "actinidia",
+        3,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "agronom",
+        3,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "alic",
+        3,
+        1.0,
+        "Physical Review C"
+       ],
+       [
+        "ampicillin",
+        3,
+        1.0,
+        "Antimicrobial Agents and Chemotherapy"
+       ],
+       [
+        "ankl",
+        3,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "anthropometr",
+        3,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "atz",
+        3,
+        1.0,
+        "Monthly Notices of the Royal Astronomical Society"
+       ],
+       [
+        "basilar",
+        3,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "basketbal",
+        3,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "beamform",
+        3,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "bildet",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "bindung",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "binod",
+        3,
+        1.0,
+        "The Journal of Chemical Physics"
+       ],
+       [
+        "biofilm",
+        3,
+        1.0,
+        "Antimicrobial Agents and Chemotherapy"
+       ],
+       [
+        "buoy",
+        3,
+        1.0,
+        "Journal of Geophysical Research"
+       ],
+       [
+        "butan",
+        3,
+        1.0,
+        "The Journal of Chemical Physics"
+       ],
+       [
+        "cardiotox",
+        3,
+        1.0,
+        "Journal of Clinical Oncology"
+       ],
+       [
+        "chemischen",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "cherri",
+        3,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "chiralen",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "chloramphenicol",
+        3,
+        1.0,
+        "Antimicrobial Agents and Chemotherapy"
+       ],
+       [
+        "chlorot",
+        3,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "chronoamperometri",
+        3,
+        1.0,
+        "Journal of The Electrochemical Society"
+       ],
+       [
+        "cine",
+        3,
+        1.0,
+        "Medical Physics"
+       ],
+       [
+        "climatolog",
+        3,
+        1.0,
+        "Geophysical Research Letters"
+       ],
+       [
+        "combat",
+        3,
+        1.0,
+        "Cancer Research"
+       ],
+       [
+        "cometari",
+        3,
+        1.0,
+        "The Astrophysical Journal"
+       ],
+       [
+        "couch",
+        3,
+        1.0,
+        "Medical Physics"
+       ],
+       [
+        "crank",
+        3,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "dabei",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "deae",
+        3,
+        1.0,
+        "Biochemical Journal"
+       ],
+       [
+        "diarylethen",
+        3,
+        1.0,
+        "Applied Mechanics and Materials"
+       ],
+       [
+        "dilepton",
+        3,
+        1.0,
+        "Physical Review D"
+       ],
+       [
+        "diotic",
+        3,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "dvb",
+        3,
+        1.0,
+        "Journal of Applied Polymer Science"
+       ],
+       [
+        "einheiten",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "elit",
+        3,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "entrepreneur",
+        3,
+        1.0,
+        "Academy of Management Proceedings"
+       ],
+       [
+        "eortc",
+        3,
+        1.0,
+        "Journal of Clinical Oncology"
+       ],
+       [
+        "epirubicin",
+        3,
+        1.0,
+        "Journal of Clinical Oncology"
+       ],
+       [
+        "ergebni",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "erhöht",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "erst",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "ersten",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "evapotranspir",
+        3,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "evergreen",
+        3,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "führt",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "gebunden",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "gering",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "gestur",
+        3,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "glacial",
+        3,
+        1.0,
+        "Geophysical Research Letters"
+       ],
+       [
+        "glasshous",
+        3,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "gluconeogenesi",
+        3,
+        1.0,
+        "Biochemical Journal"
+       ],
+       [
+        "granulosa",
+        3,
+        1.0,
+        "Endocrinology"
+       ],
+       [
+        "große",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "gruneisen",
+        3,
+        1.0,
+        "Physical Review B"
+       ],
+       [
+        "gwas",
+        3,
+        1.0,
+        "Cancer Research"
+       ],
+       [
+        "hoch",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "intergalact",
+        3,
+        1.0,
+        "The Astrophysical Journal"
+       ],
+       [
+        "isokinet",
+        3,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "isoscalar",
+        3,
+        1.0,
+        "Physical Review C"
+       ],
+       [
+        "kaluza",
+        3,
+        1.0,
+        "Physical Review D"
+       ],
+       [
+        "kcat",
+        3,
+        1.0,
+        "Journal of Biological Chemistry"
+       ],
+       [
+        "kilobas",
+        3,
+        1.0,
+        "Journal of Biological Chemistry"
+       ],
+       [
+        "komplexen",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "kupfer",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "lassen",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "liganden",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "lmc",
+        3,
+        1.0,
+        "The Astrophysical Journal"
+       ],
+       [
+        "lossless",
+        3,
+        1.0,
+        "Physical Review A"
+       ],
+       [
+        "loudspeak",
+        3,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "lte",
+        3,
+        1.0,
+        "The Astrophysical Journal"
+       ],
+       [
+        "lutting",
+        3,
+        1.0,
+        "Physical Review B"
+       ],
+       [
+        "magnocellular",
+        3,
+        1.0,
+        "Endocrinology"
+       ],
+       [
+        "mbc",
+        3,
+        1.0,
+        "Cancer Research"
+       ],
+       [
+        "methicillin",
+        3,
+        1.0,
+        "Antimicrobial Agents and Chemotherapy"
+       ],
+       [
+        "methylthio",
+        3,
+        1.0,
+        "Bulletin of the Chemical Society of Japan"
+       ],
+       [
+        "mica",
+        3,
+        1.0,
+        "Langmuir"
+       ],
+       [
+        "micropropag",
+        3,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "midlatitud",
+        3,
+        1.0,
+        "Journal of Geophysical Research"
+       ],
+       [
+        "mulch",
+        3,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "music",
+        3,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "mvpa",
+        3,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "myoblast",
+        3,
+        1.0,
+        "Journal of Biological Chemistry"
+       ],
+       [
+        "neuen",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "nmc",
+        3,
+        1.0,
+        "Nursing Standard"
+       ],
+       [
+        "ofp",
+        3,
+        1.0,
+        "Bulletin of the Chemical Society of Japan"
+       ],
+       [
+        "orchiectomi",
+        3,
+        1.0,
+        "Journal of Urology"
+       ],
+       [
+        "orchiopexi",
+        3,
+        1.0,
+        "Journal of Urology"
+       ],
+       [
+        "ornament",
+        3,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "ovariectom",
+        3,
+        1.0,
+        "Endocrinology"
+       ],
+       [
+        "palestin",
+        3,
+        1.0,
+        "Journal of Geophysical Research"
+       ],
+       [
+        "peach",
+        3,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "pearlit",
+        3,
+        1.0,
+        "Materials Science Forum"
+       ],
+       [
+        "peni",
+        3,
+        1.0,
+        "Journal of Urology"
+       ],
+       [
+        "pentan",
+        3,
+        1.0,
+        "The Journal of Chemical Physics"
+       ],
+       [
+        "pest",
+        3,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "phonolog",
+        3,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "piperacillin",
+        3,
+        1.0,
+        "Antimicrobial Agents and Chemotherapy"
+       ],
+       [
+        "predissoci",
+        3,
+        1.0,
+        "The Journal of Chemical Physics"
+       ],
+       [
+        "produkt",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "propuls",
+        3,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "prunus",
+        3,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "pseudoscalar",
+        3,
+        1.0,
+        "Physical Review D"
+       ],
+       [
+        "psychoacoust",
+        3,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "quadricep",
+        3,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "radianc",
+        3,
+        1.0,
+        "Applied Optics"
+       ],
+       [
+        "reaktion",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "reaktivität",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "recalcul",
+        3,
+        1.0,
+        "Medical Physics"
+       ],
+       [
+        "räumlich",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "sbrt",
+        3,
+        1.0,
+        "Medical Physics"
+       ],
+       [
+        "schnell",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "scrotal",
+        3,
+        1.0,
+        "Journal of Urology"
+       ],
+       [
+        "sepsi",
+        3,
+        1.0,
+        "Journal of Clinical Oncology"
+       ],
+       [
+        "sphincter",
+        3,
+        1.0,
+        "Journal of Urology"
+       ],
+       [
+        "stape",
+        3,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "subacut",
+        3,
+        1.0,
+        "Neurology"
+       ],
+       [
+        "subshel",
+        3,
+        1.0,
+        "Physical Review A"
+       ],
+       [
+        "suckl",
+        3,
+        1.0,
+        "Endocrinology"
+       ],
+       [
+        "sulphat",
+        3,
+        1.0,
+        "Biochemical Journal"
+       ],
+       [
+        "supersymmetri",
+        3,
+        1.0,
+        "Physical Review D"
+       ],
+       [
+        "sweet",
+        3,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "tsh",
+        3,
+        1.0,
+        "The Journal of Clinical Endocrinology & Metabolism"
+       ],
+       [
+        "ttd",
+        3,
+        1.0,
+        "Journal of Clinical Oncology"
+       ],
+       [
+        "umlagerung",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "unentangl",
+        3,
+        1.0,
+        "Physical Review A"
+       ],
+       [
+        "untersuchung",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "varicocel",
+        3,
+        1.0,
+        "Journal of Urology"
+       ],
+       [
+        "verbindung",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "vier",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "vimentin",
+        3,
+        1.0,
+        "Cancer Research"
+       ],
+       [
+        "vlt",
+        3,
+        1.0,
+        "Astronomy & Astrophysics"
+       ],
+       [
+        "vmat",
+        3,
+        1.0,
+        "Medical Physics"
+       ],
+       [
+        "wechselwirkungen",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "workstat",
+        3,
+        1.0,
+        "Medical Physics"
+       ],
+       [
+        "zhang",
+        3,
+        1.0,
+        "Applied Mechanics and Materials"
+       ],
+       [
+        "zugang",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ]
+      ]
+     },
+     "khong_latex_email_url": {
+      "kho": {
+       "so_tai_lieu": 5496,
+       "so_tu_truoc_buoc_6": 25999,
+       "so_tu_vung": 11241,
+       "so_bo_buoc_7": 0,
+       "so_tai_lieu_con": 5496,
+       "phan_tu_khac_0": 262007,
+       "tu_moi_tai_lieu_tb": 47.67,
+       "tu_moi_tai_lieu_trung_vi": 44.0
+      },
+      "truy_van": {
+       "phat_trien": {
+        "so_truy_van": 500,
+        "a_buoc_1_5": {
+         "0_tu": 0,
+         "duoi_2_tu": 2,
+         "duoi_2_tu_dem_lap": 1
+        },
+        "b_sau_tu_vung": {
+         "0_tu": 2,
+         "duoi_2_tu": 7,
+         "duoi_2_tu_dem_lap": 6
+        }
+       },
+       "kiem_thu": {
+        "so_truy_van": 500,
+        "a_buoc_1_5": {
+         "0_tu": 0,
+         "duoi_2_tu": 0,
+         "duoi_2_tu_dem_lap": 0
+        },
+        "b_sau_tu_vung": {
+         "0_tu": 0,
+         "duoi_2_tu": 7,
+         "duoi_2_tu_dem_lap": 7
+        }
+       }
+      },
+      "tu_cam_trong_tu_vung": {
+       "mathrm": true,
+       "ensuremath": true,
+       "ifmmode": true,
+       "texttimes": true,
+       "http": true,
+       "www": true,
+       "com": false,
+       "org": true
+      },
+      "df_kho_truoc_buoc_6": {
+       "mathrm": 262,
+       "ensuremath": 329,
+       "ifmmode": 108,
+       "texttimes": 47,
+       "textpm": 45,
+       "textdegree": 30,
+       "mathit": 27,
+       "mathbb": 2,
+       "mathcal": 7,
+       "mathfrak": 1,
+       "mathbf": 1,
+       "rightarrow": 51,
+       "overline": 26,
+       "infty": 6,
+       "varphi": 5,
+       "stackrel": 9,
+       "phantom": 50,
+       "else": 0,
+       "http": 2,
+       "www": 3,
+       "com": 1,
+       "org": 2
+      },
+      "tu_chua_uctn_trong_kho": [],
+      "tu_kiem_tra_trong_tu_vung": {
+       "cheminform": false,
+       "und": true,
+       "mit": true,
+       "für": true,
+       "sieh": true,
+       "zuschrift": true,
+       "ital": false,
+       "mitt": false
+      },
+      "df_vi_du": {
+       "scale": 314,
+       "insul": 70,
+       "superconductor": 35,
+       "transit": 393,
+       "ultrathin": 12,
+       "amorph": 77,
+       "film": 295
+      },
+      "tu_tap_trung_mot_tap_chi": null
+     },
+     "ma_gach_duoi": {
+      "so_chuoi_ma": 1,
+      "kho_tai_lieu_co_ma": 1,
+      "truy_van_co_ma": {
+       "phat_trien": 0,
+       "kiem_thu": 0
+      }
+     },
+     "so_sanh": {
+      "kho_tai_lieu_doi_sau_buoc_5": 679,
+      "kho_tai_lieu_doi_sau_buoc_6": 696,
+      "truy_van_doi_sau_buoc_5": {
+       "phat_trien": 15,
+       "kiem_thu": 17
+      },
+      "tu_vung_bi_bo": 112,
+      "tu_vung_them": 26,
+      "vi_du_tu_vung_bi_bo_df_cao_nhat": [
+       [
+        "ensuremath",
+        329
+       ],
+       [
+        "mathrm",
+        262
+       ],
+       [
+        "ifmmod",
+        108
+       ],
+       [
+        "der",
+        55
+       ],
+       [
+        "rightarrow",
+        51
+       ],
+       [
+        "texttim",
+        47
+       ],
+       [
+        "textpm",
+        45
+       ],
+       [
+        "und",
+        41
+       ],
+       [
+        "circ",
+        37
+       ],
+       [
+        "ein",
+        34
+       ],
+       [
+        "von",
+        34
+       ],
+       [
+        "frac",
+        33
+       ],
+       [
+        "mit",
+        30
+       ],
+       [
+        "textdegre",
+        30
+       ],
+       [
+        "mathit",
+        27
+       ],
+       [
+        "overlin",
+        26
+       ],
+       [
+        "das",
+        23
+       ],
+       [
+        "al",
+        19
+       ],
+       [
+        "durch",
+        19
+       ],
+       [
+        "sieh",
+        19
+       ],
+       [
+        "für",
+        17
+       ],
+       [
+        "bei",
+        16
+       ],
+       [
+        "einer",
+        16
+       ],
+       [
+        "ist",
+        16
+       ],
+       [
+        "sqrt",
+        16
+       ]
+      ]
+     }
+    }
+   },
+   "stop_word_duc_o_bai_khong_duc": {
+    "so_bai_khong_duc_trong_kho": 5443,
+    "so_bai_mat_it_nhat_1_tu": 56,
+    "so_bai_theo_tu": {
+     "der": 17,
+     "die": 13,
+     "von": 6,
+     "als": 5,
+     "dem": 4,
+     "das": 3,
+     "aus": 2,
+     "durch": 2,
+     "dies": 2,
+     "und": 1,
+     "hier": 1,
+     "einem": 1,
+     "ein": 1,
+     "zur": 1,
+     "weil": 1,
+     "mit": 1,
+     "zum": 1,
+     "den": 1,
+     "hat": 1,
+     "sie": 1
+    }
+   }
+  },
+  "mo_rong": {
+   "so_bai": 13677,
+   "so_kho": 11677,
+   "che_do": {
+    "tieu_de": {
+     "chinh_thuc": {
+      "kho": {
+       "so_tai_lieu": 11677,
+       "so_tu_truoc_buoc_6": 17425,
+       "so_tu_vung": 7008,
+       "so_bo_buoc_7": 160,
+       "so_tai_lieu_con": 11517,
+       "phan_tu_khac_0": 90483,
+       "tu_moi_tai_lieu_tb": 7.86,
+       "tu_moi_tai_lieu_trung_vi": 8
+      },
+      "truy_van": {
+       "phat_trien": {
+        "so_truy_van": 1000,
+        "a_buoc_1_5": {
+         "0_tu": 0,
+         "duoi_2_tu": 0,
+         "duoi_2_tu_dem_lap": 0
+        },
+        "b_sau_tu_vung": {
+         "0_tu": 3,
+         "duoi_2_tu": 18,
+         "duoi_2_tu_dem_lap": 18
+        }
+       },
+       "kiem_thu": {
+        "so_truy_van": 1000,
+        "a_buoc_1_5": {
+         "0_tu": 0,
+         "duoi_2_tu": 0,
+         "duoi_2_tu_dem_lap": 0
+        },
+        "b_sau_tu_vung": {
+         "0_tu": 5,
+         "duoi_2_tu": 17,
+         "duoi_2_tu_dem_lap": 17
+        }
+       }
+      },
+      "tu_cam_trong_tu_vung": {
+       "mathrm": false,
+       "ensuremath": false,
+       "ifmmode": false,
+       "texttimes": false,
+       "http": false,
+       "www": false,
+       "com": false,
+       "org": false
+      },
+      "df_kho_truoc_buoc_6": {
+       "mathrm": 0,
+       "ensuremath": 0,
+       "ifmmode": 0,
+       "texttimes": 0,
+       "textpm": 0,
+       "textdegree": 0,
+       "mathit": 0,
+       "mathbb": 0,
+       "mathcal": 0,
+       "mathfrak": 0,
+       "mathbf": 0,
+       "rightarrow": 0,
+       "overline": 0,
+       "infty": 0,
+       "varphi": 0,
+       "stackrel": 0,
+       "phantom": 10,
+       "else": 0,
+       "http": 0,
+       "www": 0,
+       "com": 0,
+       "org": 0
+      },
+      "tu_chua_uctn_trong_kho": [],
+      "tu_kiem_tra_trong_tu_vung": {
+       "cheminform": false,
+       "und": false,
+       "mit": false,
+       "für": false,
+       "sieh": false,
+       "zuschrift": false,
+       "ital": false,
+       "mitt": false
+      },
+      "df_vi_du": {
+       "scale": 87,
+       "insul": 26,
+       "superconductor": 15,
+       "transit": 133,
+       "ultrathin": 8,
+       "amorph": 35,
+       "film": 197
+      },
+      "tu_tap_trung_mot_tap_chi": [
+       [
+        "broiler",
+        12,
+        0.917,
+        "Poultry Science"
+       ],
+       [
+        "epilepsi",
+        7,
+        1.0,
+        "Epilepsia"
+       ],
+       [
+        "vowel",
+        7,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "cattl",
+        5,
+        1.0,
+        "Journal of Animal Science"
+       ],
+       [
+        "mhc",
+        5,
+        1.0,
+        "The Journal of Immunology"
+       ],
+       [
+        "penil",
+        5,
+        1.0,
+        "Journal of Urology"
+       ],
+       [
+        "civil",
+        4,
+        1.0,
+        "The American Historical Review"
+       ],
+       [
+        "dosimetr",
+        4,
+        1.0,
+        "Medical Physics"
+       ],
+       [
+        "imidazolium",
+        4,
+        1.0,
+        "The Journal of Physical Chemistry B"
+       ],
+       [
+        "mci",
+        4,
+        1.0,
+        "Alzheimer’s & Dementia"
+       ],
+       [
+        "nhs",
+        4,
+        1.0,
+        "Nursing Standard"
+       ],
+       [
+        "reverber",
+        4,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "rumin",
+        4,
+        1.0,
+        "Journal of Animal Science"
+       ],
+       [
+        "struktur",
+        4,
+        1.0,
+        "Zeitschrift f�r anorganische und allgemeine Chemie"
+       ],
+       [
+        "trigemin",
+        4,
+        1.0,
+        "Neurosurgery"
+       ],
+       [
+        "trust",
+        4,
+        1.0,
+        "Nursing Standard"
+       ],
+       [
+        "albican",
+        3,
+        1.0,
+        "Antimicrobial Agents and Chemotherapy"
+       ],
+       [
+        "angus",
+        3,
+        1.0,
+        "Journal of Animal Science"
+       ],
+       [
+        "antiinflammatori",
+        3,
+        1.0,
+        "Journal of Medicinal Chemistry"
+       ],
+       [
+        "atz",
+        3,
+        1.0,
+        "Monthly Notices of the Royal Astronomical Society"
+       ],
+       [
+        "award",
+        3,
+        1.0,
+        "Eos, Transactions American Geophysical Union"
+       ],
+       [
+        "blight",
+        3,
+        1.0,
+        "Plant Disease"
+       ],
+       [
+        "carcass",
+        3,
+        1.0,
+        "Journal of Animal Science"
+       ],
+       [
+        "cherri",
+        3,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "compuls",
+        3,
+        1.0,
+        "European Psychiatry"
+       ],
+       [
+        "coronavirus",
+        3,
+        1.0,
+        "Journal of Virology"
+       ],
+       [
+        "damper",
+        3,
+        1.0,
+        "Transactions of the Japan Society of Mechanical Engineers Series C"
+       ],
+       [
+        "deuteron",
+        3,
+        1.0,
+        "Physical Review C"
+       ],
+       [
+        "epa",
+        3,
+        1.0,
+        "European Psychiatry"
+       ],
+       [
+        "escal",
+        3,
+        1.0,
+        "Journal of Clinical Oncology"
+       ],
+       [
+        "feedlot",
+        3,
+        1.0,
+        "Journal of Animal Science"
+       ],
+       [
+        "fuer",
+        3,
+        1.0,
+        "Chemischer Informationsdienst. Organische Chemie"
+       ],
+       [
+        "gvhd",
+        3,
+        1.0,
+        "Biology of Blood and Marrow Transplantation"
+       ],
+       [
+        "heisenberg",
+        3,
+        1.0,
+        "Physical Review B"
+       ],
+       [
+        "hypothalamus",
+        3,
+        1.0,
+        "Endocrinology"
+       ],
+       [
+        "icsi",
+        3,
+        1.0,
+        "Human Reproduction"
+       ],
+       [
+        "kiwifruit",
+        3,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "kristallstruktur",
+        3,
+        1.0,
+        "Zeitschrift f�r anorganische und allgemeine Chemie"
+       ],
+       [
+        "magnetospher",
+        3,
+        1.0,
+        "Journal of Geophysical Research: Space Physics"
+       ],
+       [
+        "monolith",
+        3,
+        1.0,
+        "Electronics Letters"
+       ],
+       [
+        "nearbi",
+        3,
+        1.0,
+        "The Astrophysical Journal"
+       ],
+       [
+        "obsess",
+        3,
+        1.0,
+        "European Psychiatry"
+       ],
+       [
+        "orchard",
+        3,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "pelvic",
+        3,
+        1.0,
+        "Journal of Urology"
+       ],
+       [
+        "pepper",
+        3,
+        1.0,
+        "HortScience"
+       ],
+       [
+        "ptu",
+        3,
+        1.0,
+        "Gut"
+       ],
+       [
+        "strang",
+        3,
+        1.0,
+        "Physical Review C"
+       ],
+       [
+        "synaptosom",
+        3,
+        1.0,
+        "Journal of Neurochemistry"
+       ],
+       [
+        "synth",
+        3,
+        1.0,
+        "Chemischer Informationsdienst. Organische Chemie"
+       ],
+       [
+        "telomer",
+        3,
+        1.0,
+        "Cancer Research"
+       ],
+       [
+        "urethra",
+        3,
+        1.0,
+        "Journal of Urology"
+       ],
+       [
+        "urg",
+        3,
+        1.0,
+        "Nursing Standard"
+       ]
+      ]
+     },
+     "khong_latex_email_url": {
+      "kho": {
+       "so_tai_lieu": 11677,
+       "so_tu_truoc_buoc_6": 17481,
+       "so_tu_vung": 7055,
+       "so_bo_buoc_7": 81,
+       "so_tai_lieu_con": 11596,
+       "phan_tu_khac_0": 91362,
+       "tu_moi_tai_lieu_tb": 7.88,
+       "tu_moi_tai_lieu_trung_vi": 8.0
+      },
+      "truy_van": {
+       "phat_trien": {
+        "so_truy_van": 1000,
+        "a_buoc_1_5": {
+         "0_tu": 0,
+         "duoi_2_tu": 0,
+         "duoi_2_tu_dem_lap": 0
+        },
+        "b_sau_tu_vung": {
+         "0_tu": 0,
+         "duoi_2_tu": 9,
+         "duoi_2_tu_dem_lap": 9
+        }
+       },
+       "kiem_thu": {
+        "so_truy_van": 1000,
+        "a_buoc_1_5": {
+         "0_tu": 0,
+         "duoi_2_tu": 0,
+         "duoi_2_tu_dem_lap": 0
+        },
+        "b_sau_tu_vung": {
+         "0_tu": 1,
+         "duoi_2_tu": 11,
+         "duoi_2_tu_dem_lap": 11
+        }
+       }
+      },
+      "tu_cam_trong_tu_vung": {
+       "mathrm": false,
+       "ensuremath": false,
+       "ifmmode": false,
+       "texttimes": false,
+       "http": true,
+       "www": true,
+       "com": false,
+       "org": true
+      },
+      "df_kho_truoc_buoc_6": {
+       "mathrm": 0,
+       "ensuremath": 0,
+       "ifmmode": 0,
+       "texttimes": 0,
+       "textpm": 0,
+       "textdegree": 0,
+       "mathit": 0,
+       "mathbb": 0,
+       "mathcal": 0,
+       "mathfrak": 0,
+       "mathbf": 0,
+       "rightarrow": 0,
+       "overline": 0,
+       "infty": 0,
+       "varphi": 0,
+       "stackrel": 0,
+       "phantom": 10,
+       "else": 0,
+       "http": 4,
+       "www": 5,
+       "com": 0,
+       "org": 6
+      },
+      "tu_chua_uctn_trong_kho": [],
+      "tu_kiem_tra_trong_tu_vung": {
+       "cheminform": true,
+       "und": true,
+       "mit": true,
+       "für": true,
+       "sieh": false,
+       "zuschrift": false,
+       "ital": true,
+       "mitt": true
+      },
+      "df_vi_du": {
+       "scale": 87,
+       "insul": 26,
+       "superconductor": 15,
+       "transit": 133,
+       "ultrathin": 8,
+       "amorph": 35,
+       "film": 197
+      },
+      "tu_tap_trung_mot_tap_chi": null
+     },
+     "ma_gach_duoi": {
+      "so_chuoi_ma": 10,
+      "kho_tai_lieu_co_ma": 6,
+      "truy_van_co_ma": {
+       "phat_trien": 0,
+       "kiem_thu": 1
+      }
+     },
+     "so_sanh": {
+      "kho_tai_lieu_doi_sau_buoc_5": 376,
+      "kho_tai_lieu_doi_sau_buoc_6": 373,
+      "truy_van_doi_sau_buoc_5": {
+       "phat_trien": 30,
+       "kiem_thu": 29
+      },
+      "tu_vung_bi_bo": 47,
+      "tu_vung_them": 0,
+      "vi_du_tu_vung_bi_bo_df_cao_nhat": [
+       [
+        "und",
+        77
+       ],
+       [
+        "von",
+        71
+       ],
+       [
+        "der",
+        70
+       ],
+       [
+        "die",
+        48
+       ],
+       [
+        "mit",
+        35
+       ],
+       [
+        "des",
+        33
+       ],
+       [
+        "cheminform",
+        31
+       ],
+       [
+        "zur",
+        28
+       ],
+       [
+        "ein",
+        27
+       ],
+       [
+        "bei",
+        21
+       ],
+       [
+        "aus",
+        15
+       ],
+       [
+        "über",
+        13
+       ],
+       [
+        "al",
+        12
+       ],
+       [
+        "chem",
+        12
+       ],
+       [
+        "mitt",
+        12
+       ],
+       [
+        "für",
+        11
+       ],
+       [
+        "das",
+        9
+       ],
+       [
+        "auf",
+        8
+       ],
+       [
+        "durch",
+        8
+       ],
+       [
+        "einer",
+        8
+       ],
+       [
+        "angew",
+        7
+       ],
+       [
+        "zum",
+        7
+       ],
+       [
+        "nach",
+        6
+       ],
+       [
+        "org",
+        6
+       ],
+       [
+        "int",
+        5
+       ]
+      ]
+     }
+    },
+    "tieu_de_tom_tat": {
+     "chinh_thuc": {
+      "kho": {
+       "so_tai_lieu": 11677,
+       "so_tu_truoc_buoc_6": 50830,
+       "so_tu_vung": 20553,
+       "so_bo_buoc_7": 0,
+       "so_tai_lieu_con": 11677,
+       "phan_tu_khac_0": 595379,
+       "tu_moi_tai_lieu_tb": 50.99,
+       "tu_moi_tai_lieu_trung_vi": 48
+      },
+      "truy_van": {
+       "phat_trien": {
+        "so_truy_van": 1000,
+        "a_buoc_1_5": {
+         "0_tu": 0,
+         "duoi_2_tu": 0,
+         "duoi_2_tu_dem_lap": 0
+        },
+        "b_sau_tu_vung": {
+         "0_tu": 2,
+         "duoi_2_tu": 12,
+         "duoi_2_tu_dem_lap": 12
+        }
+       },
+       "kiem_thu": {
+        "so_truy_van": 1000,
+        "a_buoc_1_5": {
+         "0_tu": 0,
+         "duoi_2_tu": 0,
+         "duoi_2_tu_dem_lap": 0
+        },
+        "b_sau_tu_vung": {
+         "0_tu": 1,
+         "duoi_2_tu": 10,
+         "duoi_2_tu_dem_lap": 10
+        }
+       }
+      },
+      "tu_cam_trong_tu_vung": {
+       "mathrm": false,
+       "ensuremath": false,
+       "ifmmode": false,
+       "texttimes": false,
+       "http": false,
+       "www": false,
+       "com": true,
+       "org": false
+      },
+      "df_kho_truoc_buoc_6": {
+       "mathrm": 0,
+       "ensuremath": 0,
+       "ifmmode": 0,
+       "texttimes": 0,
+       "textpm": 0,
+       "textdegree": 0,
+       "mathit": 0,
+       "mathbb": 0,
+       "mathcal": 0,
+       "mathfrak": 0,
+       "mathbf": 0,
+       "rightarrow": 0,
+       "overline": 0,
+       "infty": 0,
+       "varphi": 1,
+       "stackrel": 0,
+       "phantom": 46,
+       "else": 0,
+       "http": 1,
+       "www": 0,
+       "com": 4,
+       "org": 0
+      },
+      "tu_chua_uctn_trong_kho": [],
+      "tu_kiem_tra_trong_tu_vung": {
+       "cheminform": false,
+       "und": false,
+       "mit": false,
+       "für": false,
+       "sieh": false,
+       "zuschrift": false,
+       "ital": false,
+       "mitt": false
+      },
+      "df_vi_du": {
+       "scale": 612,
+       "insul": 81,
+       "superconductor": 39,
+       "transit": 606,
+       "ultrathin": 20,
+       "amorph": 106,
+       "film": 442
+      },
+      "tu_tap_trung_mot_tap_chi": [
+       [
+        "vowel",
+        16,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "reverber",
+        10,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "itiner",
+        9,
+        1.0,
+        "Physical Review B"
+       ],
+       [
+        "varian",
+        9,
+        1.0,
+        "Medical Physics"
+       ],
+       [
+        "nineteenth",
+        8,
+        1.0,
+        "The American Historical Review"
+       ],
+       [
+        "agu",
+        7,
+        1.0,
+        "Eos, Transactions American Geophysical Union"
+       ],
+       [
+        "phonet",
+        7,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "rcn",
+        7,
+        1.0,
+        "Nursing Standard"
+       ],
+       [
+        "angus",
+        6,
+        1.0,
+        "Journal of Animal Science"
+       ],
+       [
+        "entrepreneurship",
+        6,
+        1.0,
+        "Academy of Management Proceedings"
+       ],
+       [
+        "penil",
+        6,
+        1.0,
+        "Journal of Urology"
+       ],
+       [
+        "collegi",
+        5,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "dtsch",
+        5,
+        1.0,
+        "DMW - Deutsche Medizinische Wochenschrift"
+       ],
+       [
+        "feedlot",
+        5,
+        1.0,
+        "Journal of Animal Science"
+       ],
+       [
+        "formant",
+        5,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "icsi",
+        5,
+        1.0,
+        "Human Reproduction"
+       ],
+       [
+        "magnetopaus",
+        5,
+        1.0,
+        "Journal of Geophysical Research: Space Physics"
+       ],
+       [
+        "mrt",
+        5,
+        1.0,
+        "RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren"
+       ],
+       [
+        "neotrop",
+        5,
+        1.0,
+        "Zootaxa"
+       ],
+       [
+        "shr",
+        5,
+        1.0,
+        "Hypertension"
+       ],
+       [
+        "wochenschr",
+        5,
+        1.0,
+        "DMW - Deutsche Medizinische Wochenschrift"
+       ],
+       [
+        "antipsychot",
+        4,
+        1.0,
+        "European Psychiatry"
+       ],
+       [
+        "articulatori",
+        4,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "bildgebung",
+        4,
+        1.0,
+        "RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren"
+       ],
+       [
+        "biologisch",
+        4,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "cardiovert",
+        4,
+        1.0,
+        "European Heart Journal"
+       ],
+       [
+        "dmi",
+        4,
+        1.0,
+        "Journal of Animal Science"
+       ],
+       [
+        "dvh",
+        4,
+        1.0,
+        "Medical Physics"
+       ],
+       [
+        "earphon",
+        4,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "enthalten",
+        4,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "farfield",
+        4,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "gamow",
+        4,
+        1.0,
+        "Physical Review C"
+       ],
+       [
+        "gebunden",
+        4,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "hepatolog",
+        4,
+        1.0,
+        "Hepatology"
+       ],
+       [
+        "hydrophon",
+        4,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "hübner",
+        4,
+        1.0,
+        "Journal of Economic Entomology"
+       ],
+       [
+        "intergalact",
+        4,
+        1.0,
+        "The Astrophysical Journal"
+       ],
+       [
+        "kontrastmittel",
+        4,
+        1.0,
+        "RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren"
+       ],
+       [
+        "lernziel",
+        4,
+        1.0,
+        "RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren"
+       ],
+       [
+        "masker",
+        4,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "meropenem",
+        4,
+        1.0,
+        "Journal of Antimicrobial Chemotherapy"
+       ],
+       [
+        "poult",
+        4,
+        1.0,
+        "Poultry Science"
+       ],
+       [
+        "radiologen",
+        4,
+        1.0,
+        "RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren"
+       ],
+       [
+        "reaktivität",
+        4,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "räumlich",
+        4,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "shorelin",
+        4,
+        1.0,
+        "AAPG Bulletin"
+       ],
+       [
+        "soccer",
+        4,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "umwandlung",
+        4,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "unentangl",
+        4,
+        1.0,
+        "Physical Review A"
+       ],
+       [
+        "vermeiden",
+        4,
+        1.0,
+        "DMW - Deutsche Medizinische Wochenschrift"
+       ],
+       [
+        "yearl",
+        4,
+        1.0,
+        "Journal of Animal Science"
+       ],
+       [
+        "zudem",
+        4,
+        1.0,
+        "Zeitschrift für Gastroenterologie"
+       ],
+       [
+        "zugang",
+        4,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "äthanol",
+        4,
+        1.0,
+        "Chemischer Informationsdienst. Organische Chemie"
+       ],
+       [
+        "actinidia",
+        3,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "adfi",
+        3,
+        1.0,
+        "Journal of Animal Science"
+       ],
+       [
+        "anaesthetist",
+        3,
+        1.0,
+        "Anaesthesia"
+       ],
+       [
+        "arterien",
+        3,
+        1.0,
+        "RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren"
+       ],
+       [
+        "arzt",
+        3,
+        1.0,
+        "DMW - Deutsche Medizinische Wochenschrift"
+       ],
+       [
+        "astrometri",
+        3,
+        1.0,
+        "The Astronomical Journal"
+       ],
+       [
+        "atz",
+        3,
+        1.0,
+        "Monthly Notices of the Royal Astronomical Society"
+       ],
+       [
+        "azoxymethan",
+        3,
+        1.0,
+        "Carcinogenesis"
+       ],
+       [
+        "backfat",
+        3,
+        1.0,
+        "Journal of Animal Science"
+       ],
+       [
+        "bilder",
+        3,
+        1.0,
+        "RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren"
+       ],
+       [
+        "binod",
+        3,
+        1.0,
+        "The Journal of Chemical Physics"
+       ],
+       [
+        "bldg",
+        3,
+        1.0,
+        "Chemischer Informationsdienst. Organische Chemie"
+       ],
+       [
+        "carbapenem",
+        3,
+        1.0,
+        "Journal of Antimicrobial Chemotherapy"
+       ],
+       [
+        "casscf",
+        3,
+        1.0,
+        "The Journal of Physical Chemistry A"
+       ],
+       [
+        "coloscopi",
+        3,
+        1.0,
+        "Endoscopy"
+       ],
+       [
+        "computertomografi",
+        3,
+        1.0,
+        "RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren"
+       ],
+       [
+        "crossbr",
+        3,
+        1.0,
+        "Journal of Animal Science"
+       ],
+       [
+        "cucumi",
+        3,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "cuti",
+        3,
+        1.0,
+        "Archives of Dermatology"
+       ],
+       [
+        "dadurch",
+        3,
+        1.0,
+        "DMW - Deutsche Medizinische Wochenschrift"
+       ],
+       [
+        "darmerkrankungen",
+        3,
+        1.0,
+        "Zeitschrift für Gastroenterologie"
+       ],
+       [
+        "darstellen",
+        3,
+        1.0,
+        "Zeitschrift für Gastroenterologie"
+       ],
+       [
+        "diallel",
+        3,
+        1.0,
+        "Crop Science"
+       ],
+       [
+        "ectomycorrhiz",
+        3,
+        1.0,
+        "New Phytologist"
+       ],
+       [
+        "einheiten",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "einkristall",
+        3,
+        1.0,
+        "Zeitschrift f�r anorganische und allgemeine Chemie"
+       ],
+       [
+        "elekta",
+        3,
+        1.0,
+        "Medical Physics"
+       ],
+       [
+        "epiretin",
+        3,
+        1.0,
+        "Acta Ophthalmologica"
+       ],
+       [
+        "ergogen",
+        3,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "etest",
+        3,
+        1.0,
+        "Journal of Antimicrobial Chemotherapy"
+       ],
+       [
+        "fascia",
+        3,
+        1.0,
+        "Journal of Urology"
+       ],
+       [
+        "flowfield",
+        3,
+        1.0,
+        "AIAA Journal"
+       ],
+       [
+        "frauen",
+        3,
+        1.0,
+        "DMW - Deutsche Medizinische Wochenschrift"
+       ],
+       [
+        "fuer",
+        3,
+        1.0,
+        "Chemischer Informationsdienst. Organische Chemie"
+       ],
+       [
+        "geweb",
+        3,
+        1.0,
+        "DMW - Deutsche Medizinische Wochenschrift"
+       ],
+       [
+        "glacial",
+        3,
+        1.0,
+        "Geophysical Research Letters"
+       ],
+       [
+        "größe",
+        3,
+        1.0,
+        "RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren"
+       ],
+       [
+        "highland",
+        3,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "hipaa",
+        3,
+        1.0,
+        "Radiology"
+       ],
+       [
+        "hsct",
+        3,
+        1.0,
+        "Biology of Blood and Marrow Transplantation"
+       ],
+       [
+        "imipenem",
+        3,
+        1.0,
+        "Journal of Antimicrobial Chemotherapy"
+       ],
+       [
+        "interventionell",
+        3,
+        1.0,
+        "RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren"
+       ],
+       [
+        "intestinal",
+        3,
+        1.0,
+        "Zeitschrift für Gastroenterologie"
+       ],
+       [
+        "isoprenalin",
+        3,
+        1.0,
+        "British Journal of Pharmacology"
+       ],
+       [
+        "kaluza",
+        3,
+        1.0,
+        "Physical Review D"
+       ],
+       [
+        "kiwifruit",
+        3,
+        1.0,
+        "Acta Horticulturae"
+       ],
+       [
+        "klassifik",
+        3,
+        1.0,
+        "RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren"
+       ],
+       [
+        "krasg",
+        3,
+        1.0,
+        "Cancer Research"
+       ],
+       [
+        "kupfer",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "licht",
+        3,
+        1.0,
+        "Angewandte Chemie"
+       ],
+       [
+        "lmc",
+        3,
+        1.0,
+        "The Astrophysical Journal"
+       ],
+       [
+        "looper",
+        3,
+        1.0,
+        "Journal of Economic Entomology"
+       ],
+       [
+        "läsionen",
+        3,
+        1.0,
+        "RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren"
+       ],
+       [
+        "magnocellular",
+        3,
+        1.0,
+        "Endocrinology"
+       ],
+       [
+        "manco",
+        3,
+        1.0,
+        "AAPG Bulletin"
+       ],
+       [
+        "manova",
+        3,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "mappabl",
+        3,
+        1.0,
+        "AAPG Bulletin"
+       ],
+       [
+        "mbc",
+        3,
+        1.0,
+        "Cancer Research"
+       ],
+       [
+        "mesozo",
+        3,
+        1.0,
+        "AAPG Bulletin"
+       ],
+       [
+        "minist",
+        3,
+        1.0,
+        "Nursing Standard"
+       ],
+       [
+        "moin",
+        3,
+        1.0,
+        "Endoscopy"
+       ],
+       [
+        "mqw",
+        3,
+        1.0,
+        "IEEE Photonics Technology Letters"
+       ],
+       [
+        "mra",
+        3,
+        1.0,
+        "RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren"
+       ],
+       [
+        "musculocutan",
+        3,
+        1.0,
+        "Plastic and Reconstructive Surgery"
+       ],
+       [
+        "mvpa",
+        3,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "myoclonus",
+        3,
+        1.0,
+        "Journal of Neurology, Neurosurgery & Psychiatry"
+       ],
+       [
+        "ndf",
+        3,
+        1.0,
+        "Journal of Animal Science"
+       ],
+       [
+        "neel",
+        3,
+        1.0,
+        "Physical Review B"
+       ],
+       [
+        "orchiectomi",
+        3,
+        1.0,
+        "Journal of Urology"
+       ],
+       [
+        "orchiopexi",
+        3,
+        1.0,
+        "Journal of Urology"
+       ],
+       [
+        "palestin",
+        3,
+        1.0,
+        "Journal of Geophysical Research"
+       ],
+       [
+        "pdgf",
+        3,
+        1.0,
+        "Journal of Biological Chemistry"
+       ],
+       [
+        "perkutan",
+        3,
+        1.0,
+        "RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren"
+       ],
+       [
+        "phonem",
+        3,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "phonolog",
+        3,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "pht",
+        3,
+        1.0,
+        "Epilepsia"
+       ],
+       [
+        "poincar",
+        3,
+        1.0,
+        "Physical Review D"
+       ],
+       [
+        "poststrok",
+        3,
+        1.0,
+        "Stroke"
+       ],
+       [
+        "predissoci",
+        3,
+        1.0,
+        "The Journal of Chemical Physics"
+       ],
+       [
+        "presidenti",
+        3,
+        1.0,
+        "The American Historical Review"
+       ],
+       [
+        "proben",
+        3,
+        1.0,
+        "Zeitschrift für Gastroenterologie"
+       ],
+       [
+        "pyrethroid",
+        3,
+        1.0,
+        "Journal of Economic Entomology"
+       ],
+       [
+        "raumgrupp",
+        3,
+        1.0,
+        "Zeitschrift f�r anorganische und allgemeine Chemie"
+       ],
+       [
+        "rdn",
+        3,
+        1.0,
+        "Journal of Hypertension"
+       ],
+       [
+        "redescrib",
+        3,
+        1.0,
+        "Zootaxa"
+       ],
+       [
+        "schmerz",
+        3,
+        1.0,
+        "DMW - Deutsche Medizinische Wochenschrift"
+       ],
+       [
+        "scholt",
+        3,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "seroma",
+        3,
+        1.0,
+        "Plastic and Reconstructive Surgery"
+       ],
+       [
+        "sinoatri",
+        3,
+        1.0,
+        "Circulation Research"
+       ],
+       [
+        "sling",
+        3,
+        1.0,
+        "Journal of Urology"
+       ],
+       [
+        "sonar",
+        3,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "sozialgesetzbuch",
+        3,
+        1.0,
+        "DMW - Deutsche Medizinische Wochenschrift"
+       ],
+       [
+        "stape",
+        3,
+        1.0,
+        "The Journal of the Acoustical Society of America"
+       ],
+       [
+        "stationären",
+        3,
+        1.0,
+        "DMW - Deutsche Medizinische Wochenschrift"
+       ],
+       [
+        "statistisch",
+        3,
+        1.0,
+        "RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren"
+       ],
+       [
+        "stigmast",
+        3,
+        1.0,
+        "Planta Medica"
+       ],
+       [
+        "subshel",
+        3,
+        1.0,
+        "Physical Review A"
+       ],
+       [
+        "synopsi",
+        3,
+        1.0,
+        "Agronomy Journal"
+       ],
+       [
+        "tcid",
+        3,
+        1.0,
+        "Journal of General Virology"
+       ],
+       [
+        "technischen",
+        3,
+        1.0,
+        "RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren"
+       ],
+       [
+        "theca",
+        3,
+        1.0,
+        "Biology of Reproduction"
+       ],
+       [
+        "tocopherol",
+        3,
+        1.0,
+        "Journal of Agricultural and Food Chemistry"
+       ],
+       [
+        "triathlet",
+        3,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "triathlon",
+        3,
+        1.0,
+        "Medicine & Science in Sports & Exercise"
+       ],
+       [
+        "trichoplusia",
+        3,
+        1.0,
+        "Journal of Economic Entomology"
+       ],
+       [
+        "unklar",
+        3,
+        1.0,
+        "RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren"
+       ],
+       [
+        "unser",
+        3,
+        1.0,
+        "DMW - Deutsche Medizinische Wochenschrift"
+       ],
+       [
+        "urteil",
+        3,
+        1.0,
+        "DMW - Deutsche Medizinische Wochenschrift"
+       ],
+       [
+        "varicocel",
+        3,
+        1.0,
+        "Journal of Urology"
+       ],
+       [
+        "vesicoureter",
+        3,
+        1.0,
+        "Journal of Urology"
+       ],
+       [
+        "wether",
+        3,
+        1.0,
+        "Journal of Animal Science"
+       ],
+       [
+        "zener",
+        3,
+        1.0,
+        "Physical Review A"
+       ],
+       [
+        "zielsetzung",
+        3,
+        1.0,
+        "RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren"
+       ],
+       [
+        "ziprasidon",
+        3,
+        1.0,
+        "European Psychiatry"
+       ],
+       [
+        "äthan",
+        3,
+        1.0,
+        "Chemischer Informationsdienst. Organische Chemie"
+       ],
+       [
+        "était",
+        3,
+        1.0,
+        "Endoscopy"
+       ],
+       [
+        "λcdm",
+        3,
+        1.0,
+        "Monthly Notices of the Royal Astronomical Society"
+       ]
+      ]
+     },
+     "khong_latex_email_url": {
+      "kho": {
+       "so_tai_lieu": 11677,
+       "so_tu_truoc_buoc_6": 50959,
+       "so_tu_vung": 20701,
+       "so_bo_buoc_7": 0,
+       "so_tai_lieu_con": 11677,
+       "phan_tu_khac_0": 600740,
+       "tu_moi_tai_lieu_tb": 51.45,
+       "tu_moi_tai_lieu_trung_vi": 48
+      },
+      "truy_van": {
+       "phat_trien": {
+        "so_truy_van": 1000,
+        "a_buoc_1_5": {
+         "0_tu": 0,
+         "duoi_2_tu": 0,
+         "duoi_2_tu_dem_lap": 0
+        },
+        "b_sau_tu_vung": {
+         "0_tu": 1,
+         "duoi_2_tu": 10,
+         "duoi_2_tu_dem_lap": 10
+        }
+       },
+       "kiem_thu": {
+        "so_truy_van": 1000,
+        "a_buoc_1_5": {
+         "0_tu": 0,
+         "duoi_2_tu": 0,
+         "duoi_2_tu_dem_lap": 0
+        },
+        "b_sau_tu_vung": {
+         "0_tu": 1,
+         "duoi_2_tu": 8,
+         "duoi_2_tu_dem_lap": 8
+        }
+       }
+      },
+      "tu_cam_trong_tu_vung": {
+       "mathrm": true,
+       "ensuremath": true,
+       "ifmmode": true,
+       "texttimes": true,
+       "http": true,
+       "www": true,
+       "com": true,
+       "org": true
+      },
+      "df_kho_truoc_buoc_6": {
+       "mathrm": 260,
+       "ensuremath": 326,
+       "ifmmode": 101,
+       "texttimes": 49,
+       "textpm": 42,
+       "textdegree": 26,
+       "mathit": 30,
+       "mathbb": 3,
+       "mathcal": 9,
+       "mathfrak": 3,
+       "mathbf": 4,
+       "rightarrow": 55,
+       "overline": 30,
+       "infty": 12,
+       "varphi": 7,
+       "stackrel": 12,
+       "phantom": 71,
+       "else": 0,
+       "http": 5,
+       "www": 5,
+       "com": 5,
+       "org": 6
+      },
+      "tu_chua_uctn_trong_kho": [
+       "uctn"
+      ],
+      "tu_kiem_tra_trong_tu_vung": {
+       "cheminform": true,
+       "und": true,
+       "mit": true,
+       "für": true,
+       "sieh": true,
+       "zuschrift": true,
+       "ital": true,
+       "mitt": true
+      },
+      "df_vi_du": {
+       "scale": 612,
+       "insul": 81,
+       "superconductor": 39,
+       "transit": 606,
+       "ultrathin": 20,
+       "amorph": 106,
+       "film": 442
+      },
+      "tu_tap_trung_mot_tap_chi": null
+     },
+     "ma_gach_duoi": {
+      "so_chuoi_ma": 10,
+      "kho_tai_lieu_co_ma": 6,
+      "truy_van_co_ma": {
+       "phat_trien": 0,
+       "kiem_thu": 1
+      }
+     },
+     "so_sanh": {
+      "kho_tai_lieu_doi_sau_buoc_5": 1042,
+      "kho_tai_lieu_doi_sau_buoc_6": 1062,
+      "truy_van_doi_sau_buoc_5": {
+       "phat_trien": 30,
+       "kiem_thu": 29
+      },
+      "tu_vung_bi_bo": 171,
+      "tu_vung_them": 23,
+      "vi_du_tu_vung_bi_bo_df_cao_nhat": [
+       [
+        "ensuremath",
+        326
+       ],
+       [
+        "mathrm",
+        260
+       ],
+       [
+        "der",
+        207
+       ],
+       [
+        "und",
+        185
+       ],
+       [
+        "von",
+        176
+       ],
+       [
+        "mit",
+        143
+       ],
+       [
+        "ein",
+        128
+       ],
+       [
+        "des",
+        116
+       ],
+       [
+        "das",
+        107
+       ],
+       [
+        "ifmmod",
+        101
+       ],
+       [
+        "bei",
+        95
+       ],
+       [
+        "werden",
+        86
+       ],
+       [
+        "al",
+        80
+       ],
+       [
+        "den",
+        79
+       ],
+       [
+        "durch",
+        79
+       ],
+       [
+        "ist",
+        79
+       ],
+       [
+        "zur",
+        77
+       ],
+       [
+        "für",
+        71
+       ],
+       [
+        "auf",
+        69
+       ],
+       [
+        "einer",
+        67
+       ],
+       [
+        "sich",
+        66
+       ],
+       [
+        "aus",
+        61
+       ],
+       [
+        "wird",
+        61
+       ],
+       [
+        "rightarrow",
+        55
+       ],
+       [
+        "sind",
+        52
+       ]
+      ]
+     }
+    }
+   },
+   "stop_word_duc_o_bai_khong_duc": {
+    "so_bai_khong_duc_trong_kho": 11474,
+    "so_bai_mat_it_nhat_1_tu": 168,
+    "so_bai_theo_tu": {
+     "der": 44,
+     "die": 30,
+     "von": 29,
+     "des": 20,
+     "und": 17,
+     "das": 12,
+     "aus": 9,
+     "als": 9,
+     "zur": 7,
+     "mit": 6,
+     "dem": 5,
+     "ein": 5,
+     "über": 5,
+     "bei": 5,
+     "den": 4,
+     "durch": 3,
+     "ist": 2,
+     "einer": 2,
+     "eine": 2,
+     "dass": 2,
+     "dies": 2,
+     "auf": 1,
+     "nichts": 1,
+     "hier": 1,
+     "einen": 1,
+     "dieser": 1,
+     "wie": 1,
+     "oder": 1,
+     "unter": 1,
+     "eines": 1,
+     "einem": 1,
+     "nach": 1,
+     "andere": 1,
+     "einiger": 1,
+     "ihre": 1,
+     "zwar": 1,
+     "aber": 1,
+     "auch": 1,
+     "aller": 1,
+     "für": 1,
+     "weil": 1,
+     "zum": 1,
+     "sich": 1,
+     "vor": 1,
+     "ich": 1,
+     "hat": 1,
+     "sein": 1,
+     "sie": 1
+    }
+   }
+  }
+ },
+ "chon_tu_duc_giu_lai": {
+  "so_bai": 13677,
+  "so_bai_duc": 237,
+  "tu": {
+   "aber": {
+    "bai_duc": 19,
+    "bai_khac": 1,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "alle": {
+    "bai_duc": 16,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "allem": {
+    "bai_duc": 8,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "allen": {
+    "bai_duc": 8,
+    "bai_khac": 8,
+    "giu_lai": true,
+    "co_trong_stop_word_anh": false
+   },
+   "aller": {
+    "bai_duc": 6,
+    "bai_khac": 1,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "als": {
+    "bai_duc": 84,
+    "bai_khac": 11,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "also": {
+    "bai_duc": 4,
+    "bai_khac": 2993,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": true
+   },
+   "andere": {
+    "bai_duc": 2,
+    "bai_khac": 1,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "anderen": {
+    "bai_duc": 9,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "anderer": {
+    "bai_duc": 4,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "anders": {
+    "bai_duc": 2,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "auch": {
+    "bai_duc": 46,
+    "bai_khac": 1,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "auf": {
+    "bai_duc": 85,
+    "bai_khac": 2,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "aus": {
+    "bai_duc": 58,
+    "bai_khac": 11,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "bei": {
+    "bai_duc": 110,
+    "bai_khac": 5,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "bin": {
+    "bai_duc": 0,
+    "bai_khac": 8,
+    "giu_lai": true,
+    "co_trong_stop_word_anh": false
+   },
+   "bis": {
+    "bai_duc": 38,
+    "bai_khac": 118,
+    "giu_lai": true,
+    "co_trong_stop_word_anh": false
+   },
+   "damit": {
+    "bai_duc": 6,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "dann": {
+    "bai_duc": 6,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "das": {
+    "bai_duc": 110,
+    "bai_khac": 13,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "dass": {
+    "bai_duc": 24,
+    "bai_khac": 2,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "dazu": {
+    "bai_duc": 4,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "daß": {
+    "bai_duc": 18,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "dem": {
+    "bai_duc": 52,
+    "bai_khac": 5,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "den": {
+    "bai_duc": 90,
+    "bai_khac": 5,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "denn": {
+    "bai_duc": 3,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "der": {
+    "bai_duc": 193,
+    "bai_khac": 52,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "des": {
+    "bai_duc": 112,
+    "bai_khac": 22,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "dessen": {
+    "bai_duc": 2,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "die": {
+    "bai_duc": 206,
+    "bai_khac": 41,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "dies": {
+    "bai_duc": 15,
+    "bai_khac": 3,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "diese": {
+    "bai_duc": 29,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "diesem": {
+    "bai_duc": 9,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "diesen": {
+    "bai_duc": 11,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "dieser": {
+    "bai_duc": 32,
+    "bai_khac": 1,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "dieses": {
+    "bai_duc": 13,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "dir": {
+    "bai_duc": 0,
+    "bai_khac": 4,
+    "giu_lai": true,
+    "co_trong_stop_word_anh": false
+   },
+   "dort": {
+    "bai_duc": 2,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "durch": {
+    "bai_duc": 91,
+    "bai_khac": 4,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "ein": {
+    "bai_duc": 82,
+    "bai_khac": 5,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "eine": {
+    "bai_duc": 97,
+    "bai_khac": 2,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "einem": {
+    "bai_duc": 43,
+    "bai_khac": 2,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "einen": {
+    "bai_duc": 37,
+    "bai_khac": 1,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "einer": {
+    "bai_duc": 75,
+    "bai_khac": 2,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "eines": {
+    "bai_duc": 43,
+    "bai_khac": 1,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "einige": {
+    "bai_duc": 6,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "einigen": {
+    "bai_duc": 2,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "einiger": {
+    "bai_duc": 3,
+    "bai_khac": 1,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "etwas": {
+    "bai_duc": 1,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "für": {
+    "bai_duc": 80,
+    "bai_khac": 2,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "gegen": {
+    "bai_duc": 8,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "gewesen": {
+    "bai_duc": 3,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "habe": {
+    "bai_duc": 1,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "haben": {
+    "bai_duc": 18,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "hat": {
+    "bai_duc": 17,
+    "bai_khac": 4,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "hatte": {
+    "bai_duc": 3,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "hatten": {
+    "bai_duc": 10,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "hier": {
+    "bai_duc": 6,
+    "bai_khac": 2,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "hin": {
+    "bai_duc": 4,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "ich": {
+    "bai_duc": 3,
+    "bai_khac": 2,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "ihn": {
+    "bai_duc": 1,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "ihnen": {
+    "bai_duc": 1,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "ihr": {
+    "bai_duc": 3,
+    "bai_khac": 1,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "ihre": {
+    "bai_duc": 11,
+    "bai_khac": 1,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "ihrem": {
+    "bai_duc": 2,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "ihren": {
+    "bai_duc": 3,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "ihrer": {
+    "bai_duc": 18,
+    "bai_khac": 1,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "ihres": {
+    "bai_duc": 2,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "indem": {
+    "bai_duc": 1,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "ins": {
+    "bai_duc": 2,
+    "bai_khac": 8,
+    "giu_lai": true,
+    "co_trong_stop_word_anh": false
+   },
+   "ist": {
+    "bai_duc": 89,
+    "bai_khac": 3,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "jede": {
+    "bai_duc": 2,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "jeden": {
+    "bai_duc": 1,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "jeder": {
+    "bai_duc": 2,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "jedes": {
+    "bai_duc": 2,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "jene": {
+    "bai_duc": 1,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "jetzt": {
+    "bai_duc": 1,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "kann": {
+    "bai_duc": 35,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "kein": {
+    "bai_duc": 5,
+    "bai_khac": 1,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "keine": {
+    "bai_duc": 20,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "keinem": {
+    "bai_duc": 1,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "keinen": {
+    "bai_duc": 5,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "keiner": {
+    "bai_duc": 1,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "können": {
+    "bai_duc": 23,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "könnte": {
+    "bai_duc": 12,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "man": {
+    "bai_duc": 12,
+    "bai_khac": 102,
+    "giu_lai": true,
+    "co_trong_stop_word_anh": false
+   },
+   "manchen": {
+    "bai_duc": 1,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "mancher": {
+    "bai_duc": 2,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "mein": {
+    "bai_duc": 0,
+    "bai_khac": 1,
+    "giu_lai": true,
+    "co_trong_stop_word_anh": false
+   },
+   "meine": {
+    "bai_duc": 1,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "meiner": {
+    "bai_duc": 1,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "mich": {
+    "bai_duc": 1,
+    "bai_khac": 2,
+    "giu_lai": true,
+    "co_trong_stop_word_anh": false
+   },
+   "mir": {
+    "bai_duc": 0,
+    "bai_khac": 20,
+    "giu_lai": true,
+    "co_trong_stop_word_anh": false
+   },
+   "mit": {
+    "bai_duc": 161,
+    "bai_khac": 8,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "muss": {
+    "bai_duc": 5,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "musste": {
+    "bai_duc": 1,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "nach": {
+    "bai_duc": 50,
+    "bai_khac": 1,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "nicht": {
+    "bai_duc": 53,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "nichts": {
+    "bai_duc": 1,
+    "bai_khac": 1,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "noch": {
+    "bai_duc": 15,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "nun": {
+    "bai_duc": 7,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "nur": {
+    "bai_duc": 32,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "oder": {
+    "bai_duc": 51,
+    "bai_khac": 1,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "ohne": {
+    "bai_duc": 15,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "sehr": {
+    "bai_duc": 9,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "sein": {
+    "bai_duc": 12,
+    "bai_khac": 1,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "seine": {
+    "bai_duc": 6,
+    "bai_khac": 1,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "seinem": {
+    "bai_duc": 1,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "seinen": {
+    "bai_duc": 6,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "seiner": {
+    "bai_duc": 4,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "seines": {
+    "bai_duc": 2,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "selbst": {
+    "bai_duc": 4,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "sich": {
+    "bai_duc": 81,
+    "bai_khac": 1,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "sie": {
+    "bai_duc": 15,
+    "bai_khac": 1,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "sind": {
+    "bai_duc": 65,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "solche": {
+    "bai_duc": 2,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "solchen": {
+    "bai_duc": 3,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "solcher": {
+    "bai_duc": 1,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "soll": {
+    "bai_duc": 2,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "sollte": {
+    "bai_duc": 9,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "sondern": {
+    "bai_duc": 4,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "sonst": {
+    "bai_duc": 1,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "und": {
+    "bai_duc": 195,
+    "bai_khac": 23,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "uns": {
+    "bai_duc": 5,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "unser": {
+    "bai_duc": 1,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "unsere": {
+    "bai_duc": 3,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "unserem": {
+    "bai_duc": 2,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "unseren": {
+    "bai_duc": 4,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "unter": {
+    "bai_duc": 40,
+    "bai_khac": 1,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "viel": {
+    "bai_duc": 3,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "vom": {
+    "bai_duc": 20,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "von": {
+    "bai_duc": 176,
+    "bai_khac": 31,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "vor": {
+    "bai_duc": 36,
+    "bai_khac": 1,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "war": {
+    "bai_duc": 18,
+    "bai_khac": 24,
+    "giu_lai": true,
+    "co_trong_stop_word_anh": false
+   },
+   "waren": {
+    "bai_duc": 17,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "was": {
+    "bai_duc": 15,
+    "bai_khac": 5905,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": true
+   },
+   "weg": {
+    "bai_duc": 2,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "weil": {
+    "bai_duc": 1,
+    "bai_khac": 1,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "weiter": {
+    "bai_duc": 6,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "welche": {
+    "bai_duc": 9,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "welcher": {
+    "bai_duc": 1,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "welches": {
+    "bai_duc": 3,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "wenn": {
+    "bai_duc": 9,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "werde": {
+    "bai_duc": 1,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "werden": {
+    "bai_duc": 102,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "wie": {
+    "bai_duc": 41,
+    "bai_khac": 1,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "wieder": {
+    "bai_duc": 2,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "will": {
+    "bai_duc": 3,
+    "bai_khac": 757,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": true
+   },
+   "wir": {
+    "bai_duc": 16,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "wird": {
+    "bai_duc": 72,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "wollen": {
+    "bai_duc": 2,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "während": {
+    "bai_duc": 15,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "zum": {
+    "bai_duc": 39,
+    "bai_khac": 1,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "zur": {
+    "bai_duc": 86,
+    "bai_khac": 8,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "zwar": {
+    "bai_duc": 3,
+    "bai_khac": 1,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "zwischen": {
+    "bai_duc": 29,
+    "bai_khac": 0,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   },
+   "über": {
+    "bai_duc": 49,
+    "bai_khac": 6,
+    "giu_lai": false,
+    "co_trong_stop_word_anh": false
+   }
+  }
+ },
+ "thoi_gian_s": 50.8
+}
