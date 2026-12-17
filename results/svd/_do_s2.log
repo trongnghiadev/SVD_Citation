@@ -1,0 +1,64 @@
+15:30:14 == tap chinh
+15:30:20 ma tran (11155, 5496) nnz 259640
+15:30:23   khong tai truc giao seed 0: 2.6s {'k': 100, 'tol': 1e-08, 'cap_trung_ke_nhau': 90, 'cap_trung_ke_nhau_tham_chieu': 0, 'sai_vi_tri': 99, 'ban_sao': 90, 'khong_khop': 3, 'sigma_that_tim_duoc': 7}
+15:30:30   co tai truc giao seed 0: 6.9s {'k': 100, 'tol': 1e-08, 'cap_trung_ke_nhau': 0, 'cap_trung_ke_nhau_tham_chieu': 0, 'sai_vi_tri': 0, 'ban_sao': 0, 'khong_khop': 0, 'sigma_that_tim_duoc': 100}
+15:30:31   khong tai truc giao seed 1: {'seed': 1, 'k': 100, 'tol': 1e-08, 'cap_trung_ke_nhau': 91, 'cap_trung_ke_nhau_tham_chieu': 0, 'sai_vi_tri': 99, 'ban_sao': 91, 'khong_khop': 2, 'sigma_that_tim_duoc': 7}
+15:30:32   khong tai truc giao seed 2: {'seed': 2, 'k': 100, 'tol': 1e-08, 'cap_trung_ke_nhau': 92, 'cap_trung_ke_nhau_tham_chieu': 0, 'sai_vi_tri': 99, 'ban_sao': 92, 'khong_khop': 1, 'sigma_that_tim_duoc': 7}
+15:30:34   khong tai truc giao seed 3: {'seed': 3, 'k': 100, 'tol': 1e-08, 'cap_trung_ke_nhau': 91, 'cap_trung_ke_nhau_tham_chieu': 0, 'sai_vi_tri': 99, 'ban_sao': 91, 'khong_khop': 2, 'sigma_that_tim_duoc': 7}
+15:30:35   khong tai truc giao seed 4: {'seed': 4, 'k': 100, 'tol': 1e-08, 'cap_trung_ke_nhau': 93, 'cap_trung_ke_nhau_tham_chieu': 0, 'sai_vi_tri': 99, 'ban_sao': 93, 'khong_khop': 0, 'sigma_that_tim_duoc': 7}
+15:30:57   thoi gian 400 buoc {'khong': {'thoi_gian_s': [1.48, 1.09, 1.11], 'trung_vi_s': 1.11}, 'co': {'thoi_gian_s': [5.47, 5.97, 7.27], 'trung_vi_s': 5.97}}
+15:31:03   S2 k100 tol1e-08 seed 0 lan 1: 5.42s, 380 buoc, phan_du
+15:31:08   S2 k100 tol1e-08 seed 0 lan 2: 5.08s, 380 buoc, phan_du
+15:31:12   S2 k100 tol1e-08 seed 0 lan 3: 4.41s, 380 buoc, phan_du
+15:31:17   S2 k100 seed 1: 5.02s, 380 buoc, phan du 1.1e-09
+15:31:22   S2 k100 seed 2: 4.26s, 390 buoc, phan du 2.9e-10
+15:31:27   S2 k100 seed 3: 5.03s, 370 buoc, phan du 4.3e-09
+15:31:31   S2 k100 seed 4: 3.97s, 380 buoc, phan du 2.0e-10
+15:32:05   S2 k300 tol1e-08 seed 0 lan 1: 34.20s, 930 buoc, phan_du
+15:32:43   S2 k300 tol1e-08 seed 0 lan 2: 38.13s, 930 buoc, phan_du
+15:33:19   S2 k300 tol1e-08 seed 0 lan 3: 36.02s, 930 buoc, phan_du
+15:34:03   S2 k300 seed 1: 43.09s, 930 buoc, phan du 2.0e-09
+15:34:43   S2 k300 seed 2: 40.24s, 930 buoc, phan du 1.4e-09
+15:35:18   S2 k300 seed 3: 34.05s, 920 buoc, phan du 9.6e-09
+15:35:53   S2 k300 seed 4: 35.20s, 930 buoc, phan du 5.2e-09
+15:35:53 == ma tran tham do 103 GB
+15:35:58 ma tran (157173, 39339) nnz 1062415 4.5s
+15:36:38   tham chieu S2 tol 1e-10: 39.7s, 350 buoc, phan du 1.1e-12
+15:36:46   khong tai truc giao seed 0: 7.1s {'k': 100, 'tol': 1e-08, 'cap_trung_ke_nhau': 91, 'cap_trung_ke_nhau_tham_chieu': 0, 'sai_vi_tri': 99, 'ban_sao': 91, 'khong_khop': 1, 'sigma_that_tim_duoc': 8}
+15:37:43   co tai truc giao seed 0: 55.1s {'k': 100, 'tol': 1e-08, 'cap_trung_ke_nhau': 0, 'cap_trung_ke_nhau_tham_chieu': 0, 'sai_vi_tri': 0, 'ban_sao': 0, 'khong_khop': 0, 'sigma_that_tim_duoc': 100}
+15:37:44 == tap mo rong
+15:37:55 ma tran (20553, 11677) nnz 595379
+15:38:05   S2 k100 tol1e-08 seed 0 lan 1: 10.61s, 370 buoc, phan_du
+15:38:16   S2 k100 tol1e-08 seed 0 lan 2: 10.61s, 370 buoc, phan_du
+15:38:26   S2 k100 tol1e-08 seed 0 lan 3: 9.95s, 370 buoc, phan_du
+15:38:36   S2 k100 seed 1: 10.10s, 370 buoc, phan du 4.1e-09
+15:38:56   k100: tol1e-10 {'so_buoc': 380, 'thoi_gian_s': 10.53, 'lech_sigma_so_tol_1e-8': 2.086751056497503e-15, 'phan_du': 5.959720366457869e-12, 'mat_truc_giao': 2.3314683517128287e-15}, bo nho {'dinh_tracemalloc_MB': 280.9, 'U_V_cap_phat_truoc_MB': 246.0, 'U_V_thuc_dung_MB': 91.0}
+15:40:01   S2 k300 tol1e-08 seed 0 lan 1: 64.27s, 980 buoc, phan_du
+15:41:09   S2 k300 tol1e-08 seed 0 lan 2: 68.39s, 980 buoc, phan_du
+15:42:13   S2 k300 tol1e-08 seed 0 lan 3: 64.30s, 980 buoc, phan_du
+15:43:20   S2 k300 seed 1: 65.51s, 970 buoc, phan du 5.1e-09
+15:45:36   k300: tol1e-10 {'so_buoc': 990, 'thoi_gian_s': 68.41, 'lech_sigma_so_tol_1e-8': 1.3750360810615558e-15, 'phan_du': 4.199969856275589e-12, 'mat_truc_giao': 3.953434801751143e-15}, bo nho {'dinh_tracemalloc_MB': 595.0, 'U_V_cap_phat_truoc_MB': 491.9, 'U_V_thuc_dung_MB': 241.0}
+15:45:38 xong 924.2 s
+# --- lan chay bo sung: python results/svd/_do_s2.py "..." chi_tiet (sau khi sua cach tinh mat truc giao tung buoc)
+15:51:17 == chi tiet tung buoc (tap chinh)
+15:51:29    {'buoc_theta1_hoi_tu_1e-8': 7, 'buoc_mat_truc_giao_vuot_sqrt_eps': 11, 'buoc_mat_truc_giao_vuot_0.1': 16, 'buoc_ban_sao_dau_tien': 21, 'giong_seed_0_o_400': True}
+15:51:30 xong 12.7 s
+# --- chay bo sung: bo_sung
+16:05:39 == bo sung ly do dung / hoi tu / chi so max
+16:05:51   chinh k100 seed 0 tol 1e-08: 380 buoc, phan_du, khop True
+16:05:56   chinh k100 seed 1 tol 1e-08: 380 buoc, phan_du, khop True
+16:06:04   chinh k100 seed 2 tol 1e-08: 390 buoc, phan_du, khop True
+16:06:08   chinh k100 seed 3 tol 1e-08: 370 buoc, phan_du, khop True
+16:06:15   chinh k100 seed 4 tol 1e-08: 380 buoc, phan_du, khop True
+16:06:52   chinh k300 seed 0 tol 1e-08: 930 buoc, phan_du, khop True
+16:07:27   chinh k300 seed 1 tol 1e-08: 930 buoc, phan_du, khop True
+16:08:04   chinh k300 seed 2 tol 1e-08: 930 buoc, phan_du, khop True
+16:08:40   chinh k300 seed 3 tol 1e-08: 920 buoc, phan_du, khop True
+16:09:15   chinh k300 seed 4 tol 1e-08: 930 buoc, phan_du, khop True
+16:09:35   mo_rong k100 seed 0 tol 1e-08: 370 buoc, phan_du, khop True
+16:09:45   mo_rong k100 seed 1 tol 1e-08: 370 buoc, phan_du, khop True
+16:09:54   mo_rong k100 seed 0 tol 1e-10: 380 buoc, phan_du, khop True
+16:10:59   mo_rong k300 seed 0 tol 1e-08: 980 buoc, phan_du, khop True
+16:12:01   mo_rong k300 seed 1 tol 1e-08: 970 buoc, phan_du, khop True
+16:13:08   mo_rong k300 seed 0 tol 1e-10: 990 buoc, phan_du, khop True
+16:13:09 xong 450.2 s

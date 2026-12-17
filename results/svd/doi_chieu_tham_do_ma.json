@@ -1,0 +1,95 @@
+{
+ "mo_ta": "Đối chiếu số 🔢 90/100 trên ma trận thăm dò (tiêu đề 103 GB đã gộp), mỗi lần chạy là một tiến trình mới.",
+ "cac_lan_chay": [
+  {
+   "thoi_diem": "2026-12-17 16:02:47",
+   "sha256_csr_W": "9b90429e72f4a60541326abf060ce64d275c7fd00f32ed8c7730ead3a327fc09",
+   "frobenius_binh_phuong_W": 232005846.0,
+   "kich_thuoc": [
+    157173,
+    39339
+   ],
+   "nnz": 1062415,
+   "cap_trung_tham_do": 91,
+   "cap_trung_src": 91,
+   "alpha_beta_giong_tung_bit": true,
+   "alpha_400": 489.5683021833264,
+   "theta_1": 1010.6983157157554
+  },
+  {
+   "thoi_diem": "2026-12-17 16:03:13",
+   "sha256_csr_W": "976e2b0dbde01a92c07fb49b093bb9563955cad8c7fafbe9c56981850a861d6e",
+   "frobenius_binh_phuong_W": 232005845.99999994,
+   "kich_thuoc": [
+    157173,
+    39339
+   ],
+   "nnz": 1062415,
+   "cap_trung_tham_do": 90,
+   "cap_trung_src": 90,
+   "alpha_beta_giong_tung_bit": true,
+   "alpha_400": 285.1300947345607,
+   "theta_1": 1010.6983157157514
+  },
+  {
+   "thoi_diem": "2026-12-17 16:03:40",
+   "sha256_csr_W": "5d050edf889a32e39125c6d3cdd9717b02b6af11f81ac383026fafd3d01391df",
+   "frobenius_binh_phuong_W": 232005845.99999997,
+   "kich_thuoc": [
+    157173,
+    39339
+   ],
+   "nnz": 1062415,
+   "cap_trung_tham_do": 90,
+   "cap_trung_src": 90,
+   "alpha_beta_giong_tung_bit": true,
+   "alpha_400": 562.2120589684988,
+   "theta_1": 1010.6983157157459
+  },
+  {
+   "thoi_diem": "2026-12-17 16:04:05",
+   "sha256_csr_W": "9ebff01619bd767a6b1c1fd53f6da03db76b5cb341f7f97c97ffb1fe5038e203",
+   "frobenius_binh_phuong_W": 232005846.0,
+   "kich_thuoc": [
+    157173,
+    39339
+   ],
+   "nnz": 1062415,
+   "cap_trung_tham_do": 91,
+   "cap_trung_src": 91,
+   "alpha_beta_giong_tung_bit": true,
+   "alpha_400": 309.20015796386946,
+   "theta_1": 1010.6983157157463
+  },
+  {
+   "thoi_diem": "2026-12-17 16:04:31",
+   "sha256_csr_W": "eb2a7f11142cd2de2f14eafb0ef6c9483f0a7e837d0aec8383254ec35da1c64e",
+   "frobenius_binh_phuong_W": 232005845.99999994,
+   "kich_thuoc": [
+    157173,
+    39339
+   ],
+   "nnz": 1062415,
+   "cap_trung_tham_do": 88,
+   "cap_trung_src": 88,
+   "alpha_beta_giong_tung_bit": true,
+   "alpha_400": 631.577845229747,
+   "theta_1": 1010.6983157157468
+  },
+  {
+   "thoi_diem": "2026-12-17 16:05:01",
+   "sha256_csr_W": "a915965d30d199e38d57a17ab573208ca7bfb8392fedb706ea495a87565b8bb0",
+   "frobenius_binh_phuong_W": 232005845.9999999,
+   "kich_thuoc": [
+    157173,
+    39339
+   ],
+   "nnz": 1062415,
+   "cap_trung_tham_do": 87,
+   "cap_trung_src": 87,
+   "alpha_beta_giong_tung_bit": true,
+   "alpha_400": 551.3665454243553,
+   "theta_1": 1010.6983157157501
+  }
+ ]
+}
