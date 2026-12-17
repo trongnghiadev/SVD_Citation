@@ -1,0 +1,320 @@
+{
+ "mo_ta": "Kho mini 3 tài liệu (n = 3), từ vựng = mọi từ sau bước 1-5, idf = ln(n/df), a_ij = (1 + ln tf) * idf, chuẩn hoá mỗi cột (tài liệu) về độ dài 1.",
+ "tai_lieu": [
+  {
+   "doi": "10.1063/1.1722952",
+   "tieu_de": "Propagation of Waves in Helical Wave Guides",
+   "tu_sau_buoc_5": [
+    "propag",
+    "wave",
+    "helic",
+    "wave",
+    "guid"
+   ]
+  },
+  {
+   "doi": "10.1121/1.385170",
+   "tieu_de": "Sound propagation in a temporally varying waveguide",
+   "tu_sau_buoc_5": [
+    "sound",
+    "propag",
+    "tempor",
+    "vari",
+    "waveguid"
+   ]
+  },
+  {
+   "doi": "10.1121/1.414105",
+   "tieu_de": "Sound propagation through a bubbly wake",
+   "tu_sau_buoc_5": [
+    "sound",
+    "propag",
+    "bubbl",
+    "wake"
+   ]
+  }
+ ],
+ "n": 3,
+ "so_tu": 10,
+ "bang": [
+  {
+   "tu": "bubbl",
+   "tf": [
+    0,
+    0,
+    1
+   ],
+   "df": 1,
+   "idf": 1.098612,
+   "1_cong_log_tf": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "truoc_chuan_hoa": [
+    0.0,
+    0.0,
+    1.098612
+   ],
+   "sau_chuan_hoa": [
+    0.0,
+    0.0,
+    0.684192
+   ]
+  },
+  {
+   "tu": "guid",
+   "tf": [
+    1,
+    0,
+    0
+   ],
+   "df": 1,
+   "idf": 1.098612,
+   "1_cong_log_tf": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "truoc_chuan_hoa": [
+    1.098612,
+    0.0,
+    0.0
+   ],
+   "sau_chuan_hoa": [
+    0.453295,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tu": "helic",
+   "tf": [
+    1,
+    0,
+    0
+   ],
+   "df": 1,
+   "idf": 1.098612,
+   "1_cong_log_tf": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "truoc_chuan_hoa": [
+    1.098612,
+    0.0,
+    0.0
+   ],
+   "sau_chuan_hoa": [
+    0.453295,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tu": "propag",
+   "tf": [
+    1,
+    1,
+    1
+   ],
+   "df": 3,
+   "idf": 0.0,
+   "1_cong_log_tf": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "truoc_chuan_hoa": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "sau_chuan_hoa": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tu": "sound",
+   "tf": [
+    0,
+    1,
+    1
+   ],
+   "df": 2,
+   "idf": 0.405465,
+   "1_cong_log_tf": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "truoc_chuan_hoa": [
+    0.0,
+    0.405465,
+    0.405465
+   ],
+   "sau_chuan_hoa": [
+    0.0,
+    0.208404,
+    0.252515
+   ]
+  },
+  {
+   "tu": "tempor",
+   "tf": [
+    0,
+    1,
+    0
+   ],
+   "df": 1,
+   "idf": 1.098612,
+   "1_cong_log_tf": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "truoc_chuan_hoa": [
+    0.0,
+    1.098612,
+    0.0
+   ],
+   "sau_chuan_hoa": [
+    0.0,
+    0.564673,
+    0.0
+   ]
+  },
+  {
+   "tu": "vari",
+   "tf": [
+    0,
+    1,
+    0
+   ],
+   "df": 1,
+   "idf": 1.098612,
+   "1_cong_log_tf": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "truoc_chuan_hoa": [
+    0.0,
+    1.098612,
+    0.0
+   ],
+   "sau_chuan_hoa": [
+    0.0,
+    0.564673,
+    0.0
+   ]
+  },
+  {
+   "tu": "wake",
+   "tf": [
+    0,
+    0,
+    1
+   ],
+   "df": 1,
+   "idf": 1.098612,
+   "1_cong_log_tf": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "truoc_chuan_hoa": [
+    0.0,
+    0.0,
+    1.098612
+   ],
+   "sau_chuan_hoa": [
+    0.0,
+    0.0,
+    0.684192
+   ]
+  },
+  {
+   "tu": "wave",
+   "tf": [
+    2,
+    0,
+    0
+   ],
+   "df": 1,
+   "idf": 1.098612,
+   "1_cong_log_tf": [
+    1.693147,
+    0.0,
+    0.0
+   ],
+   "truoc_chuan_hoa": [
+    1.860112,
+    0.0,
+    0.0
+   ],
+   "sau_chuan_hoa": [
+    0.767495,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tu": "waveguid",
+   "tf": [
+    0,
+    1,
+    0
+   ],
+   "df": 1,
+   "idf": 1.098612,
+   "1_cong_log_tf": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "truoc_chuan_hoa": [
+    0.0,
+    1.098612,
+    0.0
+   ],
+   "sau_chuan_hoa": [
+    0.0,
+    0.564673,
+    0.0
+   ]
+  }
+ ],
+ "do_dai_cot_truoc_chuan_hoa": [
+  2.423616,
+  1.945572,
+  1.605709
+ ],
+ "do_dai_cot_sau": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "phan_tu_khac_0_X": 13,
+ "phan_tu_khac_0_A": 10,
+ "cosine_giua_tai_lieu": [
+  [
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.052625
+  ],
+  [
+   0.0,
+   0.052625,
+   1.0
+  ]
+ ]
+}

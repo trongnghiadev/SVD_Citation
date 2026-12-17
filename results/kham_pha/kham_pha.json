@@ -1,0 +1,456 @@
+{
+ "chinh": {
+  "so_tai_lieu_kho": 5496,
+  "do_dai": {
+   "tieu_de_truoc": {
+    "tb": 11.69,
+    "trung_vi": 11.0,
+    "nho_nhat": 4,
+    "lon_nhat": 52,
+    "p95": 20.0,
+    "so_bang_0": 0
+   },
+   "tieu_de_sau": {
+    "tb": 8.68,
+    "trung_vi": 8.0,
+    "nho_nhat": 1,
+    "lon_nhat": 30,
+    "p95": 14.0,
+    "so_bang_0": 0
+   },
+   "tom_tat_truoc": {
+    "tb": 155.12,
+    "trung_vi": 138.0,
+    "nho_nhat": 20,
+    "lon_nhat": 1786,
+    "p95": 320.0,
+    "so_bang_0": 0
+   },
+   "tom_tat_sau": {
+    "tb": 87.16,
+    "trung_vi": 77.0,
+    "nho_nhat": 0,
+    "lon_nhat": 981,
+    "p95": 180.0,
+    "so_bang_0": 1
+   }
+  },
+  "zipf": {
+   "tieu_de_tom_tat": {
+    "so_tu_khac_nhau": 25938,
+    "tong_so_tu": 526765,
+    "ti_le_tu_xuat_hien_1_lan": 0.3865,
+    "ti_le_tu_df_1": 0.5674,
+    "top_10_chiem_ti_le": 0.0474,
+    "uoc_luong_hang_10_1000": {
+     "s": 0.741,
+     "c": 9.943,
+     "r2": 0.9636,
+     "hang": [
+      10,
+      1000
+     ]
+    },
+    "uoc_luong_moi_hang_f_ge_2": {
+     "s": 1.354,
+     "c": 13.764,
+     "r2": 0.9722,
+     "hang": [
+      1,
+      15913
+     ]
+    }
+   },
+   "tieu_de": {
+    "so_tu_khac_nhau": 9603,
+    "tong_so_tu": 47728,
+    "ti_le_tu_xuat_hien_1_lan": 0.5778,
+    "ti_le_tu_df_1": 0.5877,
+    "top_10_chiem_ti_le": 0.053,
+    "uoc_luong_hang_10_1000": {
+     "s": 0.756,
+     "c": 7.592,
+     "r2": 0.979,
+     "hang": [
+      10,
+      1000
+     ]
+    },
+    "uoc_luong_moi_hang_f_ge_2": {
+     "s": 0.989,
+     "c": 8.877,
+     "r2": 0.9618,
+     "hang": [
+      1,
+      4054
+     ]
+    }
+   }
+  },
+  "tap_chi": {
+   "so_tap_chi": 71,
+   "tb": 77.41,
+   "trung_vi": 59.0,
+   "nho_nhat": 40,
+   "lon_nhat": 246,
+   "p95": 165.0,
+   "top_20": [
+    [
+     "Physical Review B",
+     246
+    ],
+    [
+     "Journal of Applied Physics",
+     190
+    ],
+    [
+     "Advanced Materials Research",
+     183
+    ],
+    [
+     "The Journal of the Acoustical Society of America",
+     167
+    ],
+    [
+     "The Journal of Chemical Physics",
+     163
+    ],
+    [
+     "Applied Mechanics and Materials",
+     160
+    ],
+    [
+     "Applied Physics Letters",
+     151
+    ],
+    [
+     "Physical Review Letters",
+     151
+    ],
+    [
+     "The Astrophysical Journal",
+     137
+    ],
+    [
+     "Journal of Biological Chemistry",
+     135
+    ],
+    [
+     "Cancer Research",
+     125
+    ],
+    [
+     "Physical Review A",
+     119
+    ],
+    [
+     "Journal of Physics: Conference Series",
+     111
+    ],
+    [
+     "Physical Review D",
+     108
+    ],
+    [
+     "Journal of Clinical Oncology",
+     103
+    ],
+    [
+     "Medicine & Science in Sports & Exercise",
+     95
+    ],
+    [
+     "Japanese Journal of Applied Physics",
+     90
+    ],
+    [
+     "MRS Proceedings",
+     89
+    ],
+    [
+     "Acta Horticulturae",
+     79
+    ],
+    [
+     "Monthly Notices of the Royal Astronomical Society",
+     78
+    ]
+   ],
+   "ti_le_top_20": 0.4876,
+   "gini": 0.2663
+  },
+  "nam": {
+   "co_nam": 5496,
+   "khong_co_nam": 0,
+   "nho_nhat": 1883,
+   "lon_nhat": 2019,
+   "trung_vi": 2006.0,
+   "ti_le_tu_2000": 0.645,
+   "theo_thap_ky": {
+    "1880": 1,
+    "1890": 9,
+    "1900": 7,
+    "1910": 3,
+    "1920": 5,
+    "1930": 28,
+    "1940": 14,
+    "1950": 55,
+    "1960": 161,
+    "1970": 319,
+    "1980": 492,
+    "1990": 857,
+    "2000": 1410,
+    "2010": 2135
+   },
+   "theo_nam_tu_2000": {
+    "2000": 98,
+    "2001": 112,
+    "2002": 140,
+    "2003": 115,
+    "2004": 148,
+    "2005": 174,
+    "2006": 177,
+    "2007": 126,
+    "2008": 169,
+    "2009": 151,
+    "2010": 193,
+    "2011": 218,
+    "2012": 267,
+    "2013": 271,
+    "2014": 259,
+    "2015": 237,
+    "2016": 220,
+    "2017": 192,
+    "2018": 245,
+    "2019": 33
+   }
+  }
+ },
+ "mo_rong": {
+  "so_tai_lieu_kho": 11677,
+  "do_dai": {
+   "tieu_de_truoc": {
+    "tb": 12.01,
+    "trung_vi": 11.0,
+    "nho_nhat": 4,
+    "lon_nhat": 57,
+    "p95": 21.0,
+    "so_bang_0": 0
+   },
+   "tieu_de_sau": {
+    "tb": 8.83,
+    "trung_vi": 8.0,
+    "nho_nhat": 0,
+    "lon_nhat": 41,
+    "p95": 15.0,
+    "so_bang_0": 2
+   },
+   "tom_tat_truoc": {
+    "tb": 169.76,
+    "trung_vi": 150.0,
+    "nho_nhat": 20,
+    "lon_nhat": 4779,
+    "p95": 332.0,
+    "so_bang_0": 0
+   },
+   "tom_tat_sau": {
+    "tb": 95.52,
+    "trung_vi": 84.0,
+    "nho_nhat": 0,
+    "lon_nhat": 2008,
+    "p95": 185.1999999999989,
+    "so_bang_0": 1
+   }
+  },
+  "zipf": {
+   "tieu_de_tom_tat": {
+    "so_tu_khac_nhau": 50830,
+    "tong_so_tu": 1218548,
+    "ti_le_tu_xuat_hien_1_lan": 0.4126,
+    "ti_le_tu_df_1": 0.5943,
+    "top_10_chiem_ti_le": 0.0477,
+    "uoc_luong_hang_10_1000": {
+     "s": 0.713,
+     "c": 10.573,
+     "r2": 0.9676,
+     "hang": [
+      10,
+      1000
+     ]
+    },
+    "uoc_luong_moi_hang_f_ge_2": {
+     "s": 1.391,
+     "c": 14.92,
+     "r2": 0.9819,
+     "hang": [
+      1,
+      29860
+     ]
+    }
+   },
+   "tieu_de": {
+    "so_tu_khac_nhau": 17425,
+    "tong_so_tu": 103143,
+    "ti_le_tu_xuat_hien_1_lan": 0.5888,
+    "ti_le_tu_df_1": 0.5978,
+    "top_10_chiem_ti_le": 0.0497,
+    "uoc_luong_hang_10_1000": {
+     "s": 0.724,
+     "c": 8.115,
+     "r2": 0.9788,
+     "hang": [
+      10,
+      1000
+     ]
+    },
+    "uoc_luong_moi_hang_f_ge_2": {
+     "s": 1.073,
+     "c": 10.164,
+     "r2": 0.9653,
+     "hang": [
+      1,
+      7166
+     ]
+    }
+   }
+  },
+  "tap_chi": {
+   "so_tap_chi": 320,
+   "tb": 36.49,
+   "trung_vi": 25.0,
+   "nho_nhat": 13,
+   "lon_nhat": 245,
+   "p95": 94.05000000000001,
+   "top_20": [
+    [
+     "Physical Review B",
+     245
+    ],
+    [
+     "Journal of Applied Physics",
+     197
+    ],
+    [
+     "Advanced Materials Research",
+     183
+    ],
+    [
+     "The Journal of the Acoustical Society of America",
+     172
+    ],
+    [
+     "Applied Mechanics and Materials",
+     168
+    ],
+    [
+     "The Journal of Chemical Physics",
+     163
+    ],
+    [
+     "Applied Physics Letters",
+     144
+    ],
+    [
+     "The Astrophysical Journal",
+     143
+    ],
+    [
+     "Physical Review Letters",
+     141
+    ],
+    [
+     "Cancer Research",
+     135
+    ],
+    [
+     "Journal of Biological Chemistry",
+     134
+    ],
+    [
+     "Physical Review A",
+     119
+    ],
+    [
+     "Physical Review D",
+     116
+    ],
+    [
+     "Journal of Physics: Conference Series",
+     109
+    ],
+    [
+     "MRS Proceedings",
+     99
+    ],
+    [
+     "Japanese Journal of Applied Physics",
+     95
+    ],
+    [
+     "Journal of Clinical Oncology",
+     94
+    ],
+    [
+     "Medicine & Science in Sports & Exercise",
+     92
+    ],
+    [
+     "Journal of Urology",
+     83
+    ],
+    [
+     "Monthly Notices of the Royal Astronomical Society",
+     83
+    ]
+   ],
+   "ti_le_top_20": 0.2325,
+   "gini": 0.35
+  },
+  "nam": {
+   "co_nam": 11677,
+   "khong_co_nam": 0,
+   "nho_nhat": 1882,
+   "lon_nhat": 2019,
+   "trung_vi": 2005.0,
+   "ti_le_tu_2000": 0.6308,
+   "theo_thap_ky": {
+    "1880": 5,
+    "1890": 12,
+    "1900": 17,
+    "1910": 20,
+    "1920": 28,
+    "1930": 55,
+    "1940": 49,
+    "1950": 150,
+    "1960": 375,
+    "1970": 746,
+    "1980": 1109,
+    "1990": 1745,
+    "2000": 3022,
+    "2010": 4344
+   },
+   "theo_nam_tu_2000": {
+    "2000": 234,
+    "2001": 236,
+    "2002": 281,
+    "2003": 256,
+    "2004": 311,
+    "2005": 339,
+    "2006": 367,
+    "2007": 317,
+    "2008": 323,
+    "2009": 358,
+    "2010": 396,
+    "2011": 407,
+    "2012": 484,
+    "2013": 473,
+    "2014": 513,
+    "2015": 494,
+    "2016": 471,
+    "2017": 462,
+    "2018": 549,
+    "2019": 95
+   }
+  }
+ }
+}

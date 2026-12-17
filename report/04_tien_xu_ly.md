@@ -65,7 +65,7 @@ Bảng 4.3 cho df của 7 từ gốc trong kho của tập chính chính thức 
 | transit | 93 | 393 |
 | film | 135 | 295 |
 
-Trên kho của tập chính cũ chỉ có tiêu đề (6.299 tài liệu trước bước 7), cùng mã cho df của ultrathin, insul, superconductor, amorph, scale, transit, film lần lượt là 5, 17, 18, 24, 47, 84, 104. Các số này khớp cột df trong ví dụ ở mục 3.4 của đề cương; chỉ "transit" lệch 1 (84 so với 83), do kho dùng để đếm khác nhau đôi chút.
+Trên kho của tập chính cũ chỉ có tiêu đề (6.299 tài liệu trước bước 7), cùng mã cho df của ultrathin, insul, superconductor, amorph, scale, transit, film lần lượt là 5, 17, 18, 24, 47, 84, 104. Các số này khớp cột df trong ví dụ ở mục 3.4 của đề cương; chỉ "transit" lệch 1 (84 so với 83). Lý do: ở đây df được đếm trên 6.299 tài liệu trước bước 7, còn bảng của đề cương đếm trên kho sau bước 7, đúng như cách tính trọng số ở chương sau; đếm sau bước 7 thì "transit" cũng có df 83 (mục tf×idf, Bảng 5.6).
 
 Ví dụ tự viết cho bước 1 với LaTeX và URL: câu `Films of $\mathrm{YBa}_{2}\mathrm{Cu}_{3}\mathrm{O}_{7}$ on a 3\ifmmode\times\else\texttimes\fi{}3 grid, see https://www.example.org` sau bước 1 thành `Films of YBa2Cu3O7 on a 3 3 grid, see` (bỏ bớt dấu cách thừa), và sau bước 5 còn `film, yba, grid`. Không còn từ nào như "mathrm", "ifmmode", "texttimes", "http", "www" hay "org".
 
