@@ -1,0 +1,148 @@
+{
+ "may": {
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "cpu_container": 8,
+  "bo_xu_ly": "x86_64",
+  "cpu_model": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+  "bo_nho_vm": "8046244 kB",
+  "scipy": "1.18.1",
+  "threadpoolctl": "3.8.0",
+  "bien_moi_truong": {
+   "OPENBLAS_NUM_THREADS": "4",
+   "OMP_NUM_THREADS": "4",
+   "MKL_NUM_THREADS": "4"
+  },
+  "luong_thuc_te": [
+   {
+    "thu_vien": "openblas",
+    "so_luong": 4,
+    "phien_ban": "0.3.31.dev",
+    "tep": "libscipy_openblas-5f890258.so"
+   },
+   {
+    "thu_vien": "openmp",
+    "so_luong": 4,
+    "phien_ban": null,
+    "tep": "libgomp-e985bcbb.so.1.0.0"
+   },
+   {
+    "thu_vien": "openblas",
+    "so_luong": 4,
+    "phien_ban": "0.3.34.237.2",
+    "tep": "libscipy_openblas64_-4b78795a.so"
+   }
+  ],
+  "ghi_chu": "Laptop Intel Core i5-10300H, Docker Desktop WSL2, mem_limit 6g, BLAS 4 luong; khong thay container nao khac luc bat dau va ket thuc (docker ps trong log)"
+ },
+ "ma_tran": {
+  "kich_thuoc": [
+   11155,
+   5496
+  ],
+  "nnz": 259640
+ },
+ "cau_hinh": {
+  "k100/S1_eps0.0001": {
+   "khoi_dong_s": 6.607,
+   "co_khoi_dong": {
+    "trung_vi": 8.696429580000768,
+    "min": 6.232398829999511,
+    "max": 10.254528150000624,
+    "tung_lan": [
+     7.323,
+     10.255,
+     8.696,
+     8.872,
+     6.232
+    ]
+   },
+   "n1_khong_khoi_dong": {
+    "trung_vi": 9.3479,
+    "min": 6.5495,
+    "max": 15.4709,
+    "tung_lan": [
+     15.4709,
+     12.0856,
+     9.3479,
+     7.4939,
+     6.5495
+    ]
+   }
+  },
+  "k100/S4_arpack": {
+   "khoi_dong_s": 1.276,
+   "co_khoi_dong": {
+    "trung_vi": 1.3828731829999015,
+    "min": 1.1244724850002967,
+    "max": 1.4714318799997272,
+    "tung_lan": [
+     1.471,
+     1.124,
+     1.213,
+     1.417,
+     1.383
+    ]
+   },
+   "n1_khong_khoi_dong": {
+    "trung_vi": 1.2155,
+    "min": 1.0425,
+    "max": 1.4202,
+    "tung_lan": [
+     1.4071,
+     1.4202,
+     1.1315,
+     1.2155,
+     1.0425
+    ]
+   }
+  },
+  "k300/S5_toan_tu": {
+   "khoi_dong_s": 10.958,
+   "co_khoi_dong": {
+    "trung_vi": 9.98803662300088,
+    "min": 9.639686516000438,
+    "max": 10.527669491000779,
+    "tung_lan": [
+     10.528,
+     9.915,
+     10.05,
+     9.64,
+     9.988
+    ]
+   },
+   "n1_khong_khoi_dong": {
+    "trung_vi": 8.1723,
+    "min": 7.2554,
+    "max": 10.7595,
+    "tung_lan": [
+     10.7595,
+     9.2664,
+     8.1723,
+     7.452,
+     7.2554
+    ]
+   }
+  }
+ },
+ "luong_cuoi": [
+  {
+   "thu_vien": "openblas",
+   "so_luong": 4,
+   "phien_ban": "0.3.31.dev",
+   "tep": "libscipy_openblas-5f890258.so"
+  },
+  {
+   "thu_vien": "openmp",
+   "so_luong": 4,
+   "phien_ban": null,
+   "tep": "libgomp-e985bcbb.so.1.0.0"
+  },
+  {
+   "thu_vien": "openblas",
+   "so_luong": 4,
+   "phien_ban": "0.3.34.237.2",
+   "tep": "libscipy_openblas64_-4b78795a.so"
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "may": {
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "cpu_container": 8,
+  "bo_xu_ly": "x86_64",
+  "cpu_model": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+  "bo_nho_vm": "8046244 kB",
+  "scipy": "1.18.1",
+  "threadpoolctl": "3.8.0",
+  "bien_moi_truong": {
+   "OPENBLAS_NUM_THREADS": "4",
+   "OMP_NUM_THREADS": "4",
+   "MKL_NUM_THREADS": "4"
+  },
+  "luong_thuc_te": [
+   {
+    "thu_vien": "openblas",
+    "so_luong": 4,
+    "phien_ban": "0.3.31.dev",
+    "tep": "libscipy_openblas-5f890258.so"
+   },
+   {
+    "thu_vien": "openmp",
+    "so_luong": 4,
+    "phien_ban": null,
+    "tep": "libgomp-e985bcbb.so.1.0.0"
+   },
+   {
+    "thu_vien": "openblas",
+    "so_luong": 4,
+    "phien_ban": "0.3.34.237.2",
+    "tep": "libscipy_openblas64_-4b78795a.so"
+   }
+  ],
+  "ghi_chu": "Laptop Intel Core i5-10300H, Docker Desktop WSL2, mem_limit 6g, BLAS 4 luong; khong thay container nao khac luc bat dau va ket thuc (docker ps trong log)"
+ },
+ "ma_tran": {
+  "kich_thuoc": [
+   11155,
+   5496
+  ],
+  "nnz": 259640
+ },
+ "s5_dac": {
+  "k100": {
+   "dung_gram_s": {
+    "trung_vi": 0.4722583319999103,
+    "min": 0.4618234930003382,
+    "max": 0.5464121969998814,
+    "tung_lan": [
+     0.462,
+     0.546,
+     0.472
+    ]
+   },
+   "eigh_s": {
+    "trung_vi": 24.10057247899931,
+    "min": 22.821067949998906,
+    "max": 25.015109432000827,
+    "tung_lan": [
+     22.821,
+     24.101,
+     25.015
+    ]
+   }
+  },
+  "k300": {
+   "dung_gram_s": {
+    "trung_vi": 0.5222546629993303,
+    "min": 0.4717316850001225,
+    "max": 0.5604698440001812,
+    "tung_lan": [
+     0.522,
+     0.56,
+     0.472
+    ]
+   },
+   "eigh_s": {
+    "trung_vi": 22.847565048999968,
+    "min": 22.789238651001142,
+    "max": 23.07228669000142,
+    "tung_lan": [
+     23.072,
+     22.789,
+     22.848
+    ]
+   }
+  }
+ }
+}

@@ -49,6 +49,17 @@ mọi khối cũ, rồi Rayleigh–Ritz trên toàn bộ cơ sở.
 S3 và S6 nhân :math:`A` với **khối** nhiều cột; :class:`ToanTu` có thêm ``matmat``/``rmatmat`` (nếu thiếu thì
 nhân từng cột bằng ``matvec``/``rmatvec``).
 
+**S4 (ARPACK).** Hàm :func:`s4_arpack`: ``scipy.sparse.linalg.svds(solver="arpack")`` – thư viện, dùng để đối
+chiếu. Trong SciPy 1.18, ``svds`` gọi ``eigsh`` (ARPACK, Lanczos khởi động lại ngầm, Lehoucq, Sorensen & Yang
+1998) trên toán tử Gram :math:`x\\mapsto A^T(Ax)` của phía nhỏ hơn, rồi làm Rayleigh–Ritz: SVD của :math:`AV`.
+
+**S5 (trị riêng của ma trận Gram).** Hàm :func:`s5_tri_rieng_gram`: trị riêng :math:`\\lambda_i` của
+:math:`A^TA` (hoặc :math:`AA^T`, phía nhỏ hơn), :math:`\\sigma_i=\\sqrt{\\lambda_i}`, phía kia dựng lại bằng
+:math:`u_i=Av_i/\\sigma_i`. Minh hoạ bình phương số điều kiện.
+
+**Đếm phép nhân.** :func:`dem_phep_nhan` bọc ma trận thành :class:`ToanTu` đếm **số cột** đã nhân với
+:math:`A` và với :math:`A^T` (riêng từng phía); mọi thuật toán lặp nhận toán tử này.
+
 **Chỉ số chất lượng** (đề cương mục 5.2), hàm :func:`do_chat_luong`.
 """
 from __future__ import annotations
@@ -60,6 +71,7 @@ from dataclasses import dataclass, field
 import numpy as np
 import scipy.linalg as sl
 import scipy.sparse as sp
+import scipy.sparse.linalg as spl
 
 P_MAC_DINH = 20          # số cột dư, l = k + p (đề cương mục 4.4)
 SO_VONG_MAC_DINH = 100   # số vòng tối đa của S1
@@ -109,7 +121,9 @@ class KetQuaSVD:
 
     ``lich_su_sigma[t]`` là :math:`k` ước lượng giá trị kỳ dị sau vòng :math:`t+1` (từ ``svdvals(R)``);
     ``lich_su_thay_doi[t]`` là thay đổi tương đối lớn nhất so với vòng trước (vòng đầu là ``nan``).
-    ``so_lan_nhan`` đếm số lần nhân :math:`A` hoặc :math:`A^T` với một khối :math:`l` cột.
+    ``so_lan_nhan`` đếm số lần nhân :math:`A` hoặc :math:`A^T` với một khối :math:`l` cột; ``so_cot_nhan`` =
+    ``so_lan_nhan`` :math:`\\cdot l` (:math:`l` cột với :math:`A`, :math:`l(t+1)` cột với mỗi phía sau
+    :math:`t` vòng).
     """
     U: np.ndarray
     s: np.ndarray
@@ -120,15 +134,18 @@ class KetQuaSVD:
     so_lan_nhan: int
     lich_su_sigma: np.ndarray = field(repr=False)
     lich_su_thay_doi: np.ndarray = field(repr=False)
+    so_cot_nhan: int = 0
 
 
 def lap_khong_gian_con(A, k: int, p: int = P_MAC_DINH, so_vong_toi_da: int = SO_VONG_MAC_DINH,
                        tol: float = TOL_MAC_DINH, seed: int = 0) -> KetQuaSVD:
-    """S1: lặp không gian con với QR, rồi Rayleigh–Ritz; nhận :math:`A` thưa (scipy.sparse) hoặc đặc.
+    """S1: lặp không gian con với QR, rồi Rayleigh–Ritz; nhận :math:`A` thưa (scipy.sparse), đặc,
+    ``LinearOperator`` hoặc :class:`ToanTu` (mọi phép nhân đi qua toán tử, nên đếm được bằng
+    :func:`dem_phep_nhan`). Ma trận không phải float64 được đổi sang float64 một lần ở đầu.
 
     Tham số
     -------
-    A : ma trận :math:`m \\times n`.
+    A : ma trận :math:`m \\times n` hoặc toán tử.
     k : số giá trị kỳ dị cần, :math:`1 \\le k \\le \\min(m, n)`.
     p : số cột dư; :math:`l = \\min(k + p, \\min(m, n))`.
     so_vong_toi_da : số vòng tối đa; mỗi vòng gồm nhân :math:`A^T`, QR, nhân :math:`A`, QR.
@@ -136,22 +153,29 @@ def lap_khong_gian_con(A, k: int, p: int = P_MAC_DINH, so_vong_toi_da: int = SO_
         ``tol``. Đặt ``tol=0`` để luôn chạy đủ ``so_vong_toi_da``.
     seed : hạt giống của :math:`\\Omega` (``numpy.random.default_rng``); cùng seed cho cùng kết quả.
     """
-    m, n = A.shape
+    op = toan_tu(_ma_tran_float64(A))
+    m, n = op.shape
     if not 1 <= k <= min(m, n):
         raise ValueError(f"k phải nằm trong [1, {min(m, n)}], nhận {k}")
     if so_vong_toi_da < 1:
         raise ValueError("so_vong_toi_da phải >= 1")
     l = min(k + p, m, n)
-    At = _chuyen_vi(A)
+
+    def nhan_A(X):
+        return _nhan_khoi(op.matmat, op.matvec, X)
+
+    def nhan_At(Y):
+        return _nhan_khoi(op.rmatmat, op.rmatvec, Y)
+
     omega = np.random.default_rng(seed).standard_normal((n, l))
-    Q, _ = _qr(A @ omega)                     # vòng 0: Q là cơ sở trực chuẩn của range(A Ω)
+    Q, _ = _qr(nhan_A(omega))                 # vòng 0: Q là cơ sở trực chuẩn của range(A Ω)
     so_lan_nhan = 1
     cu = None
     ls_s, ls_d = [], []
     hoi_tu = False
     for t in range(1, so_vong_toi_da + 1):
-        Z, _ = _qr(At @ Q)                    # nửa vòng 1: Z = qr(A^T Q), cơ sở của không gian hàng
-        Q, R = _qr(A @ Z)                     # nửa vòng 2: QR = qr(A Z), cơ sở của không gian cột
+        Z, _ = _qr(nhan_At(Q))                # nửa vòng 1: Z = qr(A^T Q), cơ sở của không gian hàng
+        Q, R = _qr(nhan_A(Z))                 # nửa vòng 2: QR = qr(A Z), cơ sở của không gian cột
         so_lan_nhan += 2
         s_t = sl.svdvals(R, check_finite=False)[:k]
         d = np.nan if cu is None else float(np.max(np.abs(s_t - cu) / s_t))
@@ -162,11 +186,12 @@ def lap_khong_gian_con(A, k: int, p: int = P_MAC_DINH, so_vong_toi_da: int = SO_
             break
         cu = s_t
     # Rayleigh–Ritz trên range(Q): B = Q^T A = (A^T Q)^T, cỡ l × n.
-    B = (At @ Q).T
+    B = nhan_At(Q).T
     so_lan_nhan += 1
     Ub, s, Vt = sl.svd(B, full_matrices=False, lapack_driver="gesdd", check_finite=False)
     return KetQuaSVD(U=Q @ Ub[:, :k], s=s[:k].copy(), Vt=Vt[:k].copy(), so_vong=t, hoi_tu=hoi_tu, l=l,
-                     so_lan_nhan=so_lan_nhan, lich_su_sigma=np.array(ls_s), lich_su_thay_doi=np.array(ls_d))
+                     so_lan_nhan=so_lan_nhan, lich_su_sigma=np.array(ls_s), lich_su_thay_doi=np.array(ls_d),
+                     so_cot_nhan=so_lan_nhan * l)
 
 
 # --------------------------------------------------------------------------- S2: toán tử
@@ -223,6 +248,82 @@ def toan_tu(A) -> ToanTu:
     if not np.issubdtype(D.dtype, np.floating):
         D = D.astype(np.float64)
     return ToanTu(D.shape, D.__matmul__, D.T.__matmul__, D.dtype, D.__matmul__, D.T.__matmul__)
+
+
+# --------------------------------------------------------------------------- đếm phép nhân
+
+@dataclass
+class BoDem:
+    """Bộ đếm của :func:`dem_phep_nhan`.
+
+    ``cot_A``: tổng số cột (vector) đã nhân với :math:`A`; ``cot_At``: với :math:`A^T`. ``lan_A``,
+    ``lan_At``: số lần gọi (một vector hoặc một khối tính là một lần). Đơn vị "cột" so sánh được giữa các
+    thuật toán: nhân một khối :math:`c` cột với ma trận thưa tốn :math:`O(\\mathrm{nnz}\\cdot c)`, đúng như
+    :math:`c` lần nhân một vector (dù nhân khối nhanh hơn trên máy nhờ dùng bộ nhớ đệm tốt hơn).
+    """
+    cot_A: int = 0
+    cot_At: int = 0
+    lan_A: int = 0
+    lan_At: int = 0
+
+    def dat_lai(self) -> None:
+        self.cot_A = self.cot_At = self.lan_A = self.lan_At = 0
+
+    def thanh_dict(self) -> dict:
+        return {"cot_A": self.cot_A, "cot_At": self.cot_At, "lan_A": self.lan_A, "lan_At": self.lan_At}
+
+
+def _so_cot(X) -> int:
+    return 1 if np.ndim(X) == 1 else int(np.shape(X)[1])
+
+
+def dem_phep_nhan(A) -> tuple[ToanTu, BoDem]:
+    """Bọc :math:`A` (ma trận thưa/đặc, ``LinearOperator`` hoặc :class:`ToanTu`) thành :class:`ToanTu` có
+    đếm: mỗi lần gọi ``matvec``/``matmat`` cộng số cột vào ``cot_A``, ``rmatvec``/``rmatmat`` cộng vào
+    ``cot_At``. Kết quả nhân giữ nguyên (không đổi số học), nên thuật toán chạy trên toán tử đếm cho đúng kết
+    quả như trên ma trận. Toán tử gốc không có ``matmat`` thì khối được nhân từng cột (vẫn đếm đúng số cột).
+
+    :math:`A^T` CSR được dựng **một lần** khi bọc (xem :func:`toan_tu`).
+    """
+    op = toan_tu(A)
+    d = BoDem()
+
+    def mv(x):
+        d.cot_A += 1
+        d.lan_A += 1
+        return op.matvec(x)
+
+    def rmv(y):
+        d.cot_At += 1
+        d.lan_At += 1
+        return op.rmatvec(y)
+
+    def mm(X):
+        d.cot_A += _so_cot(X)
+        d.lan_A += 1
+        return op.matmat(X) if op.matmat is not None else _nhan_khoi(None, op.matvec, np.asarray(X).reshape(
+            op.shape[1], -1))
+
+    def rmm(Y):
+        d.cot_At += _so_cot(Y)
+        d.lan_At += 1
+        return op.rmatmat(Y) if op.rmatmat is not None else _nhan_khoi(None, op.rmatvec, np.asarray(Y).reshape(
+            op.shape[0], -1))
+
+    return ToanTu(op.shape, mv, rmv, op.dtype, mm, rmm), d
+
+
+def _linear_operator(op: ToanTu) -> spl.LinearOperator:
+    """``scipy.sparse.linalg.LinearOperator`` gọi đúng bốn hàm của ``op`` (để ``svds``/``eigsh`` dùng được
+    toán tử đếm)."""
+    def mm(X):
+        return op.matmat(X) if op.matmat is not None else _nhan_khoi(None, op.matvec, X)
+
+    def rmm(Y):
+        return op.rmatmat(Y) if op.rmatmat is not None else _nhan_khoi(None, op.rmatvec, Y)
+
+    return spl.LinearOperator(op.shape, matvec=op.matvec, rmatvec=op.rmatvec, matmat=mm, rmatmat=rmm,
+                              dtype=np.float64)
 
 
 # --------------------------------------------------------------------------- S2: Golub–Kahan–Lanczos
@@ -770,6 +871,181 @@ def block_krylov(A, k: int, b: int, q: int, seed: int = 0, kieu: str = "gauss") 
     so_cot += K.shape[1]
     return KetQuaNgauNhien(U=U, s=s, Vt=Vt, thuat_toan="S6", kieu=kieu, l=K.shape[1], q=q, b=b,
                            so_lan_nhan=so_lan, so_cot_nhan=so_cot, so_vong=so_vong, ly_do_dung=ly_do)
+
+
+# --------------------------------------------------------------------------- S4, S5: thư viện và ma trận Gram
+
+@dataclass
+class KetQuaThuVien:
+    """Kết quả của :func:`s4_arpack` (S4) và :func:`s5_tri_rieng_gram` (S5).
+
+    ``phia``: ``"AtA"`` (Gram :math:`A^TA`, cỡ :math:`n\\times n`, khi :math:`n\\le m`) hoặc ``"AAt"``.
+    ``so_cot_A``, ``so_cot_At``: số cột đã nhân với :math:`A`, :math:`A^T` **qua toán tử** trong lần gọi này.
+    ``so_buoc``: số lần áp toán tử Gram :math:`x\\mapsto A^T(Ax)` (S4 và S5 dạng toán tử; mỗi lần là một cột
+    mỗi phía); ``None`` khi S5 dựng Gram đặc. ``cach``: S4 ``"svds_arpack"``; S5 ``"dac"`` hoặc ``"toan_tu"``.
+    ``dung_gram``: S5 đặc – Gram dựng bằng tích ma trận (``"tich_ma_tran"``, không đi qua toán tử, nên không
+    vào ``so_cot_*``) hay bằng :math:`N` cột của toán tử (``"qua_toan_tu"``). ``lambda_``: trị riêng của Gram
+    (S5), giảm dần. ``ly_do_dung``: ``"hoi_tu_arpack"`` (ARPACK báo hội tụ; nếu không, SciPy ném
+    ``ArpackNoConvergence``) hoặc ``"eigh_day_du"``.
+    """
+    U: np.ndarray
+    s: np.ndarray
+    Vt: np.ndarray
+    thuat_toan: str
+    cach: str
+    phia: str
+    so_cot_A: int
+    so_cot_At: int
+    so_buoc: int | None
+    ly_do_dung: str
+    dung_gram: str | None = None
+    lambda_: np.ndarray | None = field(default=None, repr=False)
+
+
+def _kiem_tra_k(op: ToanTu, k: int, nghiem_ngat: bool) -> int:
+    N = min(op.shape)
+    tran = N - 1 if nghiem_ngat else N
+    if not 1 <= k <= tran:
+        raise ValueError(f"k phải nằm trong [1, {tran}], nhận {k}")
+    return N
+
+
+def s4_arpack(A, k: int, tol: float = 0.0, seed: int = 0, ncv: int | None = None,
+              maxiter: int | None = None) -> KetQuaThuVien:
+    """S4: ``scipy.sparse.linalg.svds(..., solver="arpack")`` trên toán tử đếm (đối chiếu thư viện).
+
+    Mã nguồn ``svds`` của SciPy 1.18: với :math:`A` cao (:math:`m\\ge n`), gọi ``eigsh`` (ARPACK, Lanczos đối
+    xứng **khởi động lại ngầm**, Lehoucq, Sorensen & Yang 1998) cho :math:`k` trị riêng lớn nhất của toán tử
+    :math:`x\\mapsto A^T(Ax)` với sai số ``tol**2``, trực chuẩn hoá lại vector riêng :math:`V` bằng QR, rồi lấy
+    SVD của ma trận nhỏ :math:`AV` (:math:`m\\times k`): :math:`AV = \\hat U\\Sigma\\hat W^T`,
+    :math:`\\tilde U=\\hat U`, :math:`\\tilde V=V\\hat W`. Bước cuối là Rayleigh–Ritz trên :math:`A` (không lấy
+    :math:`\\sqrt{\\lambda}`), nên :math:`\\sigma` lớn không chịu bình phương số điều kiện như S5.
+    Với :math:`A` ngang thì đổi vai :math:`A\\leftrightarrow A^T`.
+
+    Đếm (lý thuyết, :math:`m \\ge n`): ``so_cot_At`` = số lần áp Gram :math:`J` (do ARPACK quyết định),
+    ``so_cot_A`` = :math:`J + k` (thêm :math:`AV`). Hàm trả :math:`J` trong ``so_buoc``.
+
+    Tham số
+    -------
+    A : ma trận thưa/đặc, ``LinearOperator`` hoặc :class:`ToanTu`.
+    k : số bộ ba, :math:`1\\le k<\\min(m,n)` (ràng buộc của ARPACK).
+    tol : sai số tương đối cho :math:`\\sigma`; ``0`` là độ chính xác máy (mặc định của ``svds``).
+    seed : hạt giống của vector khởi đầu ``v0`` (chuẩn tắc, cỡ :math:`\\min(m,n)`). ARPACK là tất định với
+        ``v0`` cố định.
+    ncv, maxiter : như ``svds``/``eigsh`` (mặc định ``ncv`` = :math:`\\min(N, \\max(2k+1, 20))`).
+    """
+    op, d = dem_phep_nhan(_ma_tran_float64(A))
+    N = _kiem_tra_k(op, k, nghiem_ngat=True)
+    v0 = np.random.default_rng(seed).standard_normal(N)
+    U, s, Vt = spl.svds(_linear_operator(op), k=k, tol=tol, v0=v0, ncv=ncv, maxiter=maxiter, solver="arpack")
+    th = np.argsort(s)[::-1]
+    m, n = op.shape
+    return KetQuaThuVien(U=np.ascontiguousarray(U[:, th]), s=s[th].copy(), Vt=np.ascontiguousarray(Vt[th]),
+                         thuat_toan="S4", cach="svds_arpack", phia="AtA" if m >= n else "AAt", so_cot_A=d.cot_A,
+                         so_cot_At=d.cot_At, so_buoc=min(d.cot_A, d.cot_At), ly_do_dung="hoi_tu_arpack")
+
+
+KIEU_S5 = ("dac", "toan_tu")
+KHOI_DUNG_GRAM = 512     # số cột mỗi khối khi dựng Gram đặc qua toán tử
+
+
+def s5_tri_rieng_gram(A, k: int, cach: str = "dac", tol: float = 0.0, seed: int = 0, ncv: int | None = None,
+                      maxiter: int | None = None) -> KetQuaThuVien:
+    """S5: :math:`k` trị riêng lớn nhất của ma trận Gram phía nhỏ hơn, :math:`\\sigma_i=\\sqrt{\\lambda_i}`.
+
+    Với :math:`n\\le m`: :math:`G=A^TA` (:math:`n\\times n`), :math:`Gv_i=\\lambda_iv_i`,
+    :math:`\\sigma_i=\\sqrt{\\lambda_i}`, :math:`u_i=Av_i/\\sigma_i`. Với :math:`m<n`: :math:`G=AA^T`, vector riêng
+    là :math:`u_i`, :math:`v_i=A^Tu_i/\\sigma_i`. Chọn phía nhỏ hơn vì :math:`G` nhỏ hơn và hai phía có cùng
+    trị riêng khác 0 (đề cương 4.4 viết :math:`AA^T`; với tập chính :math:`n = 5.496 < m = 11.155` nên phía nhỏ
+    là :math:`A^TA`).
+
+    - ``cach="dac"``: dựng :math:`G` đặc (ma trận thưa/đặc: tích ma trận :math:`A^TA`, rồi đổi sang đặc;
+      toán tử: :math:`A^T(AI_N)` theo khối ``KHOI_DUNG_GRAM`` cột, được đếm), rồi
+      ``scipy.linalg.eigh(subset_by_index=...)`` (LAPACK ``syevr``): chi phí :math:`O(N^3)` cho bước đưa về ba
+      đường chéo, bộ nhớ :math:`8N^2` byte. Tất định, không dùng ``seed``.
+    - ``cach="toan_tu"``: ``eigsh`` (ARPACK) trên :math:`x\\mapsto A^T(Ax)`, không lập :math:`G`; ``v0`` theo
+      ``seed``; ``tol`` cho trị riêng (0 = độ chính xác máy).
+
+    **Bình phương số điều kiện.** ``eigh`` ổn định lùi: :math:`\\lambda_i` có sai số tuyệt đối cỡ
+    :math:`\\varepsilon\\|G\\|=\\varepsilon\\sigma_1^2`. Vì :math:`\\delta\\sigma_i\\approx\\delta\\lambda_i/(2\\sigma_i)`,
+    sai số tương đối của :math:`\\sigma_i` cỡ :math:`\\tfrac12\\varepsilon(\\sigma_1/\\sigma_i)^2`, so với
+    :math:`\\varepsilon\\,\\sigma_1/\\sigma_i` khi tính SVD trực tiếp trên :math:`A`. Khi
+    :math:`\\sigma_i\\lesssim\\sqrt{\\varepsilon}\\,\\sigma_1\\approx1{,}5\\cdot10^{-8}\\sigma_1`, :math:`\\lambda_i`
+    chìm trong sai số làm tròn (có thể âm; hàm cắt về 0) và mất hết chữ số đúng. Vector :math:`u_i=Av_i/\\sigma_i`
+    còn khuếch đại sai số của :math:`v_i` thêm hệ số :math:`\\sigma_1/\\sigma_i`. LSA chỉ cần :math:`k` giá trị
+    **lớn nhất**, với :math:`\\sigma_1/\\sigma_k` nhỏ (tập chính: :math:`\\sigma_1/\\sigma_{300}\\approx5`), nên
+    ảnh hưởng ở đây nhỏ; minh hoạ bằng ma trận có phổ rộng trong
+    ``tests/test_svd_s4_s5.py::test_s5_mat_chinh_xac_sigma_nho``.
+
+    **σ nhỏ hoặc k lớn hơn hạng.** Nếu :math:`\\lambda_i\\le0` (do làm tròn, hoặc :math:`k>\\mathrm{rank}(A)`) thì
+    :math:`\\sigma_i=0` và cột tương ứng của vector dựng lại (:math:`u_i`, hoặc :math:`v_i` khi Gram là
+    :math:`AA^T`) được đặt bằng **0**, không chuẩn hoá. Nếu :math:`0<\\sigma_i` nhưng nhỏ, :math:`Av_i/\\sigma_i`
+    vẫn được tính nhưng **không chuẩn hoá lại**: chuẩn của nó có thể khác 1 và các cột mất trực giao. Hàm phát
+    ``RuntimeWarning`` khi có :math:`\\sigma_i\\le\\sqrt{\\varepsilon}\\,\\sigma_1` (kể cả :math:`\\sigma_i=0`),
+    vì khi đó :math:`\\sigma_i` không còn chữ số đúng nào.
+
+    ``which``: dạng toán tử gọi ``eigsh(which="LA")`` (trị riêng đại số lớn nhất), còn ``svds`` trong S4 gọi
+    ``which="LM"`` (trị tuyệt đối lớn nhất). Với ma trận Gram nửa xác định dương mọi trị riêng :math:`\\ge0`, nên
+    hai lựa chọn chọn cùng các trị riêng (trừ trị riêng âm cỡ :math:`\\varepsilon\\sigma_1^2` do làm tròn, vốn
+    không thuộc *k* giá trị lớn nhất khi :math:`\\sigma_k\\gg\\sqrt\\varepsilon\\sigma_1`).
+
+    Đếm (lý thuyết, :math:`n\\le m`): dạng đặc với ma trận: ``so_cot_A`` = :math:`k`, ``so_cot_At`` = 0 (dựng
+    :math:`G` bằng tích ma trận, không đếm theo cột); dạng toán tử: ``so_cot_At`` = :math:`J`, ``so_cot_A`` =
+    :math:`J+k`.
+    """
+    if cach not in KIEU_S5:
+        raise ValueError(f"cach phải là một trong {KIEU_S5}, nhận {cach!r}")
+    A = _ma_tran_float64(A)
+    op, d = dem_phep_nhan(A)
+    m, n = op.shape
+    N = _kiem_tra_k(op, k, nghiem_ngat=(cach == "toan_tu"))
+    gram_V = n <= m                           # True: G = AᵀA, vector riêng là v_i
+
+    def ap_gram(X):
+        return op.rmatmat(op.matmat(X)) if gram_V else op.matmat(op.rmatmat(X))
+
+    dung_gram, so_buoc = None, None
+    if cach == "dac":
+        if sp.issparse(A) or isinstance(A, np.ndarray):
+            M = sp.csr_matrix(A) if sp.issparse(A) else A
+            G = (M.T @ M) if gram_V else (M @ M.T)
+            G = G.toarray() if sp.issparse(G) else np.asarray(G)
+            dung_gram = "tich_ma_tran"
+        else:
+            G = np.empty((N, N))
+            for c in range(0, N, KHOI_DUNG_GRAM):
+                E = np.zeros((N, min(KHOI_DUNG_GRAM, N - c)))
+                E[np.arange(c, c + E.shape[1]), np.arange(E.shape[1])] = 1.0
+                G[:, c:c + E.shape[1]] = np.asarray(ap_gram(E), dtype=np.float64).reshape(N, -1)
+            dung_gram = "qua_toan_tu"
+        lam, Z = sl.eigh(G, subset_by_index=[N - k, N - 1], driver="evr", check_finite=False)
+        del G
+        ly_do = "eigh_day_du"
+    else:
+        L = spl.LinearOperator((N, N), matvec=lambda x: np.asarray(ap_gram(x), dtype=np.float64).ravel(),
+                               matmat=lambda X: np.asarray(ap_gram(X), dtype=np.float64), dtype=np.float64)
+        v0 = np.random.default_rng(seed).standard_normal(N)
+        lam, Z = spl.eigsh(L, k=k, which="LA", tol=tol, v0=v0, ncv=ncv, maxiter=maxiter)
+        so_buoc = d.cot_A
+        ly_do = "hoi_tu_arpack"
+    th = np.argsort(lam)[::-1]
+    lam, Z = lam[th], np.ascontiguousarray(Z[:, th])
+    s = np.sqrt(np.maximum(lam, 0.0))
+    W = np.asarray(op.matmat(Z) if gram_V else op.rmatmat(Z), dtype=np.float64)   # m × k (hoặc n × k)
+    nguong = np.sqrt(np.finfo(np.float64).eps) * s[0] if s[0] > 0 else np.inf
+    if np.any(s <= nguong):
+        warnings.warn(f"S5: {int(np.sum(s <= nguong))} giá trị σ_i ≤ √ε·σ_1 = {nguong:.1e} (σ nhỏ nhất "
+                      f"{s[-1]:.1e}): σ_i = √λ_i không còn chữ số đúng; cột dựng lại với σ_i = 0 được đặt bằng 0",
+                      RuntimeWarning, stacklevel=2)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        W = np.where(s > 0, W / s, 0.0)
+    if gram_V:
+        U, Vt = W, Z.T.copy()
+    else:
+        U, Vt = Z, W.T.copy()
+    return KetQuaThuVien(U=U, s=s, Vt=Vt, thuat_toan="S5", cach=cach, phia="AtA" if gram_V else "AAt",
+                         so_cot_A=d.cot_A, so_cot_At=d.cot_At, so_buoc=so_buoc, ly_do_dung=ly_do,
+                         dung_gram=dung_gram, lambda_=lam)
 
 
 # --------------------------------------------------------------------------- chỉ số chất lượng
