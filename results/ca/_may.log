@@ -1,0 +1,14 @@
+== 2026-12-18T21:23:47+07:00 truoc khi chay (kiem_tra_ma t3). Ghi chu: Laptop i5-10300H, docker ps rỗng trước khi chạy, 4 luồng BLAS, không có việc nặng khác
+== het docker ps
+== 2026-12-18T21:25:34+07:00 sau khi chay (kiem_tra_ma t3)
+== het docker ps
+== 2026-12-18T21:26:31+07:00 lan chay truoc (kiem_tra_ma t3) chi de thu; log bi xoa, chay lai sau khi them S4 va kiem tra boi sigma = 1
+== 2026-12-18T21:26:34+07:00 truoc khi chay (kiem_tra_ma quet t3). Ghi chu: Laptop i5-10300H, docker ps rỗng trước khi chạy, 4 luồng BLAS, không có việc nặng khác
+== het docker ps
+== 2026-12-18T21:45:22+07:00 sau khi chay (kiem_tra_ma quet t3)
+== het docker ps
+== 2026-12-18T23:01:25+07:00 chay lai toan bo sau quyet dinh 18/12/2026 (T3 chon a, CA k = 50, dieu kien dung lien thong, doi chieu S2-S4); log cu bi ghi de
+== 2026-12-18T23:01:32+07:00 truoc khi chay (kiem_tra_ma quet t3). Ghi chu: Chạy lại sau quyết định 18/12/2026. Laptop i5-10300H, docker ps rỗng trước khi chạy, 4 luồng BLAS, không có việc nặng khác
+== het docker ps
+== 2026-12-18T23:21:10+07:00 sau khi chay (kiem_tra_ma quet t3)
+== het docker ps

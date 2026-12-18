@@ -1,0 +1,476 @@
+{
+ "tap": "phat_trien",
+ "may": {
+  "python": "3.12.16",
+  "nen_tang": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+  "so_cpu": 8,
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "sklearn": "1.9.1",
+  "blas": [
+   {
+    "internal_api": "openblas",
+    "num_threads": 4,
+    "version": "0.3.34.237.2"
+   },
+   {
+    "internal_api": "openblas",
+    "num_threads": 4,
+    "version": "0.3.31.dev"
+   },
+   {
+    "internal_api": "openmp",
+    "num_threads": 4,
+    "version": null
+   }
+  ],
+  "OMP_NUM_THREADS": "4"
+ },
+ "cac_k": [
+  100,
+  200,
+  300,
+  500,
+  800
+ ],
+ "cac_alpha": [
+  0.0,
+  0.1,
+  0.2,
+  0.3,
+  0.4,
+  0.5
+ ],
+ "dung_sai_chon": 0.002,
+ "nguong_df_tom_tat": 0.5,
+ "F_ca": "số đếm thô (tài liệu × từ)",
+ "svd": {
+  "thuat_toan": "S2",
+  "seed": 0,
+  "k_max": 800,
+  "kiem_tra_moi": 50,
+  "tol": 1e-08
+ },
+ "t3": {
+  "cac_a": [
+   0.1,
+   0.2,
+   0.3,
+   0.5,
+   0.7,
+   0.9
+  ],
+  "so_lang_gieng": 20,
+  "tol_cg": 1e-06
+ },
+ "bang_gop_tap_chi": {
+  "file": "configs/gop_tap_chi.csv",
+  "sha16": "c003b157d29aebe2",
+  "so_cap": 4
+ },
+ "ket_qua": {
+  "so_tham_do_CA": {
+   "CA1": {
+    "100": {
+     "P@10": 0.172,
+     "R@100": 0.1422,
+     "nDCG@10": 0.1797
+    },
+    "300": {
+     "P@10": 0.1617,
+     "R@100": 0.1291,
+     "nDCG@10": 0.171
+    },
+    "500": {
+     "P@10": 0.1554,
+     "R@100": 0.1175,
+     "nDCG@10": 0.1653
+    }
+   },
+   "CA2_a0.2": {
+    "100": {
+     "P@10": 0.177,
+     "R@100": 0.1194,
+     "nDCG@10": 0.1921
+    },
+    "300": {
+     "P@10": 0.1709,
+     "R@100": 0.1125,
+     "nDCG@10": 0.1862
+    },
+    "500": {
+     "P@10": 0.1705,
+     "R@100": 0.1084,
+     "nDCG@10": 0.1858
+    }
+   }
+  },
+  "so_tham_do_T3": {
+   "0.1": {
+    "P@10": 0.1668,
+    "R@100": 0.1068,
+    "nDCG@10": 0.1822
+   },
+   "0.2": {
+    "P@10": 0.1685,
+    "R@100": 0.108,
+    "nDCG@10": 0.1832
+   },
+   "0.3": {
+    "P@10": 0.1692,
+    "R@100": 0.1096,
+    "nDCG@10": 0.1841
+   },
+   "0.5": {
+    "P@10": 0.1699,
+    "R@100": 0.1128,
+    "nDCG@10": 0.1847
+   },
+   "0.7": {
+    "P@10": 0.1698,
+    "R@100": 0.1154,
+    "nDCG@10": 0.1834
+   },
+   "0.9": {
+    "P@10": 0.1637,
+    "R@100": 0.1175,
+    "nDCG@10": 0.1754
+   }
+  },
+  "sha16_truy_van_cu": "feea462cebf07dea",
+  "nhan": "gốc (như số thăm dò)",
+  "tien_xu_ly": "thăm dò (tiêu đề thô, stop word scikit-learn giữ 20 từ, df ≥ 2, df ≤ 10%)",
+  "cau_hinh": {
+   "k1": 1.2,
+   "b": 0.75,
+   "alpha": 0.2,
+   "cac_k": [
+    100,
+    300,
+    500
+   ],
+   "F": "số đếm thô"
+  },
+  "kiem_tra_dac_800": {
+   "kich_thuoc": [
+    800,
+    2033
+   ],
+   "nnz": 5109,
+   "Sx_lech_max": 4.39e-15,
+   "STy_lech_max": 1.33e-15,
+   "sigma_20_S4_ARPACK_lech_LAPACK_max": 2.66e-15,
+   "so_thanh_phan_lien_thong": 8,
+   "boi_sigma_1_LAPACK": 7,
+   "boi_sigma_1_S2": 5,
+   "sigma_20_S2_lech_LAPACK_max": 0.0422,
+   "sigma_S2_duoi_1_lech_LAPACK_duoi_1_max": 2.22e-15,
+   "S2_so_buoc": 220,
+   "T_can_c_lech_can_r": 4.16e-17,
+   "sigma_max_T": 1.0000000000000007,
+   "sigma_1_S": 1.0000000000000029,
+   "cong_thuc_chuyen_lech_max": 9.24e-14,
+   "bo_nho_S_dac_MB": 12.4,
+   "bo_nho_T_thua_MB": 0.06,
+   "so_tham_do": {
+    "Sx": 3.4e-15,
+    "sigma_20": 2.8e-15
+   }
+  },
+  "tham_do": {
+   "kho": {
+    "so_tai_lieu": 6164,
+    "so_tu": 4679,
+    "nnz": 45186,
+    "tong_dem": 46738.0
+   },
+   "so_truy_van": 1000,
+   "so_tap_chi_truy_van": 65,
+   "so_truy_van_rong_T2": 0,
+   "chon_bm25": {
+    "k1": 1.2,
+    "b": 0.75,
+    "quy_tac": "cố định (truyền vào)"
+   },
+   "T2": {
+    "P@10": 0.1658,
+    "R@100": 0.0987,
+    "nDCG@10": 0.1816
+   },
+   "svd_ca": {
+    "thuat_toan": "S2",
+    "seed": 0,
+    "k": 500,
+    "kich_thuoc": [
+     6164,
+     4679
+    ],
+    "nnz": 45186,
+    "tong_F": 46738.0,
+    "tol": 1e-08,
+    "kiem_tra_moi": 50,
+    "so_buoc": 1850,
+    "hoi_tu": true,
+    "ly_do_dung": "phan_du",
+    "phan_du_max_tuong_doi": 3.843453664970787e-12,
+    "so_buoc_toi_da": 2000,
+    "thoi_gian_s": 66.04,
+    "ms_moi_buoc": 35.7,
+    "phan_du_uoc_luong_tuyet_doi_max": 3.697e-12,
+    "k_phu": {
+     "k": 50,
+     "gap_tuyet_doi_sigma_50_51": 0.00045682,
+     "khoang_cach_tuong_doi": 0.00064847,
+     "phan_du_tren_gap": 8.093e-09
+    },
+    "sigma": {
+     "1": 0.9619,
+     "100": 0.6718,
+     "200": 0.6346,
+     "300": 0.6106,
+     "500": 0.5713
+    },
+    "so_sigma_lon_hon_0_999": 0,
+    "so_thanh_phan_lien_thong": 1,
+    "ghi_chu_boi": "S có σ = 1 với bội (số thành phần liên thông − 1); S2 có thể chỉ thấy một bản; script dừng nếu số thành phần > 1 hoặc có σ > 0,999",
+    "khoang_cach_tuong_doi_sigma_k_k1": {
+     "100": 0.0009477,
+     "200": 0.0003592,
+     "300": 0.0003615
+    }
+   },
+   "so_truy_van_rong_CA": {
+    "100": 0,
+    "300": 0,
+    "500": 0
+   },
+   "CA1_k100": {
+    "P@10": 0.172,
+    "R@100": 0.1422,
+    "nDCG@10": 0.1797
+   },
+   "CA1_k300": {
+    "P@10": 0.1617,
+    "R@100": 0.1291,
+    "nDCG@10": 0.1711
+   },
+   "CA1_k500": {
+    "P@10": 0.1553,
+    "R@100": 0.1175,
+    "nDCG@10": 0.1652
+   },
+   "luoi_CA2": [
+    {
+     "k": 100,
+     "alpha": 0.0,
+     "P@10": 0.1658,
+     "R@100": 0.0987,
+     "nDCG@10": 0.1816
+    },
+    {
+     "k": 100,
+     "alpha": 0.2,
+     "P@10": 0.177,
+     "R@100": 0.1194,
+     "nDCG@10": 0.1922
+    },
+    {
+     "k": 300,
+     "alpha": 0.0,
+     "P@10": 0.1658,
+     "R@100": 0.0987,
+     "nDCG@10": 0.1816
+    },
+    {
+     "k": 300,
+     "alpha": 0.2,
+     "P@10": 0.1709,
+     "R@100": 0.1125,
+     "nDCG@10": 0.1863
+    },
+    {
+     "k": 500,
+     "alpha": 0.0,
+     "P@10": 0.1658,
+     "R@100": 0.0987,
+     "nDCG@10": 0.1816
+    },
+    {
+     "k": 500,
+     "alpha": 0.2,
+     "P@10": 0.1705,
+     "R@100": 0.1084,
+     "nDCG@10": 0.1858
+    }
+   ],
+   "kiem_tra_alpha_0_so_hang_khac": {
+    "CA2_k100": 0,
+    "CA2_k300": 0,
+    "CA2_k500": 0
+   },
+   "chon": {
+    "CA1": {
+     "k": 100,
+     "quy_tac": "nDCG@10 cao nhất của riêng phương pháp (hoà: R@100, rồi k nhỏ hơn); như L1 trong H2b",
+     "o_bien_luoi": true,
+     "P@10": 0.172,
+     "R@100": 0.1422,
+     "nDCG@10": 0.1797
+    },
+    "CA2": {
+     "k": 100,
+     "alpha": 0.2,
+     "ma": "CA2_k100_a0.2",
+     "so_cau_hinh_dat": 6,
+     "so_cau_hinh": 6,
+     "nguong_ndcg": 0.1796,
+     "alpha_o_bien_luoi_tren": true,
+     "k_o_bien_luoi": true,
+     "P@10": 0.177,
+     "R@100": 0.1194,
+     "nDCG@10": 0.1922
+    },
+    "T3": {
+     "a": 0.5,
+     "quy_tac": "nDCG@10 cao nhất của riêng T3 (hoà: R@100 cao hơn, rồi a nhỏ hơn); checklist ngày 15, quyết định 18/12/2026",
+     "o_bien_luoi": false,
+     "P@10": 0.1699,
+     "R@100": 0.1128,
+     "nDCG@10": 0.1846
+    }
+   },
+   "T3_do_thi": {
+    "so_lang_gieng": 20,
+    "so_canh_khac_0": 158970,
+    "thoi_gian_dung_s": 0.34,
+    "tol_cg": 1e-06
+   },
+   "T3": [
+    {
+     "a": 0.1,
+     "so_vong_cg": 5,
+     "phan_du_tuong_doi_max": 6.06e-08,
+     "thoi_gian_s": 1.35,
+     "P@10": 0.1668,
+     "R@100": 0.1068,
+     "nDCG@10": 0.1823
+    },
+    {
+     "a": 0.2,
+     "so_vong_cg": 6,
+     "phan_du_tuong_doi_max": 1.55e-07,
+     "thoi_gian_s": 1.75,
+     "P@10": 0.1685,
+     "R@100": 0.108,
+     "nDCG@10": 0.1832
+    },
+    {
+     "a": 0.3,
+     "so_vong_cg": 7,
+     "phan_du_tuong_doi_max": 2.21e-07,
+     "thoi_gian_s": 2.14,
+     "P@10": 0.1692,
+     "R@100": 0.1096,
+     "nDCG@10": 0.1841
+    },
+    {
+     "a": 0.5,
+     "so_vong_cg": 9,
+     "phan_du_tuong_doi_max": 6.26e-07,
+     "thoi_gian_s": 2.43,
+     "P@10": 0.1699,
+     "R@100": 0.1128,
+     "nDCG@10": 0.1846
+    },
+    {
+     "a": 0.7,
+     "so_vong_cg": 13,
+     "phan_du_tuong_doi_max": 4.33e-07,
+     "thoi_gian_s": 3.58,
+     "P@10": 0.1696,
+     "R@100": 0.1154,
+     "nDCG@10": 0.183
+    },
+    {
+     "a": 0.9,
+     "so_vong_cg": 20,
+     "phan_du_tuong_doi_max": 6.27e-07,
+     "thoi_gian_s": 5.85,
+     "P@10": 0.1638,
+     "R@100": 0.1175,
+     "nDCG@10": 0.1753
+    }
+   ],
+   "thoi_gian_s": 86.1,
+   "lech_so_voi_tham_do": {
+    "CA1": {
+     "100": {
+      "P@10": 0.0,
+      "R@100": 0.0,
+      "nDCG@10": 0.0
+     },
+     "300": {
+      "P@10": 0.0,
+      "R@100": 0.0,
+      "nDCG@10": 0.0001
+     },
+     "500": {
+      "P@10": -0.0001,
+      "R@100": 0.0,
+      "nDCG@10": -0.0001
+     }
+    },
+    "CA2_a0.2": {
+     "100": {
+      "P@10": 0.0,
+      "R@100": 0.0,
+      "nDCG@10": 0.0001
+     },
+     "300": {
+      "P@10": 0.0,
+      "R@100": 0.0,
+      "nDCG@10": 0.0001
+     },
+     "500": {
+      "P@10": 0.0,
+      "R@100": 0.0,
+      "nDCG@10": 0.0
+     }
+    },
+    "T3": {
+     "0.1": {
+      "P@10": 0.0,
+      "R@100": 0.0,
+      "nDCG@10": 0.0001
+     },
+     "0.2": {
+      "P@10": 0.0,
+      "R@100": 0.0,
+      "nDCG@10": 0.0
+     },
+     "0.3": {
+      "P@10": 0.0,
+      "R@100": 0.0,
+      "nDCG@10": 0.0
+     },
+     "0.5": {
+      "P@10": 0.0,
+      "R@100": 0.0,
+      "nDCG@10": -0.0001
+     },
+     "0.7": {
+      "P@10": -0.0002,
+      "R@100": 0.0,
+      "nDCG@10": -0.0004
+     },
+     "0.9": {
+      "P@10": 0.0001,
+      "R@100": 0.0,
+      "nDCG@10": -0.0001
+     }
+    }
+   }
+  }
+ },
+ "thoi_gian_s": 88.7
+}
