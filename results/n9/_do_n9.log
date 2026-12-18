@@ -1,0 +1,73 @@
+---- 2026-12-18 11:33:58 docker ps truoc khi do thu3:
+---- het docker ps
+04:34:02 == thu3: bat dau, cau hinh {'so_file': 3, 'k': 100, 'khoi': 1000000, 'lan_khong_gop': 1}
+04:34:02   ma tran: {'so_file': 3, 'tong_dong_csv': 13588882, 'dong_co_tieu_de': 12860008, 'doi_co_tieu_de': 8536, 'so_bo_doi_loai_tieu_de': 8728, 'so_doi_tinh_df': 8536, 'so_tu_truoc_loc': 16728, 'so_hang': 8377, 'so_tu': 5706, 'nnz': 50644, 'so_hang_bi_bo': 351, 'dong_khong_gop': 12367753, 'nnz_khong_gop': 74059019, 'csr_gop_mb': 0.674752, 'csr_khong_gop_gb': 0.98765026, 'giay_doc_parquet': 0.08, 'giay_dung_ma_tran': 0.35, 'sha256_csr_W': '18335662d3deeda89a662de1157ca1c0c329341ad1c205b7371ec9d31c01f2c9', 'frobenius_binh_phuong_W': 12367752.999999998}
+04:34:03   D-gop k=100: [0.112, 0.124, 0.148, 0.175, 0.119] s; sigma 1, k: 250.0223 93.8070
+04:34:12     luot 1 xong: 9.4 s
+04:34:19     luot 2 xong: 6.9 s
+04:34:27     luot 3 xong: 7.6 s
+04:34:27   D-du k=100 lan 1: 24.0 s, cac luot [9.4, 6.9, 7.6], lech sigma 1.58e-14
+04:34:27   so sanh: lech sigma 1.58e-14, cos 1.000000000000000, top10 {'so_truy_van': 1000, 'cung_tap': 1000, 'cung_thu_tu': 1000, 'so_bai_chung_trung_binh': 10.0}, du/gop 194.1
+04:34:29 XONG
+---- 2026-12-18 11:34:30 docker ps sau khi do thu3:
+---- het docker ps
+---- 2026-12-18 11:34:37 docker ps truoc khi do k100:
+---- het docker ps
+04:34:40 == k100: bat dau, cau hinh {'so_file': None, 'k': 100, 'khoi': 1000000, 'lan_khong_gop': 2}
+04:34:46   ma tran: {'so_file': 55, 'tong_dong_csv': 249063179, 'dong_co_tieu_de': 235692439, 'doi_co_tieu_de': 156338, 'so_bo_doi_loai_tieu_de': 159880, 'so_doi_tinh_df': 156338, 'so_tu_truoc_loc': 110567, 'so_hang': 157173, 'so_tu': 39339, 'nnz': 1062415, 'so_hang_bi_bo': 2707, 'dong_khong_gop': 232005846, 'nnz_khong_gop': 1554668159, 'csr_gop_mb': 14.006372, 'csr_khong_gop_gb': 20.512064684, 'giay_doc_parquet': 0.97, 'giay_dung_ma_tran': 4.31, 'sha256_csr_W': '9042f5a3045c861882e22d64d94c55c950e78cec070a51a4831b7f8d2dbc0a4f', 'frobenius_binh_phuong_W': 232005846.0, 'sha_trung_ngay_8': True}
+04:35:04   D-gop k=100: [2.624, 2.496, 2.732, 3.251, 2.742] s; sigma 1, k: 1010.3252 332.0866
+04:35:38     luot 1: 50 khoi, 49,963,059 dong, 34 s
+04:36:15     luot 1: 100 khoi, 99,923,061 dong, 71 s
+04:36:49     luot 1: 150 khoi, 149,883,466 dong, 105 s
+04:37:22     luot 1: 200 khoi, 199,844,512 dong, 138 s
+04:37:44     luot 1 xong: 160.2 s
+04:38:18     luot 2: 50 khoi, 49,963,059 dong, 33 s
+04:38:53     luot 2: 100 khoi, 99,923,061 dong, 68 s
+04:39:26     luot 2: 150 khoi, 149,883,466 dong, 101 s
+04:40:01     luot 2: 200 khoi, 199,844,512 dong, 137 s
+04:40:23     luot 2 xong: 158.4 s
+04:40:56     luot 3: 50 khoi, 49,963,059 dong, 31 s
+04:41:31     luot 3: 100 khoi, 99,923,061 dong, 66 s
+04:42:05     luot 3: 150 khoi, 149,883,466 dong, 100 s
+04:42:38     luot 3: 200 khoi, 199,844,512 dong, 134 s
+04:43:00     luot 3 xong: 155.5 s
+04:43:00   D-du k=100 lan 1: 476.1 s, cac luot [160.2, 158.4, 155.5], lech sigma 2.80e-14
+04:43:32     luot 1: 50 khoi, 49,963,059 dong, 32 s
+04:44:08     luot 1: 100 khoi, 99,923,061 dong, 68 s
+04:44:44     luot 1: 150 khoi, 149,883,466 dong, 104 s
+04:45:30     luot 1: 200 khoi, 199,844,512 dong, 150 s
+04:45:50     luot 1 xong: 170.5 s
+04:46:24     luot 2: 50 khoi, 49,963,059 dong, 32 s
+04:46:58     luot 2: 100 khoi, 99,923,061 dong, 67 s
+04:47:31     luot 2: 150 khoi, 149,883,466 dong, 100 s
+04:48:04     luot 2: 200 khoi, 199,844,512 dong, 132 s
+04:48:25     luot 2 xong: 153.5 s
+04:48:57     luot 3: 50 khoi, 49,963,059 dong, 31 s
+04:49:32     luot 3: 100 khoi, 99,923,061 dong, 66 s
+04:50:07     luot 3: 150 khoi, 149,883,466 dong, 101 s
+04:50:40     luot 3: 200 khoi, 199,844,512 dong, 134 s
+04:51:01     luot 3 xong: 155.4 s
+04:51:01   D-du k=100 lan 2: 481.6 s, cac luot [170.5, 153.5, 155.4], lech sigma 2.80e-14
+04:51:07   so sanh: lech sigma 2.80e-14, cos 0.999999999999999, top10 {'so_truy_van': 1000, 'cung_tap': 999, 'cung_thu_tu': 999, 'so_bai_chung_trung_binh': 9.999}, du/gop 175.3
+04:51:10 XONG
+---- 2026-12-18 11:51:12 docker ps sau khi do k100:
+---- het docker ps
+---- 2026-12-18 11:51:12 docker ps truoc khi do k10:
+---- het docker ps
+04:51:17 == k10: bat dau, cau hinh {'so_file': None, 'k': 10, 'khoi': 2000000, 'lan_khong_gop': 1}
+04:51:23   ma tran: {'so_file': 55, 'tong_dong_csv': 249063179, 'dong_co_tieu_de': 235692439, 'doi_co_tieu_de': 156338, 'so_bo_doi_loai_tieu_de': 159880, 'so_doi_tinh_df': 156338, 'so_tu_truoc_loc': 110567, 'so_hang': 157173, 'so_tu': 39339, 'nnz': 1062415, 'so_hang_bi_bo': 2707, 'dong_khong_gop': 232005846, 'nnz_khong_gop': 1554668159, 'csr_gop_mb': 14.006372, 'csr_khong_gop_gb': 20.512064684, 'giay_doc_parquet': 1.1, 'giay_dung_ma_tran': 5.03, 'sha256_csr_W': '9042f5a3045c861882e22d64d94c55c950e78cec070a51a4831b7f8d2dbc0a4f', 'frobenius_binh_phuong_W': 232005846.0, 'sha_trung_ngay_8': True}
+04:51:25   D-gop k=10: [0.411, 0.328, 0.283, 0.327, 0.29] s; sigma 1, k: 1005.1829 567.9247
+04:51:42     luot 1: 50 khoi, 99,965,261 dong, 17 s
+04:51:57     luot 1: 100 khoi, 199,928,904 dong, 32 s
+04:52:03     luot 1 xong: 37.5 s
+04:52:18     luot 2: 50 khoi, 99,965,261 dong, 16 s
+04:52:34     luot 2: 100 khoi, 199,928,904 dong, 31 s
+04:52:39     luot 2 xong: 36.5 s
+04:52:55     luot 3: 50 khoi, 99,965,261 dong, 16 s
+04:53:11     luot 3: 100 khoi, 199,928,904 dong, 32 s
+04:53:16     luot 3 xong: 36.5 s
+04:53:16   D-du k=10 lan 1: 110.5 s, cac luot [37.5, 36.5, 36.5], lech sigma 4.66e-14
+04:53:20   so sanh: lech sigma 4.66e-14, cos 1.000000000000000, top10 {'so_truy_van': 1000, 'cung_tap': 1000, 'cung_thu_tu': 1000, 'so_bai_chung_trung_binh': 10.0}, du/gop 338.6
+04:53:21 XONG
+---- 2026-12-18 11:53:22 docker ps sau khi do k10:
+---- het docker ps

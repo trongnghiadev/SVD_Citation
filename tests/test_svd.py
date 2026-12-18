@@ -724,3 +724,58 @@ def test_s3_s6_tham_so_sai(ngau_nhien):
         block_krylov(A, 5, b=101, q=0)
     with pytest.raises(ValueError):
         block_krylov(np.zeros((20, 10)), 2, b=2, q=1)   # A = 0
+
+
+# --------------------------------------------------------------------------- N2: ổn định số
+
+def test_mat_truc_giao_tung_buoc_bang_tinh_truc_tiep():
+    from src.svd import mat_truc_giao_tung_buoc
+    rng = np.random.default_rng(0)
+    Q = np.linalg.qr(rng.standard_normal((50, 12)))[0]
+    Q[:, 7] += 1e-3 * Q[:, 2]            # làm hỏng trực giao từ cột 8
+    Q[:, 10] = Q[:, 0]                   # bản sao: mất trực giao cỡ 1 từ cột 11
+    mx, fr = mat_truc_giao_tung_buoc(Q)
+    for j in range(1, 13):
+        E = Q[:, :j].T @ Q[:, :j] - np.eye(j)
+        assert abs(mx[j - 1] - np.abs(E).max()) < 1e-15
+        assert abs(fr[j - 1] - np.linalg.norm(E)) < 1e-14
+    assert mx[6] < 1e-14 and mx[7] > 1e-4 and mx[10] > 0.9
+    assert np.all(np.diff(mx) >= 0)
+
+
+def test_mat_truc_giao_gkl_co_va_khong_tai_truc_giao():
+    """Ma trận có phổ tách tốt: không tái trực giao thì cơ sở mất trực giao rõ rệt sau khi σ₁ hội tụ."""
+    from src.svd import mat_truc_giao_tung_buoc
+    rng = np.random.default_rng(1)
+    U = np.linalg.qr(rng.standard_normal((300, 120)))[0]
+    V = np.linalg.qr(rng.standard_normal((120, 120)))[0]
+    A = (U * np.geomspace(100, 1e-2, 120)) @ V.T
+    co = golub_kahan_lanczos(A, 5, so_buoc_toi_da=80, tol=0, tai_truc_giao=True, giu_co_so=True)
+    khong = golub_kahan_lanczos(A, 5, so_buoc_toi_da=80, tol=0, tai_truc_giao=False, giu_co_so=True)
+    m_co = mat_truc_giao_tung_buoc(co.co_so_V)[0]
+    m_khong = mat_truc_giao_tung_buoc(khong.co_so_V)[0]
+    assert m_co[-1] < 1e-13
+    assert m_khong[-1] > 1e-2
+
+
+def test_nang_luong_va_sai_so():
+    from src.svd import nang_luong_va_sai_so
+    s = np.array([3.0, 2.0, 1.0, 0.5])
+    fro2 = float(np.dot(s, s))
+    b = nang_luong_va_sai_so(s, fro2, [1, 2, 4])
+    assert abs(b[0]["nang_luong"] - 9 / fro2) < 1e-15
+    assert abs(b[1]["sai_so_F_tuong_doi"] - np.sqrt(1.25 / fro2)) < 1e-15
+    assert abs(b[1]["sai_so_F_tuong_doi_tu_duoi"] - np.sqrt(1.25 / fro2)) < 1e-15
+    assert b[2]["sai_so_F_tuong_doi"] == 0 and "sai_so_F_tuong_doi_tu_duoi" not in b[2]
+    A = np.random.default_rng(2).standard_normal((20, 8))
+    s = np.linalg.svd(A, compute_uv=False)
+    U, _, Vt = np.linalg.svd(A, full_matrices=False)
+    A2 = (U[:, :2] * s[:2]) @ Vt[:2]
+    e = nang_luong_va_sai_so(s, float(np.sum(A * A)), [2])[0]
+    assert abs(e["sai_so_F_tuong_doi"] - np.linalg.norm(A - A2) / np.linalg.norm(A)) < 1e-13
+    with pytest.raises(ValueError):
+        nang_luong_va_sai_so(s, 1.0, [9])
+    # chỉ có 4 giá trị đầu của một phổ dài hơn: không tính được đuôi
+    c = nang_luong_va_sai_so(s[:4], float(np.sum(A * A)), [2])[0]
+    assert np.isnan(c["sai_so_F_tuong_doi_tu_duoi"])
+    assert abs(c["sai_so_F_tuong_doi"] - e["sai_so_F_tuong_doi"]) < 1e-15

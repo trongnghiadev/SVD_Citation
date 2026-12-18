@@ -1,0 +1,16 @@
+05:54:33 == tinh lai top 10 bang ham da sua
+05:54:57   thu3: tinh lai hai ban (D-du 23.3 s, khong tinh vao bang thoi gian)
+05:54:57   thu3: top10 {'so_truy_van': 1000, 'cung_tap': 1000, 'cung_thu_tu': 1000, 'so_bai_chung_trung_binh': 10.0}, sin 4.34e-13, hoa 10/11 gop/khong gop 61/61, khop V {'lech_tuong_doi_norm_Wv_so_sigma_gop': 2.9976021664879227e-15, 'lech_tuong_doi_norm_Wv_so_sigma_khong_gop': 1.8540724511240114e-14}
+05:56:58   k10: tinh lai hai ban (D-du 114.6 s, khong tinh vao bang thoi gian)
+05:57:01   k10: top10 {'so_truy_van': 1000, 'cung_tap': 1000, 'cung_thu_tu': 1000, 'so_bai_chung_trung_binh': 10.0}, sin 4.99e-13, hoa 10/11 gop/khong gop 71/71, khop V {'lech_tuong_doi_norm_Wv_so_sigma_gop': 1.9872992140790302e-14, 'lech_tuong_doi_norm_Wv_so_sigma_khong_gop': 5.10702591327572e-14}
+05:57:05   k100: doc V da luu results/n9/_V_gop_k100.npy, results/n9/_V_khong_gop_k100.npy
+05:57:11   k100: top10 {'so_truy_van': 1000, 'cung_tap': 999, 'cung_thu_tu': 999, 'so_bai_chung_trung_binh': 9.999}, sin 1.06e-12, hoa 10/11 gop/khong gop 91/91, khop V {'lech_tuong_doi_norm_Wv_so_sigma_gop': 2.5979218776228663e-14, 'lech_tuong_doi_norm_Wv_so_sigma_khong_gop': 3.042011087472929e-14}
+05:57:11 XONG
+05:58:56 == tinh lai top 10 bang ham da sua
+05:58:57   thu3: doc V da luu results/n9/_V_gop_thu3.npy, results/n9/_V_khong_gop_thu3.npy
+05:58:57   thu3: top10 {'so_truy_van': 1000, 'cung_tap': 1000, 'cung_thu_tu': 1000, 'so_bai_chung_trung_binh': 10.0}, sin 4.34e-13, hoa 10/11 gop/khong gop 61/61, khop V {'lech_tuong_doi_norm_Wv_so_sigma_gop': 2.9976021664879227e-15, 'lech_tuong_doi_norm_Wv_so_sigma_khong_gop': 1.8540724511240114e-14}
+05:59:02   k10: doc V da luu results/n9/_V_gop_k10.npy, results/n9/_V_khong_gop_k10.npy
+05:59:05   k10: top10 {'so_truy_van': 1000, 'cung_tap': 1000, 'cung_thu_tu': 1000, 'so_bai_chung_trung_binh': 10.0}, sin 4.99e-13, hoa 10/11 gop/khong gop 71/71, khop V {'lech_tuong_doi_norm_Wv_so_sigma_gop': 1.9872992140790302e-14, 'lech_tuong_doi_norm_Wv_so_sigma_khong_gop': 5.10702591327572e-14}
+05:59:09   k100: doc V da luu results/n9/_V_gop_k100.npy, results/n9/_V_khong_gop_k100.npy
+05:59:15   k100: top10 {'so_truy_van': 1000, 'cung_tap': 999, 'cung_thu_tu': 999, 'so_bai_chung_trung_binh': 9.999}, sin 1.06e-12, hoa 10/11 gop/khong gop 91/91, khop V {'lech_tuong_doi_norm_Wv_so_sigma_gop': 2.5979218776228663e-14, 'lech_tuong_doi_norm_Wv_so_sigma_khong_gop': 3.042011087472929e-14}
+05:59:16 XONG

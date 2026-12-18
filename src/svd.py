@@ -1120,3 +1120,52 @@ def do_chat_luong(A, U: np.ndarray, s: np.ndarray, Vt: np.ndarray, s_tham_chieu:
         else:
             ra["do_vuot_toi_uu"] = float("nan")   # A có hạng ≤ k (trong phạm vi làm tròn): chỉ số không xác định
     return ra
+
+
+# --------------------------------------------------------------------------- N2: ổn định số
+
+def mat_truc_giao_tung_buoc(Q: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Mất trực giao của cơ sở Lanczos sau **từng** bước: với :math:`Q_j` là :math:`j` cột đầu của ``Q``,
+    trả hai mảng độ dài :math:`p` (số cột):
+
+    - ``chuan_max[j-1]`` = :math:`\\|I-Q_j^TQ_j\\|_{\\max}` (định nghĩa của đề cương 5.2);
+    - ``chuan_F[j-1]`` = :math:`\\|I-Q_j^TQ_j\\|_F`.
+
+    Chỉ tính :math:`G=Q^TQ` một lần (:math:`O(mp^2)`), rồi cộng dồn theo tiền tố: khối :math:`j\\times j` của
+    :math:`G-I` có thêm hàng/cột :math:`j` so với khối :math:`(j-1)\\times(j-1)`, nên
+    :math:`\\|\\cdot\\|_F^2` tăng :math:`2\\sum_{a<j}E_{ja}^2+E_{jj}^2` và :math:`\\|\\cdot\\|_{\\max}` là max cộng dồn
+    của :math:`\\max_{a\\le j}|E_{ja}|`.
+    """
+    Q = np.asarray(Q, dtype=np.float64)
+    E = Q.T @ Q - np.eye(Q.shape[1])
+    E = (E + E.T) / 2                    # đối xứng hoá: G tính bằng BLAS có thể lệch đối xứng cỡ ε
+    T = np.tril(E)                       # hàng j: E[j, :j+1]
+    hang_max = np.abs(T).max(axis=1)
+    them = 2.0 * np.sum(T * T, axis=1) - np.diag(E) ** 2
+    return np.maximum.accumulate(hang_max), np.sqrt(np.cumsum(them))
+
+
+def nang_luong_va_sai_so(s: np.ndarray, fro2: float, cac_k) -> list[dict]:
+    """Bảng năng lượng giữ lại và sai số Frobenius tương đối của ma trận tối ưu hạng :math:`k` (Eckart–Young).
+
+    ``s``: phổ đầy đủ (hoặc ít nhất :math:`\\max k` giá trị lớn nhất, giảm dần); ``fro2`` = :math:`\\|A\\|_F^2`.
+    Năng lượng :math:`E_k=\\sum_{i\\le k}\\sigma_i^2/\\|A\\|_F^2`; sai số
+    :math:`\\|A-A_k\\|_F/\\|A\\|_F=\\sqrt{1-E_k}`. Khi có phổ đầy đủ, phần đuôi được tính thẳng
+    :math:`\\sqrt{\\sum_{i>k}\\sigma_i^2}/\\|A\\|_F` (tránh trừ hai số gần nhau khi :math:`E_k\\to1`) và trả cả hai.
+    "Phổ đầy đủ" nghĩa là :math:`|\\sum_i\\sigma_i^2-\\|A\\|_F^2|\\le10^{-10}\\|A\\|_F^2`; nếu không (chỉ có
+    :math:`k` giá trị đầu), ``sai_so_F_tuong_doi_tu_duoi`` là ``nan``.
+    """
+    s = np.asarray(s, dtype=np.float64)
+    pho_day_du = abs(float(np.dot(s, s)) - fro2) <= 1e-10 * fro2
+    ra = []
+    for k in cac_k:
+        if k > s.size:
+            raise ValueError(f"k = {k} lớn hơn số giá trị kỳ dị đã có ({s.size})")
+        e = float(np.dot(s[:k], s[:k]) / fro2)
+        d = {"k": int(k), "nang_luong": e, "sai_so_F_tuong_doi": float(np.sqrt(max(1.0 - e, 0.0))),
+             "sigma_k": float(s[k - 1]), "sigma_k_tren_sigma_1": float(s[k - 1] / s[0])}
+        if k < s.size:
+            d["sai_so_F_tuong_doi_tu_duoi"] = (float(np.sqrt(np.dot(s[k:], s[k:]) / fro2)) if pho_day_du
+                                              else float("nan"))
+        ra.append(d)
+    return ra

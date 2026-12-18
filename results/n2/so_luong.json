@@ -1,0 +1,107 @@
+{
+ "ma_tran": [
+  11155,
+  5496
+ ],
+ "seed": 0,
+ "buoc": 400,
+ "k": 100,
+ "ket_qua": [
+  {
+   "so_luong_blas": 1,
+   "luong_openblas_thuc_te": [
+    1
+   ],
+   "tran_so_buoc": 400,
+   "sha256_alpha_beta_400": "6a86c48b42d3b5c0",
+   "k": 100,
+   "tol": 1e-08,
+   "cap_trung_ke_nhau": 93,
+   "cap_trung_ke_nhau_tham_chieu": 0,
+   "sai_vi_tri": 99,
+   "ban_sao": 93,
+   "khong_khop": 0,
+   "sigma_that_tim_duoc": 7
+  },
+  {
+   "so_luong_blas": 1,
+   "luong_openblas_thuc_te": [
+    1
+   ],
+   "tran_so_buoc": 1000,
+   "sha256_alpha_beta_400": "6a86c48b42d3b5c0",
+   "k": 100,
+   "tol": 1e-08,
+   "cap_trung_ke_nhau": 93,
+   "cap_trung_ke_nhau_tham_chieu": 0,
+   "sai_vi_tri": 99,
+   "ban_sao": 93,
+   "khong_khop": 0,
+   "sigma_that_tim_duoc": 7
+  },
+  {
+   "so_luong_blas": 4,
+   "luong_openblas_thuc_te": [
+    4
+   ],
+   "tran_so_buoc": 400,
+   "sha256_alpha_beta_400": "5a883e8712f9c7e0",
+   "k": 100,
+   "tol": 1e-08,
+   "cap_trung_ke_nhau": 92,
+   "cap_trung_ke_nhau_tham_chieu": 0,
+   "sai_vi_tri": 99,
+   "ban_sao": 92,
+   "khong_khop": 1,
+   "sigma_that_tim_duoc": 7
+  },
+  {
+   "so_luong_blas": 4,
+   "luong_openblas_thuc_te": [
+    4
+   ],
+   "tran_so_buoc": 1000,
+   "sha256_alpha_beta_400": "5a883e8712f9c7e0",
+   "k": 100,
+   "tol": 1e-08,
+   "cap_trung_ke_nhau": 92,
+   "cap_trung_ke_nhau_tham_chieu": 0,
+   "sai_vi_tri": 99,
+   "ban_sao": 92,
+   "khong_khop": 1,
+   "sigma_that_tim_duoc": 7
+  },
+  {
+   "so_luong_blas": 8,
+   "luong_openblas_thuc_te": [
+    8
+   ],
+   "tran_so_buoc": 400,
+   "sha256_alpha_beta_400": "c5510cf8a260f020",
+   "k": 100,
+   "tol": 1e-08,
+   "cap_trung_ke_nhau": 90,
+   "cap_trung_ke_nhau_tham_chieu": 0,
+   "sai_vi_tri": 99,
+   "ban_sao": 90,
+   "khong_khop": 3,
+   "sigma_that_tim_duoc": 7
+  },
+  {
+   "so_luong_blas": 8,
+   "luong_openblas_thuc_te": [
+    8
+   ],
+   "tran_so_buoc": 1000,
+   "sha256_alpha_beta_400": "c5510cf8a260f020",
+   "k": 100,
+   "tol": 1e-08,
+   "cap_trung_ke_nhau": 90,
+   "cap_trung_ke_nhau_tham_chieu": 0,
+   "sai_vi_tri": 99,
+   "ban_sao": 90,
+   "khong_khop": 3,
+   "sigma_that_tim_duoc": 7
+  }
+ ]
+}

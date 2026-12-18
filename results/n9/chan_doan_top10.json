@@ -1,0 +1,204 @@
+{
+ "ham_xep_hang": "src.ma_tran_103gb.xep_hang_loc_trung_doi (sửa 18/12/2026: giữ mọi hàng hoà với điểm ngưỡng, thứ tự = sắp toàn bộ theo (điểm giảm, chỉ số hàng tăng))",
+ "thu3": {
+  "nguon_V": "doc_npy",
+  "kiem_tra_V": {
+   "lech_tuong_doi_norm_Wv_so_sigma_gop": 2.9976021664879227e-15,
+   "lech_tuong_doi_norm_Wv_so_sigma_khong_gop": 1.8540724511240114e-14
+  },
+  "top10": {
+   "so_truy_van": 1000,
+   "cung_tap": 1000,
+   "cung_thu_tu": 1000,
+   "so_bai_chung_trung_binh": 10.0
+  },
+  "sin_goc_lon_nhat_khong_gian_tu": 4.338279407807615e-13,
+  "cos_goc_nho_nhat_khong_gian_tu": 0.9999999999999996,
+  "so_truy_van_hoa_o_ranh_gioi_10_11_gop": 61,
+  "so_truy_van_hoa_o_ranh_gioi_10_11_khong_gop": 61,
+  "so_hang_hoa_voi_bai_thu_10_gop": {
+   "lon_nhat": 22,
+   "so_truy_van_tren_300": 0,
+   "hang_truy_van_nhom_lon_nhat": 5902
+  },
+  "so_truy_van_khac": 0,
+  "chi_tiet": []
+ },
+ "k10": {
+  "nguon_V": "doc_npy",
+  "kiem_tra_V": {
+   "lech_tuong_doi_norm_Wv_so_sigma_gop": 1.9872992140790302e-14,
+   "lech_tuong_doi_norm_Wv_so_sigma_khong_gop": 5.10702591327572e-14
+  },
+  "top10": {
+   "so_truy_van": 1000,
+   "cung_tap": 1000,
+   "cung_thu_tu": 1000,
+   "so_bai_chung_trung_binh": 10.0
+  },
+  "sin_goc_lon_nhat_khong_gian_tu": 4.990410935705466e-13,
+  "cos_goc_nho_nhat_khong_gian_tu": 0.9999999999999997,
+  "so_truy_van_hoa_o_ranh_gioi_10_11_gop": 71,
+  "so_truy_van_hoa_o_ranh_gioi_10_11_khong_gop": 71,
+  "so_hang_hoa_voi_bai_thu_10_gop": {
+   "lon_nhat": 417,
+   "so_truy_van_tren_300": 10,
+   "hang_truy_van_nhom_lon_nhat": 68955
+  },
+  "so_truy_van_khac": 0,
+  "chi_tiet": []
+ },
+ "k100": {
+  "nguon_V": "doc_npy",
+  "kiem_tra_V": {
+   "lech_tuong_doi_norm_Wv_so_sigma_gop": 2.5979218776228663e-14,
+   "lech_tuong_doi_norm_Wv_so_sigma_khong_gop": 3.042011087472929e-14
+  },
+  "top10": {
+   "so_truy_van": 1000,
+   "cung_tap": 999,
+   "cung_thu_tu": 999,
+   "so_bai_chung_trung_binh": 9.999
+  },
+  "sin_goc_lon_nhat_khong_gian_tu": 1.0646187397266963e-12,
+  "cos_goc_nho_nhat_khong_gian_tu": 0.9999999999999992,
+  "so_truy_van_hoa_o_ranh_gioi_10_11_gop": 91,
+  "so_truy_van_hoa_o_ranh_gioi_10_11_khong_gop": 91,
+  "so_hang_hoa_voi_bai_thu_10_gop": {
+   "lon_nhat": 417,
+   "so_truy_van_tren_300": 10,
+   "hang_truy_van_nhom_lon_nhat": 68955
+  },
+  "so_truy_van_khac": 1,
+  "chi_tiet": [
+   {
+    "vi_tri_truy_van": 45,
+    "hang_truy_van": 120855,
+    "khoang_cach_10_11_gop": 0.0,
+    "khoang_cach_10_11_khong_gop": 0.0,
+    "so_truy_van_co_khoang_cach_nho_hon_han_ban_gop": 0,
+    "chi_o_gop": [
+     "10.1007/978-3-642-85836-9_14"
+    ],
+    "chi_o_khong_gop": [
+     "10.1002/ange.200501204"
+    ],
+    "gop_vi_tri_8_14": [
+     [
+      "10.1007/978-3-642-88612-6_31",
+      "0.9999849222292739",
+      14973
+     ],
+     [
+      "10.1055/s-2007-993220",
+      "0.9999844789881024",
+      64008
+     ],
+     [
+      "10.1007/978-3-642-85836-9_14",
+      "0.999984258162438",
+      14935
+     ],
+     [
+      "10.1007/978-3-662-07291-2_7",
+      "0.999984258162438",
+      15357
+     ],
+     [
+      "10.5840/zfs193431199",
+      "0.999984258162438",
+      153969
+     ],
+     [
+      "10.1002/ange.200501204",
+      "0.9999842581624379",
+      3113
+     ],
+     [
+      "10.1002/ardp.18762080447",
+      "0.9999842581624379",
+      3430
+     ]
+    ],
+    "khong_gop_vi_tri_8_14": [
+     [
+      "10.1007/978-3-642-88612-6_31",
+      "0.9999849222292738",
+      14973
+     ],
+     [
+      "10.1055/s-2007-993220",
+      "0.9999844789881025",
+      64008
+     ],
+     [
+      "10.1002/ange.200501204",
+      "0.9999842581624379",
+      3113
+     ],
+     [
+      "10.1002/ardp.18762080447",
+      "0.9999842581624379",
+      3430
+     ],
+     [
+      "10.1002/biuz.201590033",
+      "0.9999842581624379",
+      3812
+     ],
+     [
+      "10.1002/phbl.19540101103",
+      "0.9999842581624379",
+      7990
+     ],
+     [
+      "10.1002/zamm.19370170204",
+      "0.9999842581624379",
+      8926
+     ]
+    ],
+    "tu_goc_cua_hang_vi_tri_8_14": {
+     "3113": [
+      "der"
+     ],
+     "3430": [
+      "der"
+     ],
+     "3812": [
+      "der"
+     ],
+     "7990": [
+      "der"
+     ],
+     "8926": [
+      "der"
+     ],
+     "14935": [
+      "der"
+     ],
+     "14973": [
+      "der",
+      "straßenverkehr",
+      "zukunft"
+     ],
+     "15357": [
+      "der"
+     ],
+     "64008": [
+      "der",
+      "schriftleitung",
+      "wechsel"
+     ],
+     "153969": [
+      "der"
+     ]
+    },
+    "tu_goc_cua_hang_truy_van": [
+     "abschnitt",
+     "der",
+     "konflikt"
+    ]
+   }
+  ]
+ }
+}
