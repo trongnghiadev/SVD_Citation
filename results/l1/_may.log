@@ -1,0 +1,10 @@
+== 2026-12-18T14:03:05+07:00 truoc khi chay. Ghi chu: Laptop i5-10300H, không chạy container khác (docker ps rỗng), 4 luồng BLAS
+== het docker ps
+== 2026-12-18T14:07:39+07:00 sau khi chay
+== het docker ps
+== 2026-12-18T14:08:06+07:00 truoc khi chay. Ghi chu: Lần 2 (lần 1 dừng giữa chừng để đổi chu kỳ kiểm tra phần dư). docker ps rỗng trước khi chạy, 4 luồng BLAS
+== het docker ps
+== 2026-12-18T14:26:37+07:00 sau khi chay
+== het docker ps
+== 2026-12-18T14:39:37+07:00 truoc S4. docker ps:
+== 2026-12-18T14:42:56+07:00 sau S4. docker ps:

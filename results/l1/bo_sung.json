@@ -1,0 +1,1056 @@
+{
+ "theo_tap_chi": {
+  "chinh": {
+   "R@100": {
+    "chenh_tb": 0.0616,
+    "so_tap_chi": 70,
+    "so_tap_chi_chenh_duong": 59,
+    "so_tap_chi_chenh_am": 11,
+    "tap_chi_nghi_co_truy_van": [
+     "Angewandte Chemie",
+     "Angewandte Chemie International Edition",
+     "Cancer Research"
+    ],
+    "so_truy_van_nghi": 26,
+    "ti_le_dong_gop_cua_tap_chi_nghi": 0.0598,
+    "chenh_bo_tap_chi_nghi": {
+     "chenh": 0.061,
+     "ci_cum": [
+      0.044,
+      0.0806
+     ]
+    },
+    "top10_dong_gop": [
+     {
+      "tap_chi": "The Journal of the Acoustical Society of America",
+      "so_truy_van": 18,
+      "chenh_tb": 0.14,
+      "ti_le_dong_gop": 0.0819,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Procedia - Social and Behavioral Sciences",
+      "so_truy_van": 7,
+      "chenh_tb": 0.3429,
+      "ti_le_dong_gop": 0.078,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Nursing Standard",
+      "so_truy_van": 10,
+      "chenh_tb": 0.23,
+      "ti_le_dong_gop": 0.0747,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Cancer Research",
+      "so_truy_van": 13,
+      "chenh_tb": 0.1123,
+      "ti_le_dong_gop": 0.0474,
+      "nghi": true
+     },
+     {
+      "tap_chi": "Academy of Management Proceedings",
+      "so_truy_van": 7,
+      "chenh_tb": 0.2075,
+      "ti_le_dong_gop": 0.0472,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Journal of Clinical Oncology",
+      "so_truy_van": 9,
+      "chenh_tb": 0.1444,
+      "ti_le_dong_gop": 0.0422,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Physical Review D",
+      "so_truy_van": 13,
+      "chenh_tb": 0.0915,
+      "ti_le_dong_gop": 0.0387,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Monthly Notices of the Royal Astronomical Society",
+      "so_truy_van": 9,
+      "chenh_tb": 0.1182,
+      "ti_le_dong_gop": 0.0346,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Acta Horticulturae",
+      "so_truy_van": 5,
+      "chenh_tb": 0.2127,
+      "ti_le_dong_gop": 0.0345,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Medical Physics",
+      "so_truy_van": 5,
+      "chenh_tb": 0.2094,
+      "ti_le_dong_gop": 0.034,
+      "nghi": false
+     }
+    ],
+    "ti_le_cua_top10": 0.5132
+   },
+   "nDCG@10": {
+    "chenh_tb": 0.0083,
+    "so_tap_chi": 70,
+    "so_tap_chi_chenh_duong": 37,
+    "so_tap_chi_chenh_am": 33,
+    "tap_chi_nghi_co_truy_van": [
+     "Angewandte Chemie",
+     "Angewandte Chemie International Edition",
+     "Cancer Research"
+    ],
+    "so_truy_van_nghi": 26,
+    "ti_le_dong_gop_cua_tap_chi_nghi": 0.2313,
+    "chenh_bo_tap_chi_nghi": {
+     "chenh": 0.0068,
+     "ci_cum": [
+      -0.0184,
+      0.0337
+     ]
+    },
+    "top10_dong_gop": [
+     {
+      "tap_chi": "The Journal of the Acoustical Society of America",
+      "so_truy_van": 18,
+      "chenh_tb": 0.1886,
+      "ti_le_dong_gop": 0.8146,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Nursing Standard",
+      "so_truy_van": 10,
+      "chenh_tb": 0.2606,
+      "ti_le_dong_gop": 0.6252,
+      "nghi": false
+     },
+     {
+      "tap_chi": "The Astrophysical Journal",
+      "so_truy_van": 16,
+      "chenh_tb": -0.1242,
+      "ti_le_dong_gop": -0.4768,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Journal of Urology",
+      "so_truy_van": 12,
+      "chenh_tb": -0.1402,
+      "ti_le_dong_gop": -0.4036,
+      "nghi": false
+     },
+     {
+      "tap_chi": "The Journal of Clinical Endocrinology & Metabolism",
+      "so_truy_van": 9,
+      "chenh_tb": -0.163,
+      "ti_le_dong_gop": -0.3519,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Applied Mechanics and Materials",
+      "so_truy_van": 17,
+      "chenh_tb": 0.058,
+      "ti_le_dong_gop": 0.2363,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Physical Review A",
+      "so_truy_van": 16,
+      "chenh_tb": 0.0599,
+      "ti_le_dong_gop": 0.2301,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Physical Review D",
+      "so_truy_van": 13,
+      "chenh_tb": -0.072,
+      "ti_le_dong_gop": -0.2246,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Applied Physics Letters",
+      "so_truy_van": 11,
+      "chenh_tb": -0.083,
+      "ti_le_dong_gop": -0.219,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Procedia - Social and Behavioral Sciences",
+      "so_truy_van": 7,
+      "chenh_tb": 0.125,
+      "ti_le_dong_gop": 0.2099,
+      "nghi": false
+     }
+    ],
+    "ti_le_cua_top10": 0.4401
+   }
+  },
+  "mo_rong": {
+   "R@100": {
+    "chenh_tb": 0.0232,
+    "so_tap_chi": 283,
+    "so_tap_chi_chenh_duong": 153,
+    "so_tap_chi_chenh_am": 97,
+    "tap_chi_nghi_co_truy_van": [
+     "Angewandte Chemie",
+     "Angewandte Chemie International Edition",
+     "Cancer Research",
+     "DMW - Deutsche Medizinische Wochenschrift",
+     "The American Historical Review"
+    ],
+    "so_truy_van_nghi": 27,
+    "ti_le_dong_gop_cua_tap_chi_nghi": 0.0658,
+    "chenh_bo_tap_chi_nghi": {
+     "chenh": 0.0223,
+     "ci_cum": [
+      0.0142,
+      0.0307
+     ]
+    },
+    "top10_dong_gop": [
+     {
+      "tap_chi": "Journal of Clinical Oncology",
+      "so_truy_van": 16,
+      "chenh_tb": 0.0838,
+      "ti_le_dong_gop": 0.0578,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Zootaxa",
+      "so_truy_van": 5,
+      "chenh_tb": 0.2522,
+      "ti_le_dong_gop": 0.0544,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Physical Review D",
+      "so_truy_van": 15,
+      "chenh_tb": 0.0787,
+      "ti_le_dong_gop": 0.0509,
+      "nghi": false
+     },
+     {
+      "tap_chi": "DMW - Deutsche Medizinische Wochenschrift",
+      "so_truy_van": 6,
+      "chenh_tb": 0.1795,
+      "ti_le_dong_gop": 0.0464,
+      "nghi": true
+     },
+     {
+      "tap_chi": "The Journal of the Acoustical Society of America",
+      "so_truy_van": 15,
+      "chenh_tb": 0.0573,
+      "ti_le_dong_gop": 0.0371,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Transplantation",
+      "so_truy_van": 6,
+      "chenh_tb": 0.141,
+      "ti_le_dong_gop": 0.0365,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Circulation",
+      "so_truy_van": 7,
+      "chenh_tb": 0.119,
+      "ti_le_dong_gop": 0.0359,
+      "nghi": false
+     },
+     {
+      "tap_chi": "HortScience",
+      "so_truy_van": 3,
+      "chenh_tb": 0.2407,
+      "ti_le_dong_gop": 0.0311,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Journal of Fish Biology",
+      "so_truy_van": 2,
+      "chenh_tb": -0.3529,
+      "ti_le_dong_gop": -0.0304,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Medicine & Science in Sports & Exercise",
+      "so_truy_van": 6,
+      "chenh_tb": 0.1033,
+      "ti_le_dong_gop": 0.0267,
+      "nghi": false
+     }
+    ],
+    "ti_le_cua_top10": 0.3464
+   },
+   "nDCG@10": {
+    "chenh_tb": -0.0291,
+    "so_tap_chi": 283,
+    "so_tap_chi_chenh_duong": 72,
+    "so_tap_chi_chenh_am": 150,
+    "tap_chi_nghi_co_truy_van": [
+     "Angewandte Chemie",
+     "Angewandte Chemie International Edition",
+     "Cancer Research",
+     "DMW - Deutsche Medizinische Wochenschrift",
+     "The American Historical Review"
+    ],
+    "so_truy_van_nghi": 27,
+    "ti_le_dong_gop_cua_tap_chi_nghi": 0.0079,
+    "chenh_bo_tap_chi_nghi": {
+     "chenh": -0.0297,
+     "ci_cum": [
+      -0.0406,
+      -0.0191
+     ]
+    },
+    "top10_dong_gop": [
+     {
+      "tap_chi": "Poultry Science",
+      "so_truy_van": 5,
+      "chenh_tb": -0.3908,
+      "ti_le_dong_gop": 0.0671,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Journal of Urology",
+      "so_truy_van": 6,
+      "chenh_tb": -0.2931,
+      "ti_le_dong_gop": 0.0604,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Arthroscopy: The Journal of Arthroscopic & Related Surgery",
+      "so_truy_van": 6,
+      "chenh_tb": -0.2641,
+      "ti_le_dong_gop": 0.0545,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Physical Review B",
+      "so_truy_van": 21,
+      "chenh_tb": -0.0754,
+      "ti_le_dong_gop": 0.0544,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Zootaxa",
+      "so_truy_van": 5,
+      "chenh_tb": 0.3035,
+      "ti_le_dong_gop": -0.0521,
+      "nghi": false
+     },
+     {
+      "tap_chi": "The Astrophysical Journal",
+      "so_truy_van": 16,
+      "chenh_tb": -0.0853,
+      "ti_le_dong_gop": 0.0469,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Physical Review D",
+      "so_truy_van": 15,
+      "chenh_tb": -0.0885,
+      "ti_le_dong_gop": 0.0456,
+      "nghi": false
+     },
+     {
+      "tap_chi": "AAPG Bulletin",
+      "so_truy_van": 5,
+      "chenh_tb": -0.2352,
+      "ti_le_dong_gop": 0.0404,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Physical Review C",
+      "so_truy_van": 8,
+      "chenh_tb": -0.1409,
+      "ti_le_dong_gop": 0.0387,
+      "nghi": false
+     },
+     {
+      "tap_chi": "Applied Physics Letters",
+      "so_truy_van": 18,
+      "chenh_tb": -0.0626,
+      "ti_le_dong_gop": 0.0387,
+      "nghi": false
+     }
+    ],
+    "ti_le_cua_top10": 0.3947
+   }
+  }
+ },
+ "cat_k": {
+  "cu_tham_do": {
+   "phan_du_tuyet_doi_max": 3.58e-14,
+   "theo_k": {
+    "100": {
+     "gap_tuyet_doi": 0.001219,
+     "r_tren_gap": 2.93e-11
+    },
+    "200": {
+     "gap_tuyet_doi": 0.004773,
+     "r_tren_gap": 7.49e-12
+    },
+    "300": {
+     "gap_tuyet_doi": 0.001002,
+     "r_tren_gap": 3.57e-11
+    },
+    "500": {
+     "gap_tuyet_doi": 0.0001618,
+     "r_tren_gap": 2.21e-10
+    }
+   },
+   "r_tren_gap_max": 2.21e-10
+  },
+  "cu_chinh_thuc": {
+   "phan_du_tuyet_doi_max": 4.38e-15,
+   "theo_k": {
+    "100": {
+     "gap_tuyet_doi": 0.004216,
+     "r_tren_gap": 1.04e-12
+    },
+    "200": {
+     "gap_tuyet_doi": 0.002452,
+     "r_tren_gap": 1.78e-12
+    },
+    "300": {
+     "gap_tuyet_doi": 0.002457,
+     "r_tren_gap": 1.78e-12
+    },
+    "500": {
+     "gap_tuyet_doi": 0.001309,
+     "r_tren_gap": 3.34e-12
+    }
+   },
+   "r_tren_gap_max": 3.34e-12
+  },
+  "chinh_nguong_10": {
+   "phan_du_tuyet_doi_max": 1.47e-08,
+   "theo_k": {
+    "100": {
+     "gap_tuyet_doi": 0.002708,
+     "r_tren_gap": 5.42e-06
+    },
+    "200": {
+     "gap_tuyet_doi": 0.001446,
+     "r_tren_gap": 1.01e-05
+    },
+    "300": {
+     "gap_tuyet_doi": 0.002261,
+     "r_tren_gap": 6.49e-06
+    },
+    "500": {
+     "gap_tuyet_doi": 0.0003311,
+     "r_tren_gap": 4.43e-05
+    }
+   },
+   "r_tren_gap_max": 4.43e-05
+  },
+  "chinh_nguong_50": {
+   "phan_du_tuyet_doi_max": 1.07e-08,
+   "theo_k": {
+    "100": {
+     "gap_tuyet_doi": 0.003503,
+     "r_tren_gap": 3.06e-06
+    },
+    "200": {
+     "gap_tuyet_doi": 0.0009896,
+     "r_tren_gap": 1.08e-05
+    },
+    "300": {
+     "gap_tuyet_doi": 0.0007144,
+     "r_tren_gap": 1.5e-05
+    },
+    "500": {
+     "gap_tuyet_doi": 0.0008697,
+     "r_tren_gap": 1.23e-05
+    }
+   },
+   "r_tren_gap_max": 1.5e-05
+  },
+  "mo_rong_nguong_10": {
+   "phan_du_tuyet_doi_max": 3.73e-09,
+   "theo_k": {
+    "100": {
+     "gap_tuyet_doi": 0.003779,
+     "r_tren_gap": 9.86e-07
+    },
+    "200": {
+     "gap_tuyet_doi": 0.002729,
+     "r_tren_gap": 1.37e-06
+    },
+    "300": {
+     "gap_tuyet_doi": 0.001236,
+     "r_tren_gap": 3.02e-06
+    },
+    "500": {
+     "gap_tuyet_doi": 0.001057,
+     "r_tren_gap": 3.53e-06
+    }
+   },
+   "r_tren_gap_max": 3.53e-06
+  },
+  "mo_rong_nguong_50": {
+   "phan_du_tuyet_doi_max": 1.97e-09,
+   "theo_k": {
+    "100": {
+     "gap_tuyet_doi": 0.001927,
+     "r_tren_gap": 1.02e-06
+    },
+    "200": {
+     "gap_tuyet_doi": 0.002515,
+     "r_tren_gap": 7.82e-07
+    },
+    "300": {
+     "gap_tuyet_doi": 0.0009357,
+     "r_tren_gap": 2.1e-06
+    },
+    "500": {
+     "gap_tuyet_doi": 0.0008201,
+     "r_tren_gap": 2.4e-06
+    }
+   },
+   "r_tren_gap_max": 2.4e-06
+  }
+ },
+ "thanh_phan_1": {
+  "chinh": {
+   "thoi_gian_svd_k101_s": 3.0,
+   "so_buoc": 380,
+   "sigma_1_2": [
+    8.9517,
+    5.4959
+   ],
+   "tai_lieu_nghieng_truc_1": {
+    "duong": {
+     "so_tai_lieu_cos_tren_0_5": 0,
+     "theo_tap_chi": [],
+     "tu_dau": [
+      "nahezu",
+      "licht",
+      "additionen",
+      "untersuchungen",
+      "wichtigsten",
+      "verknüpfung",
+      "katalytisch",
+      "zahl",
+      "beispiel",
+      "funktionalisierten",
+      "eröffnet",
+      "seit",
+      "technisch",
+      "abbau",
+      "erhöht"
+     ],
+     "cos_truc_1_cuc_tri": -0.018,
+     "30_tai_lieu_xa_nhat_theo_tap_chi": [
+      [
+       "Angewandte Chemie",
+       18
+      ],
+      [
+       "Nursing Standard",
+       12
+      ]
+     ],
+     "cos_truc_1_cua_tai_lieu_thu_30": -0.0988
+    },
+    "am": {
+     "so_tai_lieu_cos_tren_0_5": 25,
+     "theo_tap_chi": [
+      [
+       "The Astrophysical Journal",
+       2
+      ],
+      [
+       "Physical Review E",
+       2
+      ],
+      [
+       "Medical Physics",
+       2
+      ],
+      [
+       "The Journal of the Acoustical Society of America",
+       2
+      ],
+      [
+       "Experimental Biology and Medicine",
+       2
+      ],
+      [
+       "Procedia - Social and Behavioral Sciences",
+       1
+      ],
+      [
+       "Environmental Science & Technology",
+       1
+      ],
+      [
+       "Journal of Geophysical Research",
+       1
+      ],
+      [
+       "Review of Scientific Instruments",
+       1
+      ],
+      [
+       "Journal of Physics D: Applied Physics",
+       1
+      ],
+      [
+       "Journal of Physics: Conference Series",
+       1
+      ],
+      [
+       "Monthly Notices of the Royal Astronomical Society",
+       1
+      ],
+      [
+       "Physical Review C",
+       1
+      ],
+      [
+       "Japanese Journal of Applied Physics",
+       1
+      ],
+      [
+       "Endocrinology",
+       1
+      ]
+     ],
+     "tu_dau": [
+      "magnet",
+      "optic",
+      "densiti",
+      "film",
+      "ion",
+      "atom",
+      "transit",
+      "spin",
+      "paramet",
+      "frequenc",
+      "distribut",
+      "metal",
+      "crystal",
+      "scatter",
+      "theori"
+     ],
+     "cos_truc_1_cuc_tri": -0.5437,
+     "30_tai_lieu_xa_nhat_theo_tap_chi": [
+      [
+       "The Astrophysical Journal",
+       3
+      ],
+      [
+       "Journal of Geophysical Research",
+       2
+      ],
+      [
+       "Medical Physics",
+       2
+      ],
+      [
+       "The Journal of the Acoustical Society of America",
+       2
+      ],
+      [
+       "Experimental Biology and Medicine",
+       2
+      ],
+      [
+       "Physical Review E",
+       2
+      ],
+      [
+       "Japanese Journal of Applied Physics",
+       1
+      ],
+      [
+       "Procedia - Social and Behavioral Sciences",
+       1
+      ],
+      [
+       "Endocrinology",
+       1
+      ],
+      [
+       "The Journal of Clinical Endocrinology & Metabolism",
+       1
+      ]
+     ],
+     "cos_truc_1_cua_tai_lieu_thu_30": -0.4917
+    }
+   },
+   "so_truy_van": 500,
+   "so_truy_van_tap_chi_nghi": 26,
+   "so_truy_van_cos_truc_1_tren_0_5": 0,
+   "tap_chi_truy_van_cos_truc_1_tren_0_5": [],
+   "L1_k100": {
+    "P@10": 0.1936,
+    "R@100": 0.1846,
+    "nDCG@10": 0.197
+   },
+   "bo_tp1_2_100": {
+    "P@10": 0.1932,
+    "R@100": 0.1847,
+    "nDCG@10": 0.1961,
+    "tru_L1_k100": {
+     "nDCG@10": {
+      "chenh": -0.0008,
+      "ci_cum": [
+       -0.0028,
+       0.0011
+      ],
+      "p_hoan_vi_cum": 0.4207
+     },
+     "R@100": {
+      "chenh": 0.0001,
+      "ci_cum": [
+       -0.0008,
+       0.001
+      ],
+      "p_hoan_vi_cum": 0.7992
+     }
+    },
+    "chenh_theo_nhom": {
+     "tap_chi_nghi": {
+      "nDCG@10": 0.0011,
+      "R@100": -0.0008
+     },
+     "con_lai": {
+      "nDCG@10": -0.0009,
+      "R@100": 0.0002
+     },
+     "cos_truc_1_tren_0_5": {
+      "nDCG@10": null,
+      "R@100": null
+     },
+     "cos_truc_1_duoi_0_5": {
+      "nDCG@10": -0.0008,
+      "R@100": 0.0001
+     }
+    }
+   },
+   "bo_tp1_2_101": {
+    "P@10": 0.195,
+    "R@100": 0.1849,
+    "nDCG@10": 0.1969,
+    "tru_L1_k100": {
+     "nDCG@10": {
+      "chenh": -0.0,
+      "ci_cum": [
+       -0.0028,
+       0.0025
+      ],
+      "p_hoan_vi_cum": 0.9735
+     },
+     "R@100": {
+      "chenh": 0.0003,
+      "ci_cum": [
+       -0.0008,
+       0.0015
+      ],
+      "p_hoan_vi_cum": 0.581
+     }
+    },
+    "chenh_theo_nhom": {
+     "tap_chi_nghi": {
+      "nDCG@10": 0.0054,
+      "R@100": -0.0029
+     },
+     "con_lai": {
+      "nDCG@10": -0.0003,
+      "R@100": 0.0005
+     },
+     "cos_truc_1_tren_0_5": {
+      "nDCG@10": null,
+      "R@100": null
+     },
+     "cos_truc_1_duoi_0_5": {
+      "nDCG@10": -0.0,
+      "R@100": 0.0003
+     }
+    }
+   }
+  },
+  "mo_rong": {
+   "thoi_gian_svd_k101_s": 5.8,
+   "so_buoc": 370,
+   "sigma_1_2": [
+    12.0252,
+    7.3955
+   ],
+   "tai_lieu_nghieng_truc_1": {
+    "duong": {
+     "so_tai_lieu_cos_tren_0_5": 0,
+     "theo_tap_chi": [],
+     "tu_dau": [
+      "folgenden",
+      "besprochen",
+      "craniali",
+      "regelung",
+      "sgb",
+      "vorgenommen",
+      "pathologischen",
+      "bekämpfung",
+      "sicherheit",
+      "bekannt",
+      "vielfach",
+      "grundsätzlich",
+      "sucht",
+      "vielen",
+      "deutschen"
+     ],
+     "cos_truc_1_cuc_tri": -0.0109,
+     "30_tai_lieu_xa_nhat_theo_tap_chi": [
+      [
+       "DMW - Deutsche Medizinische Wochenschrift",
+       10
+      ],
+      [
+       "Chemischer Informationsdienst. Organische Chemie",
+       5
+      ],
+      [
+       "Chemische Berichte",
+       5
+      ],
+      [
+       "RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren",
+       4
+      ],
+      [
+       "Angewandte Chemie",
+       3
+      ],
+      [
+       "Zeitschrift f�r anorganische und allgemeine Chemie",
+       3
+      ]
+     ],
+     "cos_truc_1_cua_tai_lieu_thu_30": -0.0612
+    },
+    "am": {
+     "so_tai_lieu_cos_tren_0_5": 127,
+     "theo_tap_chi": [
+      [
+       "The Journal of Physiology",
+       5
+      ],
+      [
+       "Acta Horticulturae",
+       5
+      ],
+      [
+       "Biochemistry",
+       3
+      ],
+      [
+       "The Astrophysical Journal",
+       3
+      ],
+      [
+       "Anesthesiology",
+       3
+      ],
+      [
+       "Medical Physics",
+       3
+      ],
+      [
+       "The Journal of the Acoustical Society of America",
+       3
+      ],
+      [
+       "Anesthesia & Analgesia",
+       3
+      ],
+      [
+       "Marine Ecology Progress Series",
+       3
+      ],
+      [
+       "Frontiers in Neuroscience",
+       3
+      ],
+      [
+       "International Journal of Quantum Chemistry",
+       2
+      ],
+      [
+       "Procedia Engineering",
+       2
+      ],
+      [
+       "Journal of Fluid Mechanics",
+       2
+      ],
+      [
+       "Analytical Chemistry",
+       2
+      ],
+      [
+       "Water Resources Research",
+       2
+      ]
+     ],
+     "tu_dau": [
+      "energi",
+      "electron",
+      "surfac",
+      "phase",
+      "magnet",
+      "experiment",
+      "interact",
+      "order",
+      "densiti",
+      "optic",
+      "paramet",
+      "film",
+      "distribut",
+      "frequenc",
+      "simul"
+     ],
+     "cos_truc_1_cuc_tri": -0.6247,
+     "30_tai_lieu_xa_nhat_theo_tap_chi": [
+      [
+       "Anesthesiology",
+       3
+      ],
+      [
+       "The Journal of Physiology",
+       2
+      ],
+      [
+       "Journal of Geophysical Research",
+       2
+      ],
+      [
+       "The Journal of the Acoustical Society of America",
+       2
+      ],
+      [
+       "Archives of Disease in Childhood",
+       1
+      ],
+      [
+       "Endoscopy",
+       1
+      ],
+      [
+       "Frontiers in Neuroscience",
+       1
+      ],
+      [
+       "Energy Procedia",
+       1
+      ],
+      [
+       "New Phytologist",
+       1
+      ],
+      [
+       "Annals of the New York Academy of Sciences",
+       1
+      ]
+     ],
+     "cos_truc_1_cua_tai_lieu_thu_30": -0.5398
+    }
+   },
+   "so_truy_van": 1000,
+   "so_truy_van_tap_chi_nghi": 27,
+   "so_truy_van_cos_truc_1_tren_0_5": 0,
+   "tap_chi_truy_van_cos_truc_1_tren_0_5": [],
+   "L1_k100": {
+    "P@10": 0.0942,
+    "R@100": 0.133,
+    "nDCG@10": 0.0985
+   },
+   "bo_tp1_2_100": {
+    "P@10": 0.0946,
+    "R@100": 0.1321,
+    "nDCG@10": 0.0988,
+    "tru_L1_k100": {
+     "nDCG@10": {
+      "chenh": 0.0002,
+      "ci_cum": [
+       -0.0009,
+       0.0014
+      ],
+      "p_hoan_vi_cum": 0.7077
+     },
+     "R@100": {
+      "chenh": -0.0009,
+      "ci_cum": [
+       -0.0016,
+       -0.0001
+      ],
+      "p_hoan_vi_cum": 0.02
+     }
+    },
+    "chenh_theo_nhom": {
+     "tap_chi_nghi": {
+      "nDCG@10": 0.0101,
+      "R@100": -0.0023
+     },
+     "con_lai": {
+      "nDCG@10": -0.0,
+      "R@100": -0.0008
+     },
+     "cos_truc_1_tren_0_5": {
+      "nDCG@10": null,
+      "R@100": null
+     },
+     "cos_truc_1_duoi_0_5": {
+      "nDCG@10": 0.0002,
+      "R@100": -0.0009
+     }
+    }
+   },
+   "bo_tp1_2_101": {
+    "P@10": 0.0943,
+    "R@100": 0.1324,
+    "nDCG@10": 0.099,
+    "tru_L1_k100": {
+     "nDCG@10": {
+      "chenh": 0.0005,
+      "ci_cum": [
+       -0.0007,
+       0.0018
+      ],
+      "p_hoan_vi_cum": 0.4175
+     },
+     "R@100": {
+      "chenh": -0.0006,
+      "ci_cum": [
+       -0.0015,
+       0.0003
+      ],
+      "p_hoan_vi_cum": 0.1612
+     }
+    },
+    "chenh_theo_nhom": {
+     "tap_chi_nghi": {
+      "nDCG@10": 0.0127,
+      "R@100": 0.002
+     },
+     "con_lai": {
+      "nDCG@10": 0.0002,
+      "R@100": -0.0007
+     },
+     "cos_truc_1_tren_0_5": {
+      "nDCG@10": null,
+      "R@100": null
+     },
+     "cos_truc_1_duoi_0_5": {
+      "nDCG@10": 0.0005,
+      "R@100": -0.0006
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1754 @@
+{
+ "k": 30,
+ "ghi_chu": "từ sau stem; 'duong'/'am' là hai đầu của vector kỳ dị trái u_i (dấu tuỳ ý)",
+ "chinh": {
+  "n": 5496,
+  "so_tu": 11155,
+  "thanh_phan": [
+   {
+    "i": 1,
+    "sigma": 8.9517,
+    "duong": [
+     "nahezu",
+     "licht",
+     "additionen",
+     "untersuchungen",
+     "wichtigsten",
+     "verknüpfung",
+     "katalytisch",
+     "zahl",
+     "beispiel",
+     "funktionalisierten"
+    ],
+    "am": [
+     "magnet",
+     "optic",
+     "densiti",
+     "film",
+     "ion",
+     "atom",
+     "transit",
+     "spin",
+     "paramet",
+     "frequenc"
+    ]
+   },
+   {
+    "i": 2,
+    "sigma": 5.4959,
+    "duong": [
+     "patient",
+     "cancer",
+     "tumor",
+     "protein",
+     "express",
+     "gene",
+     "diseas",
+     "clinic",
+     "treatment",
+     "therapi"
+    ],
+    "am": [
+     "magnet",
+     "film",
+     "spin",
+     "optic",
+     "crystal",
+     "layer",
+     "atom",
+     "scatter",
+     "transit",
+     "wave"
+    ]
+   },
+   {
+    "i": 3,
+    "sigma": 4.5622,
+    "duong": [
+     "patient",
+     "wave",
+     "equat",
+     "theori",
+     "year",
+     "comput",
+     "algorithm",
+     "numer",
+     "frequenc",
+     "simul"
+    ],
+    "am": [
+     "film",
+     "protein",
+     "oxid",
+     "acid",
+     "substrat",
+     "bind",
+     "deposit",
+     "layer",
+     "prepar",
+     "reaction"
+    ]
+   },
+   {
+    "i": 4,
+    "sigma": 4.287,
+    "duong": [
+     "film",
+     "patient",
+     "layer",
+     "deposit",
+     "thin",
+     "silicon",
+     "anneal",
+     "materi",
+     "devic",
+     "thick"
+    ],
+    "am": [
+     "protein",
+     "bind",
+     "spin",
+     "coupl",
+     "reaction",
+     "express",
+     "theori",
+     "acid",
+     "complex",
+     "cross"
+    ]
+   },
+   {
+    "i": 5,
+    "sigma": 3.9926,
+    "duong": [
+     "paper",
+     "reaction",
+     "water",
+     "design",
+     "research",
+     "simul",
+     "product",
+     "solut",
+     "acid",
+     "algorithm"
+    ],
+    "am": [
+     "magnet",
+     "spin",
+     "patient",
+     "cancer",
+     "reson",
+     "transit",
+     "ferromagnet",
+     "tumor",
+     "antiferromagnet",
+     "crystal"
+    ]
+   },
+   {
+    "i": 6,
+    "sigma": 3.8369,
+    "duong": [
+     "magnet",
+     "spin",
+     "theori",
+     "solut",
+     "equat",
+     "moment",
+     "lattic",
+     "alloy",
+     "exchang",
+     "reaction"
+    ],
+    "am": [
+     "optic",
+     "laser",
+     "emiss",
+     "absorpt",
+     "line",
+     "light",
+     "wavelength",
+     "puls",
+     "galaxi",
+     "spectra"
+    ]
+   },
+   {
+    "i": 7,
+    "sigma": 3.7741,
+    "duong": [
+     "reaction",
+     "star",
+     "galaxi",
+     "mass",
+     "ion",
+     "patient",
+     "hydrogen",
+     "emiss",
+     "spectra",
+     "ray"
+    ],
+    "am": [
+     "signal",
+     "protein",
+     "frequenc",
+     "laser",
+     "devic",
+     "domain",
+     "express",
+     "design",
+     "mode",
+     "optic"
+    ]
+   },
+   {
+    "i": 8,
+    "sigma": 3.562,
+    "duong": [
+     "magnet",
+     "star",
+     "galaxi",
+     "mass",
+     "cluster",
+     "film",
+     "stellar",
+     "line",
+     "veloc",
+     "luminos"
+    ],
+    "am": [
+     "reaction",
+     "laser",
+     "optic",
+     "excit",
+     "atom",
+     "patient",
+     "bond",
+     "quantum",
+     "ion",
+     "molecul"
+    ]
+   },
+   {
+    "i": 9,
+    "sigma": 3.4117,
+    "duong": [
+     "magnet",
+     "spin",
+     "ferromagnet",
+     "antiferromagnet",
+     "compound",
+     "galaxi",
+     "imag",
+     "complex",
+     "group",
+     "optic"
+    ],
+    "am": [
+     "section",
+     "film",
+     "scatter",
+     "equat",
+     "cross",
+     "express",
+     "atom",
+     "deposit",
+     "collis",
+     "theori"
+    ]
+   },
+   {
+    "i": 10,
+    "sigma": 3.2421,
+    "duong": [
+     "section",
+     "cross",
+     "film",
+     "ion",
+     "imag",
+     "layer",
+     "quantum",
+     "devic",
+     "substrat",
+     "mev"
+    ],
+    "am": [
+     "frequenc",
+     "pressur",
+     "fiber",
+     "mode",
+     "liquid",
+     "concentr",
+     "wave",
+     "heat",
+     "equat",
+     "solut"
+    ]
+   },
+   {
+    "i": 11,
+    "sigma": 3.2295,
+    "duong": [
+     "crystal",
+     "optic",
+     "bond",
+     "galaxi",
+     "cluster",
+     "cancer",
+     "molecular",
+     "dimension",
+     "quantum",
+     "band"
+    ],
+    "am": [
+     "magnet",
+     "section",
+     "cross",
+     "ion",
+     "plasma",
+     "product",
+     "mev",
+     "reaction",
+     "proton",
+     "decay"
+    ]
+   },
+   {
+    "i": 12,
+    "sigma": 3.1769,
+    "duong": [
+     "scatter",
+     "crystal",
+     "section",
+     "cross",
+     "ray",
+     "diffract",
+     "imag",
+     "film",
+     "beam",
+     "elast"
+    ],
+    "am": [
+     "current",
+     "quantum",
+     "voltag",
+     "devic",
+     "charg",
+     "electrod",
+     "densiti",
+     "oxid",
+     "metal",
+     "electr"
+    ]
+   },
+   {
+    "i": 13,
+    "sigma": 3.1232,
+    "duong": [
+     "strain",
+     "band",
+     "alloy",
+     "dope",
+     "quantum",
+     "phonon",
+     "scatter",
+     "composit",
+     "deform",
+     "lattic"
+    ],
+    "am": [
+     "magnet",
+     "film",
+     "plasma",
+     "ion",
+     "reaction",
+     "sourc",
+     "patient",
+     "beam",
+     "imag",
+     "flow"
+    ]
+   },
+   {
+    "i": 14,
+    "sigma": 3.1137,
+    "duong": [
+     "particl",
+     "tumor",
+     "cancer",
+     "nanoparticl",
+     "materi",
+     "alloy",
+     "composit",
+     "ion",
+     "magnet",
+     "fiber"
+    ],
+    "am": [
+     "film",
+     "substrat",
+     "thin",
+     "deposit",
+     "grown",
+     "layer",
+     "epitaxi",
+     "group",
+     "exercis",
+     "acid"
+    ]
+   },
+   {
+    "i": 15,
+    "sigma": 3.028,
+    "duong": [
+     "scatter",
+     "film",
+     "particl",
+     "polym",
+     "polar",
+     "nanoparticl",
+     "thin",
+     "mass",
+     "galaxi",
+     "optic"
+    ],
+    "am": [
+     "atom",
+     "pressur",
+     "ion",
+     "hydrogen",
+     "laser",
+     "alloy",
+     "transit",
+     "plasma",
+     "bond",
+     "crystal"
+    ]
+   },
+   {
+    "i": 16,
+    "sigma": 2.9713,
+    "duong": [
+     "film",
+     "frequenc",
+     "thin",
+     "reson",
+     "deposit",
+     "reaction",
+     "mode",
+     "absorpt",
+     "cancer",
+     "spectra"
+    ],
+    "am": [
+     "ion",
+     "beam",
+     "imag",
+     "quantum",
+     "simul",
+     "implant",
+     "atom",
+     "dose",
+     "strain",
+     "gaa"
+    ]
+   },
+   {
+    "i": 17,
+    "sigma": 2.9575,
+    "duong": [
+     "band",
+     "charg",
+     "frequenc",
+     "absorpt",
+     "conduct",
+     "spectra",
+     "acoust",
+     "electrod",
+     "voltag",
+     "ion"
+    ],
+    "am": [
+     "laser",
+     "quantum",
+     "puls",
+     "mass",
+     "reaction",
+     "film",
+     "decay",
+     "coupl",
+     "fiber",
+     "cluster"
+    ]
+   },
+   {
+    "i": 18,
+    "sigma": 2.8937,
+    "duong": [
+     "film",
+     "ion",
+     "liquid",
+     "polym",
+     "particl",
+     "laser",
+     "crystal",
+     "dope",
+     "charg",
+     "optic"
+    ],
+    "am": [
+     "strain",
+     "reaction",
+     "alloy",
+     "deform",
+     "stress",
+     "metal",
+     "oxid",
+     "layer",
+     "wave",
+     "bond"
+    ]
+   },
+   {
+    "i": 19,
+    "sigma": 2.8716,
+    "duong": [
+     "atom",
+     "molecular",
+     "molecul",
+     "fiber",
+     "bond",
+     "polym",
+     "forc",
+     "dynam",
+     "strength",
+     "vibrat"
+    ],
+    "am": [
+     "oxid",
+     "crystal",
+     "solut",
+     "equat",
+     "ray",
+     "anneal",
+     "compound",
+     "concentr",
+     "dope",
+     "dose"
+    ]
+   },
+   {
+    "i": 20,
+    "sigma": 2.8451,
+    "duong": [
+     "wave",
+     "crystal",
+     "layer",
+     "growth",
+     "magnet",
+     "light",
+     "optic",
+     "cross",
+     "scatter",
+     "section"
+    ],
+    "am": [
+     "film",
+     "imag",
+     "nois",
+     "signal",
+     "algorithm",
+     "spin",
+     "amorph",
+     "frequenc",
+     "sampl",
+     "correl"
+    ]
+   },
+   {
+    "i": 21,
+    "sigma": 2.8361,
+    "duong": [
+     "atom",
+     "oxid",
+     "optic",
+     "induc",
+     "cluster",
+     "galaxi",
+     "metal",
+     "signal",
+     "exercis",
+     "respons"
+    ],
+    "am": [
+     "sequenc",
+     "amino",
+     "residu",
+     "emiss",
+     "region",
+     "peptid",
+     "heat",
+     "decay",
+     "patient",
+     "acid"
+    ]
+   },
+   {
+    "i": 22,
+    "sigma": 2.8276,
+    "duong": [
+     "quantum",
+     "spin",
+     "pressur",
+     "layer",
+     "water",
+     "reson",
+     "growth",
+     "gas",
+     "epitaxi",
+     "molecular"
+    ],
+    "am": [
+     "metal",
+     "optic",
+     "ion",
+     "alloy",
+     "nonlinear",
+     "anneal",
+     "electr",
+     "crystal",
+     "current",
+     "amorph"
+    ]
+   },
+   {
+    "i": 23,
+    "sigma": 2.7736,
+    "duong": [
+     "absorpt",
+     "emiss",
+     "line",
+     "solut",
+     "equat",
+     "optic",
+     "polar",
+     "magnet",
+     "film",
+     "theori"
+    ],
+    "am": [
+     "mode",
+     "frequenc",
+     "wave",
+     "cluster",
+     "acoust",
+     "ion",
+     "silicon",
+     "crystal",
+     "mass",
+     "oxid"
+    ]
+   },
+   {
+    "i": 24,
+    "sigma": 2.7481,
+    "duong": [
+     "scatter",
+     "laser",
+     "metal",
+     "pressur",
+     "gas",
+     "spin",
+     "ray",
+     "atom",
+     "densiti",
+     "diffract"
+    ],
+    "am": [
+     "ion",
+     "strain",
+     "dynam",
+     "particl",
+     "nois",
+     "signal",
+     "frequenc",
+     "charg",
+     "decay",
+     "anneal"
+    ]
+   },
+   {
+    "i": 25,
+    "sigma": 2.7438,
+    "duong": [
+     "crystal",
+     "liquid",
+     "polar",
+     "dope",
+     "reaction",
+     "proton",
+     "molecular",
+     "simul",
+     "coeffici",
+     "pressur"
+    ],
+    "am": [
+     "atom",
+     "plasma",
+     "nanoparticl",
+     "particl",
+     "ray",
+     "reson",
+     "wave",
+     "alloy",
+     "scatter",
+     "oxid"
+    ]
+   },
+   {
+    "i": 26,
+    "sigma": 2.7283,
+    "duong": [
+     "cross",
+     "section",
+     "transit",
+     "quantum",
+     "reaction",
+     "dope",
+     "dna",
+     "sequenc",
+     "gene",
+     "metal"
+    ],
+    "am": [
+     "mode",
+     "polar",
+     "decay",
+     "mass",
+     "neutrino",
+     "carbon",
+     "beam",
+     "hydrogen",
+     "ray",
+     "crystal"
+    ]
+   },
+   {
+    "i": 27,
+    "sigma": 2.6969,
+    "duong": [
+     "ray",
+     "composit",
+     "gene",
+     "crystal",
+     "atom",
+     "particl",
+     "express",
+     "diffract",
+     "transit",
+     "magnet"
+    ],
+    "am": [
+     "spin",
+     "dynam",
+     "scatter",
+     "polar",
+     "stress",
+     "water",
+     "interfac",
+     "relax",
+     "thermal",
+     "strain"
+    ]
+   },
+   {
+    "i": 28,
+    "sigma": 2.6761,
+    "duong": [
+     "ion",
+     "mode",
+     "cluster",
+     "simul",
+     "algorithm",
+     "network",
+     "raman",
+     "optim",
+     "comput",
+     "coupl"
+    ],
+    "am": [
+     "liquid",
+     "imag",
+     "polar",
+     "theori",
+     "reaction",
+     "techniqu",
+     "alloy",
+     "correl",
+     "densiti",
+     "current"
+    ]
+   },
+   {
+    "i": 29,
+    "sigma": 2.6714,
+    "duong": [
+     "ion",
+     "mass",
+     "solut",
+     "wave",
+     "plasma",
+     "spin",
+     "equat",
+     "gas",
+     "electrod",
+     "ionize"
+    ],
+    "am": [
+     "simul",
+     "scatter",
+     "neutron",
+     "thermal",
+     "particl",
+     "transit",
+     "proton",
+     "bond",
+     "light",
+     "ray"
+    ]
+   },
+   {
+    "i": 30,
+    "sigma": 2.6533,
+    "duong": [
+     "transit",
+     "metal",
+     "nois",
+     "signal",
+     "bind",
+     "wave",
+     "mix",
+     "resist",
+     "cross",
+     "fiber"
+    ],
+    "am": [
+     "scatter",
+     "gene",
+     "magnet",
+     "reaction",
+     "dna",
+     "oxid",
+     "silicon",
+     "equat",
+     "mode",
+     "raman"
+    ]
+   }
+  ],
+  "df_tu_khuon_mau": {
+   "copyright": 2,
+   "right": 55,
+   "reserv": 6,
+   "publish": 61,
+   "publica": null,
+   "societi": 24,
+   "american": 38,
+   "elsevi": null,
+   "wiley": null,
+   "springer": null,
+   "journal": 15,
+   "licens": 8,
+   "permiss": 5,
+   "press": 21,
+   "inc": null,
+   "ltd": null,
+   "verlag": null,
+   "associ": 532,
+   "institut": 74,
+   "abstract": 35,
+   "articl": 88,
+   "paper": 504,
+   "studi": null,
+   "author": 95
+  },
+  "tu_khuon_mau_trong_top10_cua_30_thanh_phan": [
+   "paper"
+  ]
+ },
+ "mo_rong": {
+  "n": 11677,
+  "so_tu": 20553,
+  "thanh_phan": [
+   {
+    "i": 1,
+    "sigma": 12.0252,
+    "duong": [
+     "energi",
+     "electron",
+     "surfac",
+     "phase",
+     "magnet",
+     "experiment",
+     "interact",
+     "order",
+     "densiti",
+     "optic"
+    ],
+    "am": [
+     "folgenden",
+     "besprochen",
+     "craniali",
+     "regelung",
+     "sgb",
+     "vorgenommen",
+     "pathologischen",
+     "bekämpfung",
+     "sicherheit",
+     "vielfach"
+    ]
+   },
+   {
+    "i": 2,
+    "sigma": 7.3955,
+    "duong": [
+     "electron",
+     "energi",
+     "film",
+     "magnet",
+     "optic",
+     "crystal",
+     "atom",
+     "spin",
+     "layer",
+     "surfac"
+    ],
+    "am": [
+     "cancer",
+     "diseas",
+     "protein",
+     "gene",
+     "express",
+     "tumor",
+     "clinic",
+     "year",
+     "risk",
+     "human"
+    ]
+   },
+   {
+    "i": 3,
+    "sigma": 6.1708,
+    "duong": [
+     "year",
+     "clinic",
+     "age",
+     "problem",
+     "risk",
+     "case",
+     "paper",
+     "equat",
+     "estim",
+     "algorithm"
+    ],
+    "am": [
+     "protein",
+     "acid",
+     "bind",
+     "reaction",
+     "express",
+     "oxid",
+     "gene",
+     "inhibit",
+     "film",
+     "regul"
+    ]
+   },
+   {
+    "i": 4,
+    "sigma": 5.4471,
+    "duong": [
+     "film",
+     "deposit",
+     "oxid",
+     "thin",
+     "layer",
+     "surfac",
+     "materi",
+     "substrat",
+     "prepar",
+     "composit"
+    ],
+    "am": [
+     "express",
+     "protein",
+     "equat",
+     "wave",
+     "gene",
+     "theori",
+     "interact",
+     "bind",
+     "signal",
+     "regul"
+    ]
+   },
+   {
+    "i": 5,
+    "sigma": 5.0547,
+    "duong": [
+     "reaction",
+     "acid",
+     "synthesi",
+     "complex",
+     "solut",
+     "water",
+     "product",
+     "bond",
+     "compound",
+     "yield"
+    ],
+    "am": [
+     "film",
+     "magnet",
+     "optic",
+     "laser",
+     "cancer",
+     "tumor",
+     "express",
+     "reson",
+     "electron",
+     "thin"
+    ]
+   },
+   {
+    "i": 6,
+    "sigma": 4.9558,
+    "duong": [
+     "film",
+     "devic",
+     "paper",
+     "design",
+     "algorithm",
+     "propos",
+     "applic",
+     "power",
+     "layer",
+     "signal"
+    ],
+    "am": [
+     "spin",
+     "energi",
+     "magnet",
+     "atom",
+     "reaction",
+     "electron",
+     "ion",
+     "excit",
+     "bond",
+     "transit"
+    ]
+   },
+   {
+    "i": 7,
+    "sigma": 4.6684,
+    "duong": [
+     "flow",
+     "pressur",
+     "veloc",
+     "concentr",
+     "plasma",
+     "fluid",
+     "water",
+     "rat",
+     "gas",
+     "turbul"
+    ],
+    "am": [
+     "optic",
+     "cancer",
+     "electron",
+     "spin",
+     "quantum",
+     "complex",
+     "devic",
+     "crystal",
+     "laser",
+     "design"
+    ]
+   },
+   {
+    "i": 8,
+    "sigma": 4.5786,
+    "duong": [
+     "magnet",
+     "spin",
+     "film",
+     "theori",
+     "interact",
+     "ferromagnet",
+     "equat",
+     "lattic",
+     "alloy",
+     "layer"
+    ],
+    "am": [
+     "laser",
+     "optic",
+     "emiss",
+     "absorpt",
+     "star",
+     "galaxi",
+     "wavelength",
+     "spectra",
+     "light",
+     "radiat"
+    ]
+   },
+   {
+    "i": 9,
+    "sigma": 4.3889,
+    "duong": [
+     "laser",
+     "frequenc",
+     "wave",
+     "rat",
+     "puls",
+     "acid",
+     "mode",
+     "optic",
+     "coupl",
+     "nonlinear"
+    ],
+    "am": [
+     "galaxi",
+     "star",
+     "cluster",
+     "gene",
+     "mass",
+     "surfac",
+     "region",
+     "cancer",
+     "energi",
+     "emiss"
+    ]
+   },
+   {
+    "i": 10,
+    "sigma": 4.2563,
+    "duong": [
+     "cancer",
+     "tumor",
+     "equat",
+     "surviv",
+     "breast",
+     "reaction",
+     "solut",
+     "carcinoma",
+     "therapi",
+     "chemotherapi"
+    ],
+    "am": [
+     "magnet",
+     "spin",
+     "ferromagnet",
+     "protein",
+     "plant",
+     "rat",
+     "research",
+     "subject",
+     "polar",
+     "galaxi"
+    ]
+   },
+   {
+    "i": 11,
+    "sigma": 4.1715,
+    "duong": [
+     "magnet",
+     "phase",
+     "crystal",
+     "optic",
+     "galaxi",
+     "imag",
+     "star",
+     "compound",
+     "sampl",
+     "spin"
+    ],
+    "am": [
+     "energi",
+     "electron",
+     "charg",
+     "ion",
+     "collis",
+     "plasma",
+     "atom",
+     "current",
+     "excit",
+     "quantum"
+    ]
+   },
+   {
+    "i": 12,
+    "sigma": 4.0133,
+    "duong": [
+     "film",
+     "optic",
+     "crystal",
+     "wave",
+     "thin",
+     "equat",
+     "molecular",
+     "mode",
+     "infect",
+     "substrat"
+    ],
+    "am": [
+     "magnet",
+     "spin",
+     "cancer",
+     "tumor",
+     "particl",
+     "dose",
+     "oxid",
+     "current",
+     "ion",
+     "solar"
+    ]
+   },
+   {
+    "i": 13,
+    "sigma": 3.8944,
+    "duong": [
+     "crystal",
+     "scatter",
+     "phase",
+     "energi",
+     "composit",
+     "section",
+     "concentr",
+     "optic",
+     "liquid",
+     "cross"
+    ],
+    "am": [
+     "star",
+     "magnet",
+     "reaction",
+     "current",
+     "plasma",
+     "layer",
+     "oxid",
+     "devic",
+     "wave",
+     "galaxi"
+    ]
+   },
+   {
+    "i": 14,
+    "sigma": 3.8546,
+    "duong": [
+     "quantum",
+     "plant",
+     "phase",
+     "growth",
+     "concentr",
+     "dope",
+     "equat",
+     "cancer",
+     "transit",
+     "optic"
+    ],
+    "am": [
+     "imag",
+     "surfac",
+     "magnet",
+     "beam",
+     "ion",
+     "ray",
+     "bind",
+     "techniqu",
+     "scan",
+     "comput"
+    ]
+   },
+   {
+    "i": 15,
+    "sigma": 3.8344,
+    "duong": [
+     "polym",
+     "metal",
+     "galaxi",
+     "nanoparticl",
+     "charg",
+     "star",
+     "quantum",
+     "imag",
+     "cluster",
+     "devic"
+    ],
+    "am": [
+     "film",
+     "reaction",
+     "magnet",
+     "product",
+     "deposit",
+     "thin",
+     "beam",
+     "plant",
+     "section",
+     "cross"
+    ]
+   },
+   {
+    "i": 16,
+    "sigma": 3.8255,
+    "duong": [
+     "gene",
+     "sequenc",
+     "dna",
+     "infect",
+     "water",
+     "strain",
+     "virus",
+     "particl",
+     "region",
+     "plant"
+    ],
+    "am": [
+     "film",
+     "galaxi",
+     "star",
+     "inhibit",
+     "thin",
+     "receptor",
+     "kinas",
+     "signal",
+     "deposit",
+     "cluster"
+    ]
+   },
+   {
+    "i": 17,
+    "sigma": 3.799,
+    "duong": [
+     "flow",
+     "pressur",
+     "research",
+     "crystal",
+     "laser",
+     "turbul",
+     "heat",
+     "transit",
+     "plasma",
+     "stress"
+    ],
+    "am": [
+     "film",
+     "quantum",
+     "acid",
+     "algorithm",
+     "estim",
+     "galaxi",
+     "comput",
+     "substrat",
+     "thin",
+     "mass"
+    ]
+   },
+   {
+    "i": 18,
+    "sigma": 3.7595,
+    "duong": [
+     "infect",
+     "particl",
+     "scatter",
+     "virus",
+     "section",
+     "ray",
+     "wave",
+     "nanoparticl",
+     "prepar",
+     "case"
+    ],
+    "am": [
+     "bond",
+     "hydrogen",
+     "frequenc",
+     "atom",
+     "estim",
+     "site",
+     "oxygen",
+     "pressur",
+     "simul",
+     "water"
+    ]
+   },
+   {
+    "i": 19,
+    "sigma": 3.7104,
+    "duong": [
+     "surfac",
+     "water",
+     "film",
+     "layer",
+     "interact",
+     "cancer",
+     "solut",
+     "polar",
+     "thin",
+     "soil"
+    ],
+    "am": [
+     "strain",
+     "alloy",
+     "gene",
+     "stress",
+     "pressur",
+     "deform",
+     "metal",
+     "phase",
+     "infect",
+     "ray"
+    ]
+   },
+   {
+    "i": 20,
+    "sigma": 3.6573,
+    "duong": [
+     "crystal",
+     "ray",
+     "solut",
+     "infect",
+     "electron",
+     "dose",
+     "compound",
+     "problem",
+     "equat",
+     "concentr"
+    ],
+    "am": [
+     "polym",
+     "cross",
+     "section",
+     "reaction",
+     "film",
+     "fiber",
+     "particl",
+     "composit",
+     "age",
+     "mass"
+    ]
+   },
+   {
+    "i": 21,
+    "sigma": 3.6051,
+    "duong": [
+     "ion",
+     "plasma",
+     "film",
+     "solut",
+     "polym",
+     "laser",
+     "power",
+     "magnet",
+     "bind",
+     "electr"
+    ],
+    "am": [
+     "oxid",
+     "surfac",
+     "layer",
+     "wave",
+     "reaction",
+     "quantum",
+     "growth",
+     "imag",
+     "plant",
+     "stress"
+    ]
+   },
+   {
+    "i": 22,
+    "sigma": 3.5957,
+    "duong": [
+     "frequenc",
+     "wave",
+     "electron",
+     "oxid",
+     "ion",
+     "scatter",
+     "ray",
+     "acoust",
+     "charg",
+     "plasma"
+    ],
+    "am": [
+     "laser",
+     "quantum",
+     "strain",
+     "dynam",
+     "flow",
+     "spin",
+     "puls",
+     "molecular",
+     "gas",
+     "molecul"
+    ]
+   },
+   {
+    "i": 23,
+    "sigma": 3.5486,
+    "duong": [
+     "infect",
+     "virus",
+     "frequenc",
+     "vibrat",
+     "film",
+     "hiv",
+     "antibodi",
+     "spectra",
+     "immun",
+     "molecul"
+    ],
+    "am": [
+     "crystal",
+     "ion",
+     "ray",
+     "particl",
+     "beam",
+     "diffract",
+     "phase",
+     "laser",
+     "light",
+     "growth"
+    ]
+   },
+   {
+    "i": 24,
+    "sigma": 3.5202,
+    "duong": [
+     "mode",
+     "wave",
+     "bind",
+     "surfac",
+     "simul",
+     "energi",
+     "alloy",
+     "beam",
+     "deform",
+     "frequenc"
+    ],
+    "am": [
+     "pressur",
+     "gene",
+     "spin",
+     "imag",
+     "flow",
+     "solut",
+     "quantum",
+     "film",
+     "gas",
+     "detect"
+    ]
+   },
+   {
+    "i": 25,
+    "sigma": 3.5114,
+    "duong": [
+     "band",
+     "materi",
+     "absorpt",
+     "acid",
+     "spectra",
+     "pressur",
+     "amino",
+     "line",
+     "polym",
+     "wall"
+    ],
+    "am": [
+     "phase",
+     "surfac",
+     "infect",
+     "particl",
+     "atom",
+     "virus",
+     "reaction",
+     "laser",
+     "dynam",
+     "oxid"
+    ]
+   },
+   {
+    "i": 26,
+    "sigma": 3.469,
+    "duong": [
+     "laser",
+     "plasma",
+     "magnet",
+     "equat",
+     "atom",
+     "nanoparticl",
+     "surfac",
+     "diet",
+     "electron",
+     "weight"
+    ],
+    "am": [
+     "phase",
+     "crystal",
+     "channel",
+     "ion",
+     "voltag",
+     "current",
+     "cross",
+     "section",
+     "reaction",
+     "charg"
+    ]
+   },
+   {
+    "i": 27,
+    "sigma": 3.4528,
+    "duong": [
+     "frequenc",
+     "ion",
+     "puls",
+     "case",
+     "alloy",
+     "mode",
+     "vibrat",
+     "imag",
+     "phase",
+     "dynam"
+    ],
+    "am": [
+     "flow",
+     "crystal",
+     "layer",
+     "pressur",
+     "optic",
+     "risk",
+     "scatter",
+     "absorpt",
+     "simul",
+     "effici"
+    ]
+   },
+   {
+    "i": 28,
+    "sigma": 3.4395,
+    "duong": [
+     "phase",
+     "oxid",
+     "bind",
+     "alloy",
+     "scatter",
+     "pressur",
+     "gas",
+     "acid",
+     "surfac",
+     "spin"
+    ],
+    "am": [
+     "polym",
+     "magnet",
+     "crystal",
+     "molecular",
+     "network",
+     "ion",
+     "express",
+     "mice",
+     "dynam",
+     "poli"
+    ]
+   },
+   {
+    "i": 29,
+    "sigma": 3.4053,
+    "duong": [
+     "film",
+     "signal",
+     "case",
+     "energi",
+     "solar",
+     "oper",
+     "carbon",
+     "water",
+     "nois",
+     "phase"
+    ],
+    "am": [
+     "plasma",
+     "crystal",
+     "acid",
+     "compound",
+     "cancer",
+     "beam",
+     "imag",
+     "self",
+     "liquid",
+     "galaxi"
+    ]
+   },
+   {
+    "i": 30,
+    "sigma": 3.3742,
+    "duong": [
+     "ion",
+     "optic",
+     "solut",
+     "oxid",
+     "metal",
+     "stress",
+     "crystal",
+     "polar",
+     "fiber",
+     "equat"
+    ],
+    "am": [
+     "phase",
+     "electron",
+     "transit",
+     "energi",
+     "ray",
+     "quantum",
+     "plasma",
+     "wave",
+     "synthesi",
+     "polym"
+    ]
+   }
+  ],
+  "df_tu_khuon_mau": {
+   "copyright": 2,
+   "right": 184,
+   "reserv": 23,
+   "publish": 188,
+   "publica": null,
+   "societi": 88,
+   "american": 109,
+   "elsevi": null,
+   "wiley": null,
+   "springer": null,
+   "journal": 51,
+   "licens": 16,
+   "permiss": 24,
+   "press": 47,
+   "inc": null,
+   "ltd": null,
+   "verlag": null,
+   "associ": null,
+   "institut": 208,
+   "abstract": 104,
+   "articl": 255,
+   "paper": 966,
+   "studi": null,
+   "author": 321
+  },
+  "tu_khuon_mau_trong_top10_cua_30_thanh_phan": [
+   "paper"
+  ]
+ }
+}

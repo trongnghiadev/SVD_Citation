@@ -1,0 +1,10 @@
+ Container svd-citation-lab-run-8f4abf5ac77c Creating 
+ Container svd-citation-lab-run-8f4abf5ac77c Created 
+  SVD {"so_buoc": 1870, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 1.2643871231728016e-09, "thoi_gian_s": 214.99}
+  cu/tham_do L1_k100 {"P@10": 0.1162, "R@100": 0.0972, "nDCG@10": 0.1232, "thoi_gian_cham_s": 0.04, "nhan_phu": {"P@10": 0.1188, "R@100": 0.099, "nDCG@10": 0.126}}
+  cu/tham_do L1_k200 {"P@10": 0.126, "R@100": 0.0996, "nDCG@10": 0.1321, "thoi_gian_cham_s": 0.056, "nhan_phu": {"P@10": 0.1285, "R@100": 0.1011, "nDCG@10": 0.1347}}
+  cu/tham_do L1_k300 {"P@10": 0.1296, "R@100": 0.1008, "nDCG@10": 0.1386, "thoi_gian_cham_s": 0.077, "nhan_phu": {"P@10": 0.1332, "R@100": 0.1022, "nDCG@10": 0.142}}
+  cu/tham_do L1_k500 {"P@10": 0.1385, "R@100": 0.1026, "nDCG@10": 0.1471, "thoi_gian_cham_s": 0.12, "nhan_phu": {"P@10": 0.1425, "R@100": 0.1039, "nDCG@10": 0.1512}}
+  cu/tham_do L1_k800 {"P@10": 0.1466, "R@100": 0.1024, "nDCG@10": 0.1576, "thoi_gian_cham_s": 0.153, "nhan_phu": {"P@10": 0.1508, "R@100": 0.1037, "nDCG@10": 0.1621}}
+
+ma thoat 137
