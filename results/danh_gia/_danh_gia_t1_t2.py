@@ -13,7 +13,7 @@ Mỗi phương pháp chạy hai lần (checklist mục 6):
 
 Với mỗi lần chạy: P@10, R@100, nDCG@10 trung bình; chênh T2 − T1 với khoảng tin cậy 95% bootstrap theo cụm
 tạp chí và theo truy vấn (10.000 lần), p của kiểm định hoán vị theo cặp ở mức tạp chí (10.000 lần).
-Holm áp dụng cho bốn cặp chỉ định trước ở ngày 19; ở đây chỉ có cặp T2 − T1 nên ghi p chưa hiệu chỉnh.
+Holm áp dụng cho bốn cặp chỉ định trước ở ngày 20 (tập kiểm thử); ở đây chỉ có cặp T2 − T1 nên ghi p chưa hiệu chỉnh.
 
 **Nhãn.** Tên tạp chí đi qua ``ev.nhan_danh_gia`` (bảng ``configs/gop_tap_chi.csv``, quyết định 18/12/2026
 gộp 4 cặp tạp chí trùng tên) đúng một lần, ở đầu ``cham``; nhãn đó dùng cho cả ma trận liên quan lẫn cụm

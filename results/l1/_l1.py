@@ -21,7 +21,7 @@ bộ nhớ (:math:`8(m+n)J` byte); ước lượng phần dư mỗi 50 bước t
 (100 kết quả) và với sắp xếp đầy đủ (10 kết quả đầu).
 
 **So sánh** (CI 95% bootstrap theo cụm tạp chí, 10.000 lần; p hoán vị theo cặp ở mức tạp chí, **chưa
-hiệu chỉnh Holm** — Holm áp dụng ở ngày 19 cho bốn cặp chỉ định trước): L1 − T1, L1 − T2 ở mỗi *k*
+hiệu chỉnh Holm** — Holm áp dụng ở ngày 20 cho bốn cặp chỉ định trước): L1 − T1, L1 − T2 ở mỗi *k*
 (ngưỡng 10%); L1 50% − L1 10% ở mỗi *k*; T1, T2 50% − 10%.
 
 Phần ``kiem_thu`` bị từ chối khi repo chưa có tag ``khoa-cau-hinh``.

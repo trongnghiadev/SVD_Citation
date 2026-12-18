@@ -1,4 +1,4 @@
-"""Tính điểm truy hồi: so khớp từ T1, T2 và LSA L1 (đề cương mục 4.1–4.5; thí nghiệm T1, T2, L1 mục 5.1).
+"""Tính điểm truy hồi: so khớp từ T1, T2, LSA L1 và kết hợp H1–H3 (đề cương mục 4.1–4.6; thí nghiệm mục 5.1).
 
 - **T1 – tf×idf và cosine.** Cột của :math:`A` (tài liệu) và vector truy vấn :math:`a_q` đều có độ dài 1
   (``weighting.TfIdf``), nên cosine là tích vô hướng: :math:`s = A^T a_q`. Với nhiều truy vấn
@@ -12,6 +12,11 @@
   :math:`\\cos(\\Sigma_k\\hat q,\\ \\Sigma_kv_j)`, tính thẳng bằng :math:`U_k^Tq` (``LSA``).
 - **Top *k* bằng** ``argpartition`` (``top_k``): chọn *k* điểm cao nhất trong :math:`O(n)` mỗi truy vấn rồi
   chỉ sắp *k* phần tử đó; hoà điểm phá theo cùng luật với ``evaluation.xep_hang``.
+- **H1, H2 – kết hợp tuyến tính** (mục 4.6): chuẩn hoá min-max từng truy vấn (``chuan_hoa_min_max``) rồi
+  :math:`s=\\alpha\\tilde s_{LSA}+(1-\\alpha)\\tilde s_{từ}` (``ket_hop_tuyen_tinh``); H1 dùng tf×idf, H2 dùng
+  BM25 làm :math:`s_{từ}`. :math:`\\alpha=0` cho đúng thứ hạng của :math:`s_{từ}`.
+- **H3 – RRF** (mục 4.6): :math:`1/(60+r_{LSA})+1/(60+r_{BM25})` (``ket_hop_rrf``, hạng ``hang_canh_tranh``).
+- **Quy tắc chọn tham số** (mục 4.6): ``chon_cau_hinh``.
 
 Mọi thống kê của kho (:math:`n`, :math:`df`, idf, avgdl, SVD) đã được tính trên kho; các hàm ở đây chỉ nhân
 ma trận, không đổi gì của kho.
@@ -265,3 +270,131 @@ def top_k(S: np.ndarray, k: int = ev.K_XEP_HANG, khoa_hoa: np.ndarray | None = N
             idx[xau] = ev.xep_hang(S[xau], kk, kh)
     ra[:, :kk] = idx
     return ra
+
+
+# ---------------------------------------------------------------------------
+# H1, H2, H3: kết hợp LSA với so khớp từ (đề cương mục 4.6)
+# ---------------------------------------------------------------------------
+
+CAC_ALPHA = (0.0, 0.1, 0.2, 0.3, 0.4, 0.5)   # lưới α của mục 4.6
+HANG_SO_RRF = 60                              # hằng số c của RRF [14]
+DUNG_SAI_CHON = 0.002                         # quy tắc chọn: nDCG@10 không thấp hơn tham chiếu quá 0,002
+
+
+def chuan_hoa_min_max(S: np.ndarray) -> np.ndarray:
+    """Chuẩn hoá min-max **theo từng hàng** (từng truy vấn): :math:`\\tilde s=(s-\\min s)/(\\max s-\\min s)`.
+
+    Min và max lấy trên mọi tài liệu của kho (một hàng của ``S``), nên :math:`\\tilde s\\in[0,1]`, tài liệu
+    điểm cao nhất được 1, thấp nhất được 0. Phép biến đổi là affine với hệ số dương trên mỗi hàng, nên không
+    đổi thứ tự trong hàng.
+
+    **Hàng hằng số** (:math:`\\max s=\\min s`, gồm truy vấn rỗng có điểm 0 ở mọi tài liệu): mẫu số bằng 0;
+    quy ước :math:`\\tilde s=0` ở mọi tài liệu, tức nguồn đó không góp gì vào điểm kết hợp (nó không phân biệt
+    được tài liệu nào). Không sinh NaN hay inf. Điểm có NaN hoặc inf thì báo lỗi.
+    """
+    S = np.asarray(S, dtype=np.float64)
+    if S.ndim != 2:
+        raise ValueError("S phải là mảng 2 chiều (truy vấn × tài liệu)")
+    if not np.isfinite(S).all():
+        raise ValueError("điểm có NaN hoặc inf")
+    if S.shape[1] == 0:
+        return S.copy()
+    lo = S.min(axis=1, keepdims=True)
+    rong = S.max(axis=1, keepdims=True) - lo
+    hang = rong > 0
+    return np.where(hang, (S - lo) / np.where(hang, rong, 1.0), 0.0)
+
+
+def ket_hop_tuyen_tinh(S_lsa: np.ndarray, S_tu: np.ndarray, alpha: float,
+                       da_chuan_hoa: bool = False) -> np.ndarray:
+    """H1/H2: :math:`s_{KH}=\\alpha\\,\\tilde s_{LSA}+(1-\\alpha)\\,\\tilde s_{từ}` (đề cương mục 4.6).
+
+    ``S_lsa``: cosine LSA; ``S_tu``: điểm so khớp từ (BM25 cho H2, cosine tf×idf cho H1); cùng cỡ
+    ``số truy vấn × số tài liệu``. ``alpha`` là **trọng số của LSA**, :math:`0\\le\\alpha\\le1`:
+
+    - :math:`\\alpha=0`: :math:`s_{KH}=\\tilde s_{từ}`, một biến đổi đơn điệu tăng của :math:`s_{từ}` trên mỗi
+      hàng, nên thứ hạng trùng với so khớp từ (quy trình có thể tự kết luận "LSA không giúp ích");
+    - :math:`\\alpha=1`: chỉ còn LSA.
+
+    ``da_chuan_hoa=True``: hai mảng đã qua ``chuan_hoa_min_max`` (để quét nhiều α mà không chuẩn hoá lại).
+    """
+    if not 0.0 <= alpha <= 1.0:
+        raise ValueError("alpha phải nằm trong [0, 1]")
+    if np.shape(S_lsa) != np.shape(S_tu):
+        raise ValueError("hai ma trận điểm phải cùng cỡ")
+    a = np.asarray(S_lsa, dtype=np.float64) if da_chuan_hoa else chuan_hoa_min_max(S_lsa)
+    b = np.asarray(S_tu, dtype=np.float64) if da_chuan_hoa else chuan_hoa_min_max(S_tu)
+    if alpha == 0.0:
+        return b.copy()
+    if alpha == 1.0:
+        return a.copy()
+    return alpha * a + (1.0 - alpha) * b
+
+
+def hang_canh_tranh(S: np.ndarray) -> np.ndarray:
+    """Hạng của từng tài liệu trong từng hàng: :math:`r(d)=1+\\#\\{d': s(d')>s(d)\\}` (mảng ``int64``).
+
+    Tài liệu điểm cao nhất có hạng 1. **Tài liệu hoà điểm nhận cùng hạng** (hạng nhỏ nhất của nhóm, kiểu
+    "1, 2, 2, 4"): RRF chỉ dùng thứ tự, nên không có lý do cho tài liệu này đứng trước tài liệu kia khi điểm
+    bằng nhau. Điều này quan trọng với BM25: mọi tài liệu không chung từ nào với truy vấn có điểm 0; phá hoà
+    tuỳ ý sẽ gán cho chúng các hạng khác nhau và đưa nhiễu vào RRF. Hàng hằng số (truy vấn rỗng) cho mọi tài
+    liệu hạng 1.
+
+    Mỗi hàng: sắp tăng dần (:math:`O(n\\log n)`), rồi ``searchsorted(..., side="right")`` đếm số phần tử
+    :math:`\\le s(d)`; số phần tử lớn hơn hẳn là :math:`n` trừ số đó.
+    """
+    S = np.asarray(S, dtype=np.float64)
+    if S.ndim != 2:
+        raise ValueError("S phải là mảng 2 chiều (truy vấn × tài liệu)")
+    if np.isnan(S).any():
+        raise ValueError("điểm có NaN")
+    nq, n = S.shape
+    ra = np.empty((nq, n), dtype=np.int64)
+    for i in range(nq):
+        tang = np.sort(S[i])
+        ra[i] = n - np.searchsorted(tang, S[i], side="right") + 1
+    return ra
+
+
+def ket_hop_rrf(S_lsa: np.ndarray, S_tu: np.ndarray, c: int = HANG_SO_RRF) -> np.ndarray:
+    """H3: :math:`s_{RRF}(d)=\\frac1{c+r_{LSA}(d)}+\\frac1{c+r_{BM25}(d)}`, :math:`c=60` [14] (đề cương mục 4.6).
+
+    Hạng tính trên **toàn bộ kho** bằng ``hang_canh_tranh`` (hoà thì cùng hạng). Chỉ dùng thứ tự, không dùng
+    độ lớn điểm, nên không cần chuẩn hoá và không có trọng số: hai nguồn được coi ngang nhau. Một nguồn có hàng
+    hằng số (truy vấn rỗng với nguồn đó) cho mọi tài liệu hạng 1, tức cộng cùng một hằng số, không đổi thứ tự.
+    """
+    if np.shape(S_lsa) != np.shape(S_tu):
+        raise ValueError("hai ma trận điểm phải cùng cỡ")
+    if c <= 0:
+        raise ValueError("c phải dương")
+    return 1.0 / (c + hang_canh_tranh(S_lsa)) + 1.0 / (c + hang_canh_tranh(S_tu))
+
+
+def chon_cau_hinh(ket_qua: dict, ndcg_tham_chieu: float, dung_sai: float = DUNG_SAI_CHON) -> dict:
+    """Quy tắc chọn :math:`(k,\\alpha)` của đề cương mục 4.6, bước 2.
+
+    ``ket_qua``: ``{khoá cấu hình: {"nDCG@10": ..., "R@100": ...}}`` (trung bình trên truy vấn phát triển);
+    khoá thường là ``(k, alpha)``. ``ndcg_tham_chieu``: nDCG@10 của so khớp từ đã chọn ở bước 1 (BM25 với
+    :math:`(k_1,b)` tốt nhất).
+
+    1. Giữ các cấu hình có nDCG@10 :math:`\\ge` ``ndcg_tham_chieu`` − ``dung_sai`` (so trên giá trị trung bình,
+       mục 5.3: ngưỡng 0,002 chỉ dùng khi chọn cấu hình).
+    2. Trong đó chọn cấu hình có R@100 cao nhất. **Hoà** (bằng nhau đến 1e-12): nDCG@10 cao hơn, rồi khoá
+       nhỏ hơn theo thứ tự Python (với khoá ``(k, alpha)``: *k* nhỏ hơn rồi α nhỏ hơn, tức cấu hình rẻ hơn
+       và gần so khớp từ hơn).
+
+    Trả ``{"chon": khoá, "so_cau_hinh_dat": ..., "nguong_ndcg": ...}``; ``chon`` là ``None`` nếu không cấu
+    hình nào đạt (không xảy ra khi lưới có α = 0, vì α = 0 chính là tham chiếu).
+    """
+    nguong = ndcg_tham_chieu - dung_sai
+    dat = [kh for kh, v in ket_qua.items() if v["nDCG@10"] >= nguong - 1e-12]
+    chon = None
+    for kh in sorted(dat):
+        if chon is None:
+            chon = kh
+            continue
+        a, b = ket_qua[kh], ket_qua[chon]
+        if a["R@100"] > b["R@100"] + 1e-12 or (abs(a["R@100"] - b["R@100"]) <= 1e-12
+                                                and a["nDCG@10"] > b["nDCG@10"] + 1e-12):
+            chon = kh
+    return {"chon": chon, "so_cau_hinh_dat": len(dat), "so_cau_hinh": len(ket_qua), "nguong_ndcg": nguong}

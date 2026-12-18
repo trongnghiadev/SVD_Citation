@@ -1,0 +1,28 @@
+== 2026-12-18T17:59:23+07:00 truoc khi chay (kiem_tra_ma). Ghi chu: Laptop i5-10300H, docker ps rỗng trước khi chạy, 4 luồng BLAS, không có việc nặng khác
+== het docker ps
+== 2026-12-18T18:03:10+07:00 sau khi chay (kiem_tra_ma)
+== het docker ps
+== 2026-12-18T18:03:33+07:00 truoc khi chay (quet e1 p1). Ghi chu: Laptop i5-10300H, docker ps rỗng trước khi chạy, 4 luồng BLAS, không có việc nặng khác
+== het docker ps
+== 2026-12-18T18:33:18+07:00 sau khi chay (quet e1 p1)
+== het docker ps
+== 2026-12-18T18:33:28+07:00 truoc khao sat alpha. Ghi chu: Laptop i5-10300H, 4 luong BLAS, khong viec nang khac
+== het docker ps
+== 2026-12-18T18:41:31+07:00 sau khao sat alpha
+== het docker ps
+== 2026-12-18T18:50:16+07:00 truoc khi chay (kiem_tra_ma quet e1 p1). Ghi chu: Chạy lại sau sửa chọn trên số đầy đủ. Laptop i5-10300H, 4 luồng BLAS, không có việc nặng khác
+== het docker ps
+== 2026-12-18T18:54:02+07:00 lan chay truoc (kiem_tra_ma quet e1 p1) bi dung giua chung de doi quy tac L1 cho H2b
+== 2026-12-18T18:54:02+07:00 truoc khi chay (kiem_tra_ma quet e1 p1). Ghi chu: Chạy lại: chọn trên số đầy đủ, L1 k chọn riêng cho H2b. Laptop i5-10300H, 4 luồng BLAS, không có việc nặng khác
+== het docker ps
+== 2026-12-18T19:26:06+07:00 sau khi chay (kiem_tra_ma quet e1 p1)
+== het docker ps
+== 2026-12-18T19:26:07+07:00 truoc khao sat alpha (chay lai). Ghi chu: Laptop i5-10300H, 4 luong BLAS
+== het docker ps
+== 2026-12-18T19:33:33+07:00 sau khao sat alpha (chay lai)
+== het docker ps
+== 2026-12-18T20:56:38+07:00 dot sua cuoi: chi chay lai quet + e1 (p1, khao sat alpha, kiem tra ma khong doi nen khong chay lai)
+== 2026-12-18T20:56:38+07:00 truoc khi chay (quet e1). Ghi chu: Đợt sửa cuối: chạy lại quét + E1 để json/CSV do script sinh. Laptop i5-10300H, 4 luồng BLAS, không có việc nặng khác
+== het docker ps
+== 2026-12-18T21:13:54+07:00 sau khi chay (quet e1)
+== het docker ps

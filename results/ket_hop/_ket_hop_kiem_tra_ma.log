@@ -1,0 +1,18 @@
+ Container svd-citation-lab-run-05485bdf5d53 Creating 
+ Container svd-citation-lab-run-05485bdf5d53 Created 
+  cu/tham_do T1 {'P@10': 0.1602, 'R@100': 0.0973, 'nDCG@10': 0.1736} | T2 chọn (1.2, 0.75) {'P@10': 0.1658, 'R@100': 0.0987, 'nDCG@10': 0.1816} | T2 mặc định {'P@10': 0.1658, 'R@100': 0.0987, 'nDCG@10': 0.1816}
+  SVD {"so_buoc": 1900, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 6.020474098247215e-15, "thoi_gian_s": 103.62}
+  cu/tham_do k=100 L1 {'P@10': 0.1162, 'R@100': 0.0972, 'nDCG@10': 0.1232} | H2 α=0,2 {'P@10': 0.1661, 'R@100': 0.1077, 'nDCG@10': 0.1815}
+  cu/tham_do k=300 L1 {'P@10': 0.1296, 'R@100': 0.1008, 'nDCG@10': 0.1386} | H2 α=0,2 {'P@10': 0.1648, 'R@100': 0.1056, 'nDCG@10': 0.1809}
+  cu/tham_do k=500 L1 {'P@10': 0.1385, 'R@100': 0.1026, 'nDCG@10': 0.1471} | H2 α=0,2 {'P@10': 0.1644, 'R@100': 0.1049, 'nDCG@10': 0.1809}
+  cu/tham_do k=800 L1 {'P@10': 0.1466, 'R@100': 0.1024, 'nDCG@10': 0.1576} | H2 α=0,2 {'P@10': 0.1645, 'R@100': 0.1042, 'nDCG@10': 0.1808}
+  cu/tham_do chọn: {"H2": {"k": 100, "alpha": 0.2, "ma": "H2_k100_a0.2", "so_cau_hinh_dat": 8, "so_cau_hinh": 8, "nguong_ndcg": 0.1796, "P@10": 0.1661, "R@100": 0.1077, "nDCG@10": 0.1815}, "H3": {"k": 800, "ma": "H3_k800", "so_cau_hinh_dat": 0, "so_cau_hinh": 4, "nguong_ndcg": 0.1796, "P@10": 0.1584, "R@100": 0.1048, "nDCG@10": 0.1717, "ghi_chu": "không cấu hình nào đạt ngưỡng; báo cấu hình nDCG@10 cao nhất"}}
+  cu/chinh_thuc T1 {'P@10': 0.1487, 'R@100': 0.0886, 'nDCG@10': 0.1626} | T2 chọn (1.2, 0.75) {'P@10': 0.1531, 'R@100': 0.0894, 'nDCG@10': 0.1692} | T2 mặc định {'P@10': 0.1531, 'R@100': 0.0894, 'nDCG@10': 0.1692}
+  SVD {"so_buoc": 1900, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 7.369322731490159e-16, "thoi_gian_s": 98.78}
+  cu/chinh_thuc k=100 L1 {'P@10': 0.104, 'R@100': 0.0852, 'nDCG@10': 0.1095} | H2 α=0,2 {'P@10': 0.1528, 'R@100': 0.0949, 'nDCG@10': 0.1686}
+  cu/chinh_thuc k=300 L1 {'P@10': 0.1168, 'R@100': 0.0893, 'nDCG@10': 0.1259} | H2 α=0,2 {'P@10': 0.1515, 'R@100': 0.0946, 'nDCG@10': 0.1683}
+  cu/chinh_thuc k=500 L1 {'P@10': 0.1269, 'R@100': 0.0915, 'nDCG@10': 0.1356} | H2 α=0,2 {'P@10': 0.1508, 'R@100': 0.0941, 'nDCG@10': 0.1683}
+  cu/chinh_thuc k=800 L1 {'P@10': 0.1348, 'R@100': 0.0916, 'nDCG@10': 0.1456} | H2 α=0,2 {'P@10': 0.1515, 'R@100': 0.0934, 'nDCG@10': 0.1684}
+  cu/chinh_thuc chọn: {"H2": {"k": 100, "alpha": 0.2, "ma": "H2_k100_a0.2", "so_cau_hinh_dat": 8, "so_cau_hinh": 8, "nguong_ndcg": 0.1672, "P@10": 0.1528, "R@100": 0.0949, "nDCG@10": 0.1686}, "H3": {"k": 800, "ma": "H3_k800", "so_cau_hinh_dat": 0, "so_cau_hinh": 4, "nguong_ndcg": 0.1672, "P@10": 0.1443, "R@100": 0.0941, "nDCG@10": 0.158, "ghi_chu": "không cấu hình nào đạt ngưỡng; báo cấu hình nDCG@10 cao nhất"}}
+xong 222.0 s
+ma thoat 0

@@ -149,7 +149,7 @@ Mục 3.6 yêu cầu so ngưỡng bỏ từ có df > 10% với df > 50% trên tr
 
 Giá trị ở ngưỡng 50%: tập chính T1 0,1830 / 0,1221, T2 0,1933 / 0,1255 (nDCG@10 / R@100); tập mở rộng T1 0,1117 / 0,1097, T2 0,1291 / 0,1118. L1 ở ngưỡng 50% có trên hình.
 
-Ngưỡng 50% cho R@100 cao hơn ở cả 14 cặp (phương pháp, tập), với 12 khoảng tin cậy nằm trên 0. nDCG@10 cao hơn ở 13/14 cặp; ngoại lệ duy nhất là L1 *k* = 100 ở tập chính (−0,0038, khoảng tin cậy chứa 0). Mức chênh nhỏ: không cặp nào vượt 0,009 nDCG@10. Một cách giải thích có thể là các từ có df 10–50% trong tóm tắt vẫn mang một ít thông tin phân biệt, khác với tiêu đề, nơi ngưỡng 10% được chọn; chương này chưa kiểm chứng giải thích đó. Chi phí là ma trận đặc hơn 21%; thời gian SVD khác nhau không đáng kể (mỗi cấu hình đo một lần, chênh nằm dưới mức nhiễu). **Đề xuất khoá ngưỡng 50%** cho dữ liệu có tóm tắt, chờ sinh viên xác nhận; mã chưa đổi giá trị mặc định `TI_LE_DF_TOI_DA = 0.1` của `src/preprocess.py`.
+Ngưỡng 50% cho R@100 cao hơn ở cả 14 cặp (phương pháp, tập), với 12 khoảng tin cậy nằm trên 0. nDCG@10 cao hơn ở 13/14 cặp; ngoại lệ duy nhất là L1 *k* = 100 ở tập chính (−0,0038, khoảng tin cậy chứa 0). Mức chênh nhỏ: không cặp nào vượt 0,009 nDCG@10. Một cách giải thích có thể là các từ có df 10–50% trong tóm tắt vẫn mang một ít thông tin phân biệt, khác với tiêu đề, nơi ngưỡng 10% được chọn; chương này chưa kiểm chứng giải thích đó. Chi phí là ma trận đặc hơn 21%; thời gian SVD khác nhau không đáng kể (mỗi cấu hình đo một lần, chênh nằm dưới mức nhiễu). Quyết định ngày 18/12/2026: khoá ngưỡng 50% cho dữ liệu có tóm tắt, ghi bằng hằng `preprocess.TI_LE_DF_TOI_DA_TOM_TAT` (commit 146aad8); ngưỡng 10% (`TI_LE_DF_TOI_DA`) giữ cho chế độ chỉ tiêu đề.
 
 ### 5.3. Kiểm tra rò rỉ nhãn
 
@@ -231,12 +231,12 @@ Chênh lệch (CI 95% bootstrap theo cụm tạp chí; p hoán vị ở mức t�
 ## 6. Giới hạn
 
 - Mọi số đo trên truy vấn phát triển; *k* và ngưỡng được xem trên cùng bộ truy vấn này nên số tốt nhất hơi lạc quan.
-- p chưa hiệu chỉnh Holm. Holm áp dụng ở ngày 19 cho bốn cặp chỉ định trước (trong đó có T2 − L1 về nDCG@10).
+- p chưa hiệu chỉnh Holm. Holm áp dụng ở ngày 20 (tập kiểm thử) cho bốn cặp chỉ định trước (trong đó có T2 − L1 về nDCG@10).
 - Thời gian SVD đo một lần trên laptop, 4 luồng BLAS, không có tải khác.
 - Tập chính và tập mở rộng không độc lập (tập chính là tập con của tập mở rộng), nên hai kết quả không phải hai bằng chứng độc lập.
 
-## 7. Đề xuất (chờ sinh viên quyết định)
+## 7. Đề xuất và quyết định
 
-1. Khoá ngưỡng bỏ từ phổ biến **50%** cho dữ liệu có tóm tắt (mục 5.2), cập nhật mục 3.4 và 3.6 của đề cương.
+1. Ngưỡng bỏ từ phổ biến cho dữ liệu có tóm tắt: đã khoá **50%** ngày 18/12/2026 (mục 5.2), hằng `preprocess.TI_LE_DF_TOI_DA_TOM_TAT` (commit 146aad8); mục 3.4 và 3.6 của đề cương cần ghi theo.
 2. Thêm *k* = 50 làm khảo sát phụ: đã thực hiện sau khi sinh viên đồng ý ngày 18/12/2026, kết quả ở mục 5.4. Lưới chính giữ nguyên.
 3. Ghi vào mục 6.2 của đề cương giới hạn về tài liệu không phải tiếng Anh (mục 5.3): ngôn ngữ tương quan với tạp chí; cân nhắc một phép thử bỏ tài liệu và truy vấn không phải tiếng Anh khi so sánh chính thức.
