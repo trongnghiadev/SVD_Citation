@@ -130,7 +130,7 @@ So với T1 ở tập chính, L1 − T1 về nDCG@10 là +0,0147 [−0,0098; +0,
 
 - **Ở tập chính, có tóm tắt thì LSA thuần không còn kém xa BM25 về nDCG@10.** Trên dữ liệu cũ chỉ tiêu đề, L1 thấp hơn T2 từ 0,058 (*k* = 100) đến 0,024 (*k* = 800) nDCG@10 với tiền xử lý thăm dò (mục 4; với tiền xử lý chính thức là 0,060 đến 0,024). Với tóm tắt, ở tập chính L1 không khác T2 về nDCG@10 (mọi khoảng tin cậy chứa 0, độ rộng khoảng ±0,02 nên *chưa đủ bằng chứng* theo cả hai hướng). Đồng thời, L1 có R@100 cao hơn rõ ở mọi *k*: ở *k* = 100 là 0,185 so với 0,123, tăng 50% tương đối. **Ở tập mở rộng thì khác:** L1 vẫn kém T2 về nDCG@10 có ý nghĩa ở mọi *k* (khoảng tin cậy nằm dưới 0, p ≤ 0,0015), chỉ hơn về R@100. Đây chưa phải phép so sánh E1: số chỉ tiêu đề và số có tóm tắt đo trên kho và truy vấn khác nhau; E1 so cùng kho và cùng truy vấn ở hai chế độ (ngày 13).
 - **Chiều của *k* ngược nhau giữa hai chỉ số** (các nhận xét trong ý này dựa trên ngưỡng 10%). R@100 giảm khi *k* tăng ở cả hai tập: *k* nhỏ làm trơn mạnh hơn, gom các bài cùng chủ đề rộng lại với nhau, nên phủ được nhiều bài cùng tạp chí hơn trong 100 kết quả. Khi *k* tăng, LSA tiến dần về tf×idf (ở *k* = rank($A$) thì LSA trùng T1 về thứ hạng), và R@100 tiến về giá trị của T1. nDCG@10 thì khác nhau giữa hai tập. Ở tập chính (70 tạp chí, chủ đề cách xa nhau), *k* = 100 tốt nhất. Ở tập mở rộng (283 nhãn tạp chí, nhiều tạp chí gần nhau), nDCG@10 tăng theo *k*; một cách giải thích là cần nhiều chiều hơn để phân biệt 10 kết quả đầu, khớp với giả thuyết ở mục 5.6a rằng *k* nhỏ không đủ cho tập có nhiều tạp chí. Ở ngưỡng 50%, xu hướng không còn đơn điệu hoàn toàn: R@100 tập mở rộng là 0,1352 ở *k* = 100 và 0,1360 ở *k* = 200; nDCG@10 tập chính là 0,1931 ở *k* = 100 và 0,1930 ở *k* = 300, gần như bằng nhau.
-- **Lưới *k* chưa bao phủ điểm tốt nhất của R@100.** R@100 ở tập chính vẫn đang tăng khi *k* giảm tới 100, biên dưới của lưới. Đề cương cố định lưới {100, 200, 300, 500, 800}; xem đề xuất ở cuối chương.
+- **Lưới *k* chưa bao phủ điểm tốt nhất của R@100.** R@100 ở tập chính vẫn đang tăng khi *k* giảm tới 100, biên dưới của lưới. Đề cương cố định lưới {100, 200, 300, 500, 800}; *k* = 50 được đo thêm như khảo sát phụ ở mục 5.4.
 - **So với thăm dò chỉ tiêu đề**, chiều phụ thuộc vào *k* đã đổi: trên tiêu đề, nDCG@10 tăng đều theo *k* ở cả hai tập (mục 4). Tóm tắt dài hơn cho ma trận đặc hơn (47 phần tử khác 0 mỗi tài liệu ở tập chính so với 7 ở dữ liệu cũ), nên đồng xuất hiện giữa các từ đủ dày để vài trăm chiều đầu mang thông tin chủ đề thật.
 
 ### 5.2. Ngưỡng bỏ từ phổ biến: 10% hay 50%
@@ -183,6 +183,51 @@ Phần lợi về R@100 trải trên phần lớn tạp chí (59/70 ở tập ch
 
 **Kết luận.** Theo ba phép đo trên, ưu thế R@100 của L1 không dồn vào các tạp chí có tóm tắt tiếng Đức hay khuôn mẫu đã biết (6–7% tổng chênh) và không phụ thuộc vào thành phần 1. Tuy vậy, ngôn ngữ vẫn là **nguồn rò rỉ tiềm năng**, thống nhất với chương trước: tài liệu tiếng Đức tạo thành một nhóm riêng trong không gian LSA (gần như trực giao với hướng chung), và một truy vấn tiếng Đức nhiều khả năng tìm được bài cùng tạp chí nhờ ngôn ngữ chứ không nhờ chủ đề. Ở tập mở rộng, tạp chí nghi hưởng lợi nhiều hơn trung bình. Các phép đo chưa loại được tín hiệu ngôn ngữ nằm ở các thành phần khác; muốn loại hẳn thì phải chấm lại khi bỏ các tài liệu và truy vấn không phải tiếng Anh, việc này chưa làm.
 
+### 5.4. Khảo sát phụ *k* = 50
+
+Theo quyết định của sinh viên ngày 18/12/2026, *k* = 50 được thêm làm **khảo sát phụ** để xem xu hướng ngoài biên dưới của lưới, vì R@100 ở tập chính còn tăng khi *k* giảm tới 100 (mục 5.1). Lưới chính {100, 200, 300, 500, 800} giữ nguyên. Số *k* = 50 **không dùng để chọn *k* chính**, vì đề cương mục 5.1 cố định lưới. Script là `results/l1/_khao_sat_k50.py` (chạy bằng `_chay_khao_sat_k50.sh`), số liệu ở `results/l1/khao_sat_k50.json` và `_khao_sat_k50.log`, chỉ số từng truy vấn ở `theo_truy_van_k50_*_phat_trien.csv`. Các số trong `l1_phat_trien.json` không bị sửa.
+
+**Cách làm.** Giao thức giống hệt mục 5: tiêu đề kèm tóm tắt, truy vấn phát triển, nhãn sau gộp, cùng khoá phá hoà, CI bootstrap theo cụm tạp chí và p hoán vị 10.000 lần, **chưa hiệu chỉnh Holm**. SVD được tính lại đúng như lần chạy chính (S2, seed 0, $k_{\max}=800$, cùng máy, 4 luồng BLAS), rồi lấy 50 bộ ba đầu. Vì phép tính tái lập từng bit, T1, T2 và L1 *k* = 100 trong lần chạy này trùng với `l1_phat_trien.json` ở cả bốn cấu hình (lệch 0 ở mọi chỉ số). Đối chiếu thêm, S2 tính thẳng *k* = 50 (190–200 bước, 1–7 s) cho giá trị kỳ dị lệch tương đối tối đa $2{,}4\times10^{-15}$, sin góc lớn nhất giữa hai không gian $V_{50}$ từ $3{,}3\times10^{-8}$ đến $1{,}4\times10^{-7}$, và 100 kết quả đầu trùng nhau với mọi truy vấn.
+
+**Điều kiện cắt ở *k* = 50** (cùng đơn vị tuyệt đối). Khoảng cách $\sigma_{50}-\sigma_{51}$ là 0,0168 và 0,0080 ở tập chính (ngưỡng 10% và 50%), 0,0082 và 0,0119 ở tập mở rộng. Đây là những khoảng cách lớn hơn ở *k* = 100 (0,0019–0,0035). Phần dư ước lượng lớn nhất của S2 trên cả 800 bộ ba là $2{,}0\times10^{-9}$ đến $1{,}5\times10^{-8}$. Phần dư thật $\|Av_i-\sigma_iu_i\|+\|A^Tu_i-\sigma_iv_i\|$ của 51 bộ ba đầu không vượt $1{,}7\times10^{-13}$. Tỉ số $r/\text{gap}$ (lấy $r$ là giá trị lớn hơn trong hai phần dư) lớn nhất là $1{,}3\times10^{-6}$ (tập chính, ngưỡng 50%), nên việc cắt ở *k* = 50 xác định rõ.
+
+| Tập, ngưỡng | Phương pháp | nDCG@10 | P@10 | R@100 |
+|---|---|---:|---:|---:|
+| Chính, 10% | T2 | 0,1886 | 0,1790 | 0,1230 |
+| | L1, *k* = 100 | 0,1970 | 0,1936 | 0,1846 |
+| | L1, *k* = 50 | 0,1952 | 0,1904 | 0,1901 |
+| Chính, 50% (khoá) | T2 | 0,1933 | 0,1844 | 0,1255 |
+| | L1, *k* = 100 | 0,1931 | 0,1938 | 0,1853 |
+| | L1, *k* = 50 | 0,1983 | 0,1974 | 0,1921 |
+| Mở rộng, 10% | T2 | 0,1276 | 0,1152 | 0,1098 |
+| | L1, *k* = 100 | 0,0985 | 0,0942 | 0,1330 |
+| | L1, *k* = 50 | 0,0927 | 0,0913 | 0,1284 |
+| Mở rộng, 50% (khoá) | T2 | 0,1291 | 0,1162 | 0,1118 |
+| | L1, *k* = 100 | 0,1010 | 0,0979 | 0,1352 |
+| | L1, *k* = 50 | 0,0928 | 0,0903 | 0,1290 |
+
+Chênh lệch (CI 95% bootstrap theo cụm tạp chí; p hoán vị ở mức tạp chí, chưa Holm):
+
+| Tập, ngưỡng | So sánh | nDCG@10 | P@10 | R@100 |
+|---|---|---|---|---|
+| Chính, 10% | L1 50 − L1 100 | −0,0018 [−0,0146; +0,0109], p = 0,79 | −0,0032 [−0,0152; +0,0083], p = 0,63 | +0,0055 [−0,0026; +0,0131], p = 0,19 |
+| | L1 50 − T2 | +0,0066 [−0,0187; +0,0337], p = 0,65 | +0,0114 [−0,0130; +0,0377], p = 0,41 | +0,0671 [+0,0492; +0,0864], p = 0,0001 |
+| Chính, 50% | L1 50 − L1 100 | +0,0052 [−0,0062; +0,0156], p = 0,35 | +0,0036 [−0,0081; +0,0143], p = 0,55 | +0,0068 [−0,0009; +0,0138], p = 0,09 |
+| | L1 50 − T2 | +0,0050 [−0,0202; +0,0304], p = 0,71 | +0,0130 [−0,0107; +0,0368], p = 0,31 | +0,0665 [+0,0488; +0,0855], p = 0,0001 |
+| Mở rộng, 10% | L1 50 − L1 100 | −0,0058 [−0,0106; −0,0011], p = 0,021 | −0,0029 [−0,0084; +0,0023], p = 0,31 | −0,0046 [−0,0108; +0,0009], p = 0,12 |
+| | L1 50 − T2 | −0,0349 [−0,0459; −0,0242], p = 0,0001 | −0,0239 [−0,0335; −0,0147], p = 0,0001 | +0,0186 [+0,0098; +0,0276], p = 0,0002 |
+| Mở rộng, 50% | L1 50 − L1 100 | −0,0082 [−0,0145; −0,0019], p = 0,012 | −0,0076 [−0,0138; −0,0017], p = 0,014 | −0,0062 [−0,0124; −0,0006], p = 0,031 |
+| | L1 50 − T2 | −0,0363 [−0,0476; −0,0256], p = 0,0001 | −0,0259 [−0,0356; −0,0164], p = 0,0001 | +0,0173 [+0,0083; +0,0263], p = 0,0006 |
+
+Để đối chiếu, L1 *k* = 100 − T2 ở ngưỡng 50% là −0,0002 [−0,0237; +0,0241] nDCG@10 và +0,0598 [+0,0438; +0,0774] R@100 ở tập chính; −0,0281 [−0,0390; −0,0173] và +0,0235 [+0,0155; +0,0318] ở tập mở rộng. L1 − T1 ở *k* = 50 có trong trường `so_sanh` của JSON.
+
+**Nhận xét.**
+
+- **Tập chính:** R@100 tăng thêm khi *k* giảm từ 100 xuống 50 (+0,0055 ở ngưỡng 10%, +0,0068 ở ngưỡng 50%), nhưng cả hai khoảng tin cậy đều chứa 0. nDCG@10 và P@10 không khác *k* = 100. Khoảng cách tới T2 về R@100 gần như không đổi (+0,067 so với +0,060–0,062 ở *k* = 100). Vậy ở tập chính, đoạn từ 50 đến 100 khá phẳng: chưa đủ bằng chứng rằng *k* nhỏ hơn 100 tốt hơn.
+- **Tập mở rộng:** *k* = 50 kém *k* = 100 ở cả ba chỉ số. Ở ngưỡng 50%, cả ba khoảng tin cậy nằm dưới 0; ở ngưỡng 10%, chỉ khoảng của nDCG@10 nằm dưới 0. R@100 của tập mở rộng đạt đỉnh ở *k* = 100–200, không ở biên dưới. Điều này khớp với nhận xét ở mục 5.1: tập có nhiều tạp chí gần nhau cần nhiều chiều hơn.
+- **Hệ quả cho lưới *k*.** Kết quả không cho thấy lưới chính đã bỏ lỡ một điểm tốt hơn hẳn: tập chính phẳng trong đoạn 50–100, còn tập mở rộng giảm rõ khi xuống dưới 100. Lưới {100, 200, 300, 500, 800} vì vậy giữ nguyên. Các p ở đây chưa hiệu chỉnh cho nhiều phép so sánh, và *k* = 50 được thêm sau khi đã xem kết quả trên cùng bộ truy vấn phát triển. Vì thế các p quanh 0,01–0,03 ở tập mở rộng chỉ nên đọc như mô tả xu hướng.
+- **Thời gian.** SVD $k_{\max}=800$ lần này mất 155–327 s, chậm hơn lần chạy chính 3–17% (cùng máy, `docker ps` rỗng trước và sau khi chạy; đo một lần, nằm trong mức dao động của laptop). Tính thẳng *k* = 50 chỉ mất 1–7 s.
+
 ## 6. Giới hạn
 
 - Mọi số đo trên truy vấn phát triển; *k* và ngưỡng được xem trên cùng bộ truy vấn này nên số tốt nhất hơi lạc quan.
@@ -193,5 +238,5 @@ Phần lợi về R@100 trải trên phần lớn tạp chí (59/70 ở tập ch
 ## 7. Đề xuất (chờ sinh viên quyết định)
 
 1. Khoá ngưỡng bỏ từ phổ biến **50%** cho dữ liệu có tóm tắt (mục 5.2), cập nhật mục 3.4 và 3.6 của đề cương.
-2. Cân nhắc thêm *k* = 50 như **khảo sát phụ** của L1, vì R@100 ở tập chính chưa đạt cực đại tại biên dưới *k* = 100. Lưới chính {100, 200, 300, 500, 800} giữ nguyên.
+2. Thêm *k* = 50 làm khảo sát phụ: đã thực hiện sau khi sinh viên đồng ý ngày 18/12/2026, kết quả ở mục 5.4. Lưới chính giữ nguyên.
 3. Ghi vào mục 6.2 của đề cương giới hạn về tài liệu không phải tiếng Anh (mục 5.3): ngôn ngữ tương quan với tạp chí; cân nhắc một phép thử bỏ tài liệu và truy vấn không phải tiếng Anh khi so sánh chính thức.

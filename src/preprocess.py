@@ -44,6 +44,11 @@ from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 CHE_DO = ("tieu_de", "tieu_de_tom_tat")
 DF_TOI_THIEU = 2          # bước 6: bỏ từ chỉ có trong 1 tài liệu
 TI_LE_DF_TOI_DA = 0.1     # bước 6: bỏ từ có trong hơn 10% tài liệu của kho
+# Cấu hình khoá cho dữ liệu tiêu đề kèm tóm tắt (sinh viên quyết định 18/12/2026, theo so sánh 10%/50%
+# trên truy vấn phát triển ở results/l1/l1_phat_trien.json): bỏ từ có trong hơn 50% tài liệu của kho.
+# Giá trị mặc định TI_LE_DF_TOI_DA giữ 0.1 để các script của ngày 5–12 chạy lại cho đúng số đã ghi;
+# từ ngày 13, mọi script trên dữ liệu có tóm tắt truyền ti_le_df_toi_da=TI_LE_DF_TOI_DA_TOM_TAT.
+TI_LE_DF_TOI_DA_TOM_TAT = 0.5
 SO_TU_TOI_THIEU = 2       # bước 7: bỏ tài liệu còn dưới 2 từ
 
 # Bước 4. Từ có nghĩa chuyên ngành nằm trong danh sách stop word của scikit-learn, giữ lại như mã

@@ -288,3 +288,10 @@ def test_khong_co_tham_so_tap_chi():
     import inspect
     for f in (pp.tien_xu_ly, pp.tien_xu_ly_tai_lieu, pp.van_ban_tai_lieu, TienXuLy.hoc, TienXuLy.__init__):
         assert not any("tap_chi" in p for p in inspect.signature(f).parameters)
+
+
+def test_nguong_df_khoa_cho_tom_tat():
+    """Ngưỡng bỏ từ phổ biến đã khoá cho dữ liệu có tóm tắt là 50%; mặc định lịch sử vẫn 10%."""
+    import src.preprocess as pp
+    assert pp.TI_LE_DF_TOI_DA_TOM_TAT == 0.5
+    assert pp.TI_LE_DF_TOI_DA == 0.1

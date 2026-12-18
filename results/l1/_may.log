@@ -8,3 +8,7 @@
 == het docker ps
 == 2026-12-18T14:39:37+07:00 truoc S4. docker ps:
 == 2026-12-18T14:42:56+07:00 sau S4. docker ps:
+== 2026-12-18T14:58:56+07:00 truoc khao sat k=50. Ghi chu: Laptop i5-10300H, docker ps rỗng trước khi chạy, 4 luồng BLAS, không có việc nặng khác
+== het docker ps
+== 2026-12-18T15:15:58+07:00 sau khao sat k=50
+== het docker ps
