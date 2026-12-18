@@ -1,0 +1,1001 @@
+doi,tap_chi,T1_P@10,T1_R@100,T1_nDCG@10,T2_P@10,T2_R@100,T2_nDCG@10,R,rong_T1,rong_T2
+10.1001/archderm.1925.02370100130016,Archives of Dermatology,0.1,0.307692,0.066254,0.1,0.269231,0.085143,26,False,False
+10.1001/archinte.1958.00260160166030,Archives of Internal Medicine,0.0,0.0,0.0,0.0,0.0,0.0,29,False,False
+10.1001/archinte.1978.03630270094033,Archives of Internal Medicine,0.0,0.034483,0.0,0.0,0.068966,0.0,29,False,False
+10.1001/archopht.1934.00830160056006,Archives of Ophthalmology,0.0,0.142857,0.0,0.0,0.071429,0.0,14,False,False
+10.1001/archopht.1960.01840010168030,Archives of Ophthalmology,0.0,0.142857,0.0,0.0,0.357143,0.0,14,False,False
+10.1001/archopht.1971.01000010497002,Archives of Ophthalmology,0.2,0.214286,0.179931,0.2,0.214286,0.179931,14,False,False
+10.1001/archsurg.1931.01160010126008,Archives of Surgery,0.0,0.0,0.0,0.0,0.0,0.0,20,False,False
+10.1001/archsurg.1991.01410310095014,Archives of Surgery,0.1,0.2,0.220092,0.1,0.15,0.110046,20,False,False
+10.1001/archsurg.2011.60,Archives of Surgery,0.0,0.0,0.0,0.0,0.0,0.0,20,False,False
+10.1001/jama.1891.02410920009002b,JAMA: The Journal of the American Medical Association,0.4,0.160714,0.337984,0.5,0.214286,0.61225,56,False,False
+10.1001/jama.1916.02590230003002,Journal of the American Medical Association,0.0,0.052632,0.0,0.0,0.052632,0.0,38,False,False
+10.1001/jama.1938.02790470006002,Journal of the American Medical Association,0.1,0.078947,0.094788,0.1,0.078947,0.063621,38,False,False
+10.1001/jama.1975.03250080053027,JAMA: The Journal of the American Medical Association,0.0,0.017857,0.0,0.0,0.0,0.0,56,False,False
+10.1001/jama.1980.03300390005002,JAMA: The Journal of the American Medical Association,0.1,0.035714,0.069431,0.1,0.035714,0.078398,56,False,False
+10.1001/jama.1985.03360220112040,JAMA: The Journal of the American Medical Association,0.0,0.017857,0.0,0.0,0.017857,0.0,56,False,False
+10.1002/(sici)1097-0010(199904)79:5&lt;679::aid-jsfa235&rt;3.0.co;2-3,Journal of the Science of Food and Agriculture,0.2,0.238095,0.283713,0.1,0.238095,0.220092,21,False,False
+10.1002/(sici)1097-0142(19980825)84:4&lt;218::aid-cncr6&rt;3.0.co;2-i,Cancer,0.0,0.096154,0.0,0.0,0.096154,0.0,52,False,False
+10.1002/(sici)1097-0215(19960422)69:2&lt;142::aid-ijc13&rt;3.0.co;2-b,International Journal of Cancer,0.2,0.09375,0.358954,0.2,0.125,0.358954,32,False,False
+10.1002/(sici)1097-0215(20000501)86:3&lt;331::aid-ijc5&rt;3.0.co;2-o,International Journal of Cancer,0.0,0.0,0.0,0.0,0.0,0.0,32,False,False
+10.1002/1097-0142(196601)19:1&lt;143::aid-cncr2820190117&rt;3.0.co;2-6,Cancer,0.1,0.173077,0.078398,0.1,0.173077,0.094788,52,False,False
+10.1002/1097-461x(2000)80:4/5&lt;582::aid-qua7&rt;3.0.co;2-k,International Journal of Quantum Chemistry,0.1,0.047619,0.069431,0.1,0.047619,0.073364,21,False,False
+10.1002/1521-3757(20010417)113:8&lt;1555::aid-ange1555&rt;3.0.co;2-f,Angewandte Chemie,0.0,0.0,0.0,0.0,0.0,0.0,78,False,False
+10.1002/1522-2675(20001220)83:12&lt;3179::aid-hlca3179&rt;3.0.co;2-o,Helvetica Chimica Acta,0.0,0.0,0.0,0.0,0.0,0.0,32,False,False
+10.1002/2016ja023793,Journal of Geophysical Research: Space Physics,0.2,0.5,0.173667,0.4,0.545455,0.422095,22,False,False
+10.1002/adfm.200801727,Advanced Functional Materials,0.0,0.15,0.0,0.0,0.15,0.0,20,False,False
+10.1002/adfm.201090090,Advanced Functional Materials,0.2,0.1,0.248908,0.2,0.1,0.358954,20,False,False
+10.1002/adma.200502450,Advanced Materials,0.0,0.0,0.0,0.0,0.0,0.0,20,False,False
+10.1002/adma.201201962,Advanced Materials,0.0,0.05,0.0,0.0,0.0,0.0,20,False,False
+10.1002/ange.200504460,Angewandte Chemie,0.3,0.089744,0.315163,0.4,0.089744,0.397672,78,False,False
+10.1002/ange.201005164,Angewandte Chemie,0.0,0.0,0.0,0.0,0.012821,0.0,78,False,False
+10.1002/ange.201400581,Angewandte Chemie,0.1,0.025641,0.063621,0.1,0.025641,0.138862,78,False,False
+10.1002/ange.201800818,Angewandte Chemie,0.1,0.012821,0.069431,0.1,0.012821,0.069431,78,False,False
+10.1002/anie.201006991,Angewandte Chemie International Edition,0.0,0.018519,0.0,0.0,0.018519,0.0,54,False,False
+10.1002/anie.201007757,Angewandte Chemie International Edition,0.0,0.092593,0.0,0.1,0.092593,0.066254,54,False,False
+10.1002/anie.201107028,Angewandte Chemie International Edition,0.1,0.055556,0.220092,0.1,0.055556,0.220092,54,False,False
+10.1002/anie.201510887,Angewandte Chemie International Edition,0.1,0.111111,0.138862,0.1,0.092593,0.094788,54,False,False
+10.1002/anie.201708514,Angewandte Chemie International Edition,0.0,0.018519,0.0,0.0,0.0,0.0,54,False,False
+10.1002/anie.201809381,Angewandte Chemie International Edition,0.0,0.0,0.0,0.0,0.0,0.0,54,False,False
+10.1002/anie.201811420,Angewandte Chemie International Edition,0.0,0.055556,0.0,0.0,0.0,0.0,54,False,False
+10.1002/app.1964.070080510,Journal of Applied Polymer Science,0.1,0.014706,0.078398,0.0,0.014706,0.0,68,False,False
+10.1002/app.1983.070280603,Journal of Applied Polymer Science,0.0,0.058824,0.0,0.1,0.102941,0.094788,68,False,False
+10.1002/app.44101,Journal of Applied Polymer Science,0.3,0.102941,0.297272,0.4,0.088235,0.547398,68,False,False
+10.1002/app.46501,Journal of Applied Polymer Science,0.0,0.029412,0.0,0.0,0.029412,0.0,68,False,False
+10.1002/bit.25225,Biotechnology and Bioengineering,0.0,0.05,0.0,0.0,0.05,0.0,20,False,False
+10.1002/cber.19721050535,Chemische Berichte,0.1,0.04,0.063621,0.1,0.04,0.066254,25,False,False
+10.1002/cber.19731061210,Chemische Berichte,0.1,0.12,0.066254,0.0,0.12,0.0,25,False,False
+10.1002/cber.19921251012,Chemische Berichte,0.0,0.04,0.0,0.0,0.04,0.0,25,False,False
+10.1002/cber.19941270720,Chemische Berichte,0.1,0.08,0.078398,0.1,0.08,0.094788,25,False,False
+10.1002/chem.201302349,Chemistry - A European Journal,0.0,0.051282,0.0,0.0,0.076923,0.0,39,False,False
+10.1002/chem.201500988,Chemistry - A European Journal,0.2,0.076923,0.129875,0.1,0.128205,0.073364,39,False,False
+10.1002/chem.201606033,Chemistry - A European Journal,0.0,0.025641,0.0,0.1,0.025641,0.066254,39,False,False
+10.1002/chin.197113101,Chemischer Informationsdienst. Organische Chemie,0.3,0.096774,0.236905,0.3,0.096774,0.253295,31,False,False
+10.1002/cncr.23273,Cancer,0.0,0.096154,0.0,0.0,0.096154,0.0,52,False,False
+10.1002/eji.200425801,European Journal of Immunology,0.1,0.083333,0.110046,0.0,0.041667,0.0,24,False,False
+10.1002/ejic.201200464,European Journal of Inorganic Chemistry,0.1,0.111111,0.063621,0.1,0.166667,0.085143,18,False,False
+10.1002/ejoc.200300466,European Journal of Organic Chemistry,0.0,0.060606,0.0,0.0,0.0,0.0,33,False,False
+10.1002/ejoc.200800494,European Journal of Organic Chemistry,0.1,0.060606,0.138862,0.1,0.030303,0.220092,33,False,False
+10.1002/ejoc.201800391,European Journal of Organic Chemistry,0.1,0.090909,0.066254,0.1,0.060606,0.063621,33,False,False
+10.1002/hep.1840200424,Hepatology,0.0,0.083333,0.0,0.0,0.083333,0.0,24,False,False
+10.1002/hep.21243,Hepatology,0.0,0.166667,0.0,0.0,0.166667,0.0,24,False,False
+10.1002/hep.510260103,Hepatology,0.1,0.291667,0.110046,0.2,0.25,0.133052,24,False,False
+10.1002/hlca.19670500228,Helvetica Chimica Acta,0.2,0.09375,0.136985,0.2,0.09375,0.135685,32,False,False
+10.1002/hlca.19810640422,Helvetica Chimica Acta,0.0,0.03125,0.0,0.0,0.03125,0.0,32,False,False
+10.1002/ijc.28754,International Journal of Cancer,0.0,0.03125,0.0,0.0,0.0,0.0,32,False,False
+10.1002/ijc.31154,International Journal of Cancer,0.0,0.09375,0.0,0.0,0.09375,0.0,32,False,False
+10.1002/jcp.21750,Journal of Cellular Physiology,0.2,0.25,0.129875,0.1,0.25,0.110046,20,False,False
+10.1002/jcp.22039,Journal of Cellular Physiology,0.0,0.0,0.0,0.0,0.0,0.0,20,False,False
+10.1002/jcp.22454,Journal of Cellular Physiology,0.1,0.15,0.094788,0.1,0.15,0.138862,20,False,False
+10.1002/jcp.27402,Journal of Cellular Physiology,0.1,0.05,0.138862,0.1,0.1,0.110046,20,False,False
+10.1002/jhet.2578,Journal of Heterocyclic Chemistry,0.2,0.285714,0.204834,0.0,0.285714,0.0,28,False,False
+10.1002/jhet.5570290711,Journal of Heterocyclic Chemistry,0.0,0.071429,0.0,0.0,0.071429,0.0,28,False,False
+10.1002/lary.23351,The Laryngoscope,0.4,0.4,0.431542,0.4,0.4,0.419398,25,False,False
+10.1002/mop.23233,Microwave and Optical Technology Letters,0.0,0.041667,0.0,0.0,0.0,0.0,24,False,False
+10.1002/mop.27314,Microwave and Optical Technology Letters,0.1,0.041667,0.094788,0.1,0.083333,0.085143,24,False,False
+10.1002/pola.21334,Journal of Polymer Science Part A: Polymer Chemistry,0.0,0.04,0.0,0.0,0.16,0.0,25,False,False
+10.1002/pola.23996,Journal of Polymer Science Part A: Polymer Chemistry,0.2,0.08,0.179931,0.2,0.2,0.358954,25,False,False
+10.1002/pssa.2210400216,Physica Status Solidi (a),0.0,0.0,0.0,0.0,0.0,0.0,18,False,False
+10.1002/pssa.2210450119,Physica Status Solidi (a),0.0,0.055556,0.0,0.0,0.055556,0.0,18,False,False
+10.1002/pssb.19690310132,physica status solidi (b),0.0,0.041667,0.0,0.0,0.0,0.0,24,False,False
+10.1002/pssb.19700410234,physica status solidi (b),0.0,0.083333,0.0,0.0,0.083333,0.0,24,False,False
+10.1002/pssb.200790004,physica status solidi (b),0.1,0.041667,0.063621,0.0,0.041667,0.0,24,False,False
+10.1002/pssb.201046278,physica status solidi (b),0.0,0.125,0.0,0.0,0.083333,0.0,24,False,False
+10.1002/pssb.201600659,physica status solidi (b),0.1,0.083333,0.094788,0.1,0.083333,0.078398,24,False,False
+10.1002/qua.10855,International Journal of Quantum Chemistry,0.0,0.0,0.0,0.0,0.047619,0.0,21,False,False
+10.1002/qua.21690,International Journal of Quantum Chemistry,0.0,0.047619,0.0,0.0,0.095238,0.0,21,False,False
+10.1002/zaac.19582950104,Zeitschrift f�r anorganische und allgemeine Chemie,0.1,0.05,0.094788,0.1,0.05,0.094788,20,False,False
+10.1002/zaac.19603050108,Zeitschrift f�r anorganische und allgemeine Chemie,0.0,0.3,0.0,0.1,0.3,0.110046,20,False,False
+10.1006/anbo.1996.0144,Annals of Botany,0.0,0.0,0.0,0.0,0.0,0.0,16,False,False
+10.1016/j.arthro.2005.04.095,Arthroscopy: The Journal of Arthroscopic & Related Surgery,0.2,0.461538,0.135685,0.6,0.461538,0.550113,13,False,False
+10.1016/j.arthro.2006.04.015,Arthroscopy: The Journal of Arthroscopic & Related Surgery,0.3,0.230769,0.453743,0.3,0.307692,0.469,13,False,False
+10.1016/j.arthro.2008.11.005,Arthroscopy: The Journal of Arthroscopic & Related Surgery,0.0,0.0,0.0,0.0,0.0,0.0,13,False,False
+10.1016/j.arthro.2012.04.020,Arthroscopy: The Journal of Arthroscopic & Related Surgery,0.1,0.230769,0.110046,0.1,0.230769,0.110046,13,False,False
+10.1016/j.arthro.2016.09.031,Arthroscopy: The Journal of Arthroscopic & Related Surgery,0.2,0.230769,0.283713,0.1,0.230769,0.220092,13,False,False
+10.1016/j.arthro.2017.08.060,Arthroscopy: The Journal of Arthroscopic & Related Surgery,0.3,0.615385,0.349967,0.3,0.538462,0.415281,13,False,False
+10.1016/j.ifacol.2018.11.430,IFAC-PapersOnLine,0.0,0.125,0.0,0.0,0.125,0.0,16,False,False
+10.1016/j.jalz.2018.06.2580,Alzheimer’s & Dementia,0.0,0.228571,0.0,0.1,0.257143,0.069431,35,False,False
+10.1016/j.juro.2012.03.025,Journal of Urology,0.6,0.240964,0.700773,0.5,0.204819,0.577149,83,False,False
+10.1016/j.juro.2013.02.508,Journal of Urology,0.2,0.13253,0.205117,0.1,0.048193,0.094788,83,False,False
+10.1016/j.juro.2015.02.2158,Journal of Urology,0.3,0.253012,0.469,0.5,0.26506,0.583618,83,False,False
+10.1016/j.otohns.2007.11.029,Otolaryngology-Head and Neck Surgery,0.0,0.0,0.0,0.0,0.0,0.0,26,False,False
+10.1016/j.physletb.2003.07.021,Physics Letters B,0.0,0.117647,0.0,0.0,0.058824,0.0,17,False,False
+10.1016/j.procs.2015.12.206,Procedia Computer Science,0.0,0.130435,0.0,0.0,0.086957,0.0,23,False,False
+10.1016/j.proeng.2010.03.247,Procedia Engineering,0.2,0.105263,0.144652,0.3,0.131579,0.268553,38,False,False
+10.1016/j.proeng.2011.08.322,Procedia Engineering,0.1,0.026316,0.085143,0.1,0.026316,0.110046,38,False,False
+10.1016/j.proeng.2013.09.161,Procedia Engineering,0.0,0.0,0.0,0.0,0.0,0.0,38,False,False
+10.1016/j.proeng.2017.04.468,Procedia Engineering,0.1,0.105263,0.220092,0.1,0.052632,0.138862,38,False,False
+10.1016/j.sbspro.2010.03.493,Procedia - Social and Behavioral Sciences,0.0,0.02381,0.0,0.0,0.02381,0.0,42,False,False
+10.1016/j.sbspro.2011.11.423,Procedia - Social and Behavioral Sciences,0.0,0.047619,0.0,0.0,0.047619,0.0,42,False,False
+10.1016/j.sbspro.2012.11.008,Procedia - Social and Behavioral Sciences,0.4,0.285714,0.503607,0.5,0.261905,0.548154,42,False,False
+10.1016/j.sbspro.2013.10.147,Procedia - Social and Behavioral Sciences,0.4,0.357143,0.337886,0.4,0.380952,0.352946,42,False,False
+10.1016/j.sbspro.2015.04.748,Procedia - Social and Behavioral Sciences,0.3,0.142857,0.31834,0.1,0.142857,0.110046,42,False,False
+10.1016/j.sbspro.2016.10.163,Procedia - Social and Behavioral Sciences,0.0,0.047619,0.0,0.0,0.047619,0.0,42,False,False
+10.1016/s0022-5347(01)67003-4,Journal of Urology,0.1,0.060241,0.110046,0.1,0.048193,0.066254,83,False,False
+10.1016/s0022-5347(05)67617-3,Journal of Urology,0.5,0.240964,0.388205,0.2,0.204819,0.204834,83,False,False
+10.1017/jfm.2015.263,Journal of Fluid Mechanics,0.0,0.190476,0.0,0.0,0.190476,0.0,21,False,False
+10.1017/s0022112073000571,Journal of Fluid Mechanics,0.0,0.0,0.0,0.0,0.0,0.0,21,False,False
+10.1017/s1743921304004910,Proceedings of the International Astronomical Union,0.1,0.277778,0.069431,0.0,0.333333,0.0,18,False,False
+10.1017/s1743921307010599,Proceedings of the International Astronomical Union,0.1,0.166667,0.078398,0.0,0.111111,0.0,18,False,False
+10.1017/s1743921310005156,Proceedings of the International Astronomical Union,0.0,0.222222,0.0,0.0,0.277778,0.0,18,False,False
+10.1021/ac060390t,Analytical Chemistry,0.0,0.090909,0.0,0.0,0.113636,0.0,44,False,False
+10.1021/acs.analchem.5b01585,Analytical Chemistry,0.1,0.227273,0.138862,0.2,0.272727,0.283713,44,False,False
+10.1021/acs.analchem.7b01225,Analytical Chemistry,0.1,0.068182,0.220092,0.1,0.113636,0.220092,44,False,False
+10.1021/acs.cgd.7b01759,Crystal Growth & Design,0.1,0.176471,0.073364,0.0,0.176471,0.0,17,False,False
+10.1021/acs.est.6b02601,Environmental Science & Technology,0.0,0.090909,0.0,0.1,0.022727,0.085143,44,False,False
+10.1021/acs.est.6b05724,Environmental Science & Technology,0.0,0.0,0.0,0.0,0.0,0.0,44,False,False
+10.1021/acs.inorgchem.5b02071,Inorganic Chemistry,0.0,0.020833,0.0,0.0,0.0,0.0,48,False,False
+10.1021/acs.jafc.5b04217,Journal of Agricultural and Food Chemistry,0.0,0.081081,0.0,0.0,0.081081,0.0,37,False,False
+10.1021/acs.jmedchem.7b01134,Journal of Medicinal Chemistry,0.1,0.166667,0.220092,0.1,0.166667,0.220092,30,False,False
+10.1021/acs.jpca.5b01732,The Journal of Physical Chemistry A,0.0,0.075,0.0,0.0,0.15,0.0,40,False,False
+10.1021/acs.langmuir.5b00508,Langmuir,0.0,0.0,0.0,0.0,0.0,0.0,55,False,False
+10.1021/acs.langmuir.8b03474,Langmuir,0.1,0.090909,0.078398,0.4,0.163636,0.385048,55,False,False
+10.1021/acs.langmuir.8b03504,Langmuir,0.0,0.127273,0.0,0.0,0.127273,0.0,55,False,False
+10.1021/acs.macromol.8b00965,Macromolecules,0.2,0.176471,0.154574,0.3,0.176471,0.293437,34,False,False
+10.1021/acs.nanolett.6b04076,Nano Letters,0.0,0.095238,0.0,0.0,0.095238,0.0,21,False,False
+10.1021/am100940g,ACS Applied Materials & Interfaces,0.0,0.064516,0.0,0.0,0.032258,0.0,31,False,False
+10.1021/bi00187a007,Biochemistry,0.1,0.068493,0.078398,0.1,0.123288,0.085143,73,False,False
+10.1021/bi00562a031,Biochemistry,0.0,0.041096,0.0,0.0,0.082192,0.0,73,False,False
+10.1021/bi034117m,Biochemistry,0.0,0.041096,0.0,0.1,0.054795,0.078398,73,False,False
+10.1021/bi034937z,Biochemistry,0.2,0.09589,0.212226,0.2,0.109589,0.233651,73,False,False
+10.1021/bi050685l,Biochemistry,0.1,0.082192,0.138862,0.1,0.09589,0.138862,73,False,False
+10.1021/cg0501128,Crystal Growth & Design,0.1,0.235294,0.066254,0.2,0.235294,0.179931,17,False,False
+10.1021/cg501707f,Crystal Growth & Design,0.0,0.058824,0.0,0.0,0.0,0.0,17,False,False
+10.1021/cm020201x,Chemistry of Materials,0.0,0.130435,0.0,0.1,0.130435,0.220092,23,False,False
+10.1021/es034292q,Environmental Science & Technology,0.1,0.022727,0.094788,0.1,0.022727,0.094788,44,False,False
+10.1021/es050385r,Environmental Science & Technology,0.0,0.0,0.0,0.0,0.0,0.0,44,False,False
+10.1021/es901612v,Environmental Science & Technology,0.0,0.068182,0.0,0.0,0.068182,0.0,44,False,False
+10.1021/ic9003017,Inorganic Chemistry,0.2,0.104167,0.136985,0.1,0.166667,0.138862,48,False,False
+10.1021/ic901330y,Inorganic Chemistry,0.0,0.0,0.0,0.0,0.0625,0.0,48,False,False
+10.1021/ie020077r,Industrial & Engineering Chemistry Research,0.0,0.058824,0.0,0.0,0.058824,0.0,34,False,False
+10.1021/ie1004306,Industrial & Engineering Chemistry Research,0.0,0.058824,0.0,0.0,0.058824,0.0,34,False,False
+10.1021/ie401750e,Industrial & Engineering Chemistry Research,0.0,0.029412,0.0,0.0,0.029412,0.0,34,False,False
+10.1021/ja0429364,Journal of the American Chemical Society,0.0,0.016393,0.0,0.0,0.04918,0.0,61,False,False
+10.1021/ja0467768,Journal of the American Chemical Society,0.0,0.016393,0.0,0.0,0.016393,0.0,61,False,False
+10.1021/ja051805f,Journal of the American Chemical Society,0.0,0.065574,0.0,0.0,0.065574,0.0,61,False,False
+10.1021/ja062729z,Journal of the American Chemical Society,0.0,0.016393,0.0,0.0,0.016393,0.0,61,False,False
+10.1021/ja063413u,Journal of the American Chemical Society,0.0,0.032787,0.0,0.0,0.0,0.0,61,False,False
+10.1021/ja300322a,Journal of the American Chemical Society,0.1,0.032787,0.220092,0.1,0.032787,0.220092,61,False,False
+10.1021/jf051002b,Journal of Agricultural and Food Chemistry,0.0,0.0,0.0,0.0,0.0,0.0,37,False,False
+10.1021/jf051342x,Journal of Agricultural and Food Chemistry,0.0,0.027027,0.0,0.0,0.027027,0.0,37,False,False
+10.1021/jf0730338,Journal of Agricultural and Food Chemistry,0.0,0.027027,0.0,0.0,0.054054,0.0,37,False,False
+10.1021/jf903189j,Journal of Agricultural and Food Chemistry,0.2,0.054054,0.1763,0.2,0.081081,0.188444,37,False,False
+10.1021/jf950787q,Journal of Agricultural and Food Chemistry,0.0,0.027027,0.0,0.0,0.027027,0.0,37,False,False
+10.1021/jf9608128,Journal of Agricultural and Food Chemistry,0.1,0.027027,0.094788,0.1,0.054054,0.069431,37,False,False
+10.1021/jm050683z,Journal of Medicinal Chemistry,0.1,0.2,0.085143,0.3,0.133333,0.271088,30,False,False
+10.1021/jo010479t,The Journal of Organic Chemistry,0.1,0.103448,0.220092,0.2,0.086207,0.283713,58,False,False
+10.1021/jo990132e,The Journal of Organic Chemistry,0.0,0.034483,0.0,0.0,0.017241,0.0,58,False,False
+10.1021/jo9902998,The Journal of Organic Chemistry,0.1,0.155172,0.085143,0.2,0.206897,0.139618,58,False,False
+10.1021/jp034186a,The Journal of Physical Chemistry A,0.0,0.0,0.0,0.0,0.0,0.0,40,False,False
+10.1021/jp0356158,The Journal of Physical Chemistry B,0.0,0.04,0.0,0.1,0.06,0.094788,50,False,False
+10.1021/jp045044z,The Journal of Physical Chemistry A,0.0,0.05,0.0,0.0,0.125,0.0,40,False,False
+10.1021/jp0549374,The Journal of Physical Chemistry B,0.1,0.06,0.069431,0.1,0.08,0.069431,50,False,False
+10.1021/jp062768x,The Journal of Physical Chemistry B,0.0,0.02,0.0,0.0,0.0,0.0,50,False,False
+10.1021/jp065292q,The Journal of Physical Chemistry B,0.0,0.02,0.0,0.0,0.02,0.0,50,False,False
+10.1021/jp206224k,The Journal of Physical Chemistry B,0.0,0.02,0.0,0.0,0.0,0.0,50,False,False
+10.1021/jp308043y,The Journal of Physical Chemistry B,0.0,0.0,0.0,0.0,0.0,0.0,50,False,False
+10.1021/jp5046832,The Journal of Physical Chemistry C,0.0,0.0,0.0,0.0,0.027027,0.0,37,False,False
+10.1021/jp507751p,The Journal of Physical Chemistry C,0.0,0.027027,0.0,0.0,0.027027,0.0,37,False,False
+10.1021/jp711977g,The Journal of Physical Chemistry B,0.0,0.06,0.0,0.0,0.04,0.0,50,False,False
+10.1021/jp8108539,The Journal of Physical Chemistry C,0.0,0.027027,0.0,0.0,0.027027,0.0,37,False,False
+10.1021/jp9063627,The Journal of Physical Chemistry B,0.0,0.06,0.0,0.0,0.06,0.0,50,False,False
+10.1021/jp982575c,The Journal of Physical Chemistry A,0.0,0.025,0.0,0.0,0.025,0.0,40,False,False
+10.1021/jp9833146,The Journal of Physical Chemistry A,0.2,0.125,0.168152,0.1,0.125,0.110046,40,False,False
+10.1021/la0200921,Langmuir,0.2,0.181818,0.133052,0.2,0.218182,0.161043,55,False,False
+10.1021/ma0100403,Macromolecules,0.0,0.058824,0.0,0.0,0.058824,0.0,34,False,False
+10.1021/ma0601464,Macromolecules,0.4,0.323529,0.493679,0.4,0.264706,0.563788,34,False,False
+10.1021/ma100918e,Macromolecules,0.0,0.088235,0.0,0.0,0.147059,0.0,34,False,False
+10.1021/ma980914u,Macromolecules,0.1,0.294118,0.073364,0.2,0.294118,0.144652,34,False,False
+10.1021/ma981134o,Macromolecules,0.1,0.058824,0.078398,0.1,0.058824,0.110046,34,False,False
+10.1021/nl300554t,Nano Letters,0.0,0.095238,0.0,0.0,0.095238,0.0,21,False,False
+10.1021/nn203790a,ACS Nano,0.0,0.142857,0.0,0.0,0.142857,0.0,21,False,False
+10.1021/ol050184s,Organic Letters,0.0,0.02381,0.0,0.0,0.02381,0.0,42,False,False
+10.1021/ol900952d,Organic Letters,0.0,0.071429,0.0,0.0,0.071429,0.0,42,False,False
+10.1021/om100518e,Organometallics,0.0,0.157895,0.0,0.2,0.157895,0.142019,19,False,False
+10.1021/om700519v,Organometallics,0.1,0.157895,0.094788,0.1,0.157895,0.078398,19,False,False
+10.1029/1999gl008412,Geophysical Research Letters,0.0,0.157895,0.0,0.1,0.157895,0.066254,57,False,False
+10.1029/2004jc002768,Journal of Geophysical Research,0.0,0.15493,0.0,0.0,0.126761,0.0,71,False,False
+10.1029/2007jc004244,Journal of Geophysical Research,0.1,0.056338,0.110046,0.1,0.098592,0.094788,71,False,False
+10.1029/2007wr006069,Water Resources Research,0.1,0.142857,0.078398,0.2,0.142857,0.283713,21,False,False
+10.1029/2010jd015103,Journal of Geophysical Research,0.2,0.042254,0.202483,0.0,0.056338,0.0,71,False,False
+10.1029/91jb02643,Journal of Geophysical Research,0.0,0.042254,0.0,0.0,0.056338,0.0,71,False,False
+10.1029/jb075i008p01512,Journal of Geophysical Research,0.0,0.028169,0.0,0.0,0.014085,0.0,71,False,False
+10.1029/jc094ic04p04913,Journal of Geophysical Research,0.1,0.042254,0.220092,0.1,0.056338,0.138862,71,False,False
+10.1038/ncomms10171,Nature Communications,0.0,0.083333,0.0,0.1,0.125,0.066254,24,False,False
+10.1038/ncomms14837,Nature Communications,0.0,0.083333,0.0,0.0,0.041667,0.0,24,False,False
+10.1038/ncomms16141,Nature Communications,0.1,0.125,0.138862,0.1,0.125,0.110046,24,False,False
+10.1038/sj.bjp.0701706,British Journal of Pharmacology,0.0,0.088235,0.0,0.1,0.088235,0.094788,34,False,False
+10.1038/sj.bjp.0703555,British Journal of Pharmacology,0.1,0.147059,0.220092,0.2,0.176471,0.293456,34,False,False
+10.1039/a604694k,Journal of Materials Chemistry,0.1,0.125,0.220092,0.1,0.125,0.138862,24,False,False
+10.1039/b100283j,Chemical Communications,0.0,0.096774,0.0,0.1,0.064516,0.066254,62,False,False
+10.1039/b416412a,Dalton Transactions,0.0,0.28,0.0,0.2,0.36,0.151762,25,False,False
+10.1039/b601895e,New Journal of Chemistry,0.0,0.0,0.0,0.0,0.0,0.0,21,False,False
+10.1039/b913030f,Dalton Transactions,0.1,0.04,0.110046,0.0,0.04,0.0,25,False,False
+10.1039/c1dt10906e,Dalton Transactions,0.0,0.28,0.0,0.0,0.28,0.0,25,False,False
+10.1039/c1nr10286a,Nanoscale,0.0,0.095238,0.0,0.1,0.142857,0.220092,21,False,False
+10.1039/c2cc33893a,Chemical Communications,0.1,0.032258,0.138862,0.0,0.032258,0.0,62,False,False
+10.1039/c2ce25551k,CrystEngComm,0.1,0.045455,0.085143,0.1,0.090909,0.220092,22,False,False
+10.1039/c2nr00001f,Nanoscale,0.0,0.047619,0.0,0.0,0.0,0.0,21,False,False
+10.1039/c39740000735,"Journal of the Chemical Society, Chemical Communications",0.0,0.047619,0.0,0.0,0.047619,0.0,21,False,False
+10.1039/c39780000883,"Journal of the Chemical Society, Chemical Communications",0.2,0.190476,0.330138,0.1,0.190476,0.078398,21,False,False
+10.1039/c4ra15152f,RSC Advances,0.0,0.0,0.0,0.0,0.0,0.0,59,False,False
+10.1039/c5ra18816d,RSC Advances,0.0,0.016949,0.0,0.0,0.033898,0.0,59,False,False
+10.1039/c5ra27890b,RSC Advances,0.0,0.084746,0.0,0.0,0.050847,0.0,59,False,False
+10.1039/c6cc02116f,Chemical Communications,0.1,0.064516,0.063621,0.0,0.080645,0.0,62,False,False
+10.1039/c7ra01859b,RSC Advances,0.0,0.016949,0.0,0.0,0.050847,0.0,59,False,False
+10.1039/c8cc04783a,Chemical Communications,0.2,0.129032,0.161043,0.1,0.080645,0.073364,62,False,False
+10.1039/c8nr01067f,Nanoscale,0.0,0.142857,0.0,0.0,0.095238,0.0,21,False,False
+10.1039/c8ra04643c,RSC Advances,0.0,0.033898,0.0,0.1,0.033898,0.066254,59,False,False
+10.1042/bj2200321,Biochemical Journal,0.1,0.041096,0.220092,0.1,0.041096,0.220092,73,False,False
+10.1046/j.0028-646x.2001.00227.x,New Phytologist,0.0,0.052632,0.0,0.0,0.052632,0.0,19,False,False
+10.1046/j.1432-1327.1999.00753.x,European Journal of Biochemistry,0.0,0.020833,0.0,0.0,0.0,0.0,48,False,False
+10.1046/j.1460-9568.1999.00804.x,European Journal of Neuroscience,0.0,0.166667,0.0,0.0,0.166667,0.0,18,False,False
+10.1046/j.1460-9568.2000.00121.x,European Journal of Neuroscience,0.0,0.055556,0.0,0.1,0.055556,0.085143,18,False,False
+10.1046/j.1471-4159.1997.69031259.x,Journal of Neurochemistry,0.0,0.044444,0.0,0.0,0.066667,0.0,45,False,False
+10.1046/j.1471-4159.2001.00129.x,Journal of Neurochemistry,0.2,0.2,0.205117,0.2,0.222222,0.204834,45,False,False
+10.1049/el.2014.0424,Electronics Letters,0.0,0.029412,0.0,0.0,0.014706,0.0,68,False,False
+10.1049/el:19680236,Electronics Letters,0.0,0.044118,0.0,0.0,0.058824,0.0,68,False,False
+10.1049/el:19870958,Electronics Letters,0.3,0.058824,0.393758,0.1,0.044118,0.220092,68,False,False
+10.1049/el:19971297,Electronics Letters,0.7,0.205882,0.713308,0.8,0.205882,0.863015,68,False,False
+10.1051/0004-6361/201834144,Astronomy & Astrophysics,0.1,0.090909,0.078398,0.0,0.090909,0.0,44,False,False
+10.1051/0004-6361:20020699,Astronomy & Astrophysics,0.0,0.068182,0.0,0.0,0.068182,0.0,44,False,False
+10.1051/0004-6361:20041313,Astronomy & Astrophysics,0.1,0.045455,0.220092,0.1,0.090909,0.138862,44,False,False
+10.1051/0004-6361:20042036,Astronomy & Astrophysics,0.0,0.181818,0.0,0.0,0.181818,0.0,44,False,False
+10.1051/0004-6361:20042603,Astronomy & Astrophysics,0.1,0.113636,0.085143,0.0,0.113636,0.0,44,False,False
+10.1051/0004-6361:200810255,Astronomy & Astrophysics,0.4,0.159091,0.532621,0.4,0.159091,0.532141,44,False,False
+10.1051/epjconf/20100304020,EPJ Web of Conferences,0.2,0.222222,0.195189,0.2,0.166667,0.204834,18,False,False
+10.1051/epjconf/201611402137,EPJ Web of Conferences,0.0,0.0,0.0,0.0,0.0,0.0,18,False,False
+10.1051/matecconf/20152601011,MATEC Web of Conferences,0.0,0.0,0.0,0.0,0.0,0.0,26,False,False
+10.1051/matecconf/201820603003,MATEC Web of Conferences,0.0,0.038462,0.0,0.0,0.0,0.0,26,False,False
+10.1051/matecconf/201824700040,MATEC Web of Conferences,0.0,0.115385,0.0,0.0,0.076923,0.0,26,False,False
+10.1055/a-0600-9529,Endoscopy,0.3,0.363636,0.383633,0.3,0.363636,0.396392,22,False,False
+10.1055/s-0028-1088350,Planta Medica,0.0,0.0,0.0,0.0,0.0,0.0,24,False,False
+10.1055/s-0028-1099579,Planta Medica,0.1,0.166667,0.063621,0.0,0.166667,0.0,24,False,False
+10.1055/s-0028-1108787,DMW - Deutsche Medizinische Wochenschrift,0.1,0.051282,0.220092,0.1,0.051282,0.220092,39,False,False
+10.1055/s-0028-1114942,DMW - Deutsche Medizinische Wochenschrift,0.0,0.025641,0.0,0.0,0.025641,0.0,39,False,False
+10.1055/s-0028-1122273,DMW - Deutsche Medizinische Wochenschrift,0.0,0.025641,0.0,0.1,0.025641,0.063621,39,False,False
+10.1055/s-0029-1209969,DMW - Deutsche Medizinische Wochenschrift,0.1,0.051282,0.138862,0.1,0.051282,0.138862,39,False,False
+10.1055/s-0032-1307521,Planta Medica,0.1,0.208333,0.078398,0.3,0.166667,0.383633,24,False,False
+10.1055/s-0034-1369622,RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren,0.3,0.096774,0.289977,0.3,0.096774,0.469,31,False,False
+10.1055/s-0034-1382306,Planta Medica,0.0,0.0,0.0,0.0,0.041667,0.0,24,False,False
+10.1055/s-0037-1610326,Synlett,0.1,0.166667,0.138862,0.1,0.222222,0.220092,18,False,False
+10.1055/s-0038-1652219,Thrombosis and Haemostasis,0.0,0.052632,0.0,0.0,0.052632,0.0,19,False,False
+10.1055/s-0041-111153,DMW - Deutsche Medizinische Wochenschrift,0.4,0.128205,0.312805,0.4,0.128205,0.306337,39,False,False
+10.1055/s-1999-2861,Synlett,0.1,0.166667,0.110046,0.1,0.111111,0.110046,18,False,False
+10.1055/s-2002-32691,RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren,0.0,0.032258,0.0,0.0,0.032258,0.0,31,False,False
+10.1055/s-2005-858938,RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren,0.0,0.064516,0.0,0.1,0.064516,0.078398,31,False,False
+10.1055/s-2006-961003,Planta Medica,0.0,0.0,0.0,0.0,0.0,0.0,24,True,True
+10.1055/s-2007-1012949,Endoscopy,0.2,0.090909,0.289523,0.2,0.090909,0.293456,22,False,False
+10.1055/s-2007-992746,Zeitschrift für Gastroenterologie,0.0,0.0,0.0,0.0,0.0,0.0,21,False,False
+10.1055/s-2008-1027444,Zeitschrift für Gastroenterologie,0.0,0.0,0.0,0.0,0.0,0.0,21,True,True
+10.1055/s-2008-1038846,The Thoracic and Cardiovascular Surgeon,0.0,0.1875,0.0,0.0,0.1875,0.0,16,False,False
+10.1055/s-2008-1067688,DMW - Deutsche Medizinische Wochenschrift,0.3,0.230769,0.424926,0.3,0.230769,0.388244,39,False,False
+10.1056/nejm195506302522601,New England Journal of Medicine,0.0,0.056604,0.0,0.0,0.018868,0.0,53,False,False
+10.1056/nejm196511252732201,New England Journal of Medicine,0.1,0.018868,0.138862,0.1,0.018868,0.085143,53,False,False
+10.1056/nejm199002013220502,New England Journal of Medicine,0.1,0.037736,0.078398,0.1,0.018868,0.063621,53,False,False
+10.1056/nejm199908053410614,New England Journal of Medicine,0.0,0.018868,0.0,0.0,0.0,0.0,53,False,False
+10.1063/1.106256,Applied Physics Letters,0.3,0.08,0.242618,0.1,0.1,0.094788,144,False,False
+10.1063/1.109246,Applied Physics Letters,0.1,0.08,0.220092,0.2,0.08,0.305235,144,False,False
+10.1063/1.120224,Applied Physics Letters,0.1,0.06,0.220092,0.1,0.06,0.220092,144,False,False
+10.1063/1.1314904,Journal of Applied Physics,0.3,0.09,0.222128,0.2,0.09,0.139618,197,False,False
+10.1063/1.1355335,Journal of Applied Physics,0.0,0.14,0.0,0.0,0.1,0.0,197,False,False
+10.1063/1.1461881,Journal of Applied Physics,0.0,0.07,0.0,0.0,0.05,0.0,197,False,False
+10.1063/1.1494455,Applied Physics Letters,0.3,0.15,0.403502,0.4,0.13,0.366801,144,False,False
+10.1063/1.1542888,Physics of Fluids,0.0,0.0,0.0,0.0,0.0,0.0,34,False,False
+10.1063/1.1562339,Applied Physics Letters,0.0,0.04,0.0,0.2,0.04,0.212226,144,False,False
+10.1063/1.1577833,Applied Physics Letters,0.4,0.11,0.41245,0.2,0.12,0.173187,144,False,False
+10.1063/1.1606861,Journal of Applied Physics,0.0,0.03,0.0,0.0,0.04,0.0,197,False,False
+10.1063/1.1657578,Journal of Applied Physics,0.3,0.12,0.203239,0.4,0.11,0.347912,197,False,False
+10.1063/1.1679818,The Journal of Chemical Physics,0.2,0.07,0.202483,0.1,0.08,0.110046,163,False,False
+10.1063/1.1703980,Journal of Mathematical Physics,0.2,0.121951,0.293456,0.2,0.121951,0.29849,41,False,False
+10.1063/1.1709310,Journal of Applied Physics,0.1,0.05,0.063621,0.1,0.05,0.094788,197,False,False
+10.1063/1.1726729,The Journal of Chemical Physics,0.2,0.14,0.173187,0.2,0.12,0.179931,163,False,False
+10.1063/1.1734192,The Journal of Chemical Physics,0.0,0.07,0.0,0.0,0.07,0.0,163,False,False
+10.1063/1.1790591,Applied Physics Letters,0.3,0.13,0.261443,0.2,0.12,0.204834,144,False,False
+10.1063/1.1808500,Applied Physics Letters,0.1,0.05,0.094788,0.1,0.05,0.078398,144,False,False
+10.1063/1.1840488,The Journal of Chemical Physics,0.0,0.01,0.0,0.0,0.01,0.0,163,False,False
+10.1063/1.1841169,The Journal of Chemical Physics,0.3,0.16,0.374666,0.5,0.19,0.602506,163,False,False
+10.1063/1.1913477,The Journal of Chemical Physics,0.2,0.03,0.151762,0.0,0.06,0.0,163,False,False
+10.1063/1.1947914,Applied Physics Letters,0.1,0.11,0.094788,0.1,0.12,0.078398,144,False,False
+10.1063/1.2071451,Journal of Applied Physics,0.1,0.05,0.110046,0.1,0.06,0.063621,197,False,False
+10.1063/1.2126593,The Journal of Chemical Physics,0.1,0.06,0.220092,0.1,0.05,0.138862,163,False,False
+10.1063/1.2150826,The Journal of Chemical Physics,0.0,0.02,0.0,0.0,0.01,0.0,163,False,False
+10.1063/1.2392993,Applied Physics Letters,0.2,0.12,0.173667,0.1,0.11,0.078398,144,False,False
+10.1063/1.2431584,Physics of Plasmas,0.0,0.333333,0.0,0.1,0.333333,0.078398,24,False,False
+10.1063/1.2954019,The Journal of Chemical Physics,0.0,0.02,0.0,0.0,0.01,0.0,163,False,False
+10.1063/1.3068039,Journal of Applied Physics,0.1,0.1,0.063621,0.2,0.11,0.142795,197,False,False
+10.1063/1.3095505,Applied Physics Letters,0.1,0.16,0.063621,0.2,0.12,0.217261,144,False,False
+10.1063/1.3111969,The Journal of Chemical Physics,0.0,0.02,0.0,0.0,0.03,0.0,163,False,False
+10.1063/1.327418,Journal of Applied Physics,0.2,0.07,0.358954,0.2,0.1,0.305235,197,False,False
+10.1063/1.3303980,Applied Physics Letters,0.1,0.1,0.073364,0.1,0.08,0.066254,144,False,False
+10.1063/1.3494245,Physics of Plasmas,0.2,0.25,0.358954,0.2,0.333333,0.358954,24,False,False
+10.1063/1.3511328,Applied Physics Letters,0.2,0.07,0.233651,0.2,0.06,0.248908,144,False,False
+10.1063/1.360461,Journal of Applied Physics,0.0,0.07,0.0,0.0,0.06,0.0,197,False,False
+10.1063/1.363195,Journal of Applied Physics,0.1,0.06,0.073364,0.1,0.08,0.094788,197,False,False
+10.1063/1.3658046,The Journal of Chemical Physics,0.0,0.02,0.0,0.0,0.02,0.0,163,False,False
+10.1063/1.430714,The Journal of Chemical Physics,0.1,0.07,0.063621,0.1,0.04,0.069431,163,False,False
+10.1063/1.444576,The Journal of Chemical Physics,0.0,0.06,0.0,0.1,0.03,0.063621,163,False,False
+10.1063/1.467159,The Journal of Chemical Physics,0.1,0.07,0.069431,0.1,0.05,0.094788,163,False,False
+10.1063/1.479107,The Journal of Chemical Physics,0.0,0.02,0.0,0.0,0.05,0.0,163,False,False
+10.1063/1.4794165,Journal of Applied Physics,0.3,0.06,0.428385,0.3,0.06,0.378501,197,False,False
+10.1063/1.4816484,The Journal of Chemical Physics,0.0,0.04,0.0,0.0,0.07,0.0,163,False,False
+10.1063/1.4816971,Applied Physics Letters,0.1,0.11,0.066254,0.0,0.05,0.0,144,False,False
+10.1063/1.4870708,Journal of Applied Physics,0.1,0.08,0.063621,0.1,0.11,0.085143,197,False,False
+10.1063/1.4870915,Journal of Applied Physics,0.2,0.11,0.151397,0.3,0.09,0.215018,197,False,False
+10.1063/1.4871299,Review of Scientific Instruments,0.1,0.029851,0.063621,0.0,0.074627,0.0,67,False,False
+10.1063/1.4893338,Journal of Mathematical Physics,0.0,0.073171,0.0,0.0,0.097561,0.0,41,False,False
+10.1063/1.4938271,The Journal of Chemical Physics,0.1,0.03,0.078398,0.0,0.03,0.0,163,False,False
+10.1063/1.4993796,Review of Scientific Instruments,0.0,0.014925,0.0,0.0,0.0,0.0,67,False,False
+10.1063/1.870917,Physics of Plasmas,0.2,0.125,0.293456,0.2,0.125,0.305235,24,False,False
+10.1063/1.91475,Applied Physics Letters,0.3,0.09,0.214084,0.4,0.08,0.316916,144,False,False
+10.1063/1.95268,Applied Physics Letters,0.0,0.09,0.0,0.1,0.04,0.073364,144,False,False
+10.1063/1.96291,Applied Physics Letters,0.0,0.07,0.0,0.0,0.07,0.0,144,False,False
+10.1063/1.99399,Applied Physics Letters,0.0,0.07,0.0,0.0,0.07,0.0,144,False,False
+10.1071/ch9961257,Australian Journal of Chemistry,0.0,0.0,0.0,0.0,0.0,0.0,17,False,False
+10.1074/jbc.271.32.19129,Journal of Biological Chemistry,0.0,0.03,0.0,0.0,0.09,0.0,134,False,False
+10.1074/jbc.273.5.2851,Journal of Biological Chemistry,0.5,0.17,0.605505,0.6,0.17,0.711618,134,False,False
+10.1074/jbc.274.5.2665,Journal of Biological Chemistry,0.1,0.07,0.220092,0.2,0.12,0.158507,134,False,False
+10.1074/jbc.m011565200,Journal of Biological Chemistry,0.1,0.04,0.110046,0.0,0.04,0.0,134,False,False
+10.1074/jbc.m100233200,Journal of Biological Chemistry,0.1,0.07,0.220092,0.2,0.09,0.31488,134,False,False
+10.1074/jbc.m203727200,Journal of Biological Chemistry,0.2,0.08,0.289523,0.3,0.14,0.243552,134,False,False
+10.1074/jbc.m204445200,Journal of Biological Chemistry,0.1,0.02,0.138862,0.1,0.05,0.220092,134,False,False
+10.1074/jbc.m212467200,Journal of Biological Chemistry,0.0,0.0,0.0,0.0,0.01,0.0,134,False,False
+10.1074/jbc.m412867200,Journal of Biological Chemistry,0.4,0.12,0.488829,0.3,0.17,0.453743,134,False,False
+10.1080/00150190802384344,Ferroelectrics,0.3,0.272727,0.453743,0.3,0.272727,0.428385,22,False,False
+10.1080/00268947908071749,Molecular Crystals and Liquid Crystals,0.0,0.0,0.0,0.0,0.0,0.0,18,False,False
+10.1080/00268949108046048,Molecular Crystals and Liquid Crystals,0.0,0.222222,0.0,0.0,0.277778,0.0,18,False,False
+10.1080/00268976.2015.1014441,Molecular Physics,0.0,0.0,0.0,0.0,0.0,0.0,15,False,False
+10.1080/00268976.2016.1269966,Molecular Physics,0.0,0.066667,0.0,0.0,0.066667,0.0,15,False,False
+10.1080/00268976200100211,Molecular Physics,0.0,0.0,0.0,0.0,0.0,0.0,15,False,False
+10.1083/jcb.200807019,The Journal of Cell Biology,0.0,0.0,0.0,0.0,0.0,0.0,36,False,False
+10.1084/jem.1.3.447,Journal of Experimental Medicine,0.0,0.045455,0.0,0.0,0.090909,0.0,22,False,False
+10.1084/jem.38.5.645,Journal of Experimental Medicine,0.0,0.0,0.0,0.0,0.0,0.0,22,False,False
+10.1086/110194,The Astronomical Journal,0.2,0.179487,0.217261,0.2,0.205128,0.330138,39,False,False
+10.1086/111332,The Astronomical Journal,0.0,0.025641,0.0,0.0,0.076923,0.0,39,False,False
+10.1086/147870,The Astrophysical Journal,0.0,0.12,0.0,0.3,0.12,0.218195,143,False,False
+10.1086/152203,The Astrophysical Journal,0.3,0.1,0.424926,0.4,0.12,0.542364,143,False,False
+10.1086/153293,The Astrophysical Journal,0.0,0.13,0.0,0.1,0.15,0.063621,143,False,False
+10.1086/153476,The Astrophysical Journal,0.1,0.07,0.094788,0.2,0.15,0.305235,143,False,False
+10.1086/154260,The Astrophysical Journal,0.1,0.03,0.220092,0.0,0.03,0.0,143,False,False
+10.1086/154780,The Astrophysical Journal,0.4,0.13,0.510352,0.5,0.13,0.554899,143,False,False
+10.1086/157622,The Astrophysical Journal,0.4,0.25,0.429141,0.4,0.27,0.472933,143,False,False
+10.1086/158411,The Astrophysical Journal,0.5,0.12,0.376426,0.3,0.15,0.374666,143,False,False
+10.1086/162584,The Astrophysical Journal,0.4,0.3,0.538886,0.3,0.33,0.408536,143,False,False
+10.1086/165290,The Astrophysical Journal,0.3,0.14,0.280882,0.6,0.16,0.511453,143,False,False
+10.1086/175013,The Astrophysical Journal,0.2,0.09,0.283713,0.2,0.08,0.168152,143,False,False
+10.1086/177064,The Astrophysical Journal,0.2,0.12,0.358954,0.3,0.15,0.393758,143,False,False
+10.1086/422432,The Astronomical Journal,0.1,0.358974,0.078398,0.1,0.307692,0.078398,39,False,False
+10.1086/426374,The Astrophysical Journal,0.3,0.16,0.393278,0.3,0.14,0.453743,143,False,False
+10.1086/589910,The Astrophysical Journal,0.0,0.01,0.0,0.0,0.02,0.0,143,False,False
+10.1086/600399,Clinical Infectious Diseases,0.1,0.162162,0.220092,0.1,0.216216,0.220092,37,False,False
+10.1086/ahr/83.5.1372,The American Historical Review,0.1,0.263158,0.085143,0.1,0.368421,0.138862,19,False,False
+10.1088/0004-637x/694/2/1171,The Astrophysical Journal,0.3,0.25,0.396392,0.3,0.28,0.299905,143,False,False
+10.1088/0004-637x/776/2/122,The Astrophysical Journal,0.0,0.01,0.0,0.0,0.02,0.0,143,False,False
+10.1088/0022-3727/35/16/302,Journal of Physics D: Applied Physics,0.0,0.0,0.0,0.0,0.0,0.0,47,False,False
+10.1088/0022-3727/46/32/325004,Journal of Physics D: Applied Physics,0.0,0.06383,0.0,0.0,0.021277,0.0,47,False,False
+10.1088/0022-3727/49/20/205101,Journal of Physics D: Applied Physics,0.1,0.042553,0.094788,0.1,0.06383,0.073364,47,False,False
+10.1088/0029-5515/22/1/009,Nuclear Fusion,0.0,0.0,0.0,0.0,0.0,0.0,17,False,False
+10.1088/0031-8949/1992/t45/020,Physica Scripta,0.0,0.0,0.0,0.0,0.0,0.0,31,False,False
+10.1088/0031-8949/1996/t63/018,Physica Scripta,0.0,0.0,0.0,0.0,0.0,0.0,31,False,False
+10.1088/0031-9155/50/11/012,Physics in Medicine and Biology,0.1,0.125,0.094788,0.1,0.125,0.220092,24,False,False
+10.1088/0031-9155/59/23/7125,Physics in Medicine and Biology,0.0,0.125,0.0,0.0,0.166667,0.0,24,False,False
+10.1088/0031-9155/61/3/1217,Physics in Medicine and Biology,0.1,0.25,0.138862,0.1,0.25,0.073364,24,False,False
+10.1088/0305-4470/18/13/019,Journal of Physics A: Mathematical and General,0.0,0.0,0.0,0.0,0.0,0.0,28,False,False
+10.1088/0305-4470/21/9/004,Journal of Physics A: Mathematical and General,0.3,0.285714,0.368856,0.1,0.214286,0.220092,28,False,False
+10.1088/0305-4470/29/12/011,Journal of Physics A: Mathematical and General,0.1,0.035714,0.138862,0.1,0.035714,0.220092,28,False,False
+10.1088/0953-8984/16/48/044,Journal of Physics: Condensed Matter,0.0,0.019608,0.0,0.0,0.0,0.0,51,False,False
+10.1088/0953-8984/17/27/006,Journal of Physics: Condensed Matter,0.0,0.019608,0.0,0.0,0.019608,0.0,51,False,False
+10.1088/0953-8984/17/6/001,Journal of Physics: Condensed Matter,0.1,0.039216,0.066254,0.1,0.039216,0.078398,51,False,False
+10.1088/0953-8984/2/15/006,Journal of Physics: Condensed Matter,0.0,0.019608,0.0,0.1,0.019608,0.078398,51,False,False
+10.1088/0953-8984/25/14/145603,Journal of Physics: Condensed Matter,0.0,0.019608,0.0,0.1,0.019608,0.063621,51,False,False
+10.1088/0953-8984/27/18/183202,Journal of Physics: Condensed Matter,0.0,0.058824,0.0,0.1,0.058824,0.138862,51,False,False
+10.1088/0953-8984/27/42/426001,Journal of Physics: Condensed Matter,0.0,0.058824,0.0,0.0,0.117647,0.0,51,False,False
+10.1088/0957-0233/19/5/055105,Measurement Science and Technology,0.0,0.0,0.0,0.0,0.0,0.0,21,False,False
+10.1088/0957-0233/26/9/095605,Measurement Science and Technology,0.0,0.047619,0.0,0.1,0.047619,0.110046,21,False,False
+10.1088/0957-0233/27/12/125302,Measurement Science and Technology,0.1,0.047619,0.110046,0.1,0.047619,0.220092,21,False,False
+10.1088/0957-4484/20/19/195702,Nanotechnology,0.0,0.047619,0.0,0.1,0.047619,0.085143,21,False,False
+10.1088/0957-4484/25/28/285203,Nanotechnology,0.0,0.190476,0.0,0.0,0.142857,0.0,21,False,False
+10.1088/0957-4484/25/43/435604,Nanotechnology,0.0,0.0,0.0,0.0,0.0,0.0,21,False,False
+10.1088/1742-6596/1087/6/062008,Journal of Physics: Conference Series,0.0,0.0,0.0,0.0,0.0,0.0,109,False,False
+10.1088/1742-6596/1120/1/012048,Journal of Physics: Conference Series,0.0,0.01,0.0,0.1,0.03,0.094788,109,False,False
+10.1088/1742-6596/661/1/012002,Journal of Physics: Conference Series,0.0,0.04,0.0,0.0,0.01,0.0,109,False,False
+10.1088/1742-6596/888/1/012213,Journal of Physics: Conference Series,0.0,0.0,0.0,0.0,0.0,0.0,109,False,False
+10.1088/1742-6596/978/1/012117,Journal of Physics: Conference Series,0.1,0.02,0.085143,0.1,0.02,0.085143,109,False,False
+10.1088/1751-8113/41/41/415301,Journal of Physics A: Mathematical and Theoretical,0.0,0.105263,0.0,0.0,0.105263,0.0,19,False,False
+10.1088/1751-8113/46/33/335303,Journal of Physics A: Mathematical and Theoretical,0.1,0.105263,0.063621,0.0,0.157895,0.0,19,False,False
+10.1088/1755-1315/121/3/032007,IOP Conference Series: Earth and Environmental Science,0.0,0.090909,0.0,0.1,0.090909,0.069431,22,False,False
+10.1088/1755-1315/140/1/012050,IOP Conference Series: Earth and Environmental Science,0.0,0.0,0.0,0.0,0.045455,0.0,22,False,False
+10.1088/1755-1315/194/9/092002,IOP Conference Series: Earth and Environmental Science,0.0,0.045455,0.0,0.0,0.045455,0.0,22,False,False
+10.1088/1755-1315/208/1/012112,IOP Conference Series: Earth and Environmental Science,0.1,0.045455,0.085143,0.1,0.045455,0.094788,22,False,False
+10.1088/1755-1315/227/5/052047,IOP Conference Series: Earth and Environmental Science,0.0,0.0,0.0,0.0,0.0,0.0,22,False,False
+10.1088/1755-1315/95/4/042073,IOP Conference Series: Earth and Environmental Science,0.0,0.090909,0.0,0.1,0.090909,0.073364,22,False,False
+10.1088/1757-899x/283/1/012012,IOP Conference Series: Materials Science and Engineering,0.0,0.042553,0.0,0.0,0.042553,0.0,47,False,False
+10.1088/1757-899x/323/1/012026,IOP Conference Series: Materials Science and Engineering,0.0,0.021277,0.0,0.0,0.021277,0.0,47,False,False
+10.1088/1757-899x/397/1/012097,IOP Conference Series: Materials Science and Engineering,0.0,0.042553,0.0,0.0,0.06383,0.0,47,False,False
+10.1088/1757-899x/420/1/012015,IOP Conference Series: Materials Science and Engineering,0.0,0.021277,0.0,0.0,0.042553,0.0,47,False,False
+10.1090/s0002-9939-1981-0614880-6,Proceedings of the American Mathematical Society,0.4,0.3,0.547398,0.4,0.3,0.331694,30,False,False
+10.1093/ajcp/140.suppl1.204,American Journal of Clinical Pathology,0.0,0.0,0.0,0.0,0.0,0.0,26,False,False
+10.1093/aob/mct022,Annals of Botany,0.0,0.0,0.0,0.0,0.0,0.0,16,False,False
+10.1093/bioinformatics/btn385,Bioinformatics,0.0,0.055556,0.0,0.0,0.0,0.0,18,False,False
+10.1093/carcin/13.12.2249,Carcinogenesis,0.1,0.1,0.110046,0.1,0.05,0.078398,20,False,False
+10.1093/carcin/13.8.1325,Carcinogenesis,0.2,0.25,0.248908,0.4,0.25,0.49118,20,False,False
+10.1093/eurheartj/ehx502.1059,European Heart Journal,0.1,0.314286,0.220092,0.1,0.285714,0.220092,35,False,False
+10.1093/eurheartj/ehx504.4098,European Heart Journal,0.1,0.314286,0.110046,0.1,0.342857,0.094788,35,False,False
+10.1093/humrep/dep376,Human Reproduction,0.1,0.111111,0.078398,0.1,0.148148,0.069431,27,False,False
+10.1093/infdis/166.5.1195,Journal of Infectious Diseases,0.0,0.125,0.0,0.0,0.125,0.0,16,False,False
+10.1093/infdis/jit205,Journal of Infectious Diseases,0.1,0.0625,0.138862,0.1,0.0625,0.094788,16,False,False
+10.1093/jac/22.4.521,Journal of Antimicrobial Chemotherapy,0.0,0.0,0.0,0.0,0.0,0.0,18,False,False
+10.1093/jxb/eru211,Journal of Experimental Botany,0.0,0.148148,0.0,0.0,0.148148,0.0,27,False,False
+10.1093/mnras/stu2050,Monthly Notices of the Royal Astronomical Society,0.1,0.13253,0.069431,0.1,0.156627,0.069431,83,False,False
+10.1093/mnras/stu2311,Monthly Notices of the Royal Astronomical Society,0.1,0.072289,0.094788,0.1,0.072289,0.138862,83,False,False
+10.1093/mnras/stw2423,Monthly Notices of the Royal Astronomical Society,0.5,0.325301,0.435456,0.6,0.277108,0.548135,83,False,False
+10.1093/mnras/sty720,Monthly Notices of the Royal Astronomical Society,0.0,0.072289,0.0,0.1,0.072289,0.078398,83,False,False
+10.1093/nar/17.22.9101,Nucleic Acids Research,0.0,0.135593,0.0,0.0,0.135593,0.0,59,False,False
+10.1093/nar/gkm1146,Nucleic Acids Research,0.0,0.101695,0.0,0.0,0.067797,0.0,59,False,False
+10.1093/ndt/10.9.1696,Nephrology Dialysis Transplantation,0.3,0.185185,0.290625,0.3,0.148148,0.378501,27,False,False
+10.1093/ndt/gfl745,Nephrology Dialysis Transplantation,0.0,0.037037,0.0,0.0,0.0,0.0,27,False,False
+10.1093/ndt/gfy104.sp469,Nephrology Dialysis Transplantation,0.1,0.074074,0.078398,0.0,0.074074,0.0,27,False,False
+10.1093/oxfordjournals.aob.a086841,Annals of Botany,0.0,0.125,0.0,0.0,0.125,0.0,16,False,False
+10.1093/oxfordjournals.eurheartj.a060621,European Heart Journal,0.0,0.342857,0.0,0.2,0.314286,0.305235,35,False,False
+10.1093/rheumatology/kei141,Rheumatology,0.1,0.125,0.220092,0.1,0.125,0.220092,16,False,False
+10.1093/rheumatology/kex062.001,Rheumatology,0.2,0.4375,0.224006,0.3,0.5625,0.290625,16,False,False
+10.1094/pd-77-0405,Plant Disease,0.0,0.0625,0.0,0.1,0.0625,0.066254,16,False,False
+10.1094/pdis.2000.84.5.525,Plant Disease,0.1,0.1875,0.085143,0.1,0.1875,0.138862,16,False,False
+10.1095/biolreprod49.2.387,Biology of Reproduction,0.1,0.1,0.110046,0.0,0.1,0.0,30,False,False
+10.1097/00000539-199902001-00237,Anesthesia & Analgesia,0.1,0.107143,0.085143,0.0,0.142857,0.0,28,False,False
+10.1097/00000542-198412000-00011,Anesthesiology,0.0,0.0,0.0,0.0,0.0,0.0,23,False,False
+10.1097/00000542-198912000-00020,Anesthesiology,0.2,0.26087,0.151762,0.2,0.26087,0.1763,23,False,False
+10.1097/00000542-200501000-00012,Anesthesiology,0.3,0.521739,0.374666,0.4,0.478261,0.456899,23,False,False
+10.1097/00000658-190602000-00003,Annals of Surgery,0.1,0.035714,0.078398,0.1,0.035714,0.138862,28,False,False
+10.1097/00004032-198607000-00004,Health Physics,0.0,0.111111,0.0,0.0,0.111111,0.0,18,False,False
+10.1097/00005768-199605001-00566,Medicine & Science in Sports & Exercise,0.3,0.315217,0.327307,0.4,0.271739,0.393561,92,False,False
+10.1097/00005768-199607000-00015,Medicine & Science in Sports & Exercise,0.2,0.184783,0.195189,0.2,0.228261,0.179477,92,False,False
+10.1097/00005768-199711000-00016,Medicine & Science in Sports & Exercise,0.1,0.043478,0.066254,0.1,0.032609,0.063621,92,False,False
+10.1097/00005768-200305001-00542,Medicine & Science in Sports & Exercise,0.1,0.054348,0.078398,0.2,0.054348,0.31488,92,False,False
+10.1097/00005792-199507000-00002,Medicine,0.0,0.05,0.0,0.0,0.1,0.0,20,False,False
+10.1097/00006534-199703000-00032,Plastic and Reconstructive Surgery,0.6,0.225,0.68045,0.3,0.175,0.469,40,False,False
+10.1097/00006534-200106000-00004,Plastic and Reconstructive Surgery,0.0,0.05,0.0,0.0,0.05,0.0,40,False,False
+10.1097/00007611-200406000-00010,Southern Medical Journal,0.0,0.0,0.0,0.0,0.0,0.0,16,False,False
+10.1097/00007890-198510000-00008,Transplantation,0.5,0.487179,0.552265,0.5,0.538462,0.59586,39,False,False
+10.1097/00007890-199806270-00037,Transplantation,0.2,0.512821,0.173187,0.2,0.435897,0.248908,39,False,False
+10.1097/00007890-199810270-00159,Transplantation,0.5,0.641026,0.413205,0.6,0.589744,0.499027,39,False,False
+10.1097/00007890-200407271-01257,Transplantation,0.5,0.538462,0.427244,0.5,0.538462,0.560611,39,False,False
+10.1097/00007890-201407151-01215,Transplantation,0.0,0.128205,0.0,0.0,0.102564,0.0,39,False,False
+10.1097/01.blo.0000201163.97937.1a,Clinical Orthopaedics and Related Research,0.1,0.05,0.073364,0.1,0.05,0.138862,20,False,False
+10.1097/01.hjh.0000549192.96172.d2,Journal of Hypertension,0.2,0.540541,0.135685,0.5,0.621622,0.577149,37,False,False
+10.1097/01.hp.0000147794.96137.55,Health Physics,0.0,0.0,0.0,0.0,0.0,0.0,18,False,False
+10.1097/01.ju.0000151830.27750.d2,Journal of Urology,0.1,0.096386,0.094788,0.2,0.084337,0.305235,83,False,False
+10.1097/01.prs.0000090725.89401.de,Plastic and Reconstructive Surgery,0.6,0.275,0.489284,0.4,0.275,0.346951,40,False,False
+10.1097/01.prs.0000173103.61802.a8,Plastic and Reconstructive Surgery,0.3,0.175,0.286692,0.3,0.2,0.403502,40,False,False
+10.1097/ccm.0000000000001759,Critical Care Medicine,0.0,0.0,0.0,0.0,0.0,0.0,16,False,False
+10.1097/hjh.0b013e32833857e3,Journal of Hypertension,0.2,0.189189,0.151762,0.2,0.189189,0.136985,37,False,False
+10.1097/md.0000000000007725,Medicine,0.0,0.0,0.0,0.0,0.0,0.0,20,False,False
+10.1097/prs.0000000000001108,Plastic and Reconstructive Surgery,0.0,0.0,0.0,0.0,0.0,0.0,40,False,False
+10.1097/prs.0b013e3182311baa,Plastic and Reconstructive Surgery,0.1,0.125,0.138862,0.1,0.1,0.138862,40,False,False
+10.1097/qad.0b013e3282f4a607,AIDS,0.2,0.65,0.224006,0.2,0.3,0.248908,20,False,False
+10.1097/qad.0b013e32835462b8,AIDS,0.5,0.85,0.573972,0.5,0.85,0.545521,20,False,False
+10.1097/tp.0000000000001049,Transplantation,0.0,0.153846,0.0,0.1,0.076923,0.110046,39,False,False
+10.1099/0022-1317-27-3-385,Journal of General Virology,0.1,0.15,0.110046,0.1,0.15,0.110046,20,False,False
+10.1099/vir.0.002493-0,Journal of General Virology,0.2,0.15,0.330138,0.1,0.15,0.138862,20,False,False
+10.1103/physrev.106.674,Physical Review,0.0,0.051724,0.0,0.0,0.034483,0.0,58,False,False
+10.1103/physrev.129.2730,Physical Review,0.0,0.034483,0.0,0.0,0.034483,0.0,58,False,False
+10.1103/physrev.133.b497,Physical Review,0.1,0.051724,0.063621,0.0,0.051724,0.0,58,False,False
+10.1103/physrev.137.b139,Physical Review,0.0,0.0,0.0,0.0,0.017241,0.0,58,False,False
+10.1103/physrev.143.1185,Physical Review,0.0,0.017241,0.0,0.0,0.0,0.0,58,False,False
+10.1103/physrev.37.832,Physical Review,0.1,0.051724,0.094788,0.2,0.051724,0.158507,58,False,False
+10.1103/physreva.3.1708,Physical Review A,0.1,0.04,0.078398,0.1,0.02,0.085143,119,False,False
+10.1103/physreva.33.3614,Physical Review A,0.0,0.0,0.0,0.0,0.0,0.0,119,False,False
+10.1103/physreva.38.664,Physical Review A,0.3,0.15,0.381134,0.2,0.16,0.31488,119,False,False
+10.1103/physreva.46.2286,Physical Review A,0.3,0.06,0.399569,0.3,0.06,0.278198,119,False,False
+10.1103/physreva.53.1818,Physical Review A,0.1,0.04,0.078398,0.0,0.04,0.0,119,False,False
+10.1103/physreva.56.r1099,Physical Review A,0.1,0.14,0.110046,0.1,0.09,0.078398,119,False,False
+10.1103/physreva.68.062505,Physical Review A,0.0,0.06,0.0,0.2,0.09,0.233651,119,False,False
+10.1103/physreva.75.012703,Physical Review A,0.2,0.15,0.212226,0.2,0.12,0.217261,119,False,False
+10.1103/physreva.77.033403,Physical Review A,0.1,0.12,0.069431,0.2,0.16,0.135685,119,False,False
+10.1103/physreva.79.022107,Physical Review A,0.4,0.18,0.390927,0.4,0.19,0.503607,119,False,False
+10.1103/physreva.88.053807,Physical Review A,0.2,0.12,0.133052,0.2,0.1,0.151762,119,False,False
+10.1103/physreva.98.042114,Physical Review A,0.1,0.04,0.073364,0.2,0.04,0.188444,119,False,False
+10.1103/physrevb.10.2782,Physical Review B,0.4,0.23,0.435475,0.3,0.17,0.393758,245,False,False
+10.1103/physrevb.11.3918,Physical Review B,0.0,0.25,0.0,0.3,0.29,0.206416,245,False,False
+10.1103/physrevb.32.2985,Physical Review B,0.3,0.25,0.218195,0.5,0.23,0.547853,245,False,False
+10.1103/physrevb.43.5437,Physical Review B,0.4,0.17,0.463644,0.2,0.17,0.168152,245,False,False
+10.1103/physrevb.45.3914,Physical Review B,0.0,0.03,0.0,0.1,0.02,0.085143,245,False,False
+10.1103/physrevb.46.13157,Physical Review B,0.1,0.09,0.110046,0.1,0.09,0.110046,245,False,False
+10.1103/physrevb.48.3455,Physical Review B,0.3,0.17,0.428385,0.4,0.15,0.554143,245,False,False
+10.1103/physrevb.51.16460,Physical Review B,0.1,0.09,0.094788,0.1,0.09,0.069431,245,False,False
+10.1103/physrevb.55.r8634,Physical Review B,0.2,0.12,0.16422,0.2,0.11,0.151397,245,False,False
+10.1103/physrevb.59.14451,Physical Review B,0.3,0.18,0.415281,0.6,0.2,0.662114,245,False,False
+10.1103/physrevb.63.081301,Physical Review B,0.3,0.18,0.353144,0.2,0.14,0.330138,245,False,False
+10.1103/physrevb.65.144405,Physical Review B,0.1,0.17,0.094788,0.1,0.13,0.094788,245,False,False
+10.1103/physrevb.66.092402,Physical Review B,0.3,0.27,0.343697,0.5,0.27,0.538411,245,False,False
+10.1103/physrevb.68.174503,Physical Review B,0.3,0.12,0.214084,0.1,0.13,0.138862,245,False,False
+10.1103/physrevb.70.235406,Physical Review B,0.1,0.04,0.078398,0.1,0.03,0.220092,245,False,False
+10.1103/physrevb.72.060504,Physical Review B,0.3,0.14,0.453743,0.2,0.18,0.31488,245,False,False
+10.1103/physrevb.80.033205,Physical Review B,0.1,0.07,0.073364,0.2,0.04,0.286346,245,False,False
+10.1103/physrevb.90.081108,Physical Review B,0.1,0.03,0.063621,0.0,0.01,0.0,245,False,False
+10.1103/physrevb.94.094423,Physical Review B,0.2,0.08,0.248908,0.2,0.06,0.173187,245,False,False
+10.1103/physrevb.95.214414,Physical Review B,0.1,0.22,0.094788,0.3,0.23,0.247031,245,False,False
+10.1103/physrevb.95.235129,Physical Review B,0.4,0.22,0.363624,0.3,0.22,0.303082,245,False,False
+10.1103/physrevc.22.2416,Physical Review C,0.0,0.0,0.0,0.0,0.014925,0.0,67,False,False
+10.1103/physrevc.35.1174,Physical Review C,0.4,0.223881,0.352664,0.4,0.223881,0.368658,67,False,False
+10.1103/physrevc.57.602,Physical Review C,0.6,0.134328,0.711618,0.5,0.119403,0.627409,67,False,False
+10.1103/physrevc.60.061002,Physical Review C,0.2,0.119403,0.147829,0.2,0.149254,0.139618,67,False,False
+10.1103/physrevc.82.024910,Physical Review C,0.2,0.074627,0.151397,0.1,0.074627,0.110046,67,False,False
+10.1103/physrevc.87.025803,Physical Review C,0.1,0.179104,0.066254,0.4,0.134328,0.352946,67,False,False
+10.1103/physrevc.92.054603,Physical Review C,0.2,0.059701,0.208294,0.2,0.089552,0.29849,67,False,False
+10.1103/physrevc.97.054326,Physical Review C,0.6,0.283582,0.715551,0.6,0.179104,0.696162,67,False,False
+10.1103/physrevd.10.4303,Physical Review D,0.4,0.21,0.294095,0.6,0.22,0.722295,116,False,False
+10.1103/physrevd.19.451,Physical Review D,0.1,0.06,0.066254,0.1,0.06,0.110046,116,False,False
+10.1103/physrevd.34.1744,Physical Review D,0.1,0.14,0.069431,0.2,0.15,0.217261,116,False,False
+10.1103/physrevd.52.1353,Physical Review D,0.4,0.09,0.321496,0.5,0.1,0.388981,116,False,False
+10.1103/physrevd.60.014013,Physical Review D,0.4,0.14,0.466642,0.5,0.14,0.448669,116,False,False
+10.1103/physrevd.65.092005,Physical Review D,0.1,0.01,0.110046,0.1,0.01,0.138862,116,False,False
+10.1103/physrevd.66.095007,Physical Review D,0.6,0.13,0.607842,0.5,0.12,0.620397,116,False,False
+10.1103/physrevd.70.046004,Physical Review D,0.0,0.02,0.0,0.0,0.02,0.0,116,False,False
+10.1103/physrevd.8.2303,Physical Review D,0.0,0.05,0.0,0.1,0.06,0.220092,116,False,False
+10.1103/physrevd.81.085038,Physical Review D,0.5,0.18,0.519319,0.5,0.16,0.519319,116,False,False
+10.1103/physrevd.82.125017,Physical Review D,0.1,0.05,0.066254,0.0,0.04,0.0,116,False,False
+10.1103/physrevd.87.073007,Physical Review D,0.6,0.19,0.665193,0.7,0.18,0.606242,116,False,False
+10.1103/physrevd.89.064057,Physical Review D,0.2,0.06,0.18341,0.3,0.05,0.422575,116,False,False
+10.1103/physrevd.94.094029,Physical Review D,0.5,0.08,0.460359,0.3,0.08,0.388244,116,False,False
+10.1103/physrevd.99.046013,Physical Review D,0.5,0.24,0.486492,0.6,0.24,0.548135,116,False,False
+10.1103/physreve.53.2624,Physical Review E,0.0,0.015873,0.0,0.0,0.0,0.0,63,False,False
+10.1103/physreve.62.6516,Physical Review E,0.1,0.047619,0.220092,0.1,0.063492,0.220092,63,False,False
+10.1103/physreve.73.016607,Physical Review E,0.0,0.015873,0.0,0.0,0.031746,0.0,63,False,False
+10.1103/physreve.73.041510,Physical Review E,0.1,0.031746,0.110046,0.1,0.031746,0.110046,63,False,False
+10.1103/physreve.83.046402,Physical Review E,0.3,0.079365,0.327307,0.2,0.079365,0.31488,63,False,False
+10.1103/physreve.85.041904,Physical Review E,0.0,0.0,0.0,0.0,0.0,0.0,63,False,False
+10.1103/physreve.86.020102,Physical Review E,0.1,0.079365,0.110046,0.1,0.063492,0.138862,63,False,False
+10.1103/physreve.86.041604,Physical Review E,0.0,0.0,0.0,0.0,0.0,0.0,63,False,False
+10.1103/physreve.88.053020,Physical Review E,0.0,0.0,0.0,0.0,0.0,0.0,63,False,False
+10.1103/physreve.93.012304,Physical Review E,0.0,0.0,0.0,0.0,0.015873,0.0,63,False,False
+10.1103/physrevlett.100.150404,Physical Review Letters,0.0,0.03,0.0,0.0,0.03,0.0,141,False,False
+10.1103/physrevlett.102.016103,Physical Review Letters,0.0,0.0,0.0,0.0,0.0,0.0,141,False,False
+10.1103/physrevlett.102.107403,Physical Review Letters,0.0,0.04,0.0,0.1,0.04,0.110046,141,False,False
+10.1103/physrevlett.105.155002,Physical Review Letters,0.0,0.05,0.0,0.0,0.02,0.0,141,False,False
+10.1103/physrevlett.106.177202,Physical Review Letters,0.1,0.11,0.073364,0.1,0.06,0.138862,141,False,False
+10.1103/physrevlett.23.226,Physical Review Letters,0.2,0.08,0.204834,0.0,0.07,0.0,141,False,False
+10.1103/physrevlett.25.1030,Physical Review Letters,0.0,0.07,0.0,0.0,0.05,0.0,141,False,False
+10.1103/physrevlett.39.1529,Physical Review Letters,0.1,0.04,0.063621,0.1,0.03,0.110046,141,False,False
+10.1103/physrevlett.43.956,Physical Review Letters,0.2,0.04,0.144652,0.1,0.03,0.073364,141,False,False
+10.1103/physrevlett.69.624,Physical Review Letters,0.0,0.02,0.0,0.0,0.02,0.0,141,False,False
+10.1103/physrevlett.75.1288,Physical Review Letters,0.0,0.07,0.0,0.0,0.05,0.0,141,False,False
+10.1103/physrevlett.76.2037,Physical Review Letters,0.0,0.05,0.0,0.0,0.05,0.0,141,False,False
+10.1103/physrevlett.96.115006,Physical Review Letters,0.2,0.06,0.208294,0.0,0.05,0.0,141,False,False
+10.1103/physrevlett.97.075002,Physical Review Letters,0.1,0.06,0.220092,0.1,0.05,0.220092,141,False,False
+10.1104/pp.102.019034,PLANT PHYSIOLOGY,0.0,0.0,0.0,0.0,0.0,0.0,38,False,False
+10.1104/pp.47.5.663,PLANT PHYSIOLOGY,0.0,0.078947,0.0,0.1,0.105263,0.078398,38,False,False
+10.1104/pp.49.2.235,PLANT PHYSIOLOGY,0.0,0.026316,0.0,0.0,0.026316,0.0,38,False,False
+10.1104/pp.59.1.61,PLANT PHYSIOLOGY,0.1,0.052632,0.094788,0.1,0.052632,0.073364,38,False,False
+10.1104/pp.76.3.840,PLANT PHYSIOLOGY,0.0,0.026316,0.0,0.0,0.052632,0.0,38,False,False
+10.1104/pp.87.2.307,PLANT PHYSIOLOGY,0.0,0.026316,0.0,0.0,0.026316,0.0,38,False,False
+10.1109/20.996090,IEEE Transactions on Magnetics,0.3,0.184615,0.274548,0.3,0.169231,0.307015,65,False,False
+10.1109/22.750246,IEEE Transactions on Microwave Theory and Techniques,0.0,0.0,0.0,0.0,0.0,0.0,20,False,False
+10.1109/3.631259,IEEE Journal of Quantum Electronics,0.0,0.285714,0.0,0.0,0.333333,0.0,21,False,False
+10.1109/41.499806,IEEE Transactions on Industrial Electronics,0.0,0.0,0.0,0.0,0.0,0.0,18,False,False
+10.1109/5.726788,Proceedings of the IEEE,0.0,0.043478,0.0,0.0,0.043478,0.0,23,False,False
+10.1109/68.275463,IEEE Photonics Technology Letters,0.1,0.212121,0.078398,0.1,0.30303,0.138862,33,False,False
+10.1109/68.82122,IEEE Photonics Technology Letters,0.0,0.060606,0.0,0.1,0.151515,0.138862,33,False,False
+10.1109/7.625103,IEEE Transactions on Aerospace and Electronic Systems,0.2,0.210526,0.158409,0.2,0.157895,0.142795,19,False,False
+10.1109/8.299565,IEEE Transactions on Antennas and Propagation,0.0,0.1,0.0,0.0,0.05,0.0,20,False,False
+10.1109/jproc.2009.2030240,Proceedings of the IEEE,0.0,0.0,0.0,0.0,0.0,0.0,23,False,False
+10.1109/jqe.2011.2149498,IEEE Journal of Quantum Electronics,0.0,0.047619,0.0,0.0,0.047619,0.0,21,False,False
+10.1109/led.2019.2899258,IEEE Electron Device Letters,0.0,0.055556,0.0,0.0,0.055556,0.0,18,False,False
+10.1109/lpt.2004.842322,IEEE Photonics Technology Letters,0.1,0.181818,0.066254,0.1,0.181818,0.066254,33,False,False
+10.1109/tac.1966.1098237,IEEE Transactions on Automatic Control,0.2,0.185185,0.16422,0.1,0.185185,0.085143,27,False,False
+10.1109/tac.2009.2031586,IEEE Transactions on Automatic Control,0.1,0.185185,0.063621,0.1,0.185185,0.110046,27,False,False
+10.1109/tac.2014.2342071,IEEE Transactions on Automatic Control,0.0,0.074074,0.0,0.1,0.074074,0.073364,27,False,False
+10.1109/tac.2019.2893978,IEEE Transactions on Automatic Control,0.1,0.37037,0.063621,0.3,0.333333,0.206416,27,False,False
+10.1109/taes.2006.314589,IEEE Transactions on Aerospace and Electronic Systems,0.0,0.0,0.0,0.0,0.0,0.0,19,False,False
+10.1109/taes.2013.6558045,IEEE Transactions on Aerospace and Electronic Systems,0.0,0.0,0.0,0.0,0.0,0.0,19,False,False
+10.1109/tmag.1972.1067359,IEEE Transactions on Magnetics,0.3,0.138462,0.307015,0.1,0.123077,0.063621,65,False,False
+10.1109/tmag.1981.1061465,IEEE Transactions on Magnetics,0.0,0.030769,0.0,0.0,0.046154,0.0,65,False,False
+10.1109/tmag.1985.1063744,IEEE Transactions on Magnetics,0.0,0.046154,0.0,0.0,0.046154,0.0,65,False,False
+10.1109/tmag.2005.855225,IEEE Transactions on Magnetics,0.0,0.076923,0.0,0.0,0.076923,0.0,65,False,False
+10.1109/tps.2017.2700211,IEEE Transactions on Plasma Science,0.0,0.0,0.0,0.0,0.0,0.0,21,False,False
+10.1111/1750-3841.14468,Journal of Food Science,0.0,0.083333,0.0,0.0,0.083333,0.0,24,False,False
+10.1111/ejn.13028,European Journal of Neuroscience,0.0,0.0,0.0,0.0,0.055556,0.0,18,False,False
+10.1111/j.1095-8649.1975.tb04609.x,Journal of Fish Biology,0.3,0.588235,0.242618,0.1,0.588235,0.078398,17,False,False
+10.1111/j.1095-8649.1991.tb04387.x,Journal of Fish Biology,0.3,0.294118,0.469,0.1,0.235294,0.220092,17,False,False
+10.1111/j.1151-2916.1991.tb06848.x,Journal of the American Ceramic Society,0.0,0.066667,0.0,0.0,0.1,0.0,30,False,False
+10.1111/j.1365-2044.1984.tb08934.x,Anaesthesia,0.0,0.052632,0.0,0.0,0.105263,0.0,19,False,False
+10.1111/j.1365-2044.1985.tb10504.x,Anaesthesia,0.1,0.315789,0.078398,0.1,0.263158,0.085143,19,False,False
+10.1111/j.1365-2133.2007.07933.x,British Journal of Dermatology,0.1,0.214286,0.220092,0.1,0.142857,0.220092,14,False,False
+10.1111/j.1365-2133.2009.09508.x,British Journal of Dermatology,0.0,0.0,0.0,0.0,0.0,0.0,14,False,False
+10.1111/j.1365-2141.1981.tb02752.x,British Journal of Haematology,0.1,0.052632,0.085143,0.1,0.052632,0.066254,19,False,False
+10.1111/j.1365-2141.1984.tb03957.x,British Journal of Haematology,0.0,0.052632,0.0,0.0,0.052632,0.0,19,False,False
+10.1111/j.1365-2141.1991.tb04460.x,British Journal of Haematology,0.1,0.157895,0.220092,0.1,0.157895,0.220092,19,False,False
+10.1111/j.1365-2621.1979.tb09109.x,Journal of Food Science,0.0,0.166667,0.0,0.1,0.166667,0.073364,24,False,False
+10.1111/j.1365-2621.1985.tb13292.x,Journal of Food Science,0.0,0.083333,0.0,0.0,0.083333,0.0,24,False,False
+10.1111/j.1365-2621.2001.tb11324.x,Journal of Food Science,0.0,0.041667,0.0,0.0,0.083333,0.0,24,False,False
+10.1111/j.1365-2958.2004.04135.x,Molecular Microbiology,0.1,0.058824,0.063621,0.0,0.058824,0.0,17,False,False
+10.1111/j.1365-2966.2006.10979.x,Monthly Notices of the Royal Astronomical Society,0.2,0.084337,0.135685,0.3,0.084337,0.21145,83,False,False
+10.1111/j.1365-2966.2006.11029.x,Monthly Notices of the Royal Astronomical Society,0.4,0.373494,0.513529,0.4,0.373494,0.522496,83,False,False
+10.1111/j.1365-2966.2010.17130.x,Monthly Notices of the Royal Astronomical Society,0.0,0.072289,0.0,0.2,0.096386,0.133052,83,False,False
+10.1111/j.1432-1033.1981.tb05635.x,European Journal of Biochemistry,0.1,0.020833,0.069431,0.1,0.041667,0.066254,48,False,False
+10.1111/j.1432-1033.1983.tb07464.x,European Journal of Biochemistry,0.0,0.0,0.0,0.0,0.0,0.0,48,False,False
+10.1111/j.1432-1033.1991.tb16287.x,European Journal of Biochemistry,0.0,0.0625,0.0,0.0,0.0625,0.0,48,False,False
+10.1111/j.1432-1033.1996.0143h.x,European Journal of Biochemistry,0.0,0.041667,0.0,0.0,0.041667,0.0,48,False,False
+10.1111/j.1471-4159.1992.tb09771.x,Journal of Neurochemistry,0.2,0.066667,0.330138,0.2,0.066667,0.358954,45,False,False
+10.1111/j.1471-4159.1993.tb05861.x,Journal of Neurochemistry,0.2,0.155556,0.147829,0.0,0.133333,0.0,45,False,False
+10.1111/j.1471-4159.2005.03420.x,Journal of Neurochemistry,0.1,0.111111,0.069431,0.1,0.111111,0.063621,45,False,False
+10.1111/j.1471-4159.2006.03954.x,Journal of Neurochemistry,0.1,0.133333,0.138862,0.3,0.133333,0.368856,45,False,False
+10.1111/j.1476-5381.1994.tb14777.x,British Journal of Pharmacology,0.3,0.117647,0.312049,0.2,0.264706,0.358954,34,False,False
+10.1111/j.1476-5381.1995.tb13242.x,British Journal of Pharmacology,0.1,0.117647,0.078398,0.1,0.147059,0.094788,34,False,False
+10.1111/j.1528-1167.2005.18505_9.x,Epilepsia,0.0,0.0,0.0,0.0,0.0,0.0,20,False,False
+10.1111/j.1532-5415.2008.01983.x,Journal of the American Geriatrics Society,0.0,0.3,0.0,0.1,0.15,0.066254,20,False,False
+10.1111/j.1574-6968.1980.tb05658.x,FEMS Microbiology Letters,0.0,0.037037,0.0,0.0,0.037037,0.0,27,False,False
+10.1111/j.1755-3768.1977.tb08272.x,Acta Ophthalmologica,0.0,0.0,0.0,0.0,0.0,0.0,25,False,False
+10.1111/j.1755-3768.2014.s052.x,Acta Ophthalmologica,0.0,0.0,0.0,0.0,0.04,0.0,25,False,False
+10.1111/jgs.13600,Journal of the American Geriatrics Society,0.1,0.15,0.085143,0.1,0.1,0.094788,20,False,False
+10.1111/mmi.13311,Molecular Microbiology,0.0,0.235294,0.0,0.0,0.117647,0.0,17,False,False
+10.1113/jphysiol.1982.sp014255,The Journal of Physiology,0.0,0.029412,0.0,0.0,0.058824,0.0,34,False,False
+10.1113/jphysiol.2002.022855,The Journal of Physiology,0.0,0.029412,0.0,0.1,0.058824,0.063621,34,False,False
+10.1116/1.580234,"Journal of Vacuum Science & Technology A: Vacuum, Surfaces, and Films",0.1,0.157895,0.085143,0.1,0.210526,0.085143,19,False,False
+10.1117/1.3156021,Optical Engineering,0.0,0.0,0.0,0.0,0.0,0.0,22,False,False
+10.1117/1.oe.54.5.054102,Optical Engineering,0.1,0.045455,0.063621,0.1,0.045455,0.085143,22,False,False
+10.1118/1.2760388,Medical Physics,0.0,0.166667,0.0,0.0,0.166667,0.0,60,False,False
+10.1118/1.3468154,Medical Physics,0.2,0.083333,0.195189,0.3,0.133333,0.249363,60,False,False
+10.1118/1.3612866,Medical Physics,0.4,0.133333,0.337886,0.4,0.15,0.347629,60,False,False
+10.1118/1.3613366,Medical Physics,0.0,0.016667,0.0,0.0,0.033333,0.0,60,False,False
+10.1118/1.4736199,Medical Physics,0.1,0.083333,0.110046,0.1,0.083333,0.063621,60,False,False
+10.1118/1.4815517,Medical Physics,0.4,0.116667,0.353598,0.3,0.2,0.422575,60,False,False
+10.1118/1.4924446,Medical Physics,0.0,0.016667,0.0,0.0,0.016667,0.0,60,False,False
+10.1118/1.4942484,Medical Physics,0.0,0.016667,0.0,0.0,0.05,0.0,60,False,False
+10.1118/1.4956723,Medical Physics,0.1,0.15,0.220092,0.2,0.133333,0.289523,60,False,False
+10.1121/1.1894634,The Journal of the Acoustical Society of America,0.1,0.05,0.066254,0.1,0.08,0.078398,172,False,False
+10.1121/1.2029841,The Journal of the Acoustical Society of America,0.0,0.09,0.0,0.2,0.09,0.208294,172,False,False
+10.1121/1.2143639,The Journal of the Acoustical Society of America,0.5,0.1,0.648932,0.5,0.1,0.648932,172,False,False
+10.1121/1.2144103,The Journal of the Acoustical Society of America,0.5,0.19,0.419852,0.4,0.22,0.356879,172,False,False
+10.1121/1.2935716,The Journal of the Acoustical Society of America,0.7,0.21,0.769526,0.6,0.21,0.55778,172,False,False
+10.1121/1.2942548,The Journal of the Acoustical Society of America,0.0,0.05,0.0,0.1,0.07,0.069431,172,False,False
+10.1121/1.381084,The Journal of the Acoustical Society of America,0.6,0.34,0.580602,0.7,0.34,0.650033,172,False,False
+10.1121/1.387165,The Journal of the Acoustical Society of America,0.2,0.05,0.358954,0.3,0.05,0.381134,172,False,False
+10.1121/1.408958,The Journal of the Acoustical Society of America,0.4,0.37,0.481535,0.6,0.36,0.652371,172,False,False
+10.1121/1.415382,The Journal of the Acoustical Society of America,0.3,0.2,0.383633,0.3,0.15,0.453743,172,False,False
+10.1121/1.4755741,The Journal of the Acoustical Society of America,0.4,0.23,0.332174,0.4,0.2,0.500973,172,False,False
+10.1121/1.4786261,The Journal of the Acoustical Society of America,0.1,0.04,0.220092,0.1,0.04,0.066254,172,False,False
+10.1121/1.4794400,The Journal of the Acoustical Society of America,0.3,0.22,0.199306,0.1,0.1,0.066254,172,False,False
+10.1121/1.4806034,The Journal of the Acoustical Society of America,0.2,0.07,0.283713,0.3,0.07,0.353144,172,False,False
+10.1121/1.5010170,The Journal of the Acoustical Society of America,0.2,0.03,0.305235,0.1,0.08,0.220092,172,False,False
+10.1128/aac.00266-08,Antimicrobial Agents and Chemotherapy,0.3,0.146341,0.297369,0.3,0.243902,0.388244,41,False,False
+10.1128/aac.01024-06,Antimicrobial Agents and Chemotherapy,0.3,0.097561,0.453743,0.3,0.121951,0.469,41,False,False
+10.1128/aac.05388-11,Antimicrobial Agents and Chemotherapy,0.0,0.0,0.0,0.0,0.073171,0.0,41,False,False
+10.1128/aac.05721-11,Antimicrobial Agents and Chemotherapy,0.1,0.04878,0.073364,0.2,0.04878,0.144652,41,False,False
+10.1128/aac.10.4.573,Antimicrobial Agents and Chemotherapy,0.3,0.121951,0.353144,0.3,0.121951,0.35971,41,False,False
+10.1128/aem.00850-13,Applied and Environmental Microbiology,0.0,0.0,0.0,0.0,0.043478,0.0,23,False,False
+10.1128/aem.01144-12,Applied and Environmental Microbiology,0.0,0.043478,0.0,0.0,0.173913,0.0,23,False,False
+10.1128/aem.67.12.5675-5682.2001,Applied and Environmental Microbiology,0.0,0.086957,0.0,0.0,0.217391,0.0,23,False,False
+10.1128/jb.00013-09,Journal of Bacteriology,0.0,0.047619,0.0,0.1,0.047619,0.069431,42,False,False
+10.1128/jb.01050-12,Journal of Bacteriology,0.1,0.071429,0.069431,0.0,0.071429,0.0,42,False,False
+10.1128/jb.173.16.5230-5233.1991,Journal of Bacteriology,0.1,0.119048,0.078398,0.1,0.095238,0.073364,42,False,False
+10.1128/jb.186.16.5303-5310.2004,Journal of Bacteriology,0.2,0.357143,0.330138,0.2,0.333333,0.305235,42,False,False
+10.1128/jcm.01106-13,Journal of Clinical Microbiology,0.0,0.035714,0.0,0.0,0.071429,0.0,28,False,False
+10.1128/jcm.02549-12,Journal of Clinical Microbiology,0.3,0.214286,0.268455,0.2,0.214286,0.31488,28,False,False
+10.1128/jcm.41.6.2577-2586.2003,Journal of Clinical Microbiology,0.1,0.178571,0.094788,0.1,0.142857,0.138862,28,False,False
+10.1128/jcm.42.7.3353-3355.2004,Journal of Clinical Microbiology,0.2,0.214286,0.173187,0.3,0.25,0.222128,28,False,False
+10.1128/jvi.00220-08,Journal of Virology,0.5,0.465116,0.648932,0.8,0.55814,0.857981,43,False,False
+10.1128/jvi.01450-07,Journal of Virology,0.2,0.255814,0.144652,0.2,0.395349,0.212226,43,False,False
+10.1128/mcb.01093-09,Molecular and Cellular Biology,0.0,0.181818,0.0,0.0,0.181818,0.0,33,False,False
+10.1128/mcb.11.7.3573,Molecular and Cellular Biology,0.3,0.151515,0.271088,0.3,0.212121,0.289977,33,False,False
+10.1128/mcb.14.9.6317,Molecular and Cellular Biology,0.2,0.181818,0.142019,0.3,0.242424,0.236905,33,False,False
+10.1128/mcb.18.8.4914,Molecular and Cellular Biology,0.1,0.242424,0.069431,0.2,0.242424,0.179477,33,False,False
+10.1128/mcb.20.13.4910-4921.2000,Molecular and Cellular Biology,0.1,0.242424,0.110046,0.2,0.181818,0.1763,33,False,False
+10.1128/mcb.21.9.3244-3255.2001,Molecular and Cellular Biology,0.1,0.060606,0.094788,0.1,0.060606,0.220092,33,False,False
+10.1136/adc.60.1.8,Archives of Disease in Childhood,0.1,0.142857,0.220092,0.1,0.095238,0.220092,21,False,False
+10.1136/bjo.58.7.704,British Journal of Ophthalmology,0.0,0.157895,0.0,0.0,0.157895,0.0,19,False,False
+10.1136/bjo.82.6.709,British Journal of Ophthalmology,0.1,0.368421,0.138862,0.1,0.368421,0.138862,19,False,False
+10.1136/bmjopen-2017-018954,BMJ Open,0.0,0.055556,0.0,0.0,0.055556,0.0,18,False,False
+10.1136/gut.11.11.891,Gut,0.0,0.0,0.0,0.0,0.0,0.0,31,False,False
+10.1136/gut.51.2.298-a,Gut,0.1,0.064516,0.069431,0.1,0.064516,0.078398,31,False,False
+10.1136/heart.85.4.375,Heart,0.0,0.0,0.0,0.0,0.0,0.0,28,False,False
+10.1136/heartjnl-2016-309890.105,Heart,0.1,0.178571,0.073364,0.1,0.142857,0.094788,28,False,False
+10.1136/jcp.37.3.329,Journal of Clinical Pathology,0.0,0.176471,0.0,0.0,0.058824,0.0,17,False,False
+10.1136/jnnp.2010.226340.130,"Journal of Neurology, Neurosurgery & Psychiatry",0.0,0.033333,0.0,0.0,0.033333,0.0,30,False,False
+10.1136/jnnp.59.6.662,"Journal of Neurology, Neurosurgery & Psychiatry",0.0,0.0,0.0,0.0,0.0,0.0,30,False,False
+10.1139/m89-016,Canadian Journal of Microbiology,0.0,0.176471,0.0,0.0,0.058824,0.0,17,False,False
+10.1139/v69-380,Canadian Journal of Chemistry,0.1,0.058824,0.094788,0.1,0.088235,0.085143,34,False,False
+10.1139/v78-026,Canadian Journal of Chemistry,0.1,0.088235,0.073364,0.1,0.088235,0.085143,34,False,False
+10.1139/z79-295,Canadian Journal of Zoology,0.0,0.08,0.0,0.0,0.04,0.0,25,False,False
+10.1139/z89-342,Canadian Journal of Zoology,0.0,0.0,0.0,0.0,0.0,0.0,25,False,False
+10.1143/jjap.27.l2044,Japanese Journal of Applied Physics,0.0,0.031579,0.0,0.0,0.021053,0.0,95,False,False
+10.1143/jjap.29.l1833,Japanese Journal of Applied Physics,0.0,0.021053,0.0,0.0,0.021053,0.0,95,False,False
+10.1143/jjap.43.3672,Japanese Journal of Applied Physics,0.0,0.010526,0.0,0.1,0.021053,0.063621,95,False,False
+10.1143/jjap.44.8547,Japanese Journal of Applied Physics,0.2,0.063158,0.283713,0.3,0.073684,0.287626,95,False,False
+10.1143/jjap.49.04dg23,Japanese Journal of Applied Physics,0.2,0.147368,0.283713,0.2,0.105263,0.29849,95,False,False
+10.1143/jpsj.16.1249,Journal of the Physical Society of Japan,0.0,0.02381,0.0,0.0,0.02381,0.0,42,False,False
+10.1143/jpsj.19.454,Journal of the Physical Society of Japan,0.1,0.095238,0.110046,0.2,0.095238,0.179931,42,False,False
+10.1143/jpsj.77.114802,Journal of the Physical Society of Japan,0.0,0.047619,0.0,0.1,0.047619,0.066254,42,False,False
+10.1143/jpsj.78.063702,Journal of the Physical Society of Japan,0.1,0.071429,0.110046,0.1,0.071429,0.138862,42,False,False
+10.1148/123.2.289,Radiology,0.0,0.054054,0.0,0.1,0.054054,0.110046,37,False,False
+10.1148/54.4.595,Radiology,0.0,0.0,0.0,0.0,0.0,0.0,37,False,False
+10.1148/60.1.68,Radiology,0.0,0.0,0.0,0.0,0.0,0.0,37,False,False
+10.1148/66.4.509,Radiology,0.0,0.027027,0.0,0.0,0.054054,0.0,37,False,False
+10.1148/radiol.13131470,Radiology,0.1,0.054054,0.220092,0.1,0.081081,0.094788,37,False,False
+10.1148/radiol.2312030543,Radiology,0.0,0.054054,0.0,0.0,0.054054,0.0,37,False,False
+10.1148/radiology.170.2.2911673,Radiology,0.0,0.027027,0.0,0.0,0.054054,0.0,37,False,False
+10.1149/1.1837219,Journal of The Electrochemical Society,0.1,0.118644,0.073364,0.2,0.101695,0.16422,59,False,False
+10.1149/1.2781076,Journal of The Electrochemical Society,0.2,0.169492,0.16422,0.2,0.186441,0.31488,59,False,False
+10.1149/1.3086763,Journal of The Electrochemical Society,0.0,0.033898,0.0,0.0,0.050847,0.0,59,False,False
+10.1152/ajpheart.1986.251.6.h1292,American Journal of Physiology-Heart and Circulatory Physiology,0.1,0.137931,0.220092,0.2,0.172414,0.212226,29,False,False
+10.1152/ajpheart.1994.266.5.h1951,American Journal of Physiology-Heart and Circulatory Physiology,0.1,0.137931,0.073364,0.0,0.068966,0.0,29,False,False
+10.1152/ajpheart.1994.267.4.h1523,American Journal of Physiology-Heart and Circulatory Physiology,0.0,0.068966,0.0,0.0,0.137931,0.0,29,False,False
+10.1152/ajpheart.1997.272.3.h1205,American Journal of Physiology-Heart and Circulatory Physiology,0.0,0.068966,0.0,0.0,0.103448,0.0,29,False,False
+10.1152/jappl.1956.9.1.69,Journal of Applied Physiology,0.1,0.05,0.069431,0.1,0.1,0.073364,40,False,False
+10.1152/jappl.1983.54.1.284,Journal of Applied Physiology,0.1,0.15,0.220092,0.2,0.125,0.286346,40,False,False
+10.1152/jappl.1988.65.2.509,Journal of Applied Physiology,0.3,0.2,0.215383,0.2,0.175,0.136985,40,False,False
+10.1152/jappl.1989.66.3.1258,Journal of Applied Physiology,0.2,0.225,0.1763,0.2,0.175,0.248908,40,False,False
+10.1155/2014/352385,BioMed Research International,0.0,0.090909,0.0,0.1,0.090909,0.073364,22,False,False
+10.1155/2015/259157,BioMed Research International,0.0,0.0,0.0,0.0,0.0,0.0,22,False,False
+10.1155/2015/281214,BioMed Research International,0.0,0.0,0.0,0.0,0.0,0.0,22,False,False
+10.1155/2015/313692,BioMed Research International,0.0,0.045455,0.0,0.0,0.136364,0.0,22,False,False
+10.1155/2017/5897298,BioMed Research International,0.0,0.0,0.0,0.0,0.0,0.0,22,False,False
+10.1155/2018/5214369,BioMed Research International,0.0,0.0,0.0,0.0,0.0,0.0,22,False,False
+10.1158/0008-5472.can-07-5575,Cancer Research,0.2,0.22,0.151762,0.3,0.34,0.378599,135,False,False
+10.1158/1078-0432.ccr-11-0767,Clinical Cancer Research,0.0,0.05,0.0,0.0,0.05,0.0,20,False,False
+10.1158/1078-0432.ccr-18-2402,Clinical Cancer Research,0.0,0.15,0.0,0.0,0.15,0.0,20,False,False
+10.1158/1538-7445.am10-lb-346,Cancer Research,0.5,0.39,0.382716,0.7,0.47,0.750637,135,False,False
+10.1158/1538-7445.am2012-4442,Cancer Research,0.0,0.2,0.0,0.2,0.23,0.358954,135,False,False
+10.1158/1538-7445.am2014-ct212,Cancer Research,0.2,0.17,0.358954,0.3,0.26,0.371854,135,False,False
+10.1158/1538-7445.am2014-sy36-01,Cancer Research,0.4,0.21,0.281637,0.4,0.29,0.324584,135,False,False
+10.1158/1538-7445.am2018-2827,Cancer Research,0.0,0.06,0.0,0.0,0.16,0.0,135,False,False
+10.1158/1538-7445.sabcs15-p2-05-26,Cancer Research,0.0,0.13,0.0,0.1,0.16,0.138862,135,False,False
+10.1158/1538-7445.tme16-c30,Cancer Research,0.2,0.39,0.142019,0.5,0.5,0.593361,135,False,False
+10.1161/01.cir.0000142858.44680.27,Circulation,0.1,0.194444,0.078398,0.1,0.194444,0.138862,36,False,False
+10.1161/01.cir.10.1.94,Circulation,0.0,0.0,0.0,0.0,0.0,0.0,36,False,False
+10.1161/01.cir.52.6.1023,Circulation,0.2,0.277778,0.148764,0.3,0.277778,0.218016,36,False,False
+10.1161/01.cir.71.4.693,Circulation,0.1,0.222222,0.138862,0.3,0.222222,0.236807,36,False,False
+10.1161/01.hyp.13.2.91,Hypertension,0.0,0.294118,0.0,0.0,0.294118,0.0,17,False,False
+10.1161/01.hyp.19.4.371,Hypertension,0.0,0.352941,0.0,0.2,0.411765,0.217261,17,False,False
+10.1161/circulationaha.104.512475,Circulation,0.0,0.0,0.0,0.0,0.055556,0.0,36,False,False
+10.1161/circulationaha.105.596593,Circulation,0.0,0.0,0.0,0.0,0.027778,0.0,36,False,False
+10.1161/circulationaha.117.030811,Circulation,0.2,0.166667,0.217261,0.2,0.166667,0.188444,36,False,False
+10.1161/strokeaha.118.023779,Stroke,0.1,0.09375,0.073364,0.1,0.09375,0.073364,32,False,False
+10.11646/zootaxa.2931.1.5,Zootaxa,0.2,0.173913,0.248908,0.2,0.173913,0.330138,23,False,False
+10.11646/zootaxa.4013.3.3,Zootaxa,0.4,0.608696,0.503607,0.5,0.73913,0.627507,23,False,False
+10.11646/zootaxa.4032.1.3,Zootaxa,0.3,0.782609,0.286692,0.2,0.782609,0.283713,23,False,False
+10.11646/zootaxa.4057.3.8,Zootaxa,0.5,0.695652,0.604686,0.6,0.608696,0.56489,23,False,False
+10.11646/zootaxa.4476.1.12,Zootaxa,0.0,0.304348,0.0,0.2,0.217391,0.173187,23,False,False
+10.1166/jnn.2015.9218,Journal of Nanoscience and Nanotechnology,0.0,0.041667,0.0,0.0,0.083333,0.0,24,False,False
+10.1166/jnn.2016.13137,Journal of Nanoscience and Nanotechnology,0.1,0.083333,0.073364,0.1,0.125,0.078398,24,False,False
+10.1167/10.7.575,Journal of Vision,0.1,0.090909,0.220092,0.2,0.060606,0.173187,33,False,False
+10.1167/12.9.634,Journal of Vision,0.1,0.030303,0.110046,0.0,0.030303,0.0,33,False,False
+10.1167/8.6.914,Journal of Vision,0.0,0.121212,0.0,0.0,0.090909,0.0,33,False,False
+10.1172/jci111201,Journal of Clinical Investigation,0.0,0.083333,0.0,0.0,0.111111,0.0,36,False,False
+10.1172/jci112500,Journal of Clinical Investigation,0.0,0.083333,0.0,0.0,0.083333,0.0,36,False,False
+10.1172/jci27013,Journal of Clinical Investigation,0.0,0.0,0.0,0.0,0.0,0.0,36,False,False
+10.1177/0002716206288846,The ANNALS of the American Academy of Political and Social Science,0.1,0.176471,0.138862,0.1,0.176471,0.220092,17,False,False
+10.1177/000271621606800135,The ANNALS of the American Academy of Political and Social Science,0.1,0.117647,0.069431,0.1,0.117647,0.085143,17,False,False
+10.1177/0194599815573224,Otolaryngology-Head and Neck Surgery,0.0,0.038462,0.0,0.0,0.038462,0.0,26,False,False
+10.1177/0361198106198200106,Transportation Research Record: Journal of the Transportation Research Board,0.1,0.045455,0.220092,0.1,0.045455,0.220092,22,False,False
+10.1177/154193120004400816,Proceedings of the Human Factors and Ergonomics Society Annual Meeting,0.0,0.111111,0.0,0.0,0.111111,0.0,18,False,False
+10.1177/154193120304701011,Proceedings of the Human Factors and Ergonomics Society Annual Meeting,0.0,0.055556,0.0,0.0,0.0,0.0,18,False,False
+10.1177/154193120805201307,Proceedings of the Human Factors and Ergonomics Society Annual Meeting,0.0,0.0,0.0,0.0,0.0,0.0,18,False,False
+10.1177/154193129804200407,Proceedings of the Human Factors and Ergonomics Society Annual Meeting,0.0,0.222222,0.0,0.0,0.222222,0.0,18,False,False
+10.1182/blood-2012-07-440099,Blood,0.1,0.12,0.220092,0.1,0.12,0.220092,25,False,False
+10.1190/1.1443898,GEOPHYSICS,0.0,0.0,0.0,0.0,0.055556,0.0,18,False,False
+10.1196/annals.1398.045,Annals of the New York Academy of Sciences,0.0,0.090909,0.0,0.0,0.090909,0.0,22,False,False
+10.1196/annals.1414.024,Annals of the New York Academy of Sciences,0.0,0.0,0.0,0.0,0.0,0.0,22,False,False
+10.1196/annals.1416.008,Annals of the New York Academy of Sciences,0.0,0.045455,0.0,0.0,0.045455,0.0,22,False,False
+10.1200/jco.1984.2.7.774,Journal of Clinical Oncology,0.0,0.06383,0.0,0.2,0.074468,0.168152,94,False,False
+10.1200/jco.2010.28.15_suppl.1120,Journal of Clinical Oncology,0.3,0.180851,0.239441,0.3,0.223404,0.283515,94,False,False
+10.1200/jco.2012.30.4_suppl.485,Journal of Clinical Oncology,0.1,0.148936,0.220092,0.1,0.138298,0.069431,94,False,False
+10.1200/jco.2014.32.15_suppl.3566,Journal of Clinical Oncology,0.1,0.170213,0.069431,0.1,0.212766,0.110046,94,False,False
+10.1200/jco.2014.32.15_suppl.7042,Journal of Clinical Oncology,0.0,0.053191,0.0,0.0,0.031915,0.0,94,False,False
+10.1200/jco.2014.32.4_suppl.269,Journal of Clinical Oncology,0.1,0.095745,0.063621,0.2,0.12766,0.173667,94,False,False
+10.1200/jco.2014.56.5754,Journal of Clinical Oncology,0.0,0.021277,0.0,0.0,0.042553,0.0,94,False,False
+10.1200/jco.2015.33.3_suppl.719,Journal of Clinical Oncology,0.1,0.117021,0.063621,0.1,0.095745,0.138862,94,False,False
+10.1200/jco.2016.34.15_suppl.590,Journal of Clinical Oncology,0.5,0.212766,0.478704,0.5,0.180851,0.567721,94,False,False
+10.1200/jco.2016.34.4_suppl.230,Journal of Clinical Oncology,0.3,0.244681,0.25833,0.5,0.287234,0.452147,94,False,False
+10.1200/jco.2016.71.4147,Journal of Clinical Oncology,0.2,0.191489,0.142795,0.5,0.212766,0.432279,94,False,False
+10.1200/jco.2017.35.8_suppl.216,Journal of Clinical Oncology,0.0,0.117021,0.0,0.1,0.159574,0.063621,94,False,False
+10.1200/jco.2018.36.15_suppl.1034,Journal of Clinical Oncology,0.0,0.191489,0.0,0.1,0.234043,0.110046,94,False,False
+10.1200/jco.2018.36.15_suppl.2549,Journal of Clinical Oncology,0.3,0.223404,0.388244,0.9,0.287234,0.933746,94,False,False
+10.1200/jco.2018.36.15_suppl.e20033,Journal of Clinical Oncology,0.3,0.12766,0.268455,0.4,0.117021,0.341819,94,False,False
+10.1200/jco.2018.36.4_suppl.712,Journal of Clinical Oncology,0.1,0.06383,0.094788,0.1,0.074468,0.094788,94,False,False
+10.1210/endo-106-1-13,Endocrinology,0.1,0.105263,0.073364,0.2,0.105263,0.161043,57,False,False
+10.1210/endo-107-5-1556,Endocrinology,0.2,0.035088,0.248908,0.2,0.052632,0.208294,57,False,False
+10.1210/endo.133.5.8404657,Endocrinology,0.3,0.175439,0.237584,0.1,0.175439,0.063621,57,False,False
+10.1210/jc.2007-1525,The Journal of Clinical Endocrinology & Metabolism,0.2,0.191489,0.129875,0.2,0.191489,0.135685,47,False,False
+10.1210/jc.2016-3388,The Journal of Clinical Endocrinology & Metabolism,0.0,0.12766,0.0,0.1,0.148936,0.220092,47,False,False
+10.1210/jcem.86.11.8043,The Journal of Clinical Endocrinology & Metabolism,0.3,0.191489,0.286692,0.3,0.191489,0.378599,47,False,False
+10.1212/wnl.33.7.885,Neurology,0.1,0.04,0.094788,0.0,0.04,0.0,50,False,False
+10.1212/wnl.46.4.1177,Neurology,0.0,0.08,0.0,0.0,0.08,0.0,50,False,False
+10.1212/wnl.48.6.1540,Neurology,0.0,0.0,0.0,0.0,0.0,0.0,50,False,False
+10.1213/00000539-199705000-00055,Anesthesia & Analgesia,0.0,0.0,0.0,0.0,0.0,0.0,28,False,False
+10.1213/01.ane.0000105862.78906.3d,Anesthesia & Analgesia,0.2,0.107143,0.31488,0.2,0.142857,0.286346,28,False,False
+10.1213/01.ane.0000194590.82645.4c,Anesthesia & Analgesia,0.3,0.464286,0.383633,0.4,0.464286,0.454498,28,False,False
+10.1213/ane.0b013e3181a90846,Anesthesia & Analgesia,0.0,0.0,0.0,0.0,0.071429,0.0,28,False,False
+10.1227/00006123-199301000-00024,Neurosurgery,0.0,0.0,0.0,0.0,0.0,0.0,24,False,False
+10.1227/neu.0b013e31827d1012,Neurosurgery,0.0,0.083333,0.0,0.1,0.083333,0.063621,24,False,False
+10.1246/bcsj.20180387,Bulletin of the Chemical Society of Japan,0.0,0.020833,0.0,0.0,0.020833,0.0,48,False,False
+10.1246/bcsj.42.1509,Bulletin of the Chemical Society of Japan,0.1,0.125,0.110046,0.1,0.083333,0.138862,48,False,False
+10.1246/bcsj.51.2622,Bulletin of the Chemical Society of Japan,0.0,0.083333,0.0,0.0,0.0625,0.0,48,False,False
+10.1246/bcsj.52.1816,Bulletin of the Chemical Society of Japan,0.2,0.083333,0.217261,0.1,0.083333,0.220092,48,False,False
+10.1246/bcsj.63.702,Bulletin of the Chemical Society of Japan,0.1,0.0625,0.063621,0.0,0.083333,0.0,48,False,False
+10.1246/bcsj.79.1766,Bulletin of the Chemical Society of Japan,0.1,0.041667,0.094788,0.1,0.041667,0.110046,48,False,False
+10.1246/cl.1995.159,Chemistry Letters,0.0,0.027027,0.0,0.0,0.0,0.0,37,False,False
+10.1246/cl.2012.168,Chemistry Letters,0.0,0.0,0.0,0.0,0.0,0.0,37,False,False
+10.1248/cpb.45.1073,CHEMICAL & PHARMACEUTICAL BULLETIN,0.0,0.064516,0.0,0.0,0.032258,0.0,31,False,False
+10.1248/cpb.47.133,CHEMICAL & PHARMACEUTICAL BULLETIN,0.0,0.0,0.0,0.0,0.0,0.0,31,False,False
+10.1248/cpb.49.1132,CHEMICAL & PHARMACEUTICAL BULLETIN,0.0,0.0,0.0,0.0,0.032258,0.0,31,False,False
+10.1249/01.mss.0000401622.57669.2e,Medicine & Science in Sports & Exercise,0.5,0.152174,0.454844,0.6,0.206522,0.565825,92,False,False
+10.1249/01.mss.0000538505.30337.f0,Medicine & Science in Sports & Exercise,0.3,0.086957,0.224663,0.3,0.097826,0.424926,92,False,False
+10.1259/0007-1285-54-643-565,The British Journal of Radiology,0.3,0.347826,0.278198,0.4,0.347826,0.363526,23,False,False
+10.1259/0007-1285-56-661-41,The British Journal of Radiology,0.0,0.0,0.0,0.0,0.0,0.0,23,False,False
+10.1259/bjr/66917189,The British Journal of Radiology,0.0,0.0,0.0,0.0,0.043478,0.0,23,False,False
+10.1289/ehp.8351195,Environmental Health Perspectives,0.0,0.055556,0.0,0.0,0.055556,0.0,18,False,False
+10.1299/jsmemecjo.2003.3.0_27,The proceedings of the JSME annual meeting,0.0,0.0,0.0,0.0,0.0,0.0,32,False,False
+10.1299/jsmermd.2008._2a1-i18_1,The Proceedings of JSME annual Conference on Robotics and Mechatronics (Robomec),0.1,0.65,0.066254,0.1,0.65,0.066254,20,False,False
+10.1299/jsmermd.2010._2a1-c13_1,The Proceedings of JSME annual Conference on Robotics and Mechatronics (Robomec),0.1,0.05,0.073364,0.1,0.05,0.138862,20,False,False
+10.1299/kikaib.63.2209,Transactions of the Japan Society of Mechanical Engineers Series B,0.0,0.055556,0.0,0.0,0.0,0.0,18,False,False
+10.1299/kikaib.70.789,Transactions of the Japan Society of Mechanical Engineers Series B,0.1,0.055556,0.138862,0.1,0.055556,0.220092,18,False,False
+10.1299/kikaic.54.151,Transactions of the Japan Society of Mechanical Engineers Series C,0.3,0.153846,0.469,0.3,0.153846,0.424926,26,False,False
+10.1306/04180807079,AAPG Bulletin,0.4,0.451613,0.510352,0.8,0.483871,0.8237,31,False,False
+10.1306/20b23647-170d-11d7-8645000102c1865d,AAPG Bulletin,0.3,0.322581,0.246551,0.3,0.322581,0.428385,31,False,False
+10.1306/5d25c7b9-16c1-11d7-8645000102c1865d,AAPG Bulletin,0.1,0.354839,0.110046,0.5,0.387097,0.470102,31,False,False
+10.1306/5d25cdd5-16c1-11d7-8645000102c1865d,AAPG Bulletin,0.1,0.322581,0.220092,0.4,0.258065,0.49118,31,False,False
+10.1306/94886bbe-1704-11d7-8645000102c1865d,AAPG Bulletin,0.3,0.548387,0.246551,0.8,0.612903,0.870125,31,False,False
+10.1364/ao.31.004405,Applied Optics,0.0,0.044118,0.0,0.0,0.073529,0.0,68,False,False
+10.1364/ao.31.006122,Applied Optics,0.1,0.058824,0.138862,0.1,0.058824,0.094788,68,False,False
+10.1364/ao.36.003155,Applied Optics,0.3,0.132353,0.249664,0.2,0.088235,0.173667,68,False,False
+10.1364/ao.46.004570,Applied Optics,0.1,0.073529,0.138862,0.1,0.088235,0.073364,68,False,False
+10.1364/oe.20.010971,Optics Express,0.1,0.063492,0.078398,0.2,0.063492,0.305235,63,False,False
+10.1364/oe.21.006353,Optics Express,0.1,0.063492,0.138862,0.1,0.063492,0.138862,63,False,False
+10.1364/oe.23.017584,Optics Express,0.2,0.142857,0.16422,0.3,0.142857,0.257875,63,False,False
+10.1364/oe.26.011934,Optics Express,0.5,0.111111,0.497796,0.3,0.15873,0.283515,63,False,False
+10.1364/ol.16.000141,Optics Letters,0.2,0.225,0.168152,0.2,0.225,0.133052,40,False,False
+10.1364/ol.27.002043,Optics Letters,0.0,0.05,0.0,0.0,0.05,0.0,40,False,False
+10.1364/ol.36.002527,Optics Letters,0.0,0.275,0.0,0.0,0.275,0.0,40,False,False
+10.1364/ol.40.004352,Optics Letters,0.0,0.125,0.0,0.1,0.175,0.066254,40,False,False
+10.1364/opex.12.001011,Optics Express,0.0,0.015873,0.0,0.0,0.031746,0.0,63,False,False
+10.1364/opex.14.000914,Optics Express,0.1,0.111111,0.078398,0.1,0.174603,0.078398,63,False,False
+10.14423/smj.0000000000000884,Southern Medical Journal,0.0,0.0,0.0,0.0,0.0,0.0,16,False,False
+10.1523/jneurosci.02-05-00562.1982,The Journal of Neuroscience,0.0,0.15,0.0,0.0,0.15,0.0,20,False,False
+10.1523/jneurosci.20-01-00196.2000,The Journal of Neuroscience,0.1,0.35,0.138862,0.1,0.35,0.138862,20,False,False
+10.1523/jneurosci.20-01-j0005.2000,The Journal of Neuroscience,0.0,0.05,0.0,0.0,0.05,0.0,20,False,False
+10.1523/jneurosci.3452-04.2005,Journal of Neuroscience,0.0,0.238095,0.0,0.0,0.238095,0.0,21,False,False
+10.1523/jneurosci.5288-13.2014,Journal of Neuroscience,0.0,0.095238,0.0,0.0,0.095238,0.0,21,False,False
+10.1557/proc-270-457,MRS Proceedings,0.0,0.050505,0.0,0.1,0.060606,0.069431,99,False,False
+10.1557/proc-309-121,MRS Proceedings,0.0,0.020202,0.0,0.0,0.020202,0.0,99,False,False
+10.1557/proc-667-g3.8,MRS Proceedings,0.1,0.070707,0.069431,0.0,0.070707,0.0,99,False,False
+10.1557/proc-750-y8.18,MRS Proceedings,0.1,0.030303,0.138862,0.1,0.030303,0.085143,99,False,False
+10.1603/ec09149,Journal of Economic Entomology,0.2,0.208333,0.195189,0.1,0.166667,0.066254,24,False,False
+10.17660/actahortic.1968.6.16,Acta Horticulturae,0.0,0.012821,0.0,0.0,0.012821,0.0,78,False,False
+10.17660/actahortic.1996.411.35,Acta Horticulturae,0.1,0.051282,0.220092,0.1,0.064103,0.138862,78,False,False
+10.17660/actahortic.1998.465.61,Acta Horticulturae,0.7,0.346154,0.70974,0.7,0.346154,0.702631,78,False,False
+10.17660/actahortic.2008.793.47,Acta Horticulturae,0.2,0.051282,0.1763,0.1,0.064103,0.094788,78,False,False
+10.17660/actahortic.2008.801.168,Acta Horticulturae,0.1,0.089744,0.073364,0.0,0.115385,0.0,78,False,False
+10.17660/actahortic.2013.1014.50,Acta Horticulturae,0.1,0.217949,0.094788,0.2,0.192308,0.133052,78,False,False
+10.17660/actahortic.2018.1213.9,Acta Horticulturae,0.0,0.064103,0.0,0.0,0.051282,0.0,78,False,False
+10.18632/oncotarget.17393,Oncotarget,0.1,0.055556,0.066254,0.1,0.166667,0.069431,36,False,False
+10.18632/oncotarget.21055,Oncotarget,0.0,0.027778,0.0,0.0,0.027778,0.0,36,False,False
+10.18632/oncotarget.4809,Oncotarget,0.0,0.111111,0.0,0.0,0.138889,0.0,36,False,False
+10.2105/ajph.2014.302133,American Journal of Public Health,0.1,0.117647,0.069431,0.1,0.176471,0.078398,17,False,False
+10.2105/ajph.94.9.1522,American Journal of Public Health,0.1,0.117647,0.069431,0.0,0.117647,0.0,17,False,False
+10.21273/hortsci.28.11.1125,HortScience,0.0,0.277778,0.0,0.1,0.277778,0.078398,18,False,False
+10.21273/hortsci.39.4.818c,HortScience,0.1,0.277778,0.078398,0.1,0.444444,0.138862,18,False,False
+10.21273/hortsci.41.4.1083c,HortScience,0.0,0.0,0.0,0.0,0.0,0.0,18,False,False
+10.2134/agronj1973.00021962006500010007x,Agronomy Journal,0.2,0.625,0.29849,0.3,0.5,0.428385,16,False,False
+10.2134/agronj1979.00021962007100020023x,Agronomy Journal,0.2,0.125,0.217261,0.2,0.125,0.217261,16,False,False
+10.2134/agronj1994.00021962008600050028x,Agronomy Journal,0.3,0.5625,0.408536,0.4,0.5,0.363526,16,False,False
+10.2135/cropsci1997.0011183x003700050023x,Crop Science,0.1,0.130435,0.220092,0.1,0.217391,0.220092,23,False,False
+10.2135/cropsci2003.2270,Crop Science,0.2,0.173913,0.179931,0.2,0.26087,0.142795,23,False,False
+10.2136/sssaj1980.03615995004400050029x,Soil Science Society of America Journal,0.0,0.0,0.0,0.0,0.0,0.0,23,False,False
+10.2166/wst.1992.0039,Water Science and Technology,0.0,0.0,0.0,0.0,0.0,0.0,31,False,False
+10.2166/wst.1992.0738,Water Science and Technology,0.4,0.16129,0.4819,0.4,0.16129,0.49118,31,False,False
+10.2166/wst.2012.416,Water Science and Technology,0.0,0.0,0.0,0.0,0.032258,0.0,31,False,False
+10.2214/ajr.08.1017,American Journal of Roentgenology,0.1,0.060606,0.110046,0.1,0.030303,0.220092,33,False,False
+10.2214/ajr.11.6426,American Journal of Roentgenology,0.1,0.090909,0.063621,0.0,0.090909,0.0,33,False,False
+10.2214/ajr.112.4.774,American Journal of Roentgenology,0.0,0.0,0.0,0.0,0.0,0.0,33,False,False
+10.2214/ajr.160.5.8470571,American Journal of Roentgenology,0.2,0.090909,0.179931,0.1,0.121212,0.066254,33,False,False
+10.2214/ajr.183.4.1831065,American Journal of Roentgenology,0.0,0.090909,0.0,0.0,0.151515,0.0,33,False,False
+10.2307/3571498,Radiation Research,0.0,0.05,0.0,0.0,0.05,0.0,20,False,False
+10.2337/diab.21.4.224,Diabetes,0.3,0.592593,0.303082,0.6,0.62963,0.472894,27,False,False
+10.2466/pms.1991.73.1.195,Perceptual and Motor Skills,0.0,0.0,0.0,0.0,0.0,0.0,30,False,False
+10.2466/pms.2000.91.3.837,Perceptual and Motor Skills,0.1,0.033333,0.220092,0.1,0.033333,0.220092,30,False,False
+10.2527/jas1980.503467x,Journal of Animal Science,0.5,0.404762,0.476071,0.7,0.428571,0.628146,42,False,False
+10.3109/00365521.2013.863965,Scandinavian Journal of Gastroenterology,0.0,0.0,0.0,0.0,0.0,0.0,21,False,False
+10.3141/2556-01,Transportation Research Record: Journal of the Transportation Research Board,0.0,0.0,0.0,0.0,0.045455,0.0,22,False,False
+10.3141/trr.11s.k258x272x5888071,Transportation Research Record: Journal of the Transportation Research Board,0.1,0.227273,0.078398,0.1,0.227273,0.094788,22,False,False
+10.3171/2017.12.jns171333,Journal of Neurosurgery,0.0,0.043478,0.0,0.0,0.043478,0.0,23,False,False
+10.3171/2018.10.jns18964,Journal of Neurosurgery,0.1,0.26087,0.078398,0.1,0.173913,0.085143,23,False,False
+10.3171/jns.1985.62.3.0389,Journal of Neurosurgery,0.0,0.086957,0.0,0.0,0.086957,0.0,23,False,False
+10.3171/jns.2000.92.5.0766,Journal of Neurosurgery,0.1,0.043478,0.094788,0.1,0.043478,0.138862,23,False,False
+10.3171/jns.2003.98.4.0800,Journal of Neurosurgery,0.0,0.043478,0.0,0.0,0.086957,0.0,23,False,False
+10.3181/00379727-124-31692,Experimental Biology and Medicine,0.2,0.1,0.142019,0.1,0.08,0.110046,50,False,False
+10.3181/00379727-209-43894,Experimental Biology and Medicine,0.2,0.04,0.305235,0.2,0.06,0.168152,50,False,False
+10.3181/00379727-39-10255,Experimental Biology and Medicine,0.1,0.04,0.220092,0.1,0.04,0.066254,50,False,False
+10.3181/00379727-41-10615p,Experimental Biology and Medicine,0.0,0.04,0.0,0.0,0.04,0.0,50,False,False
+10.3382/ps.0290837,Poultry Science,0.2,0.263158,0.224006,0.3,0.236842,0.437352,38,False,False
+10.3382/ps.0510510,Poultry Science,0.6,0.5,0.668306,0.6,0.578947,0.701973,38,False,False
+10.3382/ps.0560992,Poultry Science,0.3,0.184211,0.334051,0.3,0.184211,0.432318,38,False,False
+10.3382/ps.0590686,Poultry Science,0.4,0.447368,0.532141,0.5,0.447368,0.620397,38,False,False
+10.3382/ps.0690763,Poultry Science,0.6,0.289474,0.642942,0.6,0.289474,0.693663,38,False,False
+10.3389/conf.fnins.2010.03.00270,Frontiers in Neuroscience,0.1,0.055556,0.220092,0.1,0.055556,0.220092,18,False,False
+10.3389/conf.neuro.03.2009.17.039,Frontiers in Neuroscience,0.0,0.0,0.0,0.0,0.0,0.0,18,False,False
+10.3390/en10070876,Energies,0.0,0.111111,0.0,0.0,0.055556,0.0,18,False,False
+10.3390/en12030513,Energies,0.0,0.0,0.0,0.0,0.0,0.0,18,False,False
+10.3390/en6084117,Energies,0.1,0.055556,0.110046,0.1,0.055556,0.085143,18,False,False
+10.3390/ijms15011499,International Journal of Molecular Sciences,0.0,0.0,0.0,0.0,0.0,0.0,24,False,False
+10.3390/ijms15045221,International Journal of Molecular Sciences,0.0,0.0,0.0,0.0,0.041667,0.0,24,False,False
+10.3390/molecules15085408,Molecules,0.1,0.125,0.094788,0.1,0.0625,0.078398,16,False,False
+10.3390/molecules15129298,Molecules,0.0,0.0,0.0,0.0,0.0,0.0,16,False,False
+10.3390/molecules181012180,Molecules,0.0,0.0,0.0,0.0,0.0,0.0,16,False,False
+10.3390/s111009327,Sensors,0.0,0.310345,0.0,0.1,0.241379,0.094788,29,False,False
+10.3390/s18041176,Sensors,0.0,0.0,0.0,0.0,0.034483,0.0,29,False,False
+10.3390/s18093076,Sensors,0.0,0.310345,0.0,0.0,0.137931,0.0,29,False,False
+10.3748/wjg.15.3217,World Journal of Gastroenterology,0.0,0.0,0.0,0.0,0.0,0.0,18,False,False
+10.3748/wjg.v11.i23.3636,World Journal of Gastroenterology,0.0,0.222222,0.0,0.0,0.111111,0.0,18,False,False
+10.3748/wjg.v12.i24.3933,World Journal of Gastroenterology,0.1,0.055556,0.069431,0.1,0.111111,0.110046,18,False,False
+10.3748/wjg.v12.i9.1356,World Journal of Gastroenterology,0.0,0.222222,0.0,0.0,0.166667,0.0,18,False,False
+10.3748/wjg.v17.i41.4692,World Journal of Gastroenterology,0.0,0.055556,0.0,0.0,0.055556,0.0,18,False,False
+10.3748/wjg.v19.i26.4172,World Journal of Gastroenterology,0.1,0.055556,0.138862,0.1,0.055556,0.138862,18,False,False
+10.3748/wjg.v22.i6.2071,World Journal of Gastroenterology,0.0,0.0,0.0,0.0,0.0,0.0,18,False,False
+10.3847/1538-3881/153/3/112,The Astronomical Journal,0.0,0.0,0.0,0.0,0.0,0.0,39,False,False
+10.3987/com-93-6349,HETEROCYCLES,0.0,0.166667,0.0,0.0,0.166667,0.0,18,False,False
+10.4028/www.scientific.net/amm.110-116.3982,Applied Mechanics and Materials,0.0,0.04,0.0,0.0,0.04,0.0,168,False,False
+10.4028/www.scientific.net/amm.121-126.602,Applied Mechanics and Materials,0.2,0.08,0.289523,0.2,0.09,0.305235,168,False,False
+10.4028/www.scientific.net/amm.128-129.495,Applied Mechanics and Materials,0.1,0.15,0.110046,0.3,0.11,0.399569,168,False,False
+10.4028/www.scientific.net/amm.164.280,Applied Mechanics and Materials,0.2,0.03,0.330138,0.2,0.02,0.330138,168,False,False
+10.4028/www.scientific.net/amm.229-231.2789,Applied Mechanics and Materials,0.2,0.06,0.293456,0.2,0.06,0.358954,168,False,False
+10.4028/www.scientific.net/amm.239-240.548,Applied Mechanics and Materials,0.0,0.0,0.0,0.0,0.0,0.0,168,False,False
+10.4028/www.scientific.net/amm.260-261.896,Applied Mechanics and Materials,0.0,0.05,0.0,0.1,0.02,0.094788,168,False,False
+10.4028/www.scientific.net/amm.333-335.1605,Applied Mechanics and Materials,0.0,0.06,0.0,0.1,0.07,0.069431,168,False,False
+10.4028/www.scientific.net/amm.405-408.2222,Applied Mechanics and Materials,0.0,0.04,0.0,0.0,0.02,0.0,168,False,False
+10.4028/www.scientific.net/amm.409-410.929,Applied Mechanics and Materials,0.3,0.07,0.289977,0.0,0.05,0.0,168,False,False
+10.4028/www.scientific.net/amm.474.436,Applied Mechanics and Materials,0.1,0.07,0.073364,0.1,0.08,0.078398,168,False,False
+10.4028/www.scientific.net/amm.50-51.314,Applied Mechanics and Materials,0.0,0.02,0.0,0.0,0.03,0.0,168,False,False
+10.4028/www.scientific.net/amm.580-583.1667,Applied Mechanics and Materials,0.1,0.07,0.220092,0.2,0.09,0.133052,168,False,False
+10.4028/www.scientific.net/amm.624.91,Applied Mechanics and Materials,0.0,0.01,0.0,0.1,0.01,0.063621,168,False,False
+10.4028/www.scientific.net/amm.700.185,Applied Mechanics and Materials,0.1,0.07,0.110046,0.1,0.08,0.069431,168,False,False
+10.4028/www.scientific.net/amm.71-78.4265,Applied Mechanics and Materials,0.0,0.01,0.0,0.0,0.01,0.0,168,False,False
+10.4028/www.scientific.net/amm.754-755.1187,Applied Mechanics and Materials,0.0,0.0,0.0,0.0,0.0,0.0,168,False,False
+10.4028/www.scientific.net/amr.1010-1012.966,Advanced Materials Research,0.1,0.06,0.066254,0.1,0.05,0.066254,183,False,False
+10.4028/www.scientific.net/amr.1037.169,Advanced Materials Research,0.0,0.03,0.0,0.0,0.02,0.0,183,False,False
+10.4028/www.scientific.net/amr.1065-1069.3087,Advanced Materials Research,0.1,0.02,0.066254,0.1,0.02,0.069431,183,False,False
+10.4028/www.scientific.net/amr.1113.105,Advanced Materials Research,0.1,0.08,0.069431,0.1,0.06,0.085143,183,False,False
+10.4028/www.scientific.net/amr.186.100,Advanced Materials Research,0.2,0.08,0.204834,0.3,0.08,0.268553,183,False,False
+10.4028/www.scientific.net/amr.255-260.2004,Advanced Materials Research,0.0,0.05,0.0,0.0,0.05,0.0,183,False,False
+10.4028/www.scientific.net/amr.328-330.1072,Advanced Materials Research,0.0,0.07,0.0,0.0,0.03,0.0,183,False,False
+10.4028/www.scientific.net/amr.402.349,Advanced Materials Research,0.3,0.08,0.242618,0.2,0.07,0.144652,183,False,False
+10.4028/www.scientific.net/amr.409.569,Advanced Materials Research,0.0,0.09,0.0,0.0,0.08,0.0,183,False,False
+10.4028/www.scientific.net/amr.421.570,Advanced Materials Research,0.2,0.15,0.233651,0.2,0.13,0.286346,183,False,False
+10.4028/www.scientific.net/amr.487.627,Advanced Materials Research,0.0,0.02,0.0,0.0,0.02,0.0,183,False,False
+10.4028/www.scientific.net/amr.535-537.1100,Advanced Materials Research,0.0,0.02,0.0,0.0,0.02,0.0,183,False,False
+10.4028/www.scientific.net/amr.626.109,Advanced Materials Research,0.1,0.02,0.094788,0.1,0.03,0.110046,183,False,False
+10.4028/www.scientific.net/amr.756-759.3997,Advanced Materials Research,0.2,0.1,0.293456,0.1,0.1,0.094788,183,False,False
+10.4028/www.scientific.net/amr.788.81,Advanced Materials Research,0.0,0.02,0.0,0.0,0.02,0.0,183,False,False
+10.4028/www.scientific.net/amr.915-916.978,Advanced Materials Research,0.0,0.05,0.0,0.0,0.06,0.0,183,False,False
+10.4028/www.scientific.net/kem.288-289.117,Key Engineering Materials,0.0,0.019231,0.0,0.0,0.019231,0.0,52,False,False
+10.4028/www.scientific.net/kem.348-349.565,Key Engineering Materials,0.0,0.019231,0.0,0.0,0.038462,0.0,52,False,False
+10.4028/www.scientific.net/kem.368-372.1915,Key Engineering Materials,0.0,0.115385,0.0,0.0,0.115385,0.0,52,False,False
+10.4028/www.scientific.net/kem.471-472.616,Key Engineering Materials,0.0,0.019231,0.0,0.0,0.0,0.0,52,False,False
+10.4028/www.scientific.net/kem.517.392,Key Engineering Materials,0.0,0.038462,0.0,0.0,0.038462,0.0,52,False,False
+10.4028/www.scientific.net/kem.552.14,Key Engineering Materials,0.0,0.0,0.0,0.0,0.0,0.0,52,False,False
+10.4028/www.scientific.net/kem.554-557.2330,Key Engineering Materials,0.0,0.0,0.0,0.0,0.038462,0.0,52,False,False
+10.4028/www.scientific.net/kem.686.218,Key Engineering Materials,0.3,0.096154,0.400023,0.4,0.076923,0.467122,52,False,False
+10.4028/www.scientific.net/msf.702-703.774,Materials Science Forum,0.4,0.240741,0.473387,0.5,0.222222,0.560611,54,False,False
+10.4028/www.scientific.net/msf.830-831.456,Materials Science Forum,0.2,0.166667,0.161043,0.2,0.148148,0.18341,54,False,False
+10.4049/jimmunol.1200210,The Journal of Immunology,0.1,0.068966,0.110046,0.1,0.068966,0.094788,29,False,False
+10.4049/jimmunol.175.7.4528,The Journal of Immunology,0.0,0.103448,0.0,0.0,0.068966,0.0,29,False,False
+10.5120/13045-0162,International Journal of Computer Applications,0.2,0.115385,0.142019,0.2,0.115385,0.188444,26,False,False
+10.5120/15735-4656,International Journal of Computer Applications,0.0,0.038462,0.0,0.0,0.0,0.0,26,False,False
+10.5120/ijca2017913004,International Journal of Computer Applications,0.0,0.153846,0.0,0.0,0.115385,0.0,26,False,False
+10.5194/acp-15-8037-2015,Atmospheric Chemistry and Physics,0.2,0.315789,0.195189,0.2,0.368421,0.233651,19,False,False
+10.5194/acp-2017-676,Atmospheric Chemistry and Physics Discussions,0.3,0.35,0.239441,0.3,0.3,0.383633,20,False,False
+10.5465/ambpp.2006.27164732,Academy of Management Proceedings,0.0,0.1,0.0,0.2,0.083333,0.283713,60,False,False
+10.5465/ambpp.2013.10855abstract,Academy of Management Proceedings,0.2,0.05,0.202483,0.1,0.05,0.220092,60,False,False
+10.5465/ambpp.2015.12216abstract,Academy of Management Proceedings,0.4,0.35,0.396738,0.6,0.383333,0.646119,60,False,False
+10.7326/0003-4819-122-6-199503150-00001,Annals of Internal Medicine,0.0,0.157895,0.0,0.1,0.157895,0.110046,19,False,False
+10.7326/0003-4819-135-11-200112040-00009,Annals of Internal Medicine,0.0,0.052632,0.0,0.0,0.052632,0.0,19,False,False
+10.7326/m16-2945,Annals of Internal Medicine,0.0,0.105263,0.0,0.0,0.105263,0.0,19,False,False
+10.7567/jjap.52.08jb29,Japanese Journal of Applied Physics,0.0,0.073684,0.0,0.0,0.042105,0.0,95,False,False
+10.7567/jjap.55.08rb10,Japanese Journal of Applied Physics,0.1,0.021053,0.066254,0.0,0.010526,0.0,95,False,False
+10.7748/ns.10.5.27.s36,Nursing Standard,0.1,0.126761,0.063621,0.0,0.098592,0.0,71,False,False
+10.7748/ns.13.46.49.s51,Nursing Standard,0.0,0.0,0.0,0.0,0.0,0.0,71,False,False
+10.7748/ns.21.5.8.s11,Nursing Standard,0.9,0.535211,0.936379,0.5,0.521127,0.642187,71,False,False
+10.7748/ns.22.41.19.s23,Nursing Standard,0.0,0.0,0.0,0.0,0.0,0.0,71,False,False
+10.7748/ns.24.4.33.s45,Nursing Standard,0.0,0.0,0.0,0.0,0.0,0.0,71,False,False
+10.7748/ns.29.6.18.s20,Nursing Standard,0.0,0.056338,0.0,0.0,0.056338,0.0,71,False,False
+10.7748/ns.7.10.10.s22,Nursing Standard,0.4,0.140845,0.467122,0.2,0.112676,0.286346,71,False,False

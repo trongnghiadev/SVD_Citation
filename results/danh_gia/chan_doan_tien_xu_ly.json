@@ -1,0 +1,591 @@
+{
+ "bien_the": {
+  "tham_do": {
+   "kho": 6164,
+   "tu": 4679,
+   "T1": 0.1736,
+   "rong_T1": 0,
+   "T2": 0.1816,
+   "rong_T2": 0
+  },
+  "the_html": {
+   "kho": 6164,
+   "tu": 4650,
+   "T1": 0.1704,
+   "rong_T1": 0,
+   "T2": 0.1791,
+   "rong_T2": 0
+  },
+  "khuon_mau_latex_email_url": {
+   "kho": 6162,
+   "tu": 4647,
+   "T1": 0.1674,
+   "rong_T1": 1,
+   "T2": 0.1739,
+   "rong_T2": 1
+  },
+  "stop_word_duc": {
+   "kho": 6109,
+   "tu": 4618,
+   "T1": 0.1626,
+   "rong_T1": 7,
+   "T2": 0.1692,
+   "rong_T2": 7
+  }
+ },
+ "tung_buoc": {
+  "the_html": {
+   "tach_theo_tap_chi": {
+    "T1": {
+     "doi": -0.0032,
+     "top_tap_chi": [
+      {
+       "tap_chi": "The American Historical Review",
+       "doi": -0.0019,
+       "ti_le": 0.603
+      },
+      {
+       "tap_chi": "Advanced Materials Research",
+       "doi": -0.0008,
+       "ti_le": 0.246
+      },
+      {
+       "tap_chi": "Applied Physics Letters",
+       "doi": -0.0001,
+       "ti_le": 0.03
+      },
+      {
+       "tap_chi": "Angewandte Chemie",
+       "doi": -0.0001,
+       "ti_le": 0.03
+      },
+      {
+       "tap_chi": "Inorganic Chemistry",
+       "doi": -0.0001,
+       "ti_le": 0.024
+      },
+      {
+       "tap_chi": "Applied Mechanics and Materials",
+       "doi": -0.0001,
+       "ti_le": 0.023
+      }
+     ],
+     "ti_le_top_4": 0.909,
+     "so_truy_van_moi_rong": 0,
+     "phan_do_truy_van_moi_rong": 0.0,
+     "ti_le_do_truy_van_moi_rong": -0.0,
+     "tap_chi_truy_van_moi_rong": {}
+    },
+    "T2": {
+     "doi": -0.0024,
+     "top_tap_chi": [
+      {
+       "tap_chi": "The American Historical Review",
+       "doi": -0.0017,
+       "ti_le": 0.675
+      },
+      {
+       "tap_chi": "Advanced Materials Research",
+       "doi": -0.0003,
+       "ti_le": 0.129
+      },
+      {
+       "tap_chi": "Journal of Chromatography A",
+       "doi": -0.0001,
+       "ti_le": 0.057
+      },
+      {
+       "tap_chi": "Tetrahedron Letters",
+       "doi": -0.0001,
+       "ti_le": 0.042
+      },
+      {
+       "tap_chi": "IFAC Proceedings Volumes",
+       "doi": -0.0001,
+       "ti_le": 0.026
+      },
+      {
+       "tap_chi": "Analytical Chemistry",
+       "doi": -0.0001,
+       "ti_le": 0.026
+      }
+     ],
+     "ti_le_top_4": 0.903,
+     "so_truy_van_moi_rong": 0,
+     "phan_do_truy_van_moi_rong": 0.0,
+     "ti_le_do_truy_van_moi_rong": -0.0,
+     "tap_chi_truy_van_moi_rong": {}
+    }
+   },
+   "nguyen_nhan": {
+    "so_tieu_de_doi": 103,
+    "tap_chi_nhieu_nhat": [
+     {
+      "tap_chi": "The American Historical Review",
+      "so_tieu_de": 79,
+      "goc_tu_bi_bo": {
+       "ital": 188,
+       "sup": 4
+      }
+     },
+     {
+      "tap_chi": "Advanced Materials Research",
+      "so_tieu_de": 16,
+      "goc_tu_bi_bo": {
+       "sub": 78,
+       "sup": 14
+      }
+     },
+     {
+      "tap_chi": "Physics Letters B",
+      "so_tieu_de": 4,
+      "goc_tu_bi_bo": {
+       "mml": 54,
+       "xmlns": 45,
+       "http": 45,
+       "www": 45,
+       "elsevi": 29
+      }
+     },
+     {
+      "tap_chi": "Applied Mechanics and Materials",
+      "so_tieu_de": 4,
+      "goc_tu_bi_bo": {
+       "sub": 12
+      }
+     }
+    ],
+    "goc_tu_bi_bo_nhieu_nhat": {
+     "ital": 189,
+     "sub": 90,
+     "mml": 54,
+     "xmlns": 45,
+     "http": 45,
+     "www": 45,
+     "elsevi": 29,
+     "com": 29,
+     "xml": 29,
+     "dtd": 29,
+     "sup": 18,
+     "common": 17,
+     "org": 16,
+     "math": 12,
+     "xoc": 8
+    }
+   }
+  },
+  "khuon_mau_latex_email_url": {
+   "tach_theo_tap_chi": {
+    "T1": {
+     "doi": -0.003,
+     "top_tap_chi": [
+      {
+       "tap_chi": "Cancer Research",
+       "doi": -0.002,
+       "ti_le": 0.677
+      },
+      {
+       "tap_chi": "Angewandte Chemie",
+       "doi": -0.0005,
+       "ti_le": 0.184
+      },
+      {
+       "tap_chi": "Review of Scientific Instruments",
+       "doi": -0.0002,
+       "ti_le": 0.072
+      },
+      {
+       "tap_chi": "MRS Proceedings",
+       "doi": -0.0001,
+       "ti_le": 0.024
+      },
+      {
+       "tap_chi": "Physics Letters B",
+       "doi": -0.0001,
+       "ti_le": 0.022
+      },
+      {
+       "tap_chi": "Journal of the American College of Cardiology",
+       "doi": -0.0001,
+       "ti_le": 0.021
+      }
+     ],
+     "ti_le_top_4": 0.958,
+     "so_truy_van_moi_rong": 1,
+     "phan_do_truy_van_moi_rong": -0.0006,
+     "ti_le_do_truy_van_moi_rong": 0.217,
+     "tap_chi_truy_van_moi_rong": {
+      "Angewandte Chemie": 1
+     }
+    },
+    "T2": {
+     "doi": -0.0052,
+     "top_tap_chi": [
+      {
+       "tap_chi": "Cancer Research",
+       "doi": -0.004,
+       "ti_le": 0.762
+      },
+      {
+       "tap_chi": "Angewandte Chemie",
+       "doi": -0.0007,
+       "ti_le": 0.139
+      },
+      {
+       "tap_chi": "Review of Scientific Instruments",
+       "doi": -0.0003,
+       "ti_le": 0.063
+      },
+      {
+       "tap_chi": "New England Journal of Medicine",
+       "doi": -0.0001,
+       "ti_le": 0.019
+      },
+      {
+       "tap_chi": "Medicine & Science in Sports & Exercise",
+       "doi": -0.0001,
+       "ti_le": 0.015
+      },
+      {
+       "tap_chi": "Journal of Clinical Oncology",
+       "doi": -0.0001,
+       "ti_le": 0.014
+      }
+     ],
+     "ti_le_top_4": 0.983,
+     "so_truy_van_moi_rong": 1,
+     "phan_do_truy_van_moi_rong": -0.0006,
+     "ti_le_do_truy_van_moi_rong": 0.124,
+     "tap_chi_truy_van_moi_rong": {
+      "Angewandte Chemie": 1
+     }
+    }
+   },
+   "nguyen_nhan": {
+    "so_tieu_de_doi": 124,
+    "tap_chi_nhieu_nhat": [
+     {
+      "tap_chi": "Cancer Research",
+      "so_tieu_de": 105,
+      "goc_tu_bi_bo": {
+       "abstract": 105
+      }
+     },
+     {
+      "tap_chi": "Angewandte Chemie",
+      "so_tieu_de": 9,
+      "goc_tu_bi_bo": {
+       "angew": 6,
+       "chem": 6,
+       "frontispiz": 3,
+       "titelbild": 2,
+       "rücktitelbild": 1
+      }
+     },
+     {
+      "tap_chi": "Review of Scientific Instruments",
+      "so_tieu_de": 4,
+      "goc_tu_bi_bo": {
+       "note": 4
+      }
+     },
+     {
+      "tap_chi": "DMW - Deutsche Medizinische Wochenschrift",
+      "so_tieu_de": 1,
+      "goc_tu_bi_bo": {
+       "mitteilung": 1
+      }
+     },
+     {
+      "tap_chi": "Journal of Applied Physics",
+      "so_tieu_de": 1,
+      "goc_tu_bi_bo": {
+       "abstract": 1
+      }
+     },
+     {
+      "tap_chi": "Journal of Physics: Conference Series",
+      "so_tieu_de": 1,
+      "goc_tu_bi_bo": {
+       "bar": 1
+      }
+     }
+    ],
+    "goc_tu_bi_bo_nhieu_nhat": {
+     "abstract": 106,
+     "angew": 6,
+     "chem": 6,
+     "note": 4,
+     "frontispiz": 3,
+     "titelbild": 2,
+     "alpha": 2,
+     "rücktitelbild": 1,
+     "mitteilung": 1,
+     "bar": 1,
+     "propto": 1,
+     "star": 1,
+     "borid": 1
+    }
+   }
+  },
+  "stop_word_duc": {
+   "tach_theo_tap_chi": {
+    "T1": {
+     "doi": -0.0048,
+     "top_tap_chi": [
+      {
+       "tap_chi": "Angewandte Chemie",
+       "doi": -0.0026,
+       "ti_le": 0.53
+      },
+      {
+       "tap_chi": "DMW - Deutsche Medizinische Wochenschrift",
+       "doi": -0.0023,
+       "ti_le": 0.465
+      },
+      {
+       "tap_chi": "Tetrahedron Letters",
+       "doi": -0.0001,
+       "ti_le": 0.02
+      },
+      {
+       "tap_chi": "Inorganic Chemistry",
+       "doi": -0.0001,
+       "ti_le": 0.019
+      },
+      {
+       "tap_chi": "Journal of the American Chemical Society",
+       "doi": -0.0001,
+       "ti_le": 0.018
+      },
+      {
+       "tap_chi": "Neurology",
+       "doi": -0.0001,
+       "ti_le": 0.013
+      }
+     ],
+     "ti_le_top_4": 1.033,
+     "so_truy_van_moi_rong": 6,
+     "phan_do_truy_van_moi_rong": -0.0031,
+     "ti_le_do_truy_van_moi_rong": 0.639,
+     "tap_chi_truy_van_moi_rong": {
+      "DMW - Deutsche Medizinische Wochenschrift": 4,
+      "Angewandte Chemie": 2
+     }
+    },
+    "T2": {
+     "doi": -0.0047,
+     "top_tap_chi": [
+      {
+       "tap_chi": "Angewandte Chemie",
+       "doi": -0.0025,
+       "ti_le": 0.526
+      },
+      {
+       "tap_chi": "DMW - Deutsche Medizinische Wochenschrift",
+       "doi": -0.002,
+       "ti_le": 0.425
+      },
+      {
+       "tap_chi": "Journal of the American Chemical Society",
+       "doi": -0.0001,
+       "ti_le": 0.032
+      },
+      {
+       "tap_chi": "Nursing Standard",
+       "doi": -0.0001,
+       "ti_le": 0.02
+      },
+      {
+       "tap_chi": "RSC Advances",
+       "doi": -0.0001,
+       "ti_le": 0.019
+      },
+      {
+       "tap_chi": "Tetrahedron Letters",
+       "doi": -0.0001,
+       "ti_le": 0.018
+      }
+     ],
+     "ti_le_top_4": 1.003,
+     "so_truy_van_moi_rong": 6,
+     "phan_do_truy_van_moi_rong": -0.003,
+     "ti_le_do_truy_van_moi_rong": 0.632,
+     "tap_chi_truy_van_moi_rong": {
+      "DMW - Deutsche Medizinische Wochenschrift": 4,
+      "Angewandte Chemie": 2
+     }
+    }
+   },
+   "nguyen_nhan": {
+    "so_tieu_de_doi": 153,
+    "tap_chi_nhieu_nhat": [
+     {
+      "tap_chi": "DMW - Deutsche Medizinische Wochenschrift",
+      "so_tieu_de": 64,
+      "goc_tu_bi_bo": {
+       "und": 20,
+       "der": 19,
+       "die": 17,
+       "des": 14,
+       "von": 13
+      }
+     },
+     {
+      "tap_chi": "Angewandte Chemie",
+      "so_tieu_de": 57,
+      "goc_tu_bi_bo": {
+       "und": 30,
+       "von": 22,
+       "der": 20,
+       "ein": 10,
+       "die": 8
+      }
+     },
+     {
+      "tap_chi": "The American Historical Review",
+      "so_tieu_de": 12,
+      "goc_tu_bi_bo": {
+       "der": 9,
+       "des": 8,
+       "und": 8,
+       "von": 7,
+       "die": 5
+      }
+     },
+     {
+      "tap_chi": "Tetrahedron Letters",
+      "so_tieu_de": 6,
+      "goc_tu_bi_bo": {
+       "des": 4,
+       "und": 1,
+       "von": 1,
+       "die": 1,
+       "der": 1
+      }
+     },
+     {
+      "tap_chi": "Advanced Materials Research",
+      "so_tieu_de": 2,
+      "goc_tu_bi_bo": {
+       "die": 2
+      }
+     },
+     {
+      "tap_chi": "Chemical Physics Letters",
+      "so_tieu_de": 1,
+      "goc_tu_bi_bo": {
+       "der": 1
+      }
+     }
+    ],
+    "goc_tu_bi_bo_nhieu_nhat": {
+     "und": 61,
+     "der": 54,
+     "von": 45,
+     "die": 37,
+     "des": 34,
+     "ein": 21,
+     "zur": 18,
+     "bei": 16,
+     "mit": 12,
+     "für": 11,
+     "aus": 9,
+     "über": 9,
+     "das": 7,
+     "auf": 6,
+     "al": 5
+    }
+   }
+  }
+ },
+ "tong_tham_do_den_chinh_thuc": {
+  "T1": {
+   "doi": -0.011,
+   "top_tap_chi": [
+    {
+     "tap_chi": "Angewandte Chemie",
+     "doi": -0.0032,
+     "ti_le": 0.292
+    },
+    {
+     "tap_chi": "DMW - Deutsche Medizinische Wochenschrift",
+     "doi": -0.0023,
+     "ti_le": 0.207
+    },
+    {
+     "tap_chi": "Cancer Research",
+     "doi": -0.002,
+     "ti_le": 0.184
+    },
+    {
+     "tap_chi": "The American Historical Review",
+     "doi": -0.0018,
+     "ti_le": 0.162
+    },
+    {
+     "tap_chi": "Advanced Materials Research",
+     "doi": -0.0008,
+     "ti_le": 0.07
+    },
+    {
+     "tap_chi": "Review of Scientific Instruments",
+     "doi": -0.0002,
+     "ti_le": 0.02
+    }
+   ],
+   "ti_le_top_4": 0.845,
+   "so_truy_van_moi_rong": 7,
+   "phan_do_truy_van_moi_rong": -0.0038,
+   "ti_le_do_truy_van_moi_rong": 0.344,
+   "tap_chi_truy_van_moi_rong": {
+    "DMW - Deutsche Medizinische Wochenschrift": 4,
+    "Angewandte Chemie": 3
+   }
+  },
+  "T2": {
+   "doi": -0.0124,
+   "top_tap_chi": [
+    {
+     "tap_chi": "Cancer Research",
+     "doi": -0.004,
+     "ti_le": 0.323
+    },
+    {
+     "tap_chi": "Angewandte Chemie",
+     "doi": -0.0032,
+     "ti_le": 0.259
+    },
+    {
+     "tap_chi": "DMW - Deutsche Medizinische Wochenschrift",
+     "doi": -0.002,
+     "ti_le": 0.158
+    },
+    {
+     "tap_chi": "The American Historical Review",
+     "doi": -0.0015,
+     "ti_le": 0.121
+    },
+    {
+     "tap_chi": "Review of Scientific Instruments",
+     "doi": -0.0004,
+     "ti_le": 0.032
+    },
+    {
+     "tap_chi": "Advanced Materials Research",
+     "doi": -0.0002,
+     "ti_le": 0.02
+    }
+   ],
+   "ti_le_top_4": 0.861,
+   "so_truy_van_moi_rong": 7,
+   "phan_do_truy_van_moi_rong": -0.0036,
+   "ti_le_do_truy_van_moi_rong": 0.294,
+   "tap_chi_truy_van_moi_rong": {
+    "DMW - Deutsche Medizinische Wochenschrift": 4,
+    "Angewandte Chemie": 3
+   }
+  }
+ },
+ "ghi_chu": "chỉ truy vấn phát triển cũ; số đếm và gốc từ, không có văn bản tiêu đề"
+}
