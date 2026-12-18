@@ -23,3 +23,6 @@ tom_tat/
 
 # Nhật ký làm việc hằng ngày: chỉ giữ trên máy, không đẩy lên GitHub
 results/nhat_ky/
+
+# Bản chạy thử ngày 16/12 (trước khi khoá truy vấn), đã được thay bởi số chính thức trong results/tap_du_lieu/
+results/tap_du_lieu/chay_thu/

@@ -60,4 +60,22 @@ Chạy mọi lệnh trong thư mục gốc của repo.
 | Mở demo tại `http://localhost:8501` | `docker compose --profile demo up demo` |
 | Tạo bản có GPU (PyTorch CUDA, tải vài GB) | `docker compose --profile gpu build gpu` |
 
-Các script đánh giá nhận `--split dev|test`, mặc định `dev`. Tập kiểm thử chỉ được dùng một lần, sau khi cấu hình đã khoá.
+Các script đánh giá nhận `--tap phat_trien|kiem_thu` (cột `tap` trong `configs/truy_van_*_v2.csv`), mặc định `phat_trien`. Tập kiểm thử chỉ được dùng một lần, sau khi cấu hình đã khoá.
+
+## Báo cáo và kết quả
+
+Mỗi chương báo cáo dẫn tới mã đo và số liệu trong `results/`. Tệp có tiền tố `_` là script đo hoặc log của lần chạy.
+
+| Báo cáo | Nội dung | Kết quả |
+|---|---|---|
+| [`report/01_moi_truong.md`](report/01_moi_truong.md) | Môi trường thực nghiệm | |
+| [`report/02_du_lieu.md`](report/02_du_lieu.md) | Đọc 103 GB sang Parquet, tải tóm tắt | `results/du_lieu/` |
+| [`report/03_tap_du_lieu.md`](report/03_tap_du_lieu.md) | Tạo tập chính, tập mở rộng, khoá truy vấn | `results/tap_du_lieu/`, `configs/truy_van_*_v2.csv` |
+| [`report/04_tien_xu_ly.md`](report/04_tien_xu_ly.md) | Tiền xử lý văn bản | `results/tien_xu_ly/` |
+| [`report/05_kham_pha_tf_idf.md`](report/05_kham_pha_tf_idf.md) | Khám phá dữ liệu, ma trận tf×idf | `results/kham_pha/`, `results/tf_idf/` |
+| [`report/06_bm25.md`](report/06_bm25.md) | Ma trận BM25 | `results/bm25/` |
+| [`report/07_svd_s1.md`](report/07_svd_s1.md) | SVD rút gọn, lặp không gian con (S1) | `results/svd/s1.json` (phổ S0 `results/svd/s0_sigma.npy` tạo lại khi chạy `results/svd/_do_s1.py`, không lưu trong repo) |
+| [`report/08_svd_s2.md`](report/08_svd_s2.md) | Golub–Kahan–Lanczos (S2) | `results/svd/s2.json` |
+| [`report/09_svd_s3_s6.md`](report/09_svd_s3_s6.md) | SVD ngẫu nhiên (S3), CountSketch, Block Krylov (S6) | `results/svd/s3_s6.json` |
+| [`report/10_n1.md`](report/10_n1.md) | So sánh thuật toán SVD (N1) | `results/n1/` |
+| [`report/11_n2_n9.md`](report/11_n2_n9.md) | Ổn định số (N2), SVD trên 103 GB gộp và không gộp (N9) | `results/n2/`, `results/n9/` |
