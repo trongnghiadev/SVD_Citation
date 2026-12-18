@@ -1,0 +1,16 @@
+# Gộp nhãn "cùng tạp chí" cho các tạp chí ghi dưới hai tên (đề cương mục 3.5, nhãn liên quan).
+# Quyết định của sinh viên ngày 18/12/2026, trước khi khoá cấu hình, sau khi xem tay ứng viên trong
+# results/danh_gia/nhan_tap_chi_trung_ten.json (kho và truy vấn phát triển; không đọc nhãn kiểm thử).
+# Chỉ đổi nhãn khi đánh giá (src/evaluation.py: nhan_danh_gia): ma trận liên quan và cụm tạp chí của
+# bootstrap, hoán vị. Không đổi tài liệu, truy vấn, tiền xử lý hay 5 quy tắc tạo tập (mục 3.6).
+# Tên chuẩn là tên hiện hành của tạp chí và là một trong hai tên đã có trong dữ liệu:
+# - JAMA: tên hiện hành là "JAMA"; trong dữ liệu, "JAMA: The Journal of the American Medical Association" gần nhất.
+# - J Neurosci, J Infect Dis: tên chính thức hiện nay có "The".
+# - ChemComm: đổi từ "Journal of the Chemical Society, Chemical Communications" thành "Chemical Communications" năm 1996.
+# Không gộp (chưa rõ là cùng tạp chí): Journal of Geophysical Research và các phân mục JGR;
+# Atmospheric Chemistry and Physics và bản Discussions; Physical Review và Physical Review A–E.
+ten_goc,ten_chuan
+Journal of the American Medical Association,JAMA: The Journal of the American Medical Association
+Journal of Neuroscience,The Journal of Neuroscience
+Journal of Infectious Diseases,The Journal of Infectious Diseases
+"Journal of the Chemical Society, Chemical Communications",Chemical Communications

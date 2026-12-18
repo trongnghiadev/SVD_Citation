@@ -4,6 +4,9 @@
 cùng tạp chí. Độ lợi nhị phân: :math:`rel(q, d) \\in \\{0, 1\\}`. Tên tạp chí chỉ dùng ở đây, không bao
 giờ là đầu vào của phép tính điểm. :math:`R_q` là số tài liệu liên quan **trong kho** (truy vấn nằm ngoài
 kho; nếu một truy vấn lỡ có trong kho thì nó bị loại khỏi kết quả và khỏi :math:`R_q`, xem ``loai_tru``).
+Một tạp chí ghi dưới hai tên (đổi tên, có hoặc không có "The") được gộp thành một nhãn theo
+``configs/gop_tap_chi.csv`` (quyết định ngày 18/12/2026, 4 cặp ở tập mở rộng); ``nhan_danh_gia`` là chỗ duy
+nhất áp dụng bảng này, và nhãn của nó dùng cho cả ma trận liên quan lẫn cụm tạp chí của bootstrap, hoán vị.
 
 **Xếp hạng.** ``xep_hang`` sắp tài liệu theo điểm giảm dần. Hoà điểm được phá bằng một **hoán vị ngẫu
 nhiên cố định** của kho (``khoa_hoa``, seed ``SEED_HOA_DIEM``), không theo thứ tự DOI: kho sắp theo DOI,
@@ -62,6 +65,8 @@ Mọi hàm ngẫu nhiên nhận ``seed`` và dùng ``numpy.random.default_rng(se
 """
 from __future__ import annotations
 
+import csv
+import os
 from collections.abc import Sequence
 from itertools import product
 
@@ -72,6 +77,8 @@ SO_LAN = 10_000                  # số lần bootstrap và số hoán vị (m�
 SEED = 20261228                  # seed mặc định của bootstrap và hoán vị (ngày 11 theo kế hoạch)
 SEED_HOA_DIEM = 0                # seed của hoán vị phá hoà
 TEN_CHI_SO = ("P@10", "R@100", "nDCG@10")
+BANG_GOP_TAP_CHI = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                "configs", "gop_tap_chi.csv")
 
 
 # ---------------------------------------------------------------------------
@@ -176,6 +183,40 @@ def loc_trung(xep: np.ndarray, nhom: Sequence, k: int | None = None) -> np.ndarr
 def chiet_khau(k: int) -> np.ndarray:
     """:math:`1/\\log_2(i+1)` cho :math:`i = 1..k`."""
     return 1.0 / np.log2(np.arange(2, k + 2))
+
+
+def doc_bang_gop_tap_chi(duong: str = BANG_GOP_TAP_CHI) -> dict[str, str]:
+    """Đọc bảng gộp nhãn ``ten_goc -> ten_chuan`` (CSV, dòng bắt đầu bằng ``#`` là ghi chú).
+
+    Bảng phải "phẳng": một tên chuẩn không được là tên gốc của dòng khác, và một tên gốc chỉ xuất hiện
+    một lần, để ánh xạ áp dụng một lần là đủ (không có chuỗi A → B → C) và không phụ thuộc thứ tự dòng.
+    """
+    with open(duong, encoding="utf8", newline="") as g:
+        dong = [x for x in g if x.strip() and not x.lstrip().startswith("#")]
+    bang: dict[str, str] = {}
+    for h in csv.DictReader(dong):
+        goc, chuan = h["ten_goc"].strip(), h["ten_chuan"].strip()
+        if not goc or not chuan or goc == chuan:
+            raise ValueError(f"dòng gộp không hợp lệ: {goc!r} -> {chuan!r}")
+        if goc in bang:
+            raise ValueError(f"tên gốc lặp: {goc!r}")
+        bang[goc] = chuan
+    if set(bang) & set(bang.values()):
+        raise ValueError("tên chuẩn không được là tên gốc của dòng khác")
+    return bang
+
+
+def nhan_danh_gia(tap_chi: Sequence[str], bang: dict[str, str] | None = None) -> list[str]:
+    """Nhãn dùng khi đánh giá: tên tạp chí sau khi gộp các tên của cùng một tạp chí.
+
+    Đây là chỗ duy nhất đổi tên tạp chí thành nhãn. Kết quả dùng cho cả ``ma_tran_lien_quan`` (nhãn
+    liên quan) lẫn ``cum`` của ``bootstrap_cum``, ``hoan_vi_cum``, ``so_sanh`` (cụm tạp chí), nên hai tên
+    của một tạp chí vừa liên quan với nhau vừa thuộc cùng một cụm. Tên không có trong bảng giữ nguyên.
+    ``bang`` mặc định đọc từ ``configs/gop_tap_chi.csv``; truyền ``{}`` để có nhãn gốc (không gộp).
+    """
+    if bang is None:
+        bang = doc_bang_gop_tap_chi()
+    return [bang.get(t, t) for t in tap_chi]
 
 
 def ma_tran_lien_quan(nhan_truy_van: Sequence, nhan_kho: Sequence) -> np.ndarray:

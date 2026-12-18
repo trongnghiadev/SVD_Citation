@@ -15,11 +15,18 @@ Với mỗi lần chạy: P@10, R@100, nDCG@10 trung bình; chênh T2 − T1 v�
 tạp chí và theo truy vấn (10.000 lần), p của kiểm định hoán vị theo cặp ở mức tạp chí (10.000 lần).
 Holm áp dụng cho bốn cặp chỉ định trước ở ngày 19; ở đây chỉ có cặp T2 − T1 nên ghi p chưa hiệu chỉnh.
 
+**Nhãn.** Tên tạp chí đi qua ``ev.nhan_danh_gia`` (bảng ``configs/gop_tap_chi.csv``, quyết định 18/12/2026
+gộp 4 cặp tạp chí trùng tên) đúng một lần, ở đầu ``cham``; nhãn đó dùng cho cả ma trận liên quan lẫn cụm
+tạp chí của bootstrap và hoán vị. Nếu bảng đổi nhãn của ít nhất một bài, ``cham_co_doi_chieu`` chạy thêm một
+lần với nhãn còn lại để đối chiếu. Kết quả thật (v2) lấy nhãn đã gộp làm chính và ghi số trước khi gộp vào
+``truoc_gop``. Lần kiểm tra mã trên dữ liệu cũ lấy nhãn gốc làm chính (số thăm dò 🔢 đo với nhãn gốc;
+tập chính cũ có cả hai tên của JAMA) và ghi số sau khi gộp vào ``sau_gop``.
+
 Phần ``kiem_thu`` bị từ chối khi repo chưa có tag ``khoa-cau-hinh`` (đề cương mục 3.5).
 
 Chạy: ``docker compose run --rm lab python results/danh_gia/_danh_gia_t1_t2.py --tap phat_trien``.
 Ghi ``results/danh_gia/danh_gia_t1_t2_<phần>.json`` (``<phần>`` = giá trị ``--tap``) và
-``theo_truy_van_<tập>_<chế độ>[_<phần>].csv`` (DOI, tạp chí và chỉ
+``theo_truy_van_<tập>_<chế độ>[_<phần>].csv`` (DOI, tạp chí, nhãn sau gộp và chỉ
 số của từng truy vấn phát triển; không có văn bản tiêu đề hay tóm tắt).
 """
 import argparse
@@ -88,8 +95,13 @@ def buoc_6_7(tu):
     return tv, [x for x, g in zip(loc, giu) if g], giu
 
 
-def cham(tu_kho, tu_vung, tu_truy_van, nhan_kho, nhan_truy_van, doi_truy_van, ten):
-    """Dựng T1, T2 trên kho, chấm truy vấn, tính chỉ số và so sánh. Trả (kết quả json, chỉ số theo truy vấn)."""
+def cham(tu_kho, tu_vung, tu_truy_van, tap_chi_kho, tap_chi_truy_van, doi_truy_van, ten, bang):
+    """Dựng T1, T2 trên kho, chấm truy vấn, tính chỉ số và so sánh. Trả (kết quả json, chỉ số theo truy vấn).
+
+    ``tap_chi_*``: tên tạp chí gốc; ``bang``: bảng gộp nhãn (``{}`` = nhãn gốc).
+    """
+    nhan_kho = ev.nhan_danh_gia(tap_chi_kho, bang)
+    nhan_truy_van = ev.nhan_danh_gia(tap_chi_truy_van, bang)
     t0 = time.perf_counter()
     m1 = TfIdf().hoc(tu_kho, tu_vung)
     m2 = BM25.tu_tf_idf(m1)
@@ -128,10 +140,41 @@ def cham(tu_kho, tu_vung, tu_truy_van, nhan_kho, nhan_truy_van, doi_truy_van, te
     ra["thong_ke"] = {"so_lan": ev.SO_LAN, "seed": ev.SEED, "seed_pha_hoa": ev.SEED_HOA_DIEM,
                       "so_cum": ss["nDCG@10"]["ci_cum"]["so_cum"]}
     print(ten, "T2-T1", json.dumps(ra["T2_tru_T1"], ensure_ascii=False), flush=True)
-    hang = [{"doi": d, "tap_chi": j, **{f"{ma}_{t}": round(float(cs[ma][t][i]), 6) for ma in ("T1", "T2")
+    hang = [{"doi": d, "tap_chi": j, "nhan": n, **{f"{ma}_{t}": round(float(cs[ma][t][i]), 6) for ma in ("T1", "T2")
                                           for t in ev.TEN_CHI_SO}, "R": int(cs["T1"]["R"][i]),
              "rong_T1": bool(rong_ma["T1"][i]), "rong_T2": bool(rong_ma["T2"][i])}
-            for i, (d, j) in enumerate(zip(doi_truy_van, nhan_truy_van))]
+            for i, (d, j, n) in enumerate(zip(doi_truy_van, tap_chi_truy_van, nhan_truy_van))]
+    return ra, hang
+
+
+def cham_co_doi_chieu(tu_kho, tu_vung, tu_truy_van, tap_chi_kho, tap_chi_truy_van, doi_truy_van, ten, bang,
+                      chinh="sau_gop"):
+    """``cham`` với nhãn ``chinh`` (``"sau_gop"``: bảng ``bang``; ``"truoc_gop"``: nhãn gốc).
+
+    Nếu bảng gộp đổi nhãn của ít nhất một bài, chấm thêm với nhãn còn lại và ghi tóm tắt vào trường
+    ``truoc_gop`` hoặc ``sau_gop``, cùng ``chenh_sau_tru_truoc_gop``. Lần kiểm tra mã trên dữ liệu cũ dùng
+    ``chinh="truoc_gop"`` vì số thăm dò để đối chiếu được đo với nhãn gốc.
+    """
+    gop = {"so_cap_trong_bang": len(bang),
+           "so_bai_kho_doi_nhan": sum(t in bang for t in tap_chi_kho),
+           "so_truy_van_doi_nhan": sum(t in bang for t in tap_chi_truy_van),
+           "ten_da_gop": sorted({t for t in list(tap_chi_kho) + list(tap_chi_truy_van) if t in bang})}
+    b_chinh, b_phu = (bang, {}) if chinh == "sau_gop" else ({}, bang)
+    phu = "truoc_gop" if chinh == "sau_gop" else "sau_gop"
+    ra, hang = cham(tu_kho, tu_vung, tu_truy_van, tap_chi_kho, tap_chi_truy_van, doi_truy_van, ten, b_chinh)
+    ra["nhan_chinh"] = chinh
+    ra["gop_nhan"] = gop
+    if gop["so_bai_kho_doi_nhan"] == 0 and gop["so_truy_van_doi_nhan"] == 0:
+        ra[phu] = "giống nhãn chính: không bài nào mang tên trong bảng gộp"
+        return ra, hang
+    k, _ = cham(tu_kho, tu_vung, tu_truy_van, tap_chi_kho, tap_chi_truy_van, doi_truy_van, f"{ten}/{phu}", b_phu)
+    ra[phu] = {**{x: k[x] for x in ("so_tap_chi_truy_van", "T1", "T2", "T2_tru_T1")},
+               "so_cum": k["thong_ke"]["so_cum"]}
+    sau, truoc = (ra, k) if chinh == "sau_gop" else (k, ra)
+    ra["chenh_sau_tru_truoc_gop"] = {
+        **{ma: {t: round(sau[ma][t] - truoc[ma][t], 4) for t in ev.TEN_CHI_SO} for ma in ("T1", "T2")},
+        "T2_tru_T1": {t: round(sau["T2_tru_T1"][t]["chenh"] - truoc["T2_tru_T1"][t]["chenh"], 4)
+                      for t in ev.TEN_CHI_SO}}
     return ra, hang
 
 
@@ -142,7 +185,7 @@ def ghi_csv(ten, hang):
         w.writerows(hang)
 
 
-def kiem_tra_ma(docs):
+def kiem_tra_ma(docs, bang):
     bai, _, _ = dt.pheu_loc(docs, {})
     cu = dt.loc_theo_nguong(bai, dt.NGUONG_CHINH)
     q = dt.doc_truy_van_csv(TRUY_VAN_CU)
@@ -158,13 +201,14 @@ def kiem_tra_ma(docs):
     nhan_kho = [b.tap_chi for b, g in zip(kho, giu) if g]
     s = set(tv)
     tu_q = [[w for w in tu_tho(t) if w in s] for t in tieu_de_q]
-    ra["tham_do"], hang = cham(tu_kho, tv, tu_q, nhan_kho, nhan_q, pt, "cu/tham_do")
+    ra["tham_do"], hang = cham_co_doi_chieu(tu_kho, tv, tu_q, nhan_kho, nhan_q, pt, "cu/tham_do", bang,
+                                           chinh="truoc_gop")
     ghi_csv("cu_tieu_de_tham_do", hang)
     # Quy trình chính thức, chỉ tiêu đề.
     p = pp.TienXuLy("tieu_de").hoc([b.tieu_de for b in kho])
     nhan_kho = [b.tap_chi for b, g in zip(kho, p.giu) if g]
-    ra["chinh_thuc"], hang = cham(p.tu_kho, p.tu_vung, p.bien_doi_truy_van(tieu_de_q), nhan_kho, nhan_q, pt,
-                                  "cu/chinh_thuc")
+    ra["chinh_thuc"], hang = cham_co_doi_chieu(p.tu_kho, p.tu_vung, p.bien_doi_truy_van(tieu_de_q), nhan_kho,
+                                               nhan_q, pt, "cu/chinh_thuc", bang, chinh="truoc_gop")
     ghi_csv("cu_tieu_de_chinh_thuc", hang)
     for bt in ("tham_do", "chinh_thuc"):
         ra[bt]["lech_so_voi_tham_do_nDCG@10"] = {ma: round(ra[bt][ma]["nDCG@10"] - SO_THAM_DO[ma]["nDCG@10"], 4)
@@ -172,7 +216,7 @@ def kiem_tra_ma(docs):
     return ra
 
 
-def ket_qua_that(docs, tap):
+def ket_qua_that(docs, tap, bang):
     bg = doc_tom_tat_sach(dt.TOM_TAT)
     tt = {b["doi"]: b["tom_tat"] for b in bg}
     _, co, _ = dt.pheu_loc(docs, {b["doi"]: b["so_tu"] for b in bg})
@@ -189,8 +233,8 @@ def ket_qua_that(docs, tap):
         p = pp.TienXuLy("tieu_de_tom_tat").hoc([bai[d].tieu_de for d in kho], [tt[d] for d in kho])
         nhan_kho = [bai[d].tap_chi for d, g in zip(kho, p.giu) if g]
         nhan_q = [bai[d].tap_chi for d in dq]
-        r, hang = cham(p.tu_kho, p.tu_vung, p.bien_doi_truy_van([bai[d].tieu_de for d in dq]), nhan_kho, nhan_q,
-                       dq, f"{t}/tieu_de_tom_tat/{tap}")
+        r, hang = cham_co_doi_chieu(p.tu_kho, p.tu_vung, p.bien_doi_truy_van([bai[d].tieu_de for d in dq]),
+                                    nhan_kho, nhan_q, dq, f"{t}/tieu_de_tom_tat/{tap}", bang)
         r["sha16_truy_van"] = SHA_KHOA[t]
         r["kho_truoc_buoc_7"] = len(kho)
         ra[t] = r
@@ -207,8 +251,12 @@ def main():
     os.makedirs(THU_MUC, exist_ok=True)
     t0 = time.time()
     docs = dt.doc_ban_ghi(dt.DOCS)
-    ra = {"tap": a.tap, "may": thong_tin_may(), "kiem_tra_ma": kiem_tra_ma(docs)}
-    ra["ket_qua_that"] = ket_qua_that(docs, a.tap)
+    bang = ev.doc_bang_gop_tap_chi()
+    ra = {"tap": a.tap, "may": thong_tin_may(),
+          "bang_gop_tap_chi": {"file": "configs/gop_tap_chi.csv", "sha16": sha16("configs/gop_tap_chi.csv"),
+                               "so_cap": len(bang)},
+          "kiem_tra_ma": kiem_tra_ma(docs, bang)}
+    ra["ket_qua_that"] = ket_qua_that(docs, a.tap, bang)
     ra["thoi_gian_tong_s"] = round(time.time() - t0, 1)
     with open(os.path.join(THU_MUC, f"danh_gia_t1_t2_{a.tap}.json"), "w", encoding="utf8", newline="\n") as g:
         json.dump(ra, g, ensure_ascii=False, indent=1)

@@ -2,11 +2,11 @@
 
 Chương này trình bày cách đo chất lượng truy hồi (đề cương mục 5.2) và cách so sánh hai phương pháp có tính đến việc các truy vấn không độc lập (mục 5.3). Sau đó, chương áp dụng chúng cho hai baseline bắt buộc: T1 (tf×idf và cosine) và T2 (BM25 với $k_1=1{,}2$, $b=0{,}75$). Mỗi baseline được chạy hai lần theo checklist tuần 3. Lần thứ nhất là **kiểm tra mã** trên dữ liệu và truy vấn phát triển cũ, chế độ chỉ tiêu đề, để đối chiếu với số thăm dò. Lần thứ hai là **kết quả thật** trên dữ liệu có tóm tắt với truy vấn phát triển mới.
 
-Mã nguồn gồm `src/evaluation.py` (chỉ số, xếp hạng, bootstrap, hoán vị, Holm) và `src/retrieval.py` (điểm T1, T2). Kiểm tra nằm trong `tests/test_evaluation.py`, gồm 25 kiểm tra. Mã chạy là `results/danh_gia/_danh_gia_t1_t2.py`. Ba script phụ là `_chan_doan_tien_xu_ly.py` (mục 4), `_nhay_pha_hoa.py` (mục 1) và `_nhan_tap_chi_trung_ten.py` (mục 6). Số liệu ghi trong `results/danh_gia/danh_gia_t1_t2_phat_trien.json`, chỉ số của từng truy vấn ghi trong `results/danh_gia/theo_truy_van_*.csv`. **Mọi số trong chương này đo trên truy vấn phát triển.** Chúng dùng để chọn cấu hình, chưa phải kết quả chính thức. Tập kiểm thử chưa được chấm và chưa được đọc nhãn: script từ chối `--tap kiem_thu` khi repo chưa có tag `khoa-cau-hinh`.
+Mã nguồn gồm `src/evaluation.py` (chỉ số, xếp hạng, bootstrap, hoán vị, Holm) và `src/retrieval.py` (điểm T1, T2). Kiểm tra nằm trong `tests/test_evaluation.py`, gồm 30 kiểm tra (5 kiểm tra của bảng gộp nhãn được thêm ngày 18/12/2026). Mã chạy là `results/danh_gia/_danh_gia_t1_t2.py`. Ba script phụ là `_chan_doan_tien_xu_ly.py` (mục 4), `_nhay_pha_hoa.py` (mục 1) và `_nhan_tap_chi_trung_ten.py` (mục 6). Số liệu ghi trong `results/danh_gia/danh_gia_t1_t2_phat_trien.json`, chỉ số của từng truy vấn ghi trong `results/danh_gia/theo_truy_van_*.csv`. **Mọi số trong chương này đo trên truy vấn phát triển.** Chúng dùng để chọn cấu hình, chưa phải kết quả chính thức. Tập kiểm thử chưa được chấm và chưa được đọc nhãn: script từ chối `--tap kiem_thu` khi repo chưa có tag `khoa-cau-hinh`.
 
 ## 1. Nhãn liên quan và xếp hạng
 
-**Nhãn.** Theo mục 3.5, một tài liệu của kho liên quan với truy vấn khi hai bài cùng tạp chí. Độ lợi là nhị phân, $rel(q,d)\in\{0,1\}$. $R_q$ là số tài liệu liên quan **trong kho**. Truy vấn nằm ngoài kho nên không tự tìm thấy chính nó. Nếu một truy vấn lỡ nằm trong kho, tham số `loai_tru` sẽ bỏ nó khỏi kết quả và khỏi $R_q$. Tên tạp chí chỉ dùng trong `src/evaluation.py`, không bao giờ là đầu vào của phép tính điểm.
+**Nhãn.** Theo mục 3.5, một tài liệu của kho liên quan với truy vấn khi hai bài cùng tạp chí. Độ lợi là nhị phân, $rel(q,d)\in\{0,1\}$. $R_q$ là số tài liệu liên quan **trong kho**. Truy vấn nằm ngoài kho nên không tự tìm thấy chính nó. Nếu một truy vấn lỡ nằm trong kho, tham số `loai_tru` sẽ bỏ nó khỏi kết quả và khỏi $R_q$. Tên tạp chí chỉ dùng trong `src/evaluation.py`, không bao giờ là đầu vào của phép tính điểm. Từ ngày 18/12/2026, tên tạp chí đi qua bảng gộp `configs/gop_tap_chi.csv` trước khi so (mục 6): bốn tạp chí ghi dưới hai tên được coi là một nhãn. Hàm `nhan_danh_gia` là chỗ duy nhất áp dụng bảng này, và nhãn của nó dùng cho cả ma trận liên quan lẫn cụm tạp chí của bootstrap và hoán vị (mục 3).
 
 **Xếp hạng.** Tài liệu được sắp theo điểm giảm dần. Cách lấy top *k* là tìm giá trị lớn thứ *k* bằng `np.partition` với chi phí $O(n)$, giữ mọi tài liệu có điểm từ giá trị đó trở lên (kể cả các tài liệu hoà ở biên), rồi chỉ sắp nhóm nhỏ này. Kết quả trùng hoàn toàn với sắp xếp đầy đủ, kể cả khi có rất nhiều điểm hoà; điều này đã được kiểm tra trên ma trận điểm nguyên ngẫu nhiên.
 
@@ -66,6 +66,8 @@ Tập chính cũ có 8.299 bài. Danh sách truy vấn cũ là `/data/tham_do/ma
 | Chính thức | 6.109 × 4.618 | 7 | T1 | 0,1487 | 0,0886 | 0,1626 | – | – |
 | | | | T2 | 0,1531 | 0,0894 | 0,1692 | – | – |
 
+Bảng trên dùng **nhãn gốc** (không gộp), vì số thăm dò được đo với nhãn gốc. Tập chính cũ có cả hai tên của JAMA (65 bài trong kho và 15 truy vấn mang tên cũ *Journal of the American Medical Association*). Nếu gộp nhãn như mục 6, nDCG@10 tăng +0,0040 (T1) và +0,0038 (T2) ở biến thể thăm dò, +0,0040 và +0,0039 ở biến thể chính thức; số tạp chí của truy vấn giảm từ 65 xuống 64. Chênh T2 − T1 gần như không đổi (nDCG@10 +0,0078 so với +0,0080). Các số sau gộp ghi trong trường `sau_gop` của `danh_gia_t1_t2_phat_trien.json`.
+
 Với biến thể thăm dò, nDCG@10 khớp số thăm dò trong phạm vi cho phép (lệch dưới 0,002). P@10 cũng khớp (0,1602 so với 0,1602 và 0,1658 so với 0,1659). R@100 thấp hơn 0,0005–0,0006: mã thăm dò phá hoà theo thứ tự ngầm của `argpartition`, còn ở đây phá hoà bằng hoán vị ngẫu nhiên. Có 166 truy vấn có ít hơn 100 tài liệu điểm dương, nên phần đuôi top 100 phụ thuộc luật phá hoà. Chênh BM25 − TF-IDF cũng khớp: nDCG@10 +0,0080, khoảng tin cậy theo cụm [+0,0016; +0,0158], so với thăm dò +0,0078 [+0,0011; +0,0159].
 
 **Quy trình chính thức cho số thấp hơn khoảng 0,011, và đây không phải lỗi.** Phép chẩn đoán (`results/danh_gia/_chan_doan_tien_xu_ly.py`, số liệu trong `chan_doan_tien_xu_ly.json`) bật lần lượt các bước làm sạch đã chốt ngày 17/12/2026, trước mọi điểm truy hồi. Với mỗi bước, mức đổi nDCG@10 được tách theo tạp chí của truy vấn (tổng chênh của các truy vấn thuộc tạp chí đó, chia cho 1.000). Để biết nguyên nhân, script đếm số tiêu đề bị bước đó làm đổi danh sách từ và các gốc từ bị bỏ; chỉ lưu số đếm, không lưu tiêu đề.
@@ -99,8 +101,10 @@ Truy vấn là tiêu đề, tài liệu là tiêu đề kèm tóm tắt (mục 3
 |---|---|---:|---:|---|---:|---:|---:|
 | Chính | 5.496 × 11.155 | 500 (70) | 3 | T1 | 0,1716 | 0,1196 | 0,1823 |
 | | | | | T2 | 0,1790 | 0,1230 | 0,1886 |
-| Mở rộng | 11.677 × 20.553 | 1.000 (286) | 2 | T1 | 0,1019 | 0,1078 | 0,1095 |
-| | | | | T2 | 0,1146 | 0,1102 | 0,1271 |
+| Mở rộng | 11.677 × 20.553 | 1.000 (283) | 2 | T1 | 0,1022 | 0,1073 | 0,1098 |
+| | | | | T2 | 0,1152 | 0,1098 | 0,1276 |
+
+Nhãn đã gộp 4 cặp tạp chí trùng tên (mục 6). Tập chính không có tên nào trong bảng gộp nên số không đổi. Ở tập mở rộng, số trước khi gộp (286 tạp chí) là T1 0,1019 / 0,1078 / 0,1095 và T2 0,1146 / 0,1102 / 0,1271 (P@10 / R@100 / nDCG@10), ghi trong trường `truoc_gop`.
 
 Chênh T2 − T1, khoảng tin cậy 95% theo cụm tạp chí (theo truy vấn ghi kèm) và p hoán vị theo tạp chí, chưa hiệu chỉnh:
 
@@ -109,9 +113,9 @@ Chênh T2 − T1, khoảng tin cậy 95% theo cụm tạp chí (theo truy vấn 
 | Chính | nDCG@10 | +0,0064 | [−0,0053; +0,0177] | [−0,0023; +0,0147] | 0,30 |
 | | R@100 | +0,0034 | [+0,0002; +0,0072] | [+0,0010; +0,0058] | 0,058 |
 | | P@10 | +0,0074 | [−0,0044; +0,0184] | [−0,0014; +0,0162] | 0,24 |
-| Mở rộng | nDCG@10 | +0,0176 | [+0,0109; +0,0253] | [+0,0121; +0,0231] | 0,0001 |
-| | R@100 | +0,0025 | [−0,0002; +0,0054] | [+0,0002; +0,0048] | 0,085 |
-| | P@10 | +0,0127 | [+0,0067; +0,0194] | [+0,0076; +0,0180] | 0,0001 |
+| Mở rộng | nDCG@10 | +0,0179 | [+0,0109; +0,0255] | [+0,0124; +0,0234] | 0,0001 |
+| | R@100 | +0,0025 | [−0,0003; +0,0054] | [+0,0002; +0,0048] | 0,083 |
+| | P@10 | +0,0130 | [+0,0070; +0,0196] | [+0,0078; +0,0183] | 0,0001 |
 
 **Nhận xét** (trên truy vấn phát triển, chưa phải kết luận chính thức):
 
@@ -121,7 +125,7 @@ Chênh T2 − T1, khoảng tin cậy 95% theo cụm tạp chí (theo truy vấn 
 - Điểm tuyệt đối trên dữ liệu có tóm tắt cao hơn khi chỉ dùng tiêu đề (tập chính: nDCG@10 của T2 là 0,189 so với 0,169). Tuy nhiên kho, tập truy vấn và số tạp chí đều khác nhau, nên đây không phải phép so sánh của thí nghiệm E1. E1 (ngày 13) mới so hai chế độ trên cùng tài liệu và truy vấn.
 - Số liệu thăm dò là đo trên truy vấn phát triển và chỉ dùng tiêu đề. Chúng không được dùng làm kết quả chính thức. Kết quả chính thức của T1 và T2 sẽ là lần chấm duy nhất trên tập kiểm thử sau khi khoá cấu hình.
 
-**Thời gian và máy.** Toàn bộ script chạy 20,6 s, kể cả đọc dữ liệu, tiền xử lý và 10.000 lần bootstrap, hoán vị cho mỗi chỉ số. Chấm điểm 1.000 truy vấn của tập mở rộng mất khoảng 0,09 s cho mỗi phương pháp; xếp hạng và tính chỉ số khoảng 0,3 s. Máy: Docker trên WSL2 (8 CPU), Python 3.12.16, NumPy 2.5.5, SciPy 1.18.1, scikit-learn 1.9.1, OpenBLAS 8 luồng (không cố định số luồng). `docker ps` trước và sau khi chạy không có container nào khác (`results/danh_gia/_may.log`). Số đo thời gian chỉ để tham khảo.
+**Thời gian và máy.** Toàn bộ script chạy 22,6 s (gồm cả các lần chấm lại với nhãn còn lại để đối chiếu trước và sau gộp), kể cả đọc dữ liệu, tiền xử lý và 10.000 lần bootstrap, hoán vị cho mỗi chỉ số. Chấm điểm 1.000 truy vấn của tập mở rộng mất khoảng 0,09 s cho mỗi phương pháp; xếp hạng và tính chỉ số khoảng 0,3 s. Máy: Docker trên WSL2 (8 CPU), Python 3.12.16, NumPy 2.5.5, SciPy 1.18.1, scikit-learn 1.9.1, OpenBLAS 8 luồng (không cố định số luồng). `docker ps` trước và sau mỗi lần chạy không có container nào khác (`results/danh_gia/_may.log`). Số đo thời gian chỉ để tham khảo.
 
 ## 6. Hạn chế của nhãn: một tạp chí có hai tên
 
@@ -139,5 +143,17 @@ Nhãn "cùng tạp chí" so sánh tên tạp chí đúng từng ký tự. Một 
 
 Có 19 truy vấn phát triển của tập mở rộng bị ảnh hưởng. Nếu gộp nhãn của 4 cặp này, nDCG@10 đổi +0,0003 (T1) và +0,0005 (T2), R@100 đổi −0,0005 và −0,0004. Các mức này nhỏ hơn nhiều so với độ rộng khoảng tin cậy, và chênh T2 − T1 gần như không đổi. Một số cặp chưa rõ được ghi lại nhưng không gộp khi ước lượng: *Journal of Geophysical Research* với các phân mục *Atmospheres* và *Space Physics*; *Atmospheric Chemistry and Physics* với bản *Discussions*.
 
-**Việc cần sinh viên quyết:** có gộp 4 cặp trên thành một nhãn hay không. Nếu gộp, quyết định phải được đưa ra trước khi khoá cấu hình. Nó chỉ đổi hàm nhãn (`ma_tran_lien_quan`), không đổi tài liệu, truy vấn hay 5 quy tắc tạo tập: số tạp chí đếm theo tên ở quy tắc 3 vẫn giữ nguyên. Cách làm như vậy phải ghi vào đề cương. Nếu không gộp, ghi đây là một hạn chế của nhãn, với ảnh hưởng ước lượng dưới 0,001.
+**Quyết định (18/12/2026): gộp 4 cặp trên thành một nhãn**, trước khi khoá cấu hình và chỉ dựa trên kho và truy vấn phát triển. Bảng gộp nằm trong `configs/gop_tap_chi.csv` (cột `ten_goc`, `ten_chuan`). Tên chuẩn là tên hiện hành của tạp chí, chọn trong hai tên đã có trong dữ liệu: *JAMA: The Journal of the American Medical Association* (tên hiện hành là *JAMA*), *The Journal of Neuroscience* và *The Journal of Infectious Diseases* (tên chính thức có "The"), *Chemical Communications* (tên từ năm 1996). Các cặp chưa rõ (JGR và các phân mục, ACP và *Discussions*, *Physical Review* và A–E) không gộp. Bảng chỉ đổi nhãn khi đánh giá: không đổi tài liệu, truy vấn (hai file truy vấn giữ nguyên SHA-256), tiền xử lý hay 5 quy tắc tạo tập; số tạp chí ở quy tắc 3 và các thống kê tập dữ liệu vẫn đếm theo tên gốc.
 
+Ảnh hưởng đo được khi chạy lại (`danh_gia_t1_t2_phat_trien.json`, trường `truoc_gop` và `chenh_sau_tru_truoc_gop`):
+
+| Tập | Bài kho / truy vấn đổi nhãn | Tạp chí của truy vấn | Chỉ số | T1 trước → sau | T2 trước → sau | T2 − T1 trước → sau |
+|---|---|---|---|---|---|---|
+| Chính v2 | 0 / 0 | 70 → 70 | mọi chỉ số | không đổi | không đổi | không đổi |
+| Mở rộng v2 | 96 / 8 | 286 → 283 | nDCG@10 | 0,1095 → 0,1098 | 0,1271 → 0,1276 | +0,0176 → +0,0179 |
+| | | | R@100 | 0,1078 → 0,1073 | 0,1102 → 0,1098 | +0,0025 → +0,0025 |
+| | | | P@10 | 0,1019 → 0,1022 | 0,1146 → 0,1152 | +0,0127 → +0,0130 |
+
+Mức đổi trùng với ước lượng trước khi quyết (nDCG@10 +0,0003 với T1, +0,0005 với T2). Có 19 truy vấn thuộc các tạp chí của 4 cặp, nhưng chỉ 8 truy vấn mang tên gốc bị đổi nhãn; số cụm giảm 3 vì *The Journal of Infectious Diseases* không có truy vấn phát triển. R@100 giảm nhẹ vì $R_q$ của các truy vấn này tăng, nên mẫu $\min(100,R_q)$ tăng nhanh hơn số bài liên quan tìm thấy trong top 100. Kết luận về T2 − T1 ở mục 5 không đổi. Trên dữ liệu cũ của mục 4, gộp làm tăng nDCG@10 khoảng 0,004 vì cả hai tên của JAMA đều đủ bài để vào tập chính cũ; số chính của mục 4 vẫn dùng nhãn gốc để đối chiếu với số thăm dò.
+
+Các script chẩn đoán `_chan_doan_tien_xu_ly.py` và `_nhay_pha_hoa.py` (mục 1, mục 4) chạy trước quyết định này và dùng nhãn gốc; số của chúng giữ nguyên làm số lịch sử.

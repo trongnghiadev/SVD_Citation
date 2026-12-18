@@ -11,12 +11,12 @@
    {
     "internal_api": "openblas",
     "num_threads": 8,
-    "version": "0.3.31.dev"
+    "version": "0.3.34.237.2"
    },
    {
     "internal_api": "openblas",
     "num_threads": 8,
-    "version": "0.3.34.237.2"
+    "version": "0.3.31.dev"
    },
    {
     "internal_api": "openmp",
@@ -25,6 +25,11 @@
    }
   ],
   "OMP_NUM_THREADS": null
+ },
+ "bang_gop_tap_chi": {
+  "file": "configs/gop_tap_chi.csv",
+  "sha16": "c003b157d29aebe2",
+  "so_cap": 4
  },
  "kiem_tra_ma": {
   "so_bai_tap_chinh_cu": 8299,
@@ -54,7 +59,7 @@
     "T2": 0
    },
    "so_tap_chi_truy_van": 65,
-   "thoi_gian_dung_ma_tran_s": 0.013,
+   "thoi_gian_dung_ma_tran_s": 0.015,
    "T1": {
     "P@10": 0.1602,
     "R@100": 0.0973,
@@ -67,8 +72,8 @@
     "so_truy_van_duoi_100_tai_lieu_diem_duong": 166,
     "so_khong_lien_quan": 0,
     "R_trung_vi": 95.0,
-    "thoi_gian_cham_s": 0.035,
-    "thoi_gian_xep_hang_va_chi_so_s": 0.229
+    "thoi_gian_cham_s": 0.027,
+    "thoi_gian_xep_hang_va_chi_so_s": 0.238
    },
    "T2": {
     "P@10": 0.1658,
@@ -82,8 +87,8 @@
     "so_truy_van_duoi_100_tai_lieu_diem_duong": 166,
     "so_khong_lien_quan": 0,
     "R_trung_vi": 95.0,
-    "thoi_gian_cham_s": 0.03,
-    "thoi_gian_xep_hang_va_chi_so_s": 0.23
+    "thoi_gian_cham_s": 0.029,
+    "thoi_gian_xep_hang_va_chi_so_s": 0.225
    },
    "T2_tru_T1": {
     "P@10": {
@@ -129,6 +134,104 @@
     "seed_pha_hoa": 0,
     "so_cum": 65
    },
+   "nhan_chinh": "truoc_gop",
+   "gop_nhan": {
+    "so_cap_trong_bang": 4,
+    "so_bai_kho_doi_nhan": 65,
+    "so_truy_van_doi_nhan": 15,
+    "ten_da_gop": [
+     "Journal of the American Medical Association"
+    ]
+   },
+   "sau_gop": {
+    "so_tap_chi_truy_van": 64,
+    "T1": {
+     "P@10": 0.1637,
+     "R@100": 0.0984,
+     "nDCG@10": 0.1776,
+     "pha_hoa_theo_doi": {
+      "P@10": 0.1653,
+      "R@100": 0.1077,
+      "nDCG@10": 0.179
+     },
+     "so_truy_van_duoi_100_tai_lieu_diem_duong": 166,
+     "so_khong_lien_quan": 0,
+     "R_trung_vi": 97.0,
+     "thoi_gian_cham_s": 0.009,
+     "thoi_gian_xep_hang_va_chi_so_s": 0.234
+    },
+    "T2": {
+     "P@10": 0.169,
+     "R@100": 0.0999,
+     "nDCG@10": 0.1854,
+     "pha_hoa_theo_doi": {
+      "P@10": 0.1708,
+      "R@100": 0.1092,
+      "nDCG@10": 0.1871
+     },
+     "so_truy_van_duoi_100_tai_lieu_diem_duong": 166,
+     "so_khong_lien_quan": 0,
+     "R_trung_vi": 97.0,
+     "thoi_gian_cham_s": 0.014,
+     "thoi_gian_xep_hang_va_chi_so_s": 0.23
+    },
+    "T2_tru_T1": {
+     "P@10": {
+      "chenh": 0.0053,
+      "ci_cum": [
+       -0.0014,
+       0.013
+      ],
+      "ci_truy_van": [
+       -0.0001,
+       0.0107
+      ],
+      "p_hoan_vi_cum": 0.159
+     },
+     "R@100": {
+      "chenh": 0.0014,
+      "ci_cum": [
+       -0.0005,
+       0.0041
+      ],
+      "ci_truy_van": [
+       0.0003,
+       0.0026
+      ],
+      "p_hoan_vi_cum": 0.2606
+     },
+     "nDCG@10": {
+      "chenh": 0.0078,
+      "ci_cum": [
+       0.0013,
+       0.0157
+      ],
+      "ci_truy_van": [
+       0.0027,
+       0.0131
+      ],
+      "p_hoan_vi_cum": 0.0274
+     }
+    },
+    "so_cum": 64
+   },
+   "chenh_sau_tru_truoc_gop": {
+    "T1": {
+     "P@10": 0.0035,
+     "R@100": 0.0011,
+     "nDCG@10": 0.004
+    },
+    "T2": {
+     "P@10": 0.0032,
+     "R@100": 0.0012,
+     "nDCG@10": 0.0038
+    },
+    "T2_tru_T1": {
+     "P@10": -0.0003,
+     "R@100": 0.0,
+     "nDCG@10": -0.0002
+    }
+   },
    "lech_so_voi_tham_do_nDCG@10": {
     "T1": 0.0,
     "T2": 0.0002
@@ -145,7 +248,7 @@
     "T2": 7
    },
    "so_tap_chi_truy_van": 65,
-   "thoi_gian_dung_ma_tran_s": 0.016,
+   "thoi_gian_dung_ma_tran_s": 0.012,
    "T1": {
     "P@10": 0.1487,
     "R@100": 0.0886,
@@ -158,8 +261,8 @@
     "so_truy_van_duoi_100_tai_lieu_diem_duong": 170,
     "so_khong_lien_quan": 0,
     "R_trung_vi": 95.0,
-    "thoi_gian_cham_s": 0.011,
-    "thoi_gian_xep_hang_va_chi_so_s": 0.224
+    "thoi_gian_cham_s": 0.015,
+    "thoi_gian_xep_hang_va_chi_so_s": 0.217
    },
    "T2": {
     "P@10": 0.1531,
@@ -220,6 +323,104 @@
     "seed_pha_hoa": 0,
     "so_cum": 65
    },
+   "nhan_chinh": "truoc_gop",
+   "gop_nhan": {
+    "so_cap_trong_bang": 4,
+    "so_bai_kho_doi_nhan": 65,
+    "so_truy_van_doi_nhan": 15,
+    "ten_da_gop": [
+     "Journal of the American Medical Association"
+    ]
+   },
+   "sau_gop": {
+    "so_tap_chi_truy_van": 64,
+    "T1": {
+     "P@10": 0.1522,
+     "R@100": 0.0895,
+     "nDCG@10": 0.1666,
+     "pha_hoa_theo_doi": {
+      "P@10": 0.1537,
+      "R@100": 0.0988,
+      "nDCG@10": 0.1679
+     },
+     "so_truy_van_duoi_100_tai_lieu_diem_duong": 170,
+     "so_khong_lien_quan": 0,
+     "R_trung_vi": 97.0,
+     "thoi_gian_cham_s": 0.016,
+     "thoi_gian_xep_hang_va_chi_so_s": 0.27
+    },
+    "T2": {
+     "P@10": 0.1564,
+     "R@100": 0.0904,
+     "nDCG@10": 0.1731,
+     "pha_hoa_theo_doi": {
+      "P@10": 0.1573,
+      "R@100": 0.0995,
+      "nDCG@10": 0.1744
+     },
+     "so_truy_van_duoi_100_tai_lieu_diem_duong": 170,
+     "so_khong_lien_quan": 0,
+     "R_trung_vi": 97.0,
+     "thoi_gian_cham_s": 0.014,
+     "thoi_gian_xep_hang_va_chi_so_s": 0.223
+    },
+    "T2_tru_T1": {
+     "P@10": {
+      "chenh": 0.0042,
+      "ci_cum": [
+       -0.0014,
+       0.0102
+      ],
+      "ci_truy_van": [
+       -0.001,
+       0.0093
+      ],
+      "p_hoan_vi_cum": 0.1722
+     },
+     "R@100": {
+      "chenh": 0.0009,
+      "ci_cum": [
+       -0.0003,
+       0.002
+      ],
+      "ci_truy_van": [
+       -0.0001,
+       0.0018
+      ],
+      "p_hoan_vi_cum": 0.1616
+     },
+     "nDCG@10": {
+      "chenh": 0.0065,
+      "ci_cum": [
+       0.0011,
+       0.0123
+      ],
+      "ci_truy_van": [
+       0.0016,
+       0.0116
+      ],
+      "p_hoan_vi_cum": 0.0242
+     }
+    },
+    "so_cum": 64
+   },
+   "chenh_sau_tru_truoc_gop": {
+    "T1": {
+     "P@10": 0.0035,
+     "R@100": 0.0009,
+     "nDCG@10": 0.004
+    },
+    "T2": {
+     "P@10": 0.0033,
+     "R@100": 0.001,
+     "nDCG@10": 0.0039
+    },
+    "T2_tru_T1": {
+     "P@10": -0.0002,
+     "R@100": 0.0001,
+     "nDCG@10": -0.0001
+    }
+   },
    "lech_so_voi_tham_do_nDCG@10": {
     "T1": -0.011,
     "T2": -0.0122
@@ -238,7 +439,7 @@
     "T2": 3
    },
    "so_tap_chi_truy_van": 70,
-   "thoi_gian_dung_ma_tran_s": 0.116,
+   "thoi_gian_dung_ma_tran_s": 0.112,
    "T1": {
     "P@10": 0.1716,
     "R@100": 0.1196,
@@ -251,8 +452,8 @@
     "so_truy_van_duoi_100_tai_lieu_diem_duong": 15,
     "so_khong_lien_quan": 0,
     "R_trung_vi": 74.0,
-    "thoi_gian_cham_s": 0.02,
-    "thoi_gian_xep_hang_va_chi_so_s": 0.064
+    "thoi_gian_cham_s": 0.013,
+    "thoi_gian_xep_hang_va_chi_so_s": 0.066
    },
    "T2": {
     "P@10": 0.179,
@@ -266,7 +467,7 @@
     "so_truy_van_duoi_100_tai_lieu_diem_duong": 15,
     "so_khong_lien_quan": 0,
     "R_trung_vi": 74.0,
-    "thoi_gian_cham_s": 0.016,
+    "thoi_gian_cham_s": 0.012,
     "thoi_gian_xep_hang_va_chi_so_s": 0.064
    },
    "T2_tru_T1": {
@@ -313,6 +514,14 @@
     "seed_pha_hoa": 0,
     "so_cum": 70
    },
+   "nhan_chinh": "sau_gop",
+   "gop_nhan": {
+    "so_cap_trong_bang": 4,
+    "so_bai_kho_doi_nhan": 0,
+    "so_truy_van_doi_nhan": 0,
+    "ten_da_gop": []
+   },
+   "truoc_gop": "giống nhãn chính: không bài nào mang tên trong bảng gộp",
    "sha16_truy_van": "2ff40cb65f8dd4a0",
    "kho_truoc_buoc_7": 5496
   },
@@ -326,72 +535,72 @@
     "T1": 2,
     "T2": 2
    },
-   "so_tap_chi_truy_van": 286,
-   "thoi_gian_dung_ma_tran_s": 0.268,
+   "so_tap_chi_truy_van": 283,
+   "thoi_gian_dung_ma_tran_s": 0.272,
    "T1": {
-    "P@10": 0.1019,
-    "R@100": 0.1078,
-    "nDCG@10": 0.1095,
+    "P@10": 0.1022,
+    "R@100": 0.1073,
+    "nDCG@10": 0.1098,
     "pha_hoa_theo_doi": {
-     "P@10": 0.1019,
-     "R@100": 0.1084,
-     "nDCG@10": 0.1095
+     "P@10": 0.1022,
+     "R@100": 0.1079,
+     "nDCG@10": 0.1098
     },
     "so_truy_van_duoi_100_tai_lieu_diem_duong": 30,
     "so_khong_lien_quan": 0,
     "R_trung_vi": 40.0,
-    "thoi_gian_cham_s": 0.063,
-    "thoi_gian_xep_hang_va_chi_so_s": 0.276
+    "thoi_gian_cham_s": 0.079,
+    "thoi_gian_xep_hang_va_chi_so_s": 0.234
    },
    "T2": {
-    "P@10": 0.1146,
-    "R@100": 0.1102,
-    "nDCG@10": 0.1271,
+    "P@10": 0.1152,
+    "R@100": 0.1098,
+    "nDCG@10": 0.1276,
     "pha_hoa_theo_doi": {
-     "P@10": 0.1146,
-     "R@100": 0.1108,
-     "nDCG@10": 0.1271
+     "P@10": 0.1152,
+     "R@100": 0.1104,
+     "nDCG@10": 0.1276
     },
     "so_truy_van_duoi_100_tai_lieu_diem_duong": 30,
     "so_khong_lien_quan": 0,
     "R_trung_vi": 40.0,
-    "thoi_gian_cham_s": 0.069,
-    "thoi_gian_xep_hang_va_chi_so_s": 0.253
+    "thoi_gian_cham_s": 0.083,
+    "thoi_gian_xep_hang_va_chi_so_s": 0.256
    },
    "T2_tru_T1": {
     "P@10": {
-     "chenh": 0.0127,
+     "chenh": 0.013,
      "ci_cum": [
-      0.0067,
-      0.0194
+      0.007,
+      0.0196
      ],
      "ci_truy_van": [
-      0.0076,
-      0.018
+      0.0078,
+      0.0183
      ],
      "p_hoan_vi_cum": 0.0001
     },
     "R@100": {
      "chenh": 0.0025,
      "ci_cum": [
-      -0.0002,
+      -0.0003,
       0.0054
      ],
      "ci_truy_van": [
       0.0002,
       0.0048
      ],
-     "p_hoan_vi_cum": 0.0851
+     "p_hoan_vi_cum": 0.0834
     },
     "nDCG@10": {
-     "chenh": 0.0176,
+     "chenh": 0.0179,
      "ci_cum": [
       0.0109,
-      0.0253
+      0.0255
      ],
      "ci_truy_van": [
-      0.0121,
-      0.0231
+      0.0124,
+      0.0234
      ],
      "p_hoan_vi_cum": 0.0001
     }
@@ -400,11 +609,112 @@
     "so_lan": 10000,
     "seed": 20261228,
     "seed_pha_hoa": 0,
+    "so_cum": 283
+   },
+   "nhan_chinh": "sau_gop",
+   "gop_nhan": {
+    "so_cap_trong_bang": 4,
+    "so_bai_kho_doi_nhan": 96,
+    "so_truy_van_doi_nhan": 8,
+    "ten_da_gop": [
+     "Journal of Infectious Diseases",
+     "Journal of Neuroscience",
+     "Journal of the American Medical Association",
+     "Journal of the Chemical Society, Chemical Communications"
+    ]
+   },
+   "truoc_gop": {
+    "so_tap_chi_truy_van": 286,
+    "T1": {
+     "P@10": 0.1019,
+     "R@100": 0.1078,
+     "nDCG@10": 0.1095,
+     "pha_hoa_theo_doi": {
+      "P@10": 0.1019,
+      "R@100": 0.1084,
+      "nDCG@10": 0.1095
+     },
+     "so_truy_van_duoi_100_tai_lieu_diem_duong": 30,
+     "so_khong_lien_quan": 0,
+     "R_trung_vi": 40.0,
+     "thoi_gian_cham_s": 0.043,
+     "thoi_gian_xep_hang_va_chi_so_s": 0.224
+    },
+    "T2": {
+     "P@10": 0.1146,
+     "R@100": 0.1102,
+     "nDCG@10": 0.1271,
+     "pha_hoa_theo_doi": {
+      "P@10": 0.1146,
+      "R@100": 0.1108,
+      "nDCG@10": 0.1271
+     },
+     "so_truy_van_duoi_100_tai_lieu_diem_duong": 30,
+     "so_khong_lien_quan": 0,
+     "R_trung_vi": 40.0,
+     "thoi_gian_cham_s": 0.048,
+     "thoi_gian_xep_hang_va_chi_so_s": 0.239
+    },
+    "T2_tru_T1": {
+     "P@10": {
+      "chenh": 0.0127,
+      "ci_cum": [
+       0.0067,
+       0.0194
+      ],
+      "ci_truy_van": [
+       0.0076,
+       0.018
+      ],
+      "p_hoan_vi_cum": 0.0001
+     },
+     "R@100": {
+      "chenh": 0.0025,
+      "ci_cum": [
+       -0.0002,
+       0.0054
+      ],
+      "ci_truy_van": [
+       0.0002,
+       0.0048
+      ],
+      "p_hoan_vi_cum": 0.0851
+     },
+     "nDCG@10": {
+      "chenh": 0.0176,
+      "ci_cum": [
+       0.0109,
+       0.0253
+      ],
+      "ci_truy_van": [
+       0.0121,
+       0.0231
+      ],
+      "p_hoan_vi_cum": 0.0001
+     }
+    },
     "so_cum": 286
+   },
+   "chenh_sau_tru_truoc_gop": {
+    "T1": {
+     "P@10": 0.0003,
+     "R@100": -0.0005,
+     "nDCG@10": 0.0003
+    },
+    "T2": {
+     "P@10": 0.0006,
+     "R@100": -0.0004,
+     "nDCG@10": 0.0005
+    },
+    "T2_tru_T1": {
+     "P@10": 0.0003,
+     "R@100": 0.0,
+     "nDCG@10": 0.0003
+    }
    },
    "sha16_truy_van": "6c04d4470bc5847c",
    "kho_truoc_buoc_7": 11677
   }
  },
- "thoi_gian_tong_s": 19.0
+ "thoi_gian_tong_s": 22.6
 }

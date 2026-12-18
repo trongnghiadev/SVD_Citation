@@ -268,6 +268,78 @@ def test_so_sanh_du_ba_chi_so():
 
 
 # ---------------------------------------------------------------------------
+# Gộp nhãn tạp chí trùng tên (configs/gop_tap_chi.csv, quyết định 18/12/2026)
+# ---------------------------------------------------------------------------
+
+BON_CAP = {
+    "Journal of the American Medical Association": "JAMA: The Journal of the American Medical Association",
+    "Journal of Neuroscience": "The Journal of Neuroscience",
+    "Journal of Infectious Diseases": "The Journal of Infectious Diseases",
+    "Journal of the Chemical Society, Chemical Communications": "Chemical Communications",
+}
+
+
+def test_bang_gop_trong_repo_dung_4_cap():
+    bang = ev.doc_bang_gop_tap_chi()
+    assert bang == BON_CAP
+    # Các cặp chưa rõ không được gộp.
+    for ten in ("Journal of Geophysical Research", "Physical Review", "Atmospheric Chemistry and Physics"):
+        assert ten not in bang and ten not in bang.values()
+
+
+def test_nhan_danh_gia_anh_xa_va_giu_ten_khac():
+    bang = ev.doc_bang_gop_tap_chi()
+    vao = ["Journal of Neuroscience", "The Journal of Neuroscience", "Physical Review B", "Chemical Communications",
+           "Journal of the Chemical Society, Chemical Communications"]
+    assert ev.nhan_danh_gia(vao, bang) == ["The Journal of Neuroscience", "The Journal of Neuroscience",
+                                           "Physical Review B", "Chemical Communications", "Chemical Communications"]
+    assert ev.nhan_danh_gia(vao, {}) == vao                       # bảng rỗng: nhãn gốc
+    assert ev.nhan_danh_gia(vao) == ev.nhan_danh_gia(vao, bang)   # mặc định đọc configs/gop_tap_chi.csv
+    # Áp dụng hai lần không đổi gì (bảng phẳng).
+    assert ev.nhan_danh_gia(ev.nhan_danh_gia(vao, bang), bang) == ev.nhan_danh_gia(vao, bang)
+
+
+def test_bang_gop_tu_choi_chuoi_va_lap(tmp_path):
+    f = tmp_path / "g.csv"
+    f.write_text("# ghi chú\nten_goc,ten_chuan\nA,B\nB,C\n", encoding="utf8")
+    with pytest.raises(ValueError):
+        ev.doc_bang_gop_tap_chi(str(f))
+    f.write_text("ten_goc,ten_chuan\nA,B\nA,C\n", encoding="utf8")
+    with pytest.raises(ValueError):
+        ev.doc_bang_gop_tap_chi(str(f))
+    f.write_text("ten_goc,ten_chuan\n\"X, Y\",Z\n", encoding="utf8")
+    assert ev.doc_bang_gop_tap_chi(str(f)) == {"X, Y": "Z"}
+
+
+def test_gop_lam_hai_ten_cu_thanh_lien_quan():
+    bang = {"J Old": "J New"}
+    kho = ["J Old", "J New", "Other", "J Old"]
+    q = ["J New", "Other"]
+    lq_goc = ev.ma_tran_lien_quan(ev.nhan_danh_gia(q, {}), ev.nhan_danh_gia(kho, {}))
+    lq_gop = ev.ma_tran_lien_quan(ev.nhan_danh_gia(q, bang), ev.nhan_danh_gia(kho, bang))
+    assert lq_goc.tolist() == [[False, True, False, False], [False, False, True, False]]
+    assert lq_gop.tolist() == [[True, True, False, True], [False, False, True, False]]
+    # R_q và chỉ số đổi theo: truy vấn J New có 3 bài liên quan thay vì 1.
+    S = np.array([[0.9, 0.8, 0.7, 0.6], [0.1, 0.2, 0.9, 0.3]])
+    cs = ev.danh_gia(S, ev.nhan_danh_gia(q, bang), ev.nhan_danh_gia(kho, bang), khoa_hoa=np.arange(4))
+    assert cs["R"].tolist() == [3, 1]
+    assert cs["P@10"][0] == pytest.approx(0.3)
+    assert ev.danh_gia(S, q, kho, khoa_hoa=np.arange(4))["R"].tolist() == [1, 1]
+
+
+def test_gop_lam_cum_bootstrap_va_hoan_vi_gop_lai():
+    bang = {"J Old": "J New"}
+    cum_goc = ["J Old", "J Old", "J New", "J New", "B", "B"]
+    cum = ev.nhan_danh_gia(cum_goc, bang)
+    x = np.array([0.1, 0.2, 0.3, 0.4, 0.5, 0.6])
+    assert ev.bootstrap_cum(x, cum_goc, 100)["so_cum"] == 3
+    assert ev.bootstrap_cum(x, cum, 100)["so_cum"] == 2
+    assert ev.hoan_vi_cum(x, np.zeros(6), cum, 100)["so_cum"] == 2
+    # Với 2 cụm, p hoán vị chính xác của chênh dương ở mọi cụm là 2/4.
+    assert ev.hoan_vi_cum_chinh_xac(x, np.zeros(6), cum) == pytest.approx(0.5)
+
+
+# ---------------------------------------------------------------------------
 # retrieval.py: T1 (tf×idf cosine) và T2 (BM25)
 # ---------------------------------------------------------------------------
 
