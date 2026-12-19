@@ -1,0 +1,42 @@
+03:40:31 ma trận {'kich_thuoc': [157173, 39339], 'nnz': 1062415, 'sha256_trung_ngay_8': True, 'fro2': 232005846.0, 'csr_MiB': 12.76, 'giay_dung': 6.7}
+03:40:50   SpMM {'tung_cot': 871.3, 'mot_khoi': 173.6, 'mot_khoi_f32': 67.77, 'chia_2': 154.36, 'chia_4': 140.7, 'chia_8': 173.12} {'mot_khoi_so_voi_tung_cot': 5.019, 'f32_so_voi_f64': 2.5616} {'tung_cot': 0.0, 'f32_tuong_doi': 1.838e-07, 'chia_2': 0.0, 'chia_4': 0.0, 'chia_8': 0.0}
+03:41:46   QR binh_thuong householder_scipy {'thoi_gian_s': {'trung_vi': 4.9307, 'min': 4.7313, 'max': 5.1215, 'so_lan': 7}, 'mat_truc_giao': 1.554e-15, 'that_bai': False}
+03:42:42   QR binh_thuong householder_numpy {'thoi_gian_s': {'trung_vi': 6.3688, 'min': 5.1934, 'max': 6.9312, 'so_lan': 7}, 'mat_truc_giao': 1.554e-15, 'that_bai': False}
+03:42:46   QR binh_thuong cholesky_qr2_khong_quay_ve {'thoi_gian_s': {'trung_vi': 0.4817, 'min': 0.3417, 'max': 0.6185, 'so_lan': 7}, 'mat_truc_giao': 1.332e-15, 'that_bai': False}
+03:42:51   QR binh_thuong cholesky_qr2_co_quay_ve {'thoi_gian_s': {'trung_vi': 0.3955, 'min': 0.3832, 'max': 0.4957, 'so_lan': 7}, 'mat_truc_giao': 1.332e-15, 'that_bai': False}
+03:43:29   QR binh_thuong tsqr_8_khoi_blas4 {'thoi_gian_s': {'trung_vi': 4.6149, 'min': 3.6952, 'max': 4.9586, 'so_lan': 7}, 'mat_truc_giao': 1.554e-15, 'that_bai': False}
+03:44:16   QR binh_thuong tsqr_4_khoi_blas1 {'thoi_gian_s': {'trung_vi': 4.9955, 'min': 4.8857, 'max': 6.9675, 'so_lan': 7}, 'mat_truc_giao': 1.887e-15, 'that_bai': False}
+03:45:01   QR xau_1e10 householder_scipy {'thoi_gian_s': {'trung_vi': 4.9684, 'min': 4.7942, 'max': 5.0488, 'so_lan': 7}, 'mat_truc_giao': 1.998e-15, 'that_bai': False}
+03:45:54   QR xau_1e10 householder_numpy {'thoi_gian_s': {'trung_vi': 5.1266, 'min': 5.0482, 'max': 5.8613, 'so_lan': 7}, 'mat_truc_giao': 1.554e-15, 'that_bai': False}
+03:45:54   QR xau_1e10 cholesky_qr2_khong_quay_ve {'that_bai': True, 'loi': 'Internal potrf return info = [92] for slices [0].'}
+03:46:30   QR xau_1e10 cholesky_qr2_co_quay_ve {'thoi_gian_s': {'trung_vi': 3.9774, 'min': 3.8328, 'max': 4.1862, 'so_lan': 7}, 'mat_truc_giao': 1.998e-15, 'that_bai': False}
+03:47:03   QR xau_1e10 tsqr_8_khoi_blas4 {'thoi_gian_s': {'trung_vi': 3.9581, 'min': 3.4127, 'max': 5.023, 'so_lan': 7}, 'mat_truc_giao': 1.554e-15, 'that_bai': False}
+03:47:50   QR xau_1e10 tsqr_4_khoi_blas1 {'thoi_gian_s': {'trung_vi': 5.3572, 'min': 4.4223, 'max': 6.1493, 'so_lan': 7}, 'mat_truc_giao': 1.776e-15, 'that_bai': False}
+03:48:03   κ {'kappa_dat': '1e0', 'so_dieu_kien_do': 1.5, 'cholesky_qr_mot_lan': 2.665e-15, 'cholesky_qr2_khong_quay_ve': 1.11e-15, 'co_quay_ve': {'cach': 'cholesky_qr2', 'ly_do': None, 'mat_truc_giao': 1.11e-15}}
+03:48:11   κ {'kappa_dat': '1e2', 'so_dieu_kien_do': 101.7, 'cholesky_qr_mot_lan': 2.136e-13, 'cholesky_qr2_khong_quay_ve': 1.998e-15, 'co_quay_ve': {'cach': 'cholesky_qr2', 'ly_do': None, 'mat_truc_giao': 1.998e-15}}
+03:48:18   κ {'kappa_dat': '1e4', 'so_dieu_kien_do': 10090.0, 'cholesky_qr_mot_lan': 1.008e-09, 'cholesky_qr2_khong_quay_ve': 2.887e-15, 'co_quay_ve': {'cach': 'cholesky_qr2', 'ly_do': None, 'mat_truc_giao': 2.887e-15}}
+03:48:26   κ {'kappa_dat': '1e6', 'so_dieu_kien_do': 1007000.0, 'cholesky_qr_mot_lan': 1.189e-05, 'cholesky_qr2_khong_quay_ve': 2.442e-15, 'co_quay_ve': {'cach': 'cholesky_qr2', 'ly_do': None, 'mat_truc_giao': 2.442e-15}}
+03:48:33   κ {'kappa_dat': '1e7', 'so_dieu_kien_do': 10060000.0, 'cholesky_qr_mot_lan': 0.0008891, 'cholesky_qr2_khong_quay_ve': 2.109e-15, 'co_quay_ve': {'cach': 'cholesky_qr2', 'ly_do': None, 'mat_truc_giao': 2.109e-15}}
+03:48:42   κ {'kappa_dat': '1e8', 'so_dieu_kien_do': 100600000.0, 'cholesky_qr_mot_lan': 0.1138, 'cholesky_qr2_khong_quay_ve': 1.998e-15, 'co_quay_ve': {'cach': 'cholesky_qr2', 'ly_do': None, 'mat_truc_giao': 1.998e-15}}
+03:48:55   κ {'kappa_dat': '1e9', 'so_dieu_kien_do': 1005000000.0, 'cholesky_qr_mot_lan': 'thất bại', 'cholesky_qr2_khong_quay_ve': 'thất bại', 'co_quay_ve': {'cach': 'householder_quay_ve', 'ly_do': 'cholesky_that_bai', 'mat_truc_giao': 1.554e-15}}
+03:49:05   κ {'kappa_dat': '1e10', 'so_dieu_kien_do': 10050000000.0, 'cholesky_qr_mot_lan': 'thất bại', 'cholesky_qr2_khong_quay_ve': 'thất bại', 'co_quay_ve': {'cach': 'householder_quay_ve', 'ly_do': 'cholesky_that_bai', 'mat_truc_giao': 1.998e-15}}
+03:49:16   κ {'kappa_dat': '1e12', 'so_dieu_kien_do': 1005000000000.0, 'cholesky_qr_mot_lan': 'thất bại', 'cholesky_qr2_khong_quay_ve': 'thất bại', 'co_quay_ve': {'cach': 'householder_quay_ve', 'ly_do': 'cholesky_that_bai', 'mat_truc_giao': 1.554e-15}}
+03:49:32   ARPACK {'thoi_gian_s': 16.5397, 'so_lan': 1, 'nang_luong_k100': 0.1075, 'sigma100_tren_sigma1': 0.3905}
+03:50:53    S3_l120_q2_householder {'thoi_gian_s': {'trung_vi': 15.0684, 'min': 14.9158, 'max': 18.5291, 'so_lan': 5}, 'vuot_toi_uu_tb': 0.004144, 'lech_sigma_max_tb': 0.1017, 'so_cot_nhan': 720}
+03:51:08    S3_l120_q2_cholesky_qr2 {'thoi_gian_s': {'trung_vi': 2.7875, 'min': 2.7388, 'max': 3.0966, 'so_lan': 5}, 'vuot_toi_uu_tb': 0.004144, 'lech_sigma_max_tb': 0.1017, 'so_cot_nhan': 720}
+03:52:56    S6_b20_q18 {'thoi_gian_s': {'trung_vi': 20.3528, 'min': 18.8877, 'max': 25.5698, 'so_lan': 5}, 'vuot_toi_uu_tb': 6.731e-06, 'lech_sigma_max_tb': 0.0017, 'so_cot_nhan': 1120}
+03:54:57    FD_l120 {'thoi_gian_s': {'phac_thao': 113.4726, 'rayleigh_ritz': 7.9455, 'tong': 121.4181, 'so_lan': 1}, 'vuot_toi_uu': 0.02377, 'lech_sigma_max': 0.6927, 'lech_sigma_phac_thao_max': 0.9509, 'so_lan_co': 1310, 'so_cot_nhan': 120, 'bo_nho_phac_thao_MiB': 36.0}
+03:58:49    FD_l400 {'thoi_gian_s': {'phac_thao': 214.0042, 'rayleigh_ritz': 17.3619, 'tong': 231.3661, 'so_lan': 1}, 'vuot_toi_uu': 0.008683, 'lech_sigma_max': 0.3069, 'lech_sigma_phac_thao_max': 0.9156, 'so_lan_co': 393, 'so_cot_nhan': 400, 'bo_nho_phac_thao_MiB': 120.1}
+03:58:49 xong 1104.7 s
+05:49:48 ma trận {'kich_thuoc': [157173, 39339], 'nnz': 1062415, 'sha256_trung_ngay_8': True, 'fro2': 232005846.0, 'csr_MiB': 12.76, 'giay_dung': 7.3}
+05:50:15   SpMM {'tung_cot': 1054.2, 'mot_khoi': 143.57, 'mot_khoi_f32': 89.69, 'chia_2': 276.68, 'chia_4': 206.28, 'chia_8': 321.99} {'mot_khoi_so_voi_tung_cot': 7.3428, 'f32_so_voi_f64': 1.6007} {'tung_cot': 0.0, 'f32_tuong_doi': 1.838e-07, 'chia_2': 0.0, 'chia_4': 0.0, 'chia_8': 0.0}
+05:54:51    FD_l120_khoi2000 {'thoi_gian_s': {'phac_thao': 235.6112, 'rayleigh_ritz': 8.9015, 'tong': 244.5127, 'so_lan': 1}, 'vuot_toi_uu': 0.01014, 'lech_sigma_max': 0.4657, 'lech_sigma_phac_thao_max': 0.9564, 'so_lan_co': 79, 'tong_delta_tren_fro2': 0.001396}
+06:00:45    FD_l400_khoi2000 {'thoi_gian_s': {'phac_thao': 339.4172, 'rayleigh_ritz': 14.6937, 'tong': 354.1109, 'so_lan': 1}, 'vuot_toi_uu': 0.0009823, 'lech_sigma_max': 0.08771, 'lech_sigma_phac_thao_max': 0.7997, 'so_lan_co': 79, 'tong_delta_tren_fro2': 0.0008364}
+06:00:45 xong 664.5 s
+06:59:41 ma trận {'kich_thuoc': [157173, 39339], 'nnz': 1062415, 'sha256_trung_ngay_8': True, 'fro2': 232005846.0, 'csr_MiB': 12.76, 'giay_dung': 6.5}
+06:59:58   ARPACK 17.142
+07:03:22    FD_l120_khoi120 {'thoi_gian_s': {'phac_thao': 195.708, 'rayleigh_ritz': 7.8546, 'tong': 203.5625, 'so_lan': 1}, 'vuot_rr': 0.03542, 'vuot_chieu_Uk': 0.02377, 'lech_sigma_max': 0.6927, 'lech_sigma_phac_thao_max': 0.9509, 'so_lan_co': 1310, 'tong_delta_tren_fro2': 0.005733, 'nhanh_hon_arpack': 0.0842}
+07:08:22    FD_l400_khoi400 {'thoi_gian_s': {'phac_thao': 278.5887, 'rayleigh_ritz': 20.6952, 'tong': 299.2839, 'so_lan': 1}, 'vuot_rr': 0.01558, 'vuot_chieu_Uk': 0.008683, 'lech_sigma_max': 0.3069, 'lech_sigma_phac_thao_max': 0.9156, 'so_lan_co': 393, 'tong_delta_tren_fro2': 0.001699, 'nhanh_hon_arpack': 0.0573}
+07:12:02    FD_l120_khoi2000 {'thoi_gian_s': {'phac_thao': 211.7941, 'rayleigh_ritz': 7.5372, 'tong': 219.3313, 'so_lan': 1}, 'vuot_rr': 0.01477, 'vuot_chieu_Uk': 0.01014, 'lech_sigma_max': 0.4657, 'lech_sigma_phac_thao_max': 0.9564, 'so_lan_co': 79, 'tong_delta_tren_fro2': 0.001396, 'nhanh_hon_arpack': 0.0782}
+07:18:27    FD_l400_khoi2000 {'thoi_gian_s': {'phac_thao': 368.8189, 'rayleigh_ritz': 16.5196, 'tong': 385.3385, 'so_lan': 1}, 'vuot_rr': 0.001954, 'vuot_chieu_Uk': 0.0009823, 'lech_sigma_max': 0.08771, 'lech_sigma_phac_thao_max': 0.7997, 'so_lan_co': 79, 'tong_delta_tren_fro2': 0.0008364, 'nhanh_hon_arpack': 0.0445}
+07:18:27 xong 1132.7 s

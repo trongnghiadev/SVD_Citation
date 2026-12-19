@@ -1,0 +1,15 @@
+---- 2026-12-19 10:40:21 docker ps truoc: results/n10/_do_n10.py
+---- het
+ma thoat 0
+---- 2026-12-19 10:58:52 docker ps sau: results/n10/_do_n10.py 
+---- het
+---- 2026-12-19 12:49:35 docker ps truoc: results/n10/_do_n10.py --phan spmm_lan2 fd_khoi2000
+---- het
+ma thoat 0
+---- 2026-12-19 13:00:49 docker ps sau: results/n10/_do_n10.py --phan spmm_lan2 fd_khoi2000
+---- het
+---- 2026-12-19 13:59:29 docker ps truoc: results/n10/_do_n10.py --phan fd_lai
+---- het
+ma thoat 0
+---- 2026-12-19 14:18:30 docker ps sau: results/n10/_do_n10.py --phan fd_lai
+---- het

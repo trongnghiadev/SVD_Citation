@@ -1,0 +1,20 @@
+{
+ "nguon": "configs/khoa.json -> cham_tay.cham_lai",
+ "so_cap": 30,
+ "seed": 20260111,
+ "so_cap_lan1": 103,
+ "so_cap_theo_truy_van": {
+  "Q1": 9,
+  "Q2": 3,
+  "Q3": 4,
+  "Q4": 7,
+  "Q5": 4,
+  "Q6": 3
+ },
+ "file_ngoai_repo": {
+  "cham_lai/cham_lai_30.csv": "9116b00d9dd1fb7e326c758df6731edfb624a4dc7ece15cb006a5126b198ce15",
+  "cham_lai/cham_lai_30.html": "538e5336ffddf70849fcada744a0181c6aebe5c268821be99fa8e69d51ba06ef",
+  "cham_lai/an/anh_xa_cham_lai.csv": "1d9d6d490c6efbe89da2bf1b80c9bd52e3ea1ad2add61dc9a61dc39053425ae5",
+  "cham_lai/ban_dich_vi.json": "98d7a0734a07c24567d42bdaa0375c042f9f16ac846f330661bbec5f4854de39"
+ }
+}

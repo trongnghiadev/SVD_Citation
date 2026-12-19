@@ -1,0 +1,28 @@
+03:33:18 ==== tập chinh k_can 100 kích thước (11220, 5496)
+03:35:53   chính xác {'L1': {'P@10': 0.1938, 'R@100': 0.1853, 'nDCG@10': 0.1931}, 'H2': {'P@10': 0.2046, 'R@100': 0.1654, 'nDCG@10': 0.2141}, 'khop_so_da_commit': {'L1': True, 'H2': True}, 'svd_lsa': {'so_buoc': 2000, 'hoi_tu': True, 'thoi_gian_s': 154.81}, 'T1': {'P@10': 0.1712, 'R@100': 0.1221, 'nDCG@10': 0.183}, 'kiem_vuot_toi_uu_tham_chieu': 0.0}
+03:36:12   tham chiếu thời gian {'trung_vi': 4.2945, 'min': 4.0668, 'max': 4.4922, 'so_lan': 3, 'so_buoc': 400, 'ghi_chu': 'S2 seed 0 ở k_can, tất định, 3 lần'} bộ nhớ 428.38
+03:36:16    S3_q0 0.34 s × 12.6299 MiB 36.32 L1 nDCG 0.1668 R100 0.1205 H2 nDCG 0.2015 R100 0.1367 đạt False False
+03:36:22    S3_q2 0.8972 s × 4.7863 MiB 41.35 L1 nDCG 0.1992 R100 0.1832 H2 nDCG 0.2142 R100 0.1624 đạt False False
+03:36:32    S3_q4 1.3053 s × 3.2901 MiB 41.35 L1 nDCG 0.1957 R100 0.1846 H2 nDCG 0.2145 R100 0.1641 đạt False False
+03:36:41    S6_b20_q18 1.3891 s × 3.0916 MiB 106.59 L1 nDCG 0.1926 R100 0.1855 H2 nDCG 0.2147 R100 0.1653 đạt False True
+03:36:42    JL_d100 0.0412 s × 104.2892 MiB 17.09 L1 nDCG 0.0652 R100 0.0411 H2 nDCG 0.1865 R100 0.111 đạt False False
+03:36:44    JL_d300 0.1476 s × 29.1015 MiB 50.99 L1 nDCG 0.1277 R100 0.0627 H2 nDCG 0.1901 R100 0.1162 đạt False False
+03:36:48    JL_d800 0.4954 s × 8.669 MiB 135.72 L1 nDCG 0.1694 R100 0.0892 H2 nDCG 0.1931 R100 0.1208 đạt False False
+03:37:05    mau_0.2 2.5476 s × 1.6857 MiB 118.0 L1 nDCG 0.1778 R100 0.1686 H2 nDCG 0.2054 R100 0.1564 đạt False False
+03:37:23    mau_0.4 2.8158 s × 1.5251 MiB 242.07 L1 nDCG 0.1887 R100 0.1779 H2 nDCG 0.209 R100 0.1604 đạt False False
+03:37:44    mau_0.6 3.2728 s × 1.3122 MiB 373.8 L1 nDCG 0.1969 R100 0.1852 H2 nDCG 0.2133 R100 0.1643 đạt False False
+03:37:44 xong chinh 275.1 s
+04:04:45 ==== tập mo_rong k_can 800 kích thước (20623, 11677)
+04:09:09   chính xác {'L1': {'P@10': 0.1097, 'R@100': 0.1279, 'nDCG@10': 0.1176}, 'H2': {'P@10': 0.1249, 'R@100': 0.1382, 'nDCG@10': 0.1372}, 'khop_so_da_commit': {'L1': True, 'H2': True}, 'svd_lsa': {'so_buoc': 2150, 'hoi_tu': True, 'thoi_gian_s': 261.54}, 'T1': {'P@10': 0.1039, 'R@100': 0.1097, 'nDCG@10': 0.1117}, 'kiem_vuot_toi_uu_tham_chieu': 6.661e-16}
+04:09:09   tham chiếu thời gian {'trung_vi': 261.538, 'so_lan': 1, 'ghi_chu': 'k_can = k_max: chính lần svd_lsa'} bộ nhớ None
+04:09:47    S3_q0 4.8944 s × 53.4356 MiB 499.29 L1 nDCG 0.1254 R100 0.1248 H2 nDCG 0.1368 R100 0.1308 đạt False False
+04:11:19    S3_q2 13.7898 s × 18.9661 MiB 572.34 L1 nDCG 0.1199 R100 0.1313 H2 nDCG 0.1372 R100 0.1379 đạt True True
+04:14:20    S3_q4 29.3106 s × 8.923 MiB 572.34 L1 nDCG 0.1187 R100 0.1297 H2 nDCG 0.1373 R100 0.1381 đạt True True
+04:16:05    S6_b60_q18 15.942 s × 16.4056 MiB 776.18 L1 nDCG 0.1206 R100 0.1314 H2 nDCG 0.1372 R100 0.1382 đạt True True
+04:16:09    JL_d100 0.1349 s × 1938.5204 MiB 33.79 L1 nDCG 0.0341 R100 0.0263 H2 nDCG 0.1213 R100 0.0974 đạt False False
+04:16:15    JL_d300 0.4924 s × 531.1209 MiB 100.9 L1 nDCG 0.0761 R100 0.0484 H2 nDCG 0.1241 R100 0.1035 đạt False False
+04:16:26    JL_d800 1.1073 s × 236.1876 MiB 268.66 L1 nDCG 0.1014 R100 0.0769 H2 nDCG 0.1259 R100 0.1084 đạt False False
+04:31:11    mau_0.2 140.2925 s × 1.8642 MiB 631.25 L1 nDCG 0.1113 R100 0.1256 H2 nDCG 0.1315 R100 0.1306 đạt False False
+04:51:23    mau_0.4 198.4668 s × 1.3178 MiB 875.34 L1 nDCG 0.115 R100 0.1303 H2 nDCG 0.1344 R100 0.1347 đạt False False
+05:14:19    mau_0.6 231.1077 s × 1.1317 MiB 954.72 L1 nDCG 0.1168 R100 0.1302 H2 nDCG 0.1357 R100 0.1363 đạt False False
+05:14:19 xong mo_rong 4185.9 s

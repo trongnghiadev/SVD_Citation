@@ -15,3 +15,28 @@ ma thoat 0
 ---- het
 ---- 2026-12-19 09:40:37 docker ps truoc: kiem_tra_nhan_khoi
 ---- het
+---- 2026-12-19 10:33:06 docker ps truoc: results/n4/_n4_huong3.py chinh
+---- het
+ma thoat 0
+---- 2026-12-19 10:37:44 docker ps sau: results/n4/_n4_huong3.py chinh
+---- het
+---- 2026-12-19 10:58:53 docker ps truoc: results/n4/_n4_huong4.py chinh
+---- het
+ma thoat 0
+---- 2026-12-19 11:01:25 docker ps sau: results/n4/_n4_huong4.py chinh
+---- het
+---- 2026-12-19 11:04:31 docker ps truoc: results/n4/_n4_huong3.py mo_rong
+---- het
+ma thoat 0
+---- 2026-12-19 12:14:22 docker ps sau: results/n4/_n4_huong3.py mo_rong
+---- het
+---- 2026-12-19 12:14:22 docker ps truoc: results/n4/_n4_huong4.py mo_rong
+---- het
+ma thoat 0
+---- 2026-12-19 12:25:34 docker ps sau: results/n4/_n4_huong4.py mo_rong
+---- het
+---- 2026-12-19 12:45:58 docker ps truoc: results/n4/_n4_huong4.py chinh
+---- het
+ma thoat 0
+---- 2026-12-19 12:49:34 docker ps sau: results/n4/_n4_huong4.py chinh
+---- het

@@ -10,6 +10,7 @@ Mã: `src/cham_tay.py`, `src/luu_tru.py` (hàm mới, không sửa hàm đã kho
 
 **Tóm tắt.**
 
+- Chấm tay: nhãn lần đầu là nhãn đề xuất được người chấm duyệt lại, và lần chấm lại diễn ra cùng ngày; cả hai là sai lệch so với đề cương 5.4, ghi ở mục 1.4 và 1.5.
 - Chấm tay lần 1: 6 truy vấn × 3 phương pháp × 10 kết quả = 180 cặp trước khi gộp, **103 cặp sau khi bỏ trùng**. 26 DOI nằm trong top 10 của cả ba phương pháp. Không truy vấn nào rỗng với phương pháp nào. Cấu hình dùng để lấy top 10 cho lại đúng các trung bình phát triển đã commit của T2, L1, H2 trên tập mở rộng.
 - Hướng 1, lưu trữ. CSR với chỉ số int32 cần 3,6 MiB (tập chính) và 8,3 MiB (tập mở rộng), đúng công thức $12\,\mathrm{nnz}+4(m+1)$, so với 470,5 MiB và 1.837 MiB (1,79 GiB) của ma trận đặc float64 (gấp 129 và 221 lần). Nhân một vector nhanh hơn ma trận đặc 75–123 lần. Ở cỡ dữ liệu này, chỉ số int64 chỉ tốn thêm bộ nhớ (+34%) mà không đổi thời gian, và lưu sẵn $A^T$ không làm S2 nhanh hơn. (Đơn vị bộ nhớ trong chương: MiB = $2^{20}$ byte, GiB = $2^{30}$ byte.) S2 trên CSR nhanh hơn trên ma trận đặc 8 lần (tập chính) và 16 lần (tập mở rộng).
 - Hướng 1, float32. SVD S2 bằng float32 cho giá trị kỳ dị lệch tối đa $4{,}4\times10^{-8}$ (tương đối) so với float64. Điểm lệch dưới $5\times10^{-6}$, top 100 của mọi truy vấn không đổi, nên P@10, R@100, nDCG@10 của T2, L1, H2 trùng hoàn toàn ở cả hai tập. SVD nhanh hơn khoảng 1,35–1,5 lần (một lần chạy), chấm điểm nhanh hơn 2–3 lần, bộ nhớ giảm một nửa.
@@ -40,7 +41,7 @@ Mỗi truy vấn lấy hợp top 10 của T2, L1, H2 và bỏ cặp (truy vấn,
 
 103 cặp, dưới mức tối đa 180 của đề cương. Mọi cặp đều có tóm tắt. Ba phương pháp trùng nhau nhiều (26 DOI chung cả ba), nên một nhãn thường được dùng cho hai hoặc ba phương pháp. Đây là lợi ích của cách gộp: ít cặp phải chấm hơn, và ba phương pháp được so trên cùng một nhãn.
 
-File cho người chấm chỉ có `stt`, mã truy vấn, câu truy vấn, tiêu đề, tóm tắt, cột nhãn trống và cột ghi chú. Phương pháp và hạng nằm trong một file ánh xạ riêng. Mọi file có văn bản đều nằm **ngoài repo**, trong `/data/tom_tat/cham_tay/`, vì tóm tắt có thể còn bản quyền. Repo chỉ giữ thống kê ở bảng trên và mã SHA-256 của các file đó (`results/cham_tay/chuan_bi_lan1.json`). Script không ghi đè file chấm đã có.
+File cho người chấm chỉ có `stt`, mã truy vấn, câu truy vấn, tiêu đề, tóm tắt, cột nhãn trống và cột ghi chú (thực tế cột nhãn được điền sẵn nhãn đề xuất trước khi người chấm duyệt, xem mục 1.4). Phương pháp và hạng nằm trong một file ánh xạ riêng. Mọi file có văn bản đều nằm **ngoài repo**, trong `/data/tom_tat/cham_tay/`, vì tóm tắt có thể còn bản quyền. Repo chỉ giữ thống kê ở bảng trên và mã SHA-256 của các file đó (`results/cham_tay/chuan_bi_lan1.json`). Script không ghi đè file chấm đã có.
 
 ### 1.3. Thang chấm và cách tính chỉ số
 
@@ -50,9 +51,11 @@ Sau khi có nhãn, `results/cham_tay/_tinh_chi_so.py` tính cho từng phương 
 
 $$\mathrm{nDCG@10}=\frac{\sum_{i=1}^{10}g_i/\log_2(i+1)}{\mathrm{IDCG@10}},\qquad P@10=\frac{\#\{i\le10:\ g_i\ge1\}}{10},$$
 
-với độ lợi $g_i$ là nhãn của kết quả thứ *i*. IDCG@10 là DCG của 10 nhãn cao nhất trong cả tập cặp đã chấm của truy vấn đó (pool của ba phương pháp), nên ba phương pháp chung một mẫu số. Pool chứa đủ top 10 của mọi phương pháp, nên không có kết quả nào thiếu nhãn. Script kiểm file nhãn khớp file ánh xạ, từ chối ô trống hoặc nhãn ngoài thang, và ghi `nhan_lan1.csv` (mã truy vấn, DOI, nhãn; không có văn bản) để đưa vào repo. Lần chấm lại 30 cặp (seed 20260111, sau ít nhất 5 ngày) dùng `rut_cham_lai`, và kappa trọng số bậc hai tính bằng `kappa_bac_hai`. Hàm này được kiểm khớp với `sklearn.metrics.cohen_kappa_score(weights="quadratic")`. Mọi hàm được kiểm bằng nhãn giả trong `tests/test_cham_tay.py`; script đầu cuối cũng được chạy thử với nhãn ngẫu nhiên trên một bản sao tạm, không phải nhãn thật.
+với độ lợi $g_i$ là nhãn của kết quả thứ *i*. IDCG@10 là DCG của 10 nhãn cao nhất trong cả tập cặp đã chấm của truy vấn đó (pool của ba phương pháp), nên ba phương pháp chung một mẫu số. Pool chứa đủ top 10 của mọi phương pháp, nên không có kết quả nào thiếu nhãn. Script kiểm file nhãn khớp file ánh xạ, từ chối ô trống hoặc nhãn ngoài thang, và ghi `nhan_lan1.csv` (mã truy vấn, DOI, nhãn; không có văn bản) để đưa vào repo. Lần chấm lại 30 cặp (seed 20260111, theo thiết kế sau ít nhất 5 ngày; thực tế không đạt, mục 1.5) dùng `rut_cham_lai`, và kappa trọng số bậc hai tính bằng `kappa_bac_hai`. Hàm này được kiểm khớp với `sklearn.metrics.cohen_kappa_score(weights="quadratic")`. Mọi hàm được kiểm bằng nhãn giả trong `tests/test_cham_tay.py`; script đầu cuối cũng được chạy thử với nhãn ngẫu nhiên trên một bản sao tạm, không phải nhãn thật.
 
 ### 1.4. Kết quả chấm lần 1
+
+**Sai lệch so với giao thức (lần 1).** Đề cương 5.4 quy định người chấm tự gán nhãn. Thực tế, nhãn lần đầu là nhãn đề xuất có sẵn được người chấm duyệt lại: nhãn đề xuất (kèm một dòng lý do ở cột ghi chú) được soạn trên chính file chấm, chỉ từ câu truy vấn, tiêu đề và tóm tắt, không mở thư mục `an/` nên không biết cặp nào thuộc phương pháp nào. Người chấm xem lại cả 103 nhãn và giữ nguyên, không đổi nhãn nào. Các số nDCG@10 và P@10 dưới đây vì vậy là chỉ số trên nhãn đề xuất đã được duyệt, không phải trên nhãn người chấm tự gán; lần chấm lại do người chấm tự chấm không có gợi ý (mục 1.5).
 
 Đã chấm đủ 103 cặp: 9 cặp nhãn 2, 40 cặp nhãn 1, 54 cặp nhãn 0. `results/cham_tay/_tinh_chi_so.py` ghi `results/cham_tay/nhan_lan1.csv` (mã truy vấn, DOI, nhãn) và `results/cham_tay/chi_so_lan1.json`.
 
@@ -69,7 +72,28 @@ với độ lợi $g_i$ là nhãn của kết quả thứ *i*. IDCG@10 là DCG c
 - Trung bình sáu truy vấn, H2 có nDCG@10 cao nhất (0,655); T2 và L1 gần như bằng nhau (0,607). L1 có P@10 cao nhất (0,60), T2 thấp nhất (0,50).
 - Thứ tự đổi theo từng truy vấn: L1 hơn T2 rõ ở Q1 (cách viết phổ biến "heart attack" so với "myocardial infarction") và Q5; T2 hơn hai phương pháp còn lại ở Q4; H2 cao nhất ở Q2 và Q6.
 - Q5 và Q6 không có cặp nhãn 2 nào trong pool, nên nDCG@10 của hai truy vấn này đo trên nhãn 1; Q6 có P@10 chỉ 0,2–0,3 ở cả ba phương pháp.
-- Chỉ có 6 truy vấn và một người chấm, nên đây là kết quả bổ sung, không kiểm định thống kê; chênh lệch giữa các phương pháp nằm trong mức dao động giữa các truy vấn. Độ nhất quán của người chấm được đo ở lần chấm lại 30 cặp (sau ít nhất 5 ngày).
+- Chỉ có 6 truy vấn và một người chấm, nên đây là kết quả bổ sung, không kiểm định thống kê; chênh lệch giữa các phương pháp nằm trong mức dao động giữa các truy vấn. Độ nhất quán của người chấm được đo ở lần chấm lại 30 cặp; lần chấm lại thực tế không đạt điều kiện 5 ngày (mục 1.5).
+
+### 1.5. Chấm lại 30 cặp và kappa
+
+30 cặp được rút đúng như `khoa.json → cham_tay.cham_lai` (`default_rng(20260111).choice(103, 30, replace=False)` trên danh sách sắp theo (mã truy vấn, DOI); `results/cham_tay/_chuan_bi_cham_lai.py`). Trang chấm lại không có nhãn hay ghi chú của lần đầu. `results/cham_tay/_tinh_kappa.py` ghi `nhan_cham_lai.csv` và `kappa_cham_lai.json`.
+
+**Sai lệch so với giao thức.** Lần chấm lại diễn ra cùng ngày 19/12/2026, khoảng một giờ sau khi duyệt nhãn lần đầu (nhãn lần đầu là nhãn đề xuất có sẵn được người chấm duyệt lại; lần chấm lại do người chấm tự chấm không có gợi ý), không đạt điều kiện "sau ít nhất 5 ngày" của đề cương 5.4 và `khoa.json`. Kết quả dưới đây vì vậy không đo đúng độ nhất quán theo thời gian như dự kiến.
+
+Hai lần chấm cũng không dùng cùng tài liệu. Trang chấm lại có thêm, dưới bản gốc, câu truy vấn và tiêu đề dịch sang tiếng Việt kèm một "tóm tắt ngắn" tiếng Việt 1–2 câu (`ban_dich_vi.json`, ngoài repo; SHA-256 trong `chuan_bi_cham_lai.json`). Bản dịch được soạn kèm khi chuẩn bị trang, chỉ mô tả nội dung bài, không nói gì về mức liên quan, và chưa được kiểm lại độc lập. Trang lần đầu chỉ có bản gốc tiếng Anh.
+
+Hai sai lệch này tác động ngược chiều nhau: khoảng cách một giờ thường làm kappa cao lên vì người chấm còn nhớ nhãn cũ, còn việc đổi tài liệu đọc có thể làm kappa thấp đi. Ngoài ra, vì nhãn lần đầu xuất phát từ nhãn đề xuất còn nhãn lần chấm lại do người chấm tự chấm, kappa dưới đây phản ánh một phần độ khác nhau giữa nhãn đề xuất và cách người chấm tự áp thang, không chỉ độ nhất quán của một người theo thời gian. Vì vậy con số kappa dưới đây khó diễn giải theo nghĩa độ nhất quán.
+
+| | Lần 2 = 0 | Lần 2 = 1 | Lần 2 = 2 | Tổng lần 1 |
+|---|---:|---:|---:|---:|
+| Lần 1 = 0 | 5 | 11 | 3 | 19 |
+| Lần 1 = 1 | 0 | 7 | 1 | 8 |
+| Lần 1 = 2 | 0 | 1 | 2 | 3 |
+| Tổng lần 2 | 5 | 19 | 6 | 30 |
+
+- Kappa trọng số bậc hai = **0,266**; 14/30 cặp trùng nhãn (46,7%); 13 cặp lệch một mức, 3 cặp lệch hai mức (0 → 2).
+- Lệch gần như một chiều: lần 2 cho nhãn cao hơn lần 1 ở 15 cặp, thấp hơn ở 1 cặp. Phần lớn là cặp lần 1 chấm 0 mà lần 2 chấm 1. Hai nguyên nhân có thể, chưa tách được: lần 2 hiểu "liên quan một phần" rộng hơn, hoặc phần tóm tắt ngắn tiếng Việt làm bài trông gần truy vấn hơn so với khi chỉ đọc bản gốc.
+- Với kappa thấp như vậy, ranh giới giữa nhãn 0 và 1 không ổn định. P@10 (tính nhãn ≥ 1) nhạy với ranh giới này hơn nDCG@10; kết quả ở mục 1.4 dùng nhãn lần đầu như đề cương quy định và chỉ nên đọc như kết quả bổ sung, có độ không chắc chắn lớn.
 
 ## 2. Hướng 1: biểu diễn và lưu trữ ma trận
 

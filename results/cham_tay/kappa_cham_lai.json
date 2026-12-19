@@ -1,0 +1,33 @@
+{
+ "so_cap": 30,
+ "kappa_bac_hai": 0.2661,
+ "trung_khop": 14,
+ "ti_le_trung": 0.4667,
+ "lech_theo_muc": {
+  "0": 14,
+  "1": 13,
+  "2": 3
+ },
+ "bang_lan1_lan2": {
+  "0->0": 5,
+  "0->1": 11,
+  "0->2": 3,
+  "1->0": 0,
+  "1->1": 7,
+  "1->2": 1,
+  "2->0": 0,
+  "2->1": 1,
+  "2->2": 2
+ },
+ "phan_bo_lan1": {
+  "0": 19,
+  "1": 8,
+  "2": 3
+ },
+ "phan_bo_lan2": {
+  "0": 5,
+  "1": 19,
+  "2": 6
+ },
+ "khoang_cach_hai_lan": "Chấm lại cùng ngày 19/12/2026, khoảng 1 giờ sau khi duyệt nhãn lần đầu; không đạt điều kiện ít nhất 5 ngày của đề cương 5.4"
+}

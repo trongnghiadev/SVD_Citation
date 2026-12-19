@@ -1,0 +1,10 @@
+---- 2026-12-19 11:01:25 docker ps truoc: results/n5/_do_n5.py chinh
+---- het
+ma thoat 0
+---- 2026-12-19 11:04:31 docker ps sau: results/n5/_do_n5.py chinh
+---- het
+---- 2026-12-19 12:25:34 docker ps truoc: results/n5/_do_n5.py mo_rong
+---- het
+ma thoat 0
+---- 2026-12-19 12:45:25 docker ps sau: results/n5/_do_n5.py mo_rong
+---- het

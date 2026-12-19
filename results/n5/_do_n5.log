@@ -1,0 +1,36 @@
+04:01:36 ==== tập chinh
+04:04:08   khoá {'L1': {'P@10': 0.1938, 'R@100': 0.1853, 'nDCG@10': 0.1931}, 'H2': {'P@10': 0.2046, 'R@100': 0.1654, 'nDCG@10': 0.2141}, 'T2': {'P@10': 0.1874, 'R@100': 0.1247, 'nDCG@10': 0.1959}, 'thoi_gian_svd_s': {'trung_vi': 3.4567, 'min': 3.4121, 'max': 4.1127, 'so_lan': 3}, 'thoi_gian_svd_ghi_chu': 'S2 seed 0 ở đúng k_can', 'thoi_gian_svd_lsa_k800_s': 139.1311, 'thoi_gian_cham_ms': {'trung_vi': 154.06, 'min': 148.15, 'max': 225.88, 'so_lan': 5}, 'bo_nho': {'100': {'toa_do_tai_lieu_MiB': 4.19, 'U_k_MiB': 8.56, 'W_bm25_csr_MiB': 3.65}}}
+04:04:09   chỉ nén {'dat_nguong_L1': True, 'dat_nguong_H2': True, 'dat_nguong_T2': True}
+04:04:13    S2_k_can seed 0 3.33 s f64 L1 0.1931 0.1853 H2 0.2141 0.1654 | nén L1 0.1931 0.1853 H2 0.2145 0.1655
+04:04:13    S2_k_can {'dat_nguong_L1_moi_seed': True, 'dat_nguong_H2_moi_seed': True, 'dat_nguong_T2': True, 'nhanh_hon_svd_so_voi_S2_k_can': 1.0, 'nhanh_hon_svd_so_voi_svd_lsa_k800': 40.2497, 'svd_cong_cham_s': 3.5869}
+04:04:15    S4_arpack seed 0 0.978 s f64 L1 0.1931 0.1853 H2 0.2141 0.1654 | nén L1 0.1931 0.1853 H2 0.2145 0.1655
+04:04:17    S4_arpack seed 1 1.126 s f64 L1 0.1931 0.1853 H2 0.2141 0.1654 | nén L1 0.1931 0.1853 H2 0.2145 0.1655
+04:04:18    S4_arpack seed 2 1.073 s f64 L1 0.1931 0.1853 H2 0.2141 0.1654 | nén L1 0.1931 0.1853 H2 0.2145 0.1655
+04:04:20    S4_arpack seed 3 1.338 s f64 L1 0.1931 0.1853 H2 0.2141 0.1654 | nén L1 0.1931 0.1853 H2 0.2145 0.1655
+04:04:21    S4_arpack seed 4 1.078 s f64 L1 0.1931 0.1853 H2 0.2141 0.1654 | nén L1 0.1931 0.1853 H2 0.2145 0.1655
+04:04:21    S4_arpack {'dat_nguong_L1_moi_seed': True, 'dat_nguong_H2_moi_seed': True, 'dat_nguong_T2': True, 'nhanh_hon_svd_so_voi_S2_k_can': 3.2066, 'nhanh_hon_svd_so_voi_svd_lsa_k800': 129.0641, 'svd_cong_cham_s': 1.2157}
+04:04:24    S6_b20_q18 seed 0 1.163 s f64 L1 0.1931 0.186 H2 0.214 0.1649 | nén L1 0.1919 0.186 H2 0.2144 0.165
+04:04:25    S6_b20_q18 seed 1 1.22 s f64 L1 0.1928 0.1855 H2 0.2153 0.1654 | nén L1 0.1927 0.1856 H2 0.2153 0.1654
+04:04:27    S6_b20_q18 seed 2 1.146 s f64 L1 0.1914 0.1853 H2 0.214 0.1651 | nén L1 0.1915 0.1854 H2 0.2138 0.1651
+04:04:28    S6_b20_q18 seed 3 1.431 s f64 L1 0.1906 0.1857 H2 0.2142 0.1655 | nén L1 0.1904 0.1856 H2 0.2146 0.1655
+04:04:30    S6_b20_q18 seed 4 1.133 s f64 L1 0.1952 0.185 H2 0.2158 0.1657 | nén L1 0.1954 0.185 H2 0.2154 0.1656
+04:04:30    S6_b20_q18 {'dat_nguong_L1_moi_seed': False, 'dat_nguong_H2_moi_seed': True, 'dat_nguong_T2': True, 'nhanh_hon_svd_so_voi_S2_k_can': 2.9735, 'nhanh_hon_svd_so_voi_svd_lsa_k800': 119.6826, 'svd_cong_cham_s': 1.3046}
+04:04:30 xong chinh 182.8 s
+05:25:52 ==== tập mo_rong
+05:30:19   khoá {'L1': {'P@10': 0.1097, 'R@100': 0.1279, 'nDCG@10': 0.1176}, 'H2': {'P@10': 0.1249, 'R@100': 0.1382, 'nDCG@10': 0.1372}, 'T2': {'P@10': 0.1171, 'R@100': 0.1116, 'nDCG@10': 0.1296}, 'thoi_gian_svd_s': {'trung_vi': 256.9211, 'min': 256.9211, 'max': 256.9211, 'so_lan': 1}, 'thoi_gian_svd_ghi_chu': 'S2 seed 0 ở đúng k_can (chính lần svd_lsa)', 'thoi_gian_svd_lsa_k800_s': 256.9211, 'thoi_gian_cham_ms': {'trung_vi': 846.86, 'min': 806.73, 'max': 940.15, 'so_lan': 5}, 'bo_nho': {'100': {'toa_do_tai_lieu_MiB': 8.91, 'U_k_MiB': 15.73, 'W_bm25_csr_MiB': 8.3}, '800': {'toa_do_tai_lieu_MiB': 71.27, 'U_k_MiB': 125.87, 'W_bm25_csr_MiB': 8.3}}}
+05:30:20   chỉ nén {'dat_nguong_L1': True, 'dat_nguong_H2': True, 'dat_nguong_T2': True}
+05:30:25    S2_k_can seed 0 0.0 s f64 L1 0.1176 0.1279 H2 0.1372 0.1382 | nén L1 0.1181 0.1281 H2 0.1374 0.138
+05:30:25    S2_k_can {'dat_nguong_L1_moi_seed': True, 'dat_nguong_H2_moi_seed': True, 'dat_nguong_T2': True, 'nhanh_hon_svd_so_voi_S2_k_can': 1.0, 'nhanh_hon_svd_so_voi_svd_lsa_k800': 1.0, 'svd_cong_cham_s': 257.5642}
+05:32:37    S4_arpack seed 0 122.386 s f64 L1 0.1176 0.1279 H2 0.1372 0.1382 | nén L1 0.1181 0.1281 H2 0.1374 0.138
+05:34:57    S4_arpack seed 1 137.255 s f64 L1 0.1176 0.1279 H2 0.1372 0.1382 | nén L1 0.1181 0.1281 H2 0.1374 0.138
+05:37:36    S4_arpack seed 2 156.329 s f64 L1 0.1176 0.1279 H2 0.1372 0.1382 | nén L1 0.1181 0.1281 H2 0.1374 0.138
+05:40:22    S4_arpack seed 3 163.186 s f64 L1 0.1176 0.1279 H2 0.1372 0.1382 | nén L1 0.1181 0.1281 H2 0.1374 0.138
+05:43:30    S4_arpack seed 4 184.169 s f64 L1 0.1176 0.1279 H2 0.1372 0.1382 | nén L1 0.1181 0.1281 H2 0.1374 0.138
+05:43:30    S4_arpack {'dat_nguong_L1_moi_seed': True, 'dat_nguong_H2_moi_seed': True, 'dat_nguong_T2': True, 'nhanh_hon_svd_so_voi_S2_k_can': 1.6435, 'nhanh_hon_svd_so_voi_svd_lsa_k800': 1.6435, 'svd_cong_cham_s': 157.2831}
+05:43:53    S6_b60_q18 seed 0 15.887 s f64 L1 0.1202 0.1318 H2 0.1372 0.1382 | nén L1 0.1204 0.1318 H2 0.1374 0.138
+05:44:16    S6_b60_q18 seed 1 18.722 s f64 L1 0.1213 0.132 H2 0.1372 0.1382 | nén L1 0.1213 0.1319 H2 0.1374 0.138
+05:44:43    S6_b60_q18 seed 2 24.007 s f64 L1 0.1213 0.131 H2 0.1372 0.1382 | nén L1 0.1211 0.131 H2 0.1374 0.138
+05:45:00    S6_b60_q18 seed 3 14.86 s f64 L1 0.1199 0.1315 H2 0.1372 0.1382 | nén L1 0.1198 0.1315 H2 0.1374 0.138
+05:45:23    S6_b60_q18 seed 4 20.506 s f64 L1 0.12 0.1308 H2 0.1372 0.1382 | nén L1 0.1204 0.1308 H2 0.1374 0.138
+05:45:23    S6_b60_q18 {'dat_nguong_L1_moi_seed': True, 'dat_nguong_H2_moi_seed': True, 'dat_nguong_T2': True, 'nhanh_hon_svd_so_voi_S2_k_can': 13.7227, 'nhanh_hon_svd_so_voi_svd_lsa_k800': 13.7227, 'svd_cong_cham_s': 19.5332}
+05:45:23 xong mo_rong 1185.4 s
