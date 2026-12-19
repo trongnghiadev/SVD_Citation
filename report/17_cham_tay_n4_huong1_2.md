@@ -52,6 +52,25 @@ $$\mathrm{nDCG@10}=\frac{\sum_{i=1}^{10}g_i/\log_2(i+1)}{\mathrm{IDCG@10}},\qqua
 
 với độ lợi $g_i$ là nhãn của kết quả thứ *i*. IDCG@10 là DCG của 10 nhãn cao nhất trong cả tập cặp đã chấm của truy vấn đó (pool của ba phương pháp), nên ba phương pháp chung một mẫu số. Pool chứa đủ top 10 của mọi phương pháp, nên không có kết quả nào thiếu nhãn. Script kiểm file nhãn khớp file ánh xạ, từ chối ô trống hoặc nhãn ngoài thang, và ghi `nhan_lan1.csv` (mã truy vấn, DOI, nhãn; không có văn bản) để đưa vào repo. Lần chấm lại 30 cặp (seed 20260111, sau ít nhất 5 ngày) dùng `rut_cham_lai`, và kappa trọng số bậc hai tính bằng `kappa_bac_hai`. Hàm này được kiểm khớp với `sklearn.metrics.cohen_kappa_score(weights="quadratic")`. Mọi hàm được kiểm bằng nhãn giả trong `tests/test_cham_tay.py`; script đầu cuối cũng được chạy thử với nhãn ngẫu nhiên trên một bản sao tạm, không phải nhãn thật.
 
+### 1.4. Kết quả chấm lần 1
+
+Đã chấm đủ 103 cặp: 9 cặp nhãn 2, 40 cặp nhãn 1, 54 cặp nhãn 0. `results/cham_tay/_tinh_chi_so.py` ghi `results/cham_tay/nhan_lan1.csv` (mã truy vấn, DOI, nhãn) và `results/cham_tay/chi_so_lan1.json`.
+
+| Truy vấn | Nhãn 2 / 1 / 0 | T2 nDCG@10 / P@10 | L1 nDCG@10 / P@10 | H2 nDCG@10 / P@10 |
+|---|---|---|---|---|
+| Q1 | 1 / 8 / 10 | 0,340 / 0,300 | 0,686 / 0,700 | 0,633 / 0,700 |
+| Q2 | 2 / 6 / 9 | 0,594 / 0,500 | 0,573 / 0,500 | 0,728 / 0,700 |
+| Q3 | 3 / 9 / 5 | 0,541 / 0,700 | 0,470 / 0,700 | 0,535 / 0,700 |
+| Q4 | 3 / 4 / 11 | 0,773 / 0,600 | 0,586 / 0,500 | 0,472 / 0,400 |
+| Q5 | 0 / 10 / 5 | 0,775 / 0,700 | 0,861 / 0,900 | 0,757 / 0,700 |
+| Q6 | 0 / 3 / 14 | 0,617 / 0,200 | 0,465 / 0,300 | 0,807 / 0,300 |
+| **Trung bình** | **9 / 40 / 54** | **0,607 / 0,500** | **0,607 / 0,600** | **0,655 / 0,583** |
+
+- Trung bình sáu truy vấn, H2 có nDCG@10 cao nhất (0,655); T2 và L1 gần như bằng nhau (0,607). L1 có P@10 cao nhất (0,60), T2 thấp nhất (0,50).
+- Thứ tự đổi theo từng truy vấn: L1 hơn T2 rõ ở Q1 (cách viết phổ biến "heart attack" so với "myocardial infarction") và Q5; T2 hơn hai phương pháp còn lại ở Q4; H2 cao nhất ở Q2 và Q6.
+- Q5 và Q6 không có cặp nhãn 2 nào trong pool, nên nDCG@10 của hai truy vấn này đo trên nhãn 1; Q6 có P@10 chỉ 0,2–0,3 ở cả ba phương pháp.
+- Chỉ có 6 truy vấn và một người chấm, nên đây là kết quả bổ sung, không kiểm định thống kê; chênh lệch giữa các phương pháp nằm trong mức dao động giữa các truy vấn. Độ nhất quán của người chấm được đo ở lần chấm lại 30 cặp (sau ít nhất 5 ngày).
+
 ## 2. Hướng 1: biểu diễn và lưu trữ ma trận
 
 ### 2.1. CSR, chỉ số int32 và lưu sẵn $A^T$
