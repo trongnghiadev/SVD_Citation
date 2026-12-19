@@ -1,0 +1,134 @@
+{
+ "kho": "mo_rong",
+ "thu_muc_ngoai_repo": "/data/tom_tat/demo/mo_rong",
+ "cau_hinh": {
+  "tap": "mo_rong",
+  "T2": {
+   "k1": 0.9,
+   "b": 0.75
+  },
+  "L1": {
+   "k": 800
+  },
+  "H2": {
+   "k": 100,
+   "alpha": 0.5
+  },
+  "CA2": {
+   "k": 300,
+   "alpha": 0.5
+  },
+  "kho": {
+   "so_tai_lieu_sau_buoc_7": 11677,
+   "so_tu": 20623
+  },
+  "svd": {
+   "thuat_toan": "S2",
+   "seed": 0,
+   "tol": 1e-08,
+   "k_max": 800,
+   "kiem_tra_moi": 50
+  }
+ },
+ "so_tai_lieu": 11677,
+ "so_tu": 20623,
+ "k_lsa_luu": 800,
+ "k_ca_luu": 300,
+ "svd": {
+  "lsa": {
+   "so_buoc": 2150,
+   "hoi_tu": true,
+   "ly_do_dung": "phan_du",
+   "phan_du_max_tuong_doi": 1.4207521467050173e-10,
+   "thoi_gian_s": 328.2
+  },
+  "ca": {
+   "so_buoc": 2700,
+   "hoi_tu": true,
+   "ly_do_dung": "phan_du",
+   "phan_du_max_tuong_doi": 2.199737881978186e-12,
+   "thoi_gian_s": 479.7
+  },
+  "tien_xu_ly_s": 16.5
+ },
+ "so_doi_trung_sau_chuan_hoa": 0,
+ "sha256": {
+  "ma_tran.npz": "3124b18422b82b3d07d386083856139b5129137c256373f48861a01ba82a9228",
+  "tai_lieu.json": "db57dd8722c237968c00c3fe61166b9c55ed2c7325e0c66bce47344d2b178f58"
+ },
+ "kich_thuoc_byte": {
+  "ma_tran.npz": 295697794,
+  "tai_lieu.json": 5812777
+ },
+ "thoi_gian_tinh_san_s": 832.5,
+ "thoi_gian_nap_kiem_sha_s": 4.65,
+ "doi_chieu_phat_trien": {
+  "so_truy_van_phat_trien": 1000,
+  "so_truy_van_tach_tu_khac": 0,
+  "so_truy_van_lech_top10": {
+   "T2": 0,
+   "L1": 0,
+   "H2": 0,
+   "CA2": 0
+  },
+  "trung_binh": {
+   "T2": {
+    "demo": {
+     "P@10": 0.1171,
+     "R@100": 0.1116,
+     "nDCG@10": 0.1296
+    },
+    "da_commit": {
+     "P@10": 0.1171,
+     "R@100": 0.1116,
+     "nDCG@10": 0.1296
+    },
+    "khop": true
+   },
+   "L1": {
+    "demo": {
+     "P@10": 0.1097,
+     "R@100": 0.1279,
+     "nDCG@10": 0.1176
+    },
+    "da_commit": {
+     "P@10": 0.1097,
+     "R@100": 0.1279,
+     "nDCG@10": 0.1176
+    },
+    "khop": true
+   },
+   "H2": {
+    "demo": {
+     "P@10": 0.1249,
+     "R@100": 0.1382,
+     "nDCG@10": 0.1372
+    },
+    "da_commit": {
+     "P@10": 0.1249,
+     "R@100": 0.1382,
+     "nDCG@10": 0.1372
+    },
+    "khop": true
+   },
+   "CA2": {
+    "demo": {
+     "P@10": 0.1396,
+     "R@100": 0.1662,
+     "nDCG@10": 0.1493
+    },
+    "da_commit": {
+     "P@10": 0.1396,
+     "R@100": 0.1662,
+     "nDCG@10": 0.1493
+    },
+    "khop": true
+   }
+  },
+  "dat": true
+ },
+ "bien_moi_truong": {
+  "OPENBLAS_NUM_THREADS": "4",
+  "OMP_NUM_THREADS": "4"
+ }
+}

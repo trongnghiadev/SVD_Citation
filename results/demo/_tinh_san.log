@@ -1,0 +1,6 @@
+bắt đầu 2026-12-19T14:58:14+07:00; docker ps trước: 0 container
+ Container svd-citation-lab-run-a2b283664444 Creating 
+ Container svd-citation-lab-run-a2b283664444 Created 
+đã ghi /data/tom_tat/demo/mo_rong {"lsa": {"so_buoc": 2150, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 1.4207521467050173e-10, "thoi_gian_s": 328.2}, "ca": {"so_buoc": 2700, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 2.199737881978186e-12, "thoi_gian_s": 479.7}, "tien_xu_ly_s": 16.5}
+đối chiếu: {"so_truy_van_phat_trien": 1000, "so_truy_van_tach_tu_khac": 0, "so_truy_van_lech_top10": {"T2": 0, "L1": 0, "H2": 0, "CA2": 0}, "trung_binh": {"T2": {"demo": {"P@10": 0.1171, "R@100": 0.1116, "nDCG@10": 0.1296}, "da_commit": {"P@10": 0.1171, "R@100": 0.1116, "nDCG@10": 0.1296}, "khop": true}, "L1": {"demo": {"P@10": 0.1097, "R@100": 0.1279, "nDCG@10": 0.1176}, "da_commit": {"P@10": 0.1097, "R@100": 0.1279, "nDCG@10": 0.1176}, "khop": true}, "H2": {"demo": {"P@10": 0.1249, "R@100": 0.1382, "nDCG@10": 0.1372}, "da_commit": {"P@10": 0.1249, "R@100": 0.1382, "nDCG@10": 0.1372}, "khop": true}, "CA2": {"demo": {"P@10": 0.1396, "R@100": 0.1662, "nDCG@10": 0.1493}, "da_commit": {"P@10": 0.1396, "R@100": 0.1662, "nDCG@10": 0.1493}, "khop": true}}, "dat": true}
+mã thoát 0 2026-12-19T15:12:28+07:00

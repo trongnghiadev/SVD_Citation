@@ -1,0 +1,7 @@
+do_demo 2026-12-19T15:12:35+07:00 docker ps trước: 0
+mã thoát 0 2026-12-19T15:13:02+07:00 docker ps sau: 0
+demo_up 2026-12-19T15:13:11+07:00 docker ps trước: 0
+demo_up xong 2026-12-19T15:14:48+07:00 docker ps sau: 0; health 2,8 s, trang có dữ liệu 4,9 s sau khi mở (mở bằng trình duyệt, bấm giờ tay)
+do_demo (sau review) 2026-12-19T15:25:47+07:00 docker ps trước: 0
+mã thoát 0 2026-12-19T15:26:13+07:00 docker ps sau: 0
+mo_demo (sau review) 3 lần 15:24–15:26: docker ps trước/sau từng lần ghi trong mo_demo.jsonl (0/0); container demo dừng và xoá sau mỗi lần

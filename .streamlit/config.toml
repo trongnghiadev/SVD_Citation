@@ -1,0 +1,9 @@
+# Cấu hình Streamlit cho demo (app/app.py): không gửi thống kê sử dụng, không mở trình duyệt trong container.
+# serverAddress đặt sẵn để Streamlit không gọi ra ngoài tra IP (dòng "External URL") khi server.address = 0.0.0.0.
+[browser]
+gatherUsageStats = false
+serverAddress = "localhost"
+serverPort = 8501
+
+[server]
+headless = true
