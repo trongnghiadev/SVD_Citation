@@ -1,0 +1,736 @@
+{
+ "tap_truy_van": "phat_trien",
+ "tu_n1": {
+  "nguon": "results/n1/n1.json (N1, ngày 9; không tính lại)",
+  "bang": {
+   "k100": {
+    "S0": {
+     "thoi_gian_s_trung_vi": 160.3044,
+     "nhanh_hon_S0": 1.0,
+     "sai_so_sigma": 1.351e-15,
+     "do_vuot_toi_uu": -9.656e-17,
+     "cot_A": null,
+     "cot_At": null,
+     "bo_nho_dinh_MB": 1166.0,
+     "ghi_chu": "toàn bộ phổ, ma trận đặc; sai số so với S0 ngày 6"
+    },
+    "S1_eps0.0001": {
+     "thoi_gian_s_trung_vi": 9.3479,
+     "nhanh_hon_S0": 17.1487,
+     "sai_so_sigma": 0.0006779,
+     "do_vuot_toi_uu": 3.133e-06,
+     "cot_A": 4128.0,
+     "cot_At": 4128.0,
+     "bo_nho_dinh_MB": 43.4
+    },
+    "S1_eps1e-06": {
+     "thoi_gian_s_trung_vi": 16.0243,
+     "nhanh_hon_S0": 10.0038,
+     "sai_so_sigma": 6.89e-06,
+     "do_vuot_toi_uu": 1.555e-08,
+     "cot_A": 8808.0,
+     "cot_At": 8808.0,
+     "bo_nho_dinh_MB": 43.5
+    },
+    "S2_tai_truc_giao": {
+     "thoi_gian_s_trung_vi": 3.8532,
+     "nhanh_hon_S0": 41.6029,
+     "sai_so_sigma": 1.942e-15,
+     "do_vuot_toi_uu": -1.159e-16,
+     "cot_A": 380.0,
+     "cot_At": 380.0,
+     "bo_nho_dinh_MB": 143.3
+    },
+    "S3_q0": {
+     "thoi_gian_s_trung_vi": 0.2164,
+     "nhanh_hon_S0": 740.7781,
+     "sai_so_sigma": 0.4148,
+     "do_vuot_toi_uu": 0.04734,
+     "cot_A": 120.0,
+     "cot_At": 120.0,
+     "bo_nho_dinh_MB": 32.6
+    },
+    "S3_q1": {
+     "thoi_gian_s_trung_vi": 0.4002,
+     "nhanh_hon_S0": 400.5607,
+     "sai_so_sigma": 0.1901,
+     "do_vuot_toi_uu": 0.01547,
+     "cot_A": 240.0,
+     "cot_At": 240.0,
+     "bo_nho_dinh_MB": 37.6
+    },
+    "S3_q2": {
+     "thoi_gian_s_trung_vi": 0.6427,
+     "nhanh_hon_S0": 249.4234,
+     "sai_so_sigma": 0.1112,
+     "do_vuot_toi_uu": 0.006655,
+     "cot_A": 360.0,
+     "cot_At": 360.0,
+     "bo_nho_dinh_MB": 37.6
+    },
+    "S3_q4": {
+     "thoi_gian_s_trung_vi": 0.9807,
+     "nhanh_hon_S0": 163.4592,
+     "sai_so_sigma": 0.05195,
+     "do_vuot_toi_uu": 0.002039,
+     "cot_A": 600.0,
+     "cot_At": 600.0,
+     "bo_nho_dinh_MB": 37.6
+    },
+    "S3_q5": {
+     "thoi_gian_s_trung_vi": 1.3078,
+     "nhanh_hon_S0": 122.5756,
+     "sai_so_sigma": 0.03832,
+     "do_vuot_toi_uu": 0.001297,
+     "cot_A": 720.0,
+     "cot_At": 720.0,
+     "bo_nho_dinh_MB": 37.6
+    },
+    "S6_b20_q18": {
+     "thoi_gian_s_trung_vi": 1.2373,
+     "nhanh_hon_S0": 129.5598,
+     "sai_so_sigma": 0.004065,
+     "do_vuot_toi_uu": 3.642e-05,
+     "cot_A": 380.0,
+     "cot_At": 740.0,
+     "bo_nho_dinh_MB": 102.5
+    }
+   },
+   "k300": {
+    "S0": {
+     "thoi_gian_s_trung_vi": 160.3044,
+     "nhanh_hon_S0": 1.0,
+     "sai_so_sigma": 1.47e-15,
+     "do_vuot_toi_uu": -1.732e-16,
+     "cot_A": null,
+     "cot_At": null,
+     "bo_nho_dinh_MB": 1166.0,
+     "ghi_chu": "toàn bộ phổ, ma trận đặc; sai số so với S0 ngày 6"
+    },
+    "S1_eps0.0001": {
+     "thoi_gian_s_trung_vi": 27.1348,
+     "nhanh_hon_S0": 5.9077,
+     "sai_so_sigma": 0.001311,
+     "do_vuot_toi_uu": 1.006e-05,
+     "cot_A": 14272.0,
+     "cot_At": 14272.0,
+     "bo_nho_dinh_MB": 121.6
+    },
+    "S1_eps1e-06": {
+     "thoi_gian_s_trung_vi": 78.0669,
+     "nhanh_hon_S0": 2.0534,
+     "sai_so_sigma": 1.719e-05,
+     "do_vuot_toi_uu": 3.223e-08,
+     "cot_A": 41216.0,
+     "cot_At": 41216.0,
+     "bo_nho_dinh_MB": 122.0
+    },
+    "S2_tai_truc_giao": {
+     "thoi_gian_s_trung_vi": 26.2565,
+     "nhanh_hon_S0": 6.1053,
+     "sai_so_sigma": 2.465e-15,
+     "do_vuot_toi_uu": -2.425e-16,
+     "cot_A": 928.0,
+     "cot_At": 928.0,
+     "bo_nho_dinh_MB": 312.4
+    },
+    "S3_q0": {
+     "thoi_gian_s_trung_vi": 0.5809,
+     "nhanh_hon_S0": 275.9587,
+     "sai_so_sigma": 0.3728,
+     "do_vuot_toi_uu": 0.09146,
+     "cot_A": 320.0,
+     "cot_At": 320.0,
+     "bo_nho_dinh_MB": 94.5
+    },
+    "S3_q1": {
+     "thoi_gian_s_trung_vi": 1.1303,
+     "nhanh_hon_S0": 141.8246,
+     "sai_so_sigma": 0.1863,
+     "do_vuot_toi_uu": 0.0305,
+     "cot_A": 640.0,
+     "cot_At": 640.0,
+     "bo_nho_dinh_MB": 107.9
+    },
+    "S3_q2": {
+     "thoi_gian_s_trung_vi": 1.9507,
+     "nhanh_hon_S0": 82.1779,
+     "sai_so_sigma": 0.1143,
+     "do_vuot_toi_uu": 0.01357,
+     "cot_A": 960.0,
+     "cot_At": 960.0,
+     "bo_nho_dinh_MB": 107.9
+    },
+    "S3_q4": {
+     "thoi_gian_s_trung_vi": 3.1156,
+     "nhanh_hon_S0": 51.4522,
+     "sai_so_sigma": 0.05889,
+     "do_vuot_toi_uu": 0.004443,
+     "cot_A": 1600.0,
+     "cot_At": 1600.0,
+     "bo_nho_dinh_MB": 107.9
+    },
+    "S3_q5": {
+     "thoi_gian_s_trung_vi": 3.1399,
+     "nhanh_hon_S0": 51.054,
+     "sai_so_sigma": 0.04568,
+     "do_vuot_toi_uu": 0.002925,
+     "cot_A": 1920.0,
+     "cot_At": 1920.0,
+     "bo_nho_dinh_MB": 107.9
+    },
+    "S6_b60_q18": {
+     "thoi_gian_s_trung_vi": 5.5771,
+     "nhanh_hon_S0": 28.7433,
+     "sai_so_sigma": 0.001055,
+     "do_vuot_toi_uu": 9.816e-06,
+     "cot_A": 1140.0,
+     "cot_At": 2220.0,
+     "bo_nho_dinh_MB": 327.4
+    }
+   }
+  },
+  "ma_tran": {
+   "kich_thuoc": [
+    11155,
+    5496
+   ],
+   "nnz": 259640
+  },
+  "may": {
+   "cpu_model": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+   "ghi_chu": "Laptop Intel Core i5-10300H (4 nhân, 8 luồng), Docker Desktop WSL2, mem_limit 6g, BLAS cố định 4 luồng; chỉ container đo này chạy (docker ps ghi trong log)",
+   "bien_moi_truong": {
+    "OPENBLAS_NUM_THREADS": "4",
+    "OMP_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4"
+   }
+  },
+  "mo_rong_khong_co_S0": {
+   "tham_chieu": {
+    "mo_ta": "S2 co tai truc giao, k=300, tol 1e-10, seed 0 va 1; KHONG phai S0 (ma tran dac 1,9 GB vuot 6 GB)",
+    "seed": [
+     {
+      "seed": 0,
+      "so_buoc": 990,
+      "ly_do_dung": "phan_du",
+      "hoi_tu": true,
+      "phan_du": 4.199981838131655e-12,
+      "mat_truc_giao": 4.2630829422130034e-15,
+      "thoi_gian_s": 52.43
+     },
+     {
+      "seed": 1,
+      "so_buoc": 990,
+      "ly_do_dung": "phan_du",
+      "hoi_tu": true,
+      "phan_du": 5.451231729954717e-12,
+      "mat_truc_giao": 3.26789037995677e-15,
+      "thoi_gian_s": 52.0
+     }
+    ],
+    "lech_sigma_hai_seed_max_tuong_doi": 1.618962404983972e-15,
+    "sigma_1": 12.02521602084633,
+    "sigma_100": 2.7446705781719087,
+    "sigma_300": 2.2757952284443546
+   },
+   "bang": {
+    "k100": {
+     "S1_eps0.0001": {
+      "thoi_gian_s_trung_vi": 19.978,
+      "sai_so_sigma": 0.0006792
+     },
+     "S1_eps1e-06": {
+      "thoi_gian_s_trung_vi": 48.8659,
+      "sai_so_sigma": 6.106e-06
+     },
+     "S2_tai_truc_giao": {
+      "thoi_gian_s_trung_vi": 5.6508,
+      "sai_so_sigma": 2.511e-15
+     },
+     "S3_q0": {
+      "thoi_gian_s_trung_vi": 0.5954,
+      "sai_so_sigma": 0.4594
+     },
+     "S3_q1": {
+      "thoi_gian_s_trung_vi": 1.2728,
+      "sai_so_sigma": 0.2033
+     },
+     "S3_q2": {
+      "thoi_gian_s_trung_vi": 1.8558,
+      "sai_so_sigma": 0.1166
+     },
+     "S3_q4": {
+      "thoi_gian_s_trung_vi": 2.9285,
+      "sai_so_sigma": 0.05427
+     },
+     "S3_q5": {
+      "thoi_gian_s_trung_vi": 3.343,
+      "sai_so_sigma": 0.04079
+     },
+     "S6_b20_q18": {
+      "thoi_gian_s_trung_vi": 3.2361,
+      "sai_so_sigma": 0.005047
+     }
+    },
+    "k300": {
+     "S1_eps0.0001": {
+      "thoi_gian_s_trung_vi": 63.7969,
+      "sai_so_sigma": 0.001312
+     },
+     "S1_eps1e-06": {
+      "thoi_gian_s_trung_vi": 186.2843,
+      "sai_so_sigma": 1.697e-05
+     },
+     "S2_tai_truc_giao": {
+      "thoi_gian_s_trung_vi": 46.3554,
+      "sai_so_sigma": 1.71e-15
+     },
+     "S3_q0": {
+      "thoi_gian_s_trung_vi": 1.4791,
+      "sai_so_sigma": 0.4177
+     },
+     "S3_q1": {
+      "thoi_gian_s_trung_vi": 3.0945,
+      "sai_so_sigma": 0.199
+     },
+     "S3_q2": {
+      "thoi_gian_s_trung_vi": 4.1293,
+      "sai_so_sigma": 0.119
+     },
+     "S3_q4": {
+      "thoi_gian_s_trung_vi": 8.757,
+      "sai_so_sigma": 0.06139
+     },
+     "S3_q5": {
+      "thoi_gian_s_trung_vi": 8.3645,
+      "sai_so_sigma": 0.04792
+     },
+     "S6_b60_q18": {
+      "thoi_gian_s_trung_vi": 12.2034,
+      "sai_so_sigma": 0.001413
+     }
+    }
+   }
+  }
+ },
+ "truy_hoi_tap_chinh": {
+  "may": {
+   "python": "3.12.16",
+   "numpy": "2.5.5",
+   "cpu_container": 8,
+   "bo_xu_ly": "x86_64",
+   "cpu_model": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+   "bo_nho_vm": "8046244 kB",
+   "scipy": "1.18.1",
+   "threadpoolctl": "3.8.0",
+   "bien_moi_truong": {
+    "OPENBLAS_NUM_THREADS": "4",
+    "OMP_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4"
+   },
+   "luong_thuc_te": [
+    {
+     "thu_vien": "openblas",
+     "so_luong": 4,
+     "phien_ban": "0.3.34.237.2",
+     "tep": "libscipy_openblas64_-4b78795a.so"
+    },
+    {
+     "thu_vien": "openmp",
+     "so_luong": 4,
+     "phien_ban": null,
+     "tep": "libgomp-e985bcbb.so.1.0.0"
+    },
+    {
+     "thu_vien": "openblas",
+     "so_luong": 4,
+     "phien_ban": "0.3.31.dev",
+     "tep": "libscipy_openblas-5f890258.so"
+    }
+   ],
+   "ghi_chu": "Laptop Intel Core i5-10300H (4 nhân, 8 luồng), Docker Desktop WSL2, mem_limit 6g, BLAS 4 luồng; không có container nào khác chạy"
+  },
+  "kho": {
+   "so_tai_lieu_sau_buoc_7": 5496,
+   "so_tu": 11220
+  },
+  "k": 100,
+  "alpha_H2": 0.5,
+  "so_truy_van_phat_trien": 500,
+  "thuat_toan": {
+   "S0": {
+    "thoi_gian_s": {
+     "tung_lan": [
+      152.7957
+     ]
+    },
+    "L1": {
+     "P@10": 0.1938,
+     "R@100": 0.1853,
+     "nDCG@10": 0.1931
+    },
+    "H2": {
+     "P@10": 0.2046,
+     "R@100": 0.1654,
+     "nDCG@10": 0.2141
+    },
+    "ghi_chu": "một lần; toàn bộ phổ"
+   },
+   "S1_eps1e-4": {
+    "thoi_gian_s": {
+     "trung_vi": 8.2343,
+     "min": 5.9811,
+     "max": 9.4623
+    },
+    "nhanh_hon_S0_mot_lan": 18.556,
+    "cot_A": [
+     4200,
+     4080,
+     3960,
+     3600,
+     3840
+    ],
+    "cot_At": [
+     4200,
+     4080,
+     3960,
+     3600,
+     3840
+    ],
+    "sai_so_sigma_so_voi_S0": {
+     "trung_binh": 0.0005109,
+     "max": 0.000569
+    },
+    "L1": {
+     "P@10": {
+      "trung_binh": 0.1942,
+      "min": 0.1928,
+      "max": 0.1954,
+      "chenh_tb_so_voi_S0": 0.00036
+     },
+     "R@100": {
+      "trung_binh": 0.1854,
+      "min": 0.1851,
+      "max": 0.1858,
+      "chenh_tb_so_voi_S0": 0.0001176
+     },
+     "nDCG@10": {
+      "trung_binh": 0.1935,
+      "min": 0.1926,
+      "max": 0.1944,
+      "chenh_tb_so_voi_S0": 0.000389
+     }
+    },
+    "H2": {
+     "P@10": {
+      "trung_binh": 0.2045,
+      "min": 0.2034,
+      "max": 0.205,
+      "chenh_tb_so_voi_S0": -0.00012
+     },
+     "R@100": {
+      "trung_binh": 0.1656,
+      "min": 0.1654,
+      "max": 0.1659,
+      "chenh_tb_so_voi_S0": 0.0002085
+     },
+     "nDCG@10": {
+      "trung_binh": 0.2143,
+      "min": 0.2136,
+      "max": 0.2146,
+      "chenh_tb_so_voi_S0": 0.0002415
+     }
+    },
+    "dat_nguong_0_002_L1": true,
+    "dat_nguong_0_002_H2": true
+   },
+   "S2_tol1e-8": {
+    "thoi_gian_s": {
+     "trung_vi": 4.2734,
+     "min": 3.2343,
+     "max": 4.6455
+    },
+    "nhanh_hon_S0_mot_lan": 35.7553,
+    "cot_A": [
+     370,
+     370,
+     370,
+     370,
+     370
+    ],
+    "cot_At": [
+     370,
+     370,
+     370,
+     370,
+     370
+    ],
+    "sai_so_sigma_so_voi_S0": {
+     "trung_binh": 2.905e-15,
+     "max": 4.881e-15
+    },
+    "L1": {
+     "P@10": {
+      "trung_binh": 0.1938,
+      "min": 0.1938,
+      "max": 0.1938,
+      "chenh_tb_so_voi_S0": 0.0
+     },
+     "R@100": {
+      "trung_binh": 0.1853,
+      "min": 0.1853,
+      "max": 0.1853,
+      "chenh_tb_so_voi_S0": 0.0
+     },
+     "nDCG@10": {
+      "trung_binh": 0.1931,
+      "min": 0.1931,
+      "max": 0.1931,
+      "chenh_tb_so_voi_S0": 0.0
+     }
+    },
+    "H2": {
+     "P@10": {
+      "trung_binh": 0.2046,
+      "min": 0.2046,
+      "max": 0.2046,
+      "chenh_tb_so_voi_S0": 0.0
+     },
+     "R@100": {
+      "trung_binh": 0.1654,
+      "min": 0.1654,
+      "max": 0.1654,
+      "chenh_tb_so_voi_S0": 0.0
+     },
+     "nDCG@10": {
+      "trung_binh": 0.2141,
+      "min": 0.2141,
+      "max": 0.2141,
+      "chenh_tb_so_voi_S0": -2.776e-17
+     }
+    },
+    "dat_nguong_0_002_L1": true,
+    "dat_nguong_0_002_H2": true
+   },
+   "S3_q0": {
+    "thoi_gian_s": {
+     "trung_vi": 0.1858,
+     "min": 0.1749,
+     "max": 0.2513
+    },
+    "nhanh_hon_S0_mot_lan": 822.4215,
+    "cot_A": [
+     120,
+     120,
+     120,
+     120,
+     120
+    ],
+    "cot_At": [
+     120,
+     120,
+     120,
+     120,
+     120
+    ],
+    "sai_so_sigma_so_voi_S0": {
+     "trung_binh": 0.4155,
+     "max": 0.4252
+    },
+    "L1": {
+     "P@10": {
+      "trung_binh": 0.1589,
+      "min": 0.1568,
+      "max": 0.1632,
+      "chenh_tb_so_voi_S0": -0.03488
+     },
+     "R@100": {
+      "trung_binh": 0.1205,
+      "min": 0.1186,
+      "max": 0.1236,
+      "chenh_tb_so_voi_S0": -0.06482
+     },
+     "nDCG@10": {
+      "trung_binh": 0.1668,
+      "min": 0.1645,
+      "max": 0.1698,
+      "chenh_tb_so_voi_S0": -0.02634
+     }
+    },
+    "H2": {
+     "P@10": {
+      "trung_binh": 0.1927,
+      "min": 0.1882,
+      "max": 0.199,
+      "chenh_tb_so_voi_S0": -0.01188
+     },
+     "R@100": {
+      "trung_binh": 0.1367,
+      "min": 0.1357,
+      "max": 0.1398,
+      "chenh_tb_so_voi_S0": -0.0287
+     },
+     "nDCG@10": {
+      "trung_binh": 0.2015,
+      "min": 0.197,
+      "max": 0.205,
+      "chenh_tb_so_voi_S0": -0.01261
+     }
+    },
+    "dat_nguong_0_002_L1": false,
+    "dat_nguong_0_002_H2": false
+   },
+   "S3_q2": {
+    "thoi_gian_s": {
+     "trung_vi": 0.9303,
+     "min": 0.6127,
+     "max": 1.4045
+    },
+    "nhanh_hon_S0_mot_lan": 164.2514,
+    "cot_A": [
+     360,
+     360,
+     360,
+     360,
+     360
+    ],
+    "cot_At": [
+     360,
+     360,
+     360,
+     360,
+     360
+    ],
+    "sai_so_sigma_so_voi_S0": {
+     "trung_binh": 0.1094,
+     "max": 0.1108
+    },
+    "L1": {
+     "P@10": {
+      "trung_binh": 0.194,
+      "min": 0.1926,
+      "max": 0.195,
+      "chenh_tb_so_voi_S0": 0.0002
+     },
+     "R@100": {
+      "trung_binh": 0.1832,
+      "min": 0.1811,
+      "max": 0.1863,
+      "chenh_tb_so_voi_S0": -0.002123
+     },
+     "nDCG@10": {
+      "trung_binh": 0.1992,
+      "min": 0.1978,
+      "max": 0.2005,
+      "chenh_tb_so_voi_S0": 0.006061
+     }
+    },
+    "H2": {
+     "P@10": {
+      "trung_binh": 0.2055,
+      "min": 0.2014,
+      "max": 0.2078,
+      "chenh_tb_so_voi_S0": 0.00088
+     },
+     "R@100": {
+      "trung_binh": 0.1624,
+      "min": 0.1611,
+      "max": 0.1633,
+      "chenh_tb_so_voi_S0": -0.003034
+     },
+     "nDCG@10": {
+      "trung_binh": 0.2142,
+      "min": 0.2111,
+      "max": 0.2166,
+      "chenh_tb_so_voi_S0": 0.0001691
+     }
+    },
+    "dat_nguong_0_002_L1": false,
+    "dat_nguong_0_002_H2": false
+   },
+   "S6_b20_q18": {
+    "thoi_gian_s": {
+     "trung_vi": 1.3181,
+     "min": 1.21,
+     "max": 1.6631
+    },
+    "nhanh_hon_S0_mot_lan": 115.9172,
+    "cot_A": [
+     380,
+     380,
+     380,
+     380,
+     380
+    ],
+    "cot_At": [
+     740,
+     740,
+     740,
+     740,
+     740
+    ],
+    "sai_so_sigma_so_voi_S0": {
+     "trung_binh": 0.003363,
+     "max": 0.004073
+    },
+    "L1": {
+     "P@10": {
+      "trung_binh": 0.1921,
+      "min": 0.1906,
+      "max": 0.195,
+      "chenh_tb_so_voi_S0": -0.00168
+     },
+     "R@100": {
+      "trung_binh": 0.1855,
+      "min": 0.185,
+      "max": 0.186,
+      "chenh_tb_so_voi_S0": 0.0001803
+     },
+     "nDCG@10": {
+      "trung_binh": 0.1926,
+      "min": 0.1906,
+      "max": 0.1952,
+      "chenh_tb_so_voi_S0": -0.0005023
+     }
+    },
+    "H2": {
+     "P@10": {
+      "trung_binh": 0.2045,
+      "min": 0.2032,
+      "max": 0.2056,
+      "chenh_tb_so_voi_S0": -0.00012
+     },
+     "R@100": {
+      "trung_binh": 0.1653,
+      "min": 0.1649,
+      "max": 0.1657,
+      "chenh_tb_so_voi_S0": -8.983e-05
+     },
+     "nDCG@10": {
+      "trung_binh": 0.2147,
+      "min": 0.214,
+      "max": 0.2158,
+      "chenh_tb_so_voi_S0": 0.0005969
+     }
+    },
+    "dat_nguong_0_002_L1": false,
+    "dat_nguong_0_002_H2": true
+   }
+  },
+  "so_da_commit_cau_hinh_khoa": {
+   "L1": {
+    "P@10": 0.1938,
+    "R@100": 0.1853,
+    "nDCG@10": 0.1931
+   },
+   "H2": {
+    "P@10": 0.2046,
+    "R@100": 0.1654,
+    "nDCG@10": 0.2141
+   },
+   "ghi_chu": "S2 seed 0 ở k_max = 800 rồi cắt (mã chấm)"
+  },
+  "thoi_gian_chay_s": 239.8
+ }
+}

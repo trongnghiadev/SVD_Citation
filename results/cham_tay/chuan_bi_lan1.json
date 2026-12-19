@@ -1,0 +1,179 @@
+{
+ "cau_hinh": {
+  "kho": "mo_rong",
+  "T2": {
+   "k1": 0.9,
+   "b": 0.75
+  },
+  "L1": {
+   "k": 800
+  },
+  "H2": {
+   "k": 100,
+   "alpha": 0.5
+  },
+  "top": 10,
+  "seed_xao_tron": 20260105,
+  "nguon": "configs/khoa.json → cham_tay"
+ },
+ "kho": {
+  "so_tai_lieu_sau_buoc_7": 11677,
+  "so_tu": 20623
+ },
+ "svd": {
+  "so_buoc": 2150,
+  "hoi_tu": true,
+  "ly_do_dung": "phan_du",
+  "phan_du_max_tuong_doi": 1.4207521467050173e-10,
+  "thoi_gian_s": 244.98
+ },
+ "kiem_tra_cau_hinh_phat_trien": {
+  "T2": {
+   "moi": {
+    "P@10": 0.1171,
+    "R@100": 0.1116,
+    "nDCG@10": 0.1296
+   },
+   "da_commit": {
+    "P@10": 0.1171,
+    "R@100": 0.1116,
+    "nDCG@10": 0.1296
+   },
+   "khop": true
+  },
+  "L1": {
+   "moi": {
+    "P@10": 0.1097,
+    "R@100": 0.1279,
+    "nDCG@10": 0.1176
+   },
+   "da_commit": {
+    "P@10": 0.1097,
+    "R@100": 0.1279,
+    "nDCG@10": 0.1176
+   },
+   "khop": true
+  },
+  "H2": {
+   "moi": {
+    "P@10": 0.1249,
+    "R@100": 0.1382,
+    "nDCG@10": 0.1372
+   },
+   "da_commit": {
+    "P@10": 0.1249,
+    "R@100": 0.1382,
+    "nDCG@10": 0.1372
+   },
+   "khop": true
+  }
+ },
+ "so_truy_van": 6,
+ "truy_van_rong": {},
+ "so_tu_sau_tien_xu_ly": {
+  "Q1": 3,
+  "Q2": 4,
+  "Q3": 4,
+  "Q4": 3,
+  "Q5": 3,
+  "Q6": 3
+ },
+ "so_cap": 103,
+ "so_cap_toi_da": 180,
+ "thong_ke_gop": {
+  "theo_truy_van": {
+   "Q1": {
+    "so_cap_truoc_gop": 30,
+    "so_cap_sau_gop": 19,
+    "chung_H2_L1": 6,
+    "chung_H2_T2": 5,
+    "chung_L1_T2": 2,
+    "chung_ca_H2_L1_T2": 2
+   },
+   "Q2": {
+    "so_cap_truoc_gop": 30,
+    "so_cap_sau_gop": 17,
+    "chung_H2_L1": 7,
+    "chung_H2_T2": 5,
+    "chung_L1_T2": 4,
+    "chung_ca_H2_L1_T2": 3
+   },
+   "Q3": {
+    "so_cap_truoc_gop": 30,
+    "so_cap_sau_gop": 17,
+    "chung_H2_L1": 4,
+    "chung_H2_T2": 9,
+    "chung_L1_T2": 4,
+    "chung_ca_H2_L1_T2": 4
+   },
+   "Q4": {
+    "so_cap_truoc_gop": 30,
+    "so_cap_sau_gop": 18,
+    "chung_H2_L1": 6,
+    "chung_H2_T2": 6,
+    "chung_L1_T2": 6,
+    "chung_ca_H2_L1_T2": 6
+   },
+   "Q5": {
+    "so_cap_truoc_gop": 30,
+    "so_cap_sau_gop": 15,
+    "chung_H2_L1": 7,
+    "chung_H2_T2": 6,
+    "chung_L1_T2": 8,
+    "chung_ca_H2_L1_T2": 6
+   },
+   "Q6": {
+    "so_cap_truoc_gop": 30,
+    "so_cap_sau_gop": 17,
+    "chung_H2_L1": 6,
+    "chung_H2_T2": 6,
+    "chung_L1_T2": 6,
+    "chung_ca_H2_L1_T2": 5
+   }
+  },
+  "tong": {
+   "so_cap_truoc_gop": 180,
+   "so_cap_sau_gop": 103,
+   "chung_H2_L1": 36,
+   "chung_H2_T2": 37,
+   "chung_L1_T2": 30,
+   "chung_ca_H2_L1_T2": 26
+  }
+ },
+ "so_cap_khong_co_tom_tat": 0,
+ "file_ngoai_repo": {
+  "cham_tay_lan1.csv": "e7f75239373650db66be9df6c2fa50ef9b31f831e780f9a0645e50c1cd91bcc5",
+  "cham_tay_lan1.html": "d4875f114179dac9ddf2f541be5191601bd53bf081b2453a5b38e57246976c8a",
+  "an/anh_xa_lan1.csv": "be547208e97b7b820aaed1c8d731980c0b935df52a64fcdff09b430170d2c192",
+  "an/top10_lan1.json": "c2a21dd191f4412aef1498fcb4b22ba126d1ac818609c093b03d61d5b86bcbd9"
+ },
+ "thu_muc_ngoai_repo": "/data/tom_tat/cham_tay",
+ "may": {
+  "python": "3.12.16",
+  "nen_tang": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+  "so_cpu": 8,
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "sklearn": "1.9.1",
+  "blas": [
+   {
+    "internal_api": "openmp",
+    "num_threads": 4,
+    "version": null
+   },
+   {
+    "internal_api": "openblas",
+    "num_threads": 4,
+    "version": "0.3.34.237.2"
+   },
+   {
+    "internal_api": "openblas",
+    "num_threads": 4,
+    "version": "0.3.31.dev"
+   }
+  ],
+  "OMP_NUM_THREADS": "4"
+ },
+ "thoi_gian_s": 258.5,
+ "ghi_chu_di_chuyen": "19/12/2026: anh_xa_lan1.csv và top10_lan1.json chuyển vào thư mục con an/ (không mở khi chấm); chỉ di chuyển, SHA-256 trước và sau trùng nhau; cham_tay_lan1.csv, .html không đổi; huong_dan.md sửa một câu (cấm mở an/)"
+}

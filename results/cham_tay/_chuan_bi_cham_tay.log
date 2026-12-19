@@ -1,0 +1,6 @@
+ Container svd-citation-lab-run-8f091d65833c Creating 
+ Container svd-citation-lab-run-8f091d65833c Created 
+  SVD {"so_buoc": 2150, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 1.4207521467050173e-10, "thoi_gian_s": 244.98}
+kiểm tra cấu hình trên truy vấn phát triển: {"T2": {"moi": {"P@10": 0.1171, "R@100": 0.1116, "nDCG@10": 0.1296}, "da_commit": {"P@10": 0.1171, "R@100": 0.1116, "nDCG@10": 0.1296}, "khop": true}, "L1": {"moi": {"P@10": 0.1097, "R@100": 0.1279, "nDCG@10": 0.1176}, "da_commit": {"P@10": 0.1097, "R@100": 0.1279, "nDCG@10": 0.1176}, "khop": true}, "H2": {"moi": {"P@10": 0.1249, "R@100": 0.1382, "nDCG@10": 0.1372}, "da_commit": {"P@10": 0.1249, "R@100": 0.1382, "nDCG@10": 0.1372}, "khop": true}}
+số cặp: 103 | tổng: {"so_cap_truoc_gop": 180, "so_cap_sau_gop": 103, "chung_H2_L1": 36, "chung_H2_T2": 37, "chung_L1_T2": 30, "chung_ca_H2_L1_T2": 26} | rỗng: {}
+xong 258.5 s

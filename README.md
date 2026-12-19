@@ -90,3 +90,4 @@ Mỗi chương báo cáo dẫn tới mã đo và số liệu trong `results/`. T
 | [`report/14_ket_hop_h1_h2_e1.md`](report/14_ket_hop_h1_h2_e1.md) | Kết hợp H1, H2, H3; E1, P1 | `results/ket_hop/` |
 | [`report/15_phan_tich_tuong_ung_ca.md`](report/15_phan_tich_tuong_ung_ca.md) | Phân tích tương ứng CA1, CA2; T3 | `results/ca/` |
 | [`report/16_khoa_cau_hinh.md`](report/16_khoa_cau_hinh.md) | Tái lập, L2, khoá cấu hình và script chấm ngày 20 | `results/khoa/`, `results/l2/`, `results/kiem_thu/`, `configs/khoa.json` |
+| [`report/17_cham_tay_n4_huong1_2.md`](report/17_cham_tay_n4_huong1_2.md) | Chuẩn bị chấm tay lần 1; N4 hướng 1 (lưu trữ) và hướng 2 (thuật toán SVD) | `results/cham_tay/`, `results/n4/` |

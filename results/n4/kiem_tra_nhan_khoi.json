@@ -1,0 +1,185 @@
+{
+ "may": {
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "cpu_container": 8,
+  "bo_xu_ly": "x86_64",
+  "cpu_model": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+  "bo_nho_vm": "8046244 kB",
+  "scipy": "1.18.1",
+  "threadpoolctl": "3.8.0",
+  "bien_moi_truong": {
+   "OPENBLAS_NUM_THREADS": "4",
+   "OMP_NUM_THREADS": "4",
+   "MKL_NUM_THREADS": "4"
+  },
+  "luong_thuc_te": [
+   {
+    "thu_vien": "openblas",
+    "so_luong": 4,
+    "phien_ban": "0.3.31.dev",
+    "tep": "libscipy_openblas-5f890258.so"
+   },
+   {
+    "thu_vien": "openblas",
+    "so_luong": 4,
+    "phien_ban": "0.3.34.237.2",
+    "tep": "libscipy_openblas64_-4b78795a.so"
+   },
+   {
+    "thu_vien": "openmp",
+    "so_luong": 4,
+    "phien_ban": null,
+    "tep": "libgomp-e985bcbb.so.1.0.0"
+   }
+  ],
+  "ghi_chu": "Laptop Intel Core i5-10300H, Docker Desktop WSL2, BLAS 4 luồng; không có container nào khác chạy"
+ },
+ "so_vong": 5,
+ "ket_qua": {
+  "chinh": {
+   "int32_Ax": {
+    "trung_vi_cac_vong_ms": 0.335,
+    "tung_vong_ms": [
+     0.326,
+     0.318,
+     0.338,
+     0.335,
+     0.34
+    ]
+   },
+   "int64_Ax": {
+    "trung_vi_cac_vong_ms": 0.346,
+    "tung_vong_ms": [
+     0.344,
+     0.342,
+     0.346,
+     0.385,
+     0.418
+    ]
+   },
+   "int32_AX": {
+    "trung_vi_cac_vong_ms": 14.048,
+    "tung_vong_ms": [
+     15.126,
+     14.048,
+     14.158,
+     13.936,
+     13.793
+    ]
+   },
+   "int64_AX": {
+    "trung_vi_cac_vong_ms": 13.877,
+    "tung_vong_ms": [
+     13.699,
+     13.877,
+     15.906,
+     13.128,
+     14.503
+    ]
+   },
+   "int32_AtY_luu_At": {
+    "trung_vi_cac_vong_ms": 16.456,
+    "tung_vong_ms": [
+     16.211,
+     16.911,
+     16.456,
+     16.838,
+     16.36
+    ]
+   },
+   "int64_AtY_luu_At": {
+    "trung_vi_cac_vong_ms": 15.642,
+    "tung_vong_ms": [
+     18.348,
+     16.851,
+     15.642,
+     15.566,
+     15.388
+    ]
+   },
+   "int32_AtY_A.T_csc": {
+    "trung_vi_cac_vong_ms": 13.994,
+    "tung_vong_ms": [
+     13.931,
+     14.25,
+     13.703,
+     13.994,
+     14.107
+    ]
+   }
+  },
+  "mo_rong": {
+   "int32_Ax": {
+    "trung_vi_cac_vong_ms": 0.899,
+    "tung_vong_ms": [
+     0.879,
+     0.981,
+     0.991,
+     0.899,
+     0.866
+    ]
+   },
+   "int64_Ax": {
+    "trung_vi_cac_vong_ms": 0.987,
+    "tung_vong_ms": [
+     0.973,
+     1.128,
+     1.085,
+     0.987,
+     0.984
+    ]
+   },
+   "int32_AX": {
+    "trung_vi_cac_vong_ms": 61.965,
+    "tung_vong_ms": [
+     62.56,
+     61.514,
+     61.965,
+     62.893,
+     61.341
+    ]
+   },
+   "int64_AX": {
+    "trung_vi_cac_vong_ms": 61.67,
+    "tung_vong_ms": [
+     63.066,
+     61.823,
+     61.636,
+     61.516,
+     61.67
+    ]
+   },
+   "int32_AtY_luu_At": {
+    "trung_vi_cac_vong_ms": 40.756,
+    "tung_vong_ms": [
+     41.616,
+     39.608,
+     40.246,
+     40.801,
+     40.756
+    ]
+   },
+   "int64_AtY_luu_At": {
+    "trung_vi_cac_vong_ms": 40.945,
+    "tung_vong_ms": [
+     40.462,
+     41.459,
+     43.239,
+     40.945,
+     40.222
+    ]
+   },
+   "int32_AtY_A.T_csc": {
+    "trung_vi_cac_vong_ms": 68.947,
+    "tung_vong_ms": [
+     71.386,
+     69.771,
+     68.201,
+     68.947,
+     66.785
+    ]
+   }
+  }
+ }
+}

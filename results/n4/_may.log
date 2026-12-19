@@ -1,0 +1,17 @@
+---- 2026-12-19 09:05:26 docker ps truoc: results/n4/_n4_huong1.py chinh Laptop Intel Core i5-10300H (4 nhân, 8 luồng), Docker Desktop WSL2, mem_limit 6g, BLAS 4 luồng; không có container nào khác chạy
+---- het
+ma thoat 0
+---- 2026-12-19 09:13:09 docker ps sau: results/n4/_n4_huong1.py chinh Laptop Intel Core i5-10300H (4 nhân, 8 luồng), Docker Desktop WSL2, mem_limit 6g, BLAS 4 luồng; không có container nào khác chạy
+---- het
+---- 2026-12-19 09:13:09 docker ps truoc: results/n4/_n4_huong1.py mo_rong Laptop Intel Core i5-10300H (4 nhân, 8 luồng), Docker Desktop WSL2, mem_limit 6g, BLAS 4 luồng; không có container nào khác chạy
+---- het
+ma thoat 0
+---- 2026-12-19 09:36:00 docker ps sau: results/n4/_n4_huong1.py mo_rong Laptop Intel Core i5-10300H (4 nhân, 8 luồng), Docker Desktop WSL2, mem_limit 6g, BLAS 4 luồng; không có container nào khác chạy
+---- het
+---- 2026-12-19 09:36:00 docker ps truoc: results/n4/_n4_huong2.py Laptop Intel Core i5-10300H (4 nhân, 8 luồng), Docker Desktop WSL2, mem_limit 6g, BLAS 4 luồng; không có container nào khác chạy
+---- het
+ma thoat 0
+---- 2026-12-19 09:40:03 docker ps sau: results/n4/_n4_huong2.py Laptop Intel Core i5-10300H (4 nhân, 8 luồng), Docker Desktop WSL2, mem_limit 6g, BLAS 4 luồng; không có container nào khác chạy
+---- het
+---- 2026-12-19 09:40:37 docker ps truoc: kiem_tra_nhan_khoi
+---- het
