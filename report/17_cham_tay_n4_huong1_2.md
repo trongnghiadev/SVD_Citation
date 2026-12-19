@@ -10,7 +10,7 @@ Mã: `src/cham_tay.py`, `src/luu_tru.py` (hàm mới, không sửa hàm đã kho
 
 **Tóm tắt.**
 
-- Chấm tay: nhãn lần đầu là nhãn đề xuất được người chấm duyệt lại, và lần chấm lại diễn ra cùng ngày; cả hai là sai lệch so với đề cương 5.4, ghi ở mục 1.4 và 1.5.
+- Chấm tay: nhãn lần đầu là nhãn đề xuất được người chấm duyệt lại, và hai lần chấm lại 30 cặp đều diễn ra cùng ngày; đều là sai lệch so với đề cương 5.4, ghi ở mục 1.4–1.6. Kappa bậc hai so với lần đầu: 0,266 (lần 2) và 0,745 (lần 3).
 - Chấm tay lần 1: 6 truy vấn × 3 phương pháp × 10 kết quả = 180 cặp trước khi gộp, **103 cặp sau khi bỏ trùng**. 26 DOI nằm trong top 10 của cả ba phương pháp. Không truy vấn nào rỗng với phương pháp nào. Cấu hình dùng để lấy top 10 cho lại đúng các trung bình phát triển đã commit của T2, L1, H2 trên tập mở rộng.
 - Hướng 1, lưu trữ. CSR với chỉ số int32 cần 3,6 MiB (tập chính) và 8,3 MiB (tập mở rộng), đúng công thức $12\,\mathrm{nnz}+4(m+1)$, so với 470,5 MiB và 1.837 MiB (1,79 GiB) của ma trận đặc float64 (gấp 129 và 221 lần). Nhân một vector nhanh hơn ma trận đặc 75–123 lần. Ở cỡ dữ liệu này, chỉ số int64 chỉ tốn thêm bộ nhớ (+34%) mà không đổi thời gian, và lưu sẵn $A^T$ không làm S2 nhanh hơn. (Đơn vị bộ nhớ trong chương: MiB = $2^{20}$ byte, GiB = $2^{30}$ byte.) S2 trên CSR nhanh hơn trên ma trận đặc 8 lần (tập chính) và 16 lần (tập mở rộng).
 - Hướng 1, float32. SVD S2 bằng float32 cho giá trị kỳ dị lệch tối đa $4{,}4\times10^{-8}$ (tương đối) so với float64. Điểm lệch dưới $5\times10^{-6}$, top 100 của mọi truy vấn không đổi, nên P@10, R@100, nDCG@10 của T2, L1, H2 trùng hoàn toàn ở cả hai tập. SVD nhanh hơn khoảng 1,35–1,5 lần (một lần chạy), chấm điểm nhanh hơn 2–3 lần, bộ nhớ giảm một nửa.
@@ -72,7 +72,7 @@ với độ lợi $g_i$ là nhãn của kết quả thứ *i*. IDCG@10 là DCG c
 - Trung bình sáu truy vấn, H2 có nDCG@10 cao nhất (0,655); T2 và L1 gần như bằng nhau (0,607). L1 có P@10 cao nhất (0,60), T2 thấp nhất (0,50).
 - Thứ tự đổi theo từng truy vấn: L1 hơn T2 rõ ở Q1 (cách viết phổ biến "heart attack" so với "myocardial infarction") và Q5; T2 hơn hai phương pháp còn lại ở Q4; H2 cao nhất ở Q2 và Q6.
 - Q5 và Q6 không có cặp nhãn 2 nào trong pool, nên nDCG@10 của hai truy vấn này đo trên nhãn 1; Q6 có P@10 chỉ 0,2–0,3 ở cả ba phương pháp.
-- Chỉ có 6 truy vấn và một người chấm, nên đây là kết quả bổ sung, không kiểm định thống kê; chênh lệch giữa các phương pháp nằm trong mức dao động giữa các truy vấn. Độ nhất quán của người chấm được đo ở lần chấm lại 30 cặp; lần chấm lại thực tế không đạt điều kiện 5 ngày (mục 1.5).
+- Chỉ có 6 truy vấn và một người chấm, nên đây là kết quả bổ sung, không kiểm định thống kê; chênh lệch giữa các phương pháp nằm trong mức dao động giữa các truy vấn. Độ nhất quán của người chấm được đo ở hai lần chấm lại 30 cặp; cả hai thực tế không đạt điều kiện 5 ngày (mục 1.5–1.6).
 
 ### 1.5. Chấm lại 30 cặp và kappa
 
@@ -94,6 +94,29 @@ Hai sai lệch này tác động ngược chiều nhau: khoảng cách một gi�
 - Kappa trọng số bậc hai = **0,266**; 14/30 cặp trùng nhãn (46,7%); 13 cặp lệch một mức, 3 cặp lệch hai mức (0 → 2).
 - Lệch gần như một chiều: lần 2 cho nhãn cao hơn lần 1 ở 15 cặp, thấp hơn ở 1 cặp. Phần lớn là cặp lần 1 chấm 0 mà lần 2 chấm 1. Hai nguyên nhân có thể, chưa tách được: lần 2 hiểu "liên quan một phần" rộng hơn, hoặc phần tóm tắt ngắn tiếng Việt làm bài trông gần truy vấn hơn so với khi chỉ đọc bản gốc.
 - Với kappa thấp như vậy, ranh giới giữa nhãn 0 và 1 không ổn định. P@10 (tính nhãn ≥ 1) nhạy với ranh giới này hơn nDCG@10; kết quả ở mục 1.4 dùng nhãn lần đầu như đề cương quy định và chỉ nên đọc như kết quả bổ sung, có độ không chắc chắn lớn.
+
+### 1.6. Lần chấm thứ ba của 30 cặp
+
+Người chấm chấm thêm một lần nữa cùng 30 cặp, cùng ngày 19/12/2026 (khoảng 14:40–14:47), từ một file JSON có văn bản gốc và phần tiếng Việt như lần 2, không có nhãn lần 1 hay lần 2. `results/cham_tay/_tinh_kappa_lan3.py` thêm cột `nhan_lan3` vào `nhan_cham_lai.csv` và ghi `kappa_cham_lai_lan3.json`.
+
+**Sai lệch so với giao thức.** Lần này cũng không đạt điều kiện "sau ít nhất 5 ngày". Trước khi chấm, người chấm đã biết kết quả của mục 1.5, gồm cả hướng lệch (lần 2 cao hơn lần 1). Vì vậy không có lần chấm lại nào của đề tài đạt đúng giao thức, và đề tài không chấm thêm lần nào nữa.
+
+| Lần 1 \ Lần 3 | 0 | 1 | 2 | Tổng |
+|---|---:|---:|---:|---:|
+| 0 | 12 | 7 | 0 | 19 |
+| 1 | 0 | 8 | 0 | 8 |
+| 2 | 0 | 0 | 3 | 3 |
+| Tổng | 12 | 15 | 3 | 30 |
+
+| So sánh | Kappa bậc hai | Trùng nhãn | Lệch 1 mức | Lệch 2 mức | Lần sau cao hơn / thấp hơn |
+|---|---:|---:|---:|---:|---:|
+| Lần 1 – lần 2 (mục 1.5) | 0,266 | 14/30 | 13 | 3 | 15 / 1 |
+| Lần 1 – lần 3 | **0,745** | 23/30 | 7 | 0 | 7 / 0 |
+| Lần 2 – lần 3 | 0,248 | 19/30 | 8 | 3 | 2 / 9 |
+
+- Lần 3 gần lần 1 hơn hẳn lần 2. Mọi chỗ lệch giữa lần 1 và lần 3 vẫn theo một chiều (0 → 1, 7 cặp), cùng chiều với lần 2 nhưng ít hơn.
+- Không tách được lần 3 gần lần 1 vì người chấm áp thang ổn định hơn, hay vì đã biết hướng lệch và nhãn lần 1 vừa được duyệt trong cùng ngày. Kappa 0,745 vì vậy có thể cao hơn độ nhất quán thật; vì nhãn lần 1 là nhãn đề xuất đã duyệt, nó cũng có thể phản ánh việc người chấm dần áp thang giống nhãn đề xuất. Lần 3 dùng cùng tài liệu với lần 2 (bản gốc kèm phần tiếng Việt) mà vẫn gần lần 1, nên riêng việc đổi tài liệu đọc không giải thích được kappa thấp của lần 2 (mục 1.5); nguyên nhân vẫn chưa tách được.
+- 3 cặp lần 1 chấm 2 đều được lần 3 giữ là 2, và giữa lần 1 và lần 3 chỉ ranh giới 0/1 là không ổn định. Lần 2 thì khác: hạ 1 cặp từ 2 xuống 1 và gán 2 cho 4 cặp mà lần 1 và lần 3 gán 0 hoặc 1 (3 cặp lệch hai mức với lần 3), nên với lần 2 cả ranh giới 1/2 cũng không ổn định. Kết luận của mục 1.4 giữ nguyên: dùng nhãn lần 1, chỉ đọc như kết quả bổ sung.
 
 ## 2. Hướng 1: biểu diễn và lưu trữ ma trận
 

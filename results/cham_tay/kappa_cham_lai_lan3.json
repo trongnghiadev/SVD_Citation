@@ -1,0 +1,55 @@
+{
+ "so_cap": 30,
+ "lan1_lan3": {
+  "kappa_bac_hai": 0.7445,
+  "trung_khop": 23,
+  "ti_le_trung": 0.7667,
+  "lech_theo_muc": {
+   "0": 23,
+   "1": 7,
+   "2": 0
+  },
+  "sau_cao_hon": 7,
+  "sau_thap_hon": 0,
+  "bang": {
+   "0->0": 12,
+   "0->1": 7,
+   "0->2": 0,
+   "1->0": 0,
+   "1->1": 8,
+   "1->2": 0,
+   "2->0": 0,
+   "2->1": 0,
+   "2->2": 3
+  }
+ },
+ "lan2_lan3": {
+  "kappa_bac_hai": 0.2481,
+  "trung_khop": 19,
+  "ti_le_trung": 0.6333,
+  "lech_theo_muc": {
+   "0": 19,
+   "1": 8,
+   "2": 3
+  },
+  "sau_cao_hon": 2,
+  "sau_thap_hon": 9,
+  "bang": {
+   "0->0": 4,
+   "0->1": 1,
+   "0->2": 0,
+   "1->0": 5,
+   "1->1": 13,
+   "1->2": 1,
+   "2->0": 3,
+   "2->1": 1,
+   "2->2": 2
+  }
+ },
+ "phan_bo_lan3": {
+  "0": 12,
+  "1": 15,
+  "2": 3
+ },
+ "khoang_cach_hai_lan": "Lần 3 chấm ngày 19/12/2026 lúc khoảng 14:40–14:47, cùng ngày với lần đầu và lần 2; không đạt điều kiện ít nhất 5 ngày của đề cương 5.4"
+}
