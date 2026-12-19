@@ -1,0 +1,28 @@
+2026-12-18T16:33:50 chép mã: {"so_file": 30, "khop_nguyen_byte": 30, "khop_sau_bo_CR": 0, "lech": []}
+2026-12-18T16:33:50 bắt đầu results/danh_gia/_danh_gia_t1_t2.py --tap phat_trien
+2026-12-18T16:34:16 xong results/danh_gia/_danh_gia_t1_t2.py: mã thoát 0, 26.3 s
+2026-12-18T16:34:16 bắt đầu results/l1/_l1.py --tap phat_trien
+2026-12-18T16:51:41 xong results/l1/_l1.py: mã thoát 0, 1045.3 s
+2026-12-18T16:51:41 bắt đầu results/l1/_khao_sat_k50.py --tap phat_trien
+2026-12-18T17:05:34 xong results/l1/_khao_sat_k50.py: mã thoát 0, 832.2 s
+2026-12-18T17:05:34 bắt đầu results/ket_hop/_ket_hop.py --tap phat_trien --phan kiem_tra_ma quet e1 p1
+2026-12-18T17:37:36 xong results/ket_hop/_ket_hop.py: mã thoát 0, 1922.2 s
+2026-12-18T17:37:36 bắt đầu results/ket_hop/_khao_sat_alpha.py 
+2026-12-18T17:44:50 xong results/ket_hop/_khao_sat_alpha.py: mã thoát 0, 434.3 s
+2026-12-18T17:44:50 bắt đầu results/ca/_ca.py --tap phat_trien --phan kiem_tra_ma quet t3
+2026-12-18T18:04:44 xong results/ca/_ca.py: mã thoát 0, 1193.6 s
+2026-12-18T18:04:44 bắt đầu results/danh_gia/_nhan_tap_chi_trung_ten.py 
+2026-12-18T18:05:01 xong results/danh_gia/_nhan_tap_chi_trung_ten.py: mã thoát 0, 17.1 s
+2026-12-18T18:05:01 bắt đầu results/danh_gia/_nhay_pha_hoa.py 
+2026-12-18T18:05:30 xong results/danh_gia/_nhay_pha_hoa.py: mã thoát 0, 29.5 s
+2026-12-18T18:05:30 bắt đầu results/danh_gia/_chan_doan_tien_xu_ly.py 
+2026-12-18T18:05:39 xong results/danh_gia/_chan_doan_tien_xu_ly.py: mã thoát 0, 8.7 s
+2026-12-18T18:05:39 bắt đầu results/l1/_bo_sung.py 
+2026-12-18T18:06:07 xong results/l1/_bo_sung.py: mã thoát 0, 28.0 s
+2026-12-18T18:06:07 bắt đầu results/l1/_bo_sung.py --s4
+2026-12-18T18:09:48 xong results/l1/_bo_sung.py: mã thoát 0, 220.6 s
+2026-12-18T18:09:48 bắt đầu results/l1/_chan_doan_thanh_phan.py 
+2026-12-18T18:10:05 xong results/l1/_chan_doan_thanh_phan.py: mã thoát 0, 17.7 s
+2026-12-18T18:10:05 bắt đầu results/l1/_deerwester.py 
+2026-12-18T18:10:06 xong results/l1/_deerwester.py: mã thoát 0, 0.7 s
+2026-12-18T18:10:06 so sánh: {"giong_het": 31, "trung_byte": 6}; tổng 5777.0 s

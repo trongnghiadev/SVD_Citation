@@ -1,0 +1,11 @@
+ Container svd-citation-lab-run-3e3fca0f988b Creating 
+ Container svd-citation-lab-run-3e3fca0f988b Created 
+  SVD {"so_buoc": 1800, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 5.234976986622016e-10, "thoi_gian_s": 99.1}
+chinh tieu_de k chọn 800 {"100": 0.09395132320355523, "200": 0.104202520810898, "300": 0.10670589312846004, "500": 0.11641710519574323, "800": 0.12557773533351763}
+  SVD {"so_buoc": 2000, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 6.6085070863853e-10, "thoi_gian_s": 198.32}
+chinh tieu_de_tom_tat k chọn 100 {"100": 0.19457722519364148, "200": 0.19360711677739806, "300": 0.19457555627567705, "500": 0.18800237628586347, "800": 0.18727483845143084}
+  SVD {"so_buoc": 1950, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 1.3929613093155014e-16, "thoi_gian_s": 180.83}
+mo_rong tieu_de k chọn 800 {"100": 0.04835881966352913, "200": 0.05079027424969393, "300": 0.055225449916339, "500": 0.060780974322033096, "800": 0.07013298707382669}
+  SVD {"so_buoc": 2150, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 3.8998004067853256e-11, "thoi_gian_s": 383.99}
+mo_rong tieu_de_tom_tat k chọn 800 {"100": 0.10068797358304303, "200": 0.10494238110417686, "300": 0.11054567126139639, "500": 0.11506032751171888, "800": 0.11757553855418772}
+ma thoat 0

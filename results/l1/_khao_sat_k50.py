@@ -227,7 +227,8 @@ def ve_hinh(ra, cu, tap):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--tap", choices=("phat_trien", "kiem_thu"), default="phat_trien")
+    ap.add_argument("--tap", choices=("phat_trien",), default="phat_trien",
+                    help="chỉ truy vấn phát triển: script này chọn tham số trên tập được truyền vào; tập kiểm thử chỉ chấm bằng results/kiem_thu/_cham_khoa.py (cấu hình khoá)")
     ap.add_argument("--chi_ve", action="store_true", help="chỉ vẽ lại hình từ khao_sat_k50.json đã có")
     a = ap.parse_args()
     if a.tap != "phat_trien" and not d11.co_tag_khoa():

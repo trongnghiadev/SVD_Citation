@@ -1,0 +1,26 @@
+== 2026-12-19T05:02:57+07:00 thử phần kiểm tag/worktree với tag tạm (chỉ trên máy, không push). HEAD 1341c3c5e36750218be2ec6c68073bd7a570772d
+-- 1. chưa có tag thu-khoa-tam:
+Dừng: chưa có tag thu-khoa-tam
+ma thoat 1
+-- 2. có tag, worktree chưa có -> dựng và kiểm:
+Preparing worktree (detached HEAD 1341c3c)
+Đạt: tag thu-khoa-tam = 1341c3c5e36750218be2ec6c68073bd7a570772d; worktree <LAB2>/SVD_Citation_thu_tam ở đúng commit đó và sạch.
+ma thoat 0
+   worktree: 1341c3c5e36750218be2ec6c68073bd7a570772d, .git la file: co, git-dir: <LAB2>/SVD_Citation/.git/worktrees/SVD_Citation_thu_tam
+-- 3. cây chính đang có thay đổi chưa commit (14 dòng) mà vẫn đạt: xem bước 2
+-- 4. worktree bẩn:
+Dừng: worktree <LAB2>/SVD_Citation_thu_tam không sạch
+ma thoat 1
+-- 5. worktree ở commit khác tag:
+Dừng: worktree <LAB2>/SVD_Citation_thu_tam không ở commit của tag thu-khoa-tam
+ma thoat 1
+-- 6. chay_kho trên commit của tag tạm (1341c3c, chưa có _cham_khoa.py) -> dừng trước docker:
+Đạt: tag thu-khoa-tam = 1341c3c5e36750218be2ec6c68073bd7a570772d; worktree <LAB2>/SVD_Citation_thu_tam ở đúng commit đó và sạch.
+Dừng: commit của tag không có results/kiem_thu/_cham_khoa.py
+ma thoat 1
+-- 7. thư mục không phải worktree:
+Dừng: <LAB2>/SVD_Citation_thu_tam-gia không phải worktree (.git phải là file)
+ma thoat 1
+-- dọn:
+Deleted tag 'thu-khoa-tam' (was 1341c3c)
+   tag còn lại:  | worktree: 1 | docker ps: 0

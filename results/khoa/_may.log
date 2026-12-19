@@ -1,0 +1,10 @@
+== 2026-12-18T23:33:48+07:00 truoc khi tai lap (chinh phu). Ghi chu: Laptop i5-10300H, docker ps rỗng trước khi chạy, 4 luồng BLAS, phiên làm việc chỉ chạy việc này
+commit 1341c3c5e36750218be2ec6c68073bd7a570772d
+git status (src, configs, results 11-14):
+  sach
+docker client 29.9.3 | server 29.9.3
+== het docker ps
+== 2026-12-19T01:10:07+07:00 sau khi tai lap (chinh phu)
+git status (src, configs, results 11-14):
+  sach
+== het docker ps

@@ -1,0 +1,31 @@
+ Container svd-citation-lab-run-f19ccf5a1423 Creating 
+ Container svd-citation-lab-run-f19ccf5a1423 Created 
+chép mã: {"so_file": 30, "khop_nguyen_byte": 30, "khop_sau_bo_CR": 0, "lech": []}
+bắt đầu results/danh_gia/_danh_gia_t1_t2.py --tap phat_trien
+xong results/danh_gia/_danh_gia_t1_t2.py: mã thoát 0, 26.3 s
+bắt đầu results/l1/_l1.py --tap phat_trien
+xong results/l1/_l1.py: mã thoát 0, 1045.3 s
+bắt đầu results/l1/_khao_sat_k50.py --tap phat_trien
+xong results/l1/_khao_sat_k50.py: mã thoát 0, 832.2 s
+bắt đầu results/ket_hop/_ket_hop.py --tap phat_trien --phan kiem_tra_ma quet e1 p1
+xong results/ket_hop/_ket_hop.py: mã thoát 0, 1922.2 s
+bắt đầu results/ket_hop/_khao_sat_alpha.py 
+xong results/ket_hop/_khao_sat_alpha.py: mã thoát 0, 434.3 s
+bắt đầu results/ca/_ca.py --tap phat_trien --phan kiem_tra_ma quet t3
+xong results/ca/_ca.py: mã thoát 0, 1193.6 s
+bắt đầu results/danh_gia/_nhan_tap_chi_trung_ten.py 
+xong results/danh_gia/_nhan_tap_chi_trung_ten.py: mã thoát 0, 17.1 s
+bắt đầu results/danh_gia/_nhay_pha_hoa.py 
+xong results/danh_gia/_nhay_pha_hoa.py: mã thoát 0, 29.5 s
+bắt đầu results/danh_gia/_chan_doan_tien_xu_ly.py 
+xong results/danh_gia/_chan_doan_tien_xu_ly.py: mã thoát 0, 8.7 s
+bắt đầu results/l1/_bo_sung.py 
+xong results/l1/_bo_sung.py: mã thoát 0, 28.0 s
+bắt đầu results/l1/_bo_sung.py --s4
+xong results/l1/_bo_sung.py: mã thoát 0, 220.6 s
+bắt đầu results/l1/_chan_doan_thanh_phan.py 
+xong results/l1/_chan_doan_thanh_phan.py: mã thoát 0, 17.7 s
+bắt đầu results/l1/_deerwester.py 
+xong results/l1/_deerwester.py: mã thoát 0, 0.7 s
+so sánh: {"giong_het": 31, "trung_byte": 6}; tổng 5777.0 s
+ma thoat 0

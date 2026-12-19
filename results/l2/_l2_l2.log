@@ -1,0 +1,30 @@
+ Container svd-citation-lab-run-7d8cc0d7d850 Creating 
+ Container svd-citation-lab-run-7d8cc0d7d850 Created 
+  SVD {"so_buoc": 2000, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 1.0386673657440174e-09, "thoi_gian_s": 121.78}
+  chinh L1 k=100 {'P@10': 0.1938, 'R@100': 0.1853, 'nDCG@10': 0.1931}
+  chinh L1 k=200 {'P@10': 0.1896, 'R@100': 0.1722, 'nDCG@10': 0.191}
+  chinh L1 k=300 {'P@10': 0.189, 'R@100': 0.1619, 'nDCG@10': 0.193}
+  chinh L1 k=500 {'P@10': 0.1804, 'R@100': 0.1514, 'nDCG@10': 0.1862}
+  chinh L1 k=800 {'P@10': 0.1812, 'R@100': 0.1419, 'nDCG@10': 0.1875}
+  SVD {"so_buoc": 2000, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 1.4427428129129147e-09, "thoi_gian_s": 125.53}
+  chinh L2 k=100 {'P@10': 0.1684, 'R@100': 0.1632, 'nDCG@10': 0.1725}
+  chinh L2 k=200 {'P@10': 0.1694, 'R@100': 0.1541, 'nDCG@10': 0.1734}
+  chinh L2 k=300 {'P@10': 0.1658, 'R@100': 0.1444, 'nDCG@10': 0.1712}
+  chinh L2 k=500 {'P@10': 0.1626, 'R@100': 0.1367, 'nDCG@10': 0.1668}
+  chinh L2 k=800 {'P@10': 0.1658, 'R@100': 0.1305, 'nDCG@10': 0.1682}
+chinh L2 chọn 200 đối chiếu {'T1': True, 'T2': True, 'L1': True, 'L1_chon': True}
+  SVD {"so_buoc": 2150, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 1.4207521467050173e-10, "thoi_gian_s": 218.36}
+  mo_rong L1 k=100 {'P@10': 0.0979, 'R@100': 0.1352, 'nDCG@10': 0.101}
+  mo_rong L1 k=200 {'P@10': 0.1016, 'R@100': 0.136, 'nDCG@10': 0.1062}
+  mo_rong L1 k=300 {'P@10': 0.1072, 'R@100': 0.1346, 'nDCG@10': 0.1113}
+  mo_rong L1 k=500 {'P@10': 0.1086, 'R@100': 0.1319, 'nDCG@10': 0.1145}
+  mo_rong L1 k=800 {'P@10': 0.1097, 'R@100': 0.1279, 'nDCG@10': 0.1176}
+  SVD {"so_buoc": 2150, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 8.617055360270208e-14, "thoi_gian_s": 211.57}
+  mo_rong L2 k=100 {'P@10': 0.0871, 'R@100': 0.1185, 'nDCG@10': 0.0896}
+  mo_rong L2 k=200 {'P@10': 0.0876, 'R@100': 0.1153, 'nDCG@10': 0.0921}
+  mo_rong L2 k=300 {'P@10': 0.0934, 'R@100': 0.1145, 'nDCG@10': 0.0979}
+  mo_rong L2 k=500 {'P@10': 0.0931, 'R@100': 0.1133, 'nDCG@10': 0.0994}
+  mo_rong L2 k=800 {'P@10': 0.0951, 'R@100': 0.113, 'nDCG@10': 0.1021}
+mo_rong L2 chọn 800 đối chiếu {'T1': True, 'T2': True, 'L1': True, 'L1_chon': True}
+xong 698.3 s
+ma thoat 0

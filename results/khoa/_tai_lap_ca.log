@@ -1,0 +1,60 @@
+  kiểm tra đặc: {"kich_thuoc": [800, 2033], "nnz": 5109, "Sx_lech_max": 4.39e-15, "STy_lech_max": 1.33e-15, "sigma_20_S4_ARPACK_lech_LAPACK_max": 2.66e-15, "so_thanh_phan_lien_thong": 8, "boi_sigma_1_LAPACK": 7, "boi_sigma_1_S2": 5, "sigma_20_S2_lech_LAPACK_max": 0.0422, "sigma_S2_duoi_1_lech_LAPACK_duoi_1_max": 2.22e-15, "S2_so_buoc": 220, "T_can_c_lech_can_r": 4.16e-17, "sigma_max_T": 1.0000000000000007, "sigma_1_S": 1.0000000000000029, "cong_thuc_chuyen_lech_max": 9.24e-14, "bo_nho_S_dac_MB": 12.4, "bo_nho_T_thua_MB": 0.06, "so_tham_do": {"Sx": 3.4e-15, "sigma_20": 2.8e-15}}
+  cu/tham_do T2 (1.2, 0.75) {'P@10': 0.1658, 'R@100': 0.0987, 'nDCG@10': 0.1816}
+  SVD CA {"so_buoc": 1850, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 3.843453664970787e-12, "thoi_gian_s": 68.29}
+  cu/tham_do k=100 CA1 {'P@10': 0.172, 'R@100': 0.1422, 'nDCG@10': 0.1797} | CA2 α=0,2 {'P@10': 0.177, 'R@100': 0.1194, 'nDCG@10': 0.1922}
+  cu/tham_do k=300 CA1 {'P@10': 0.1617, 'R@100': 0.1291, 'nDCG@10': 0.1711} | CA2 α=0,2 {'P@10': 0.1709, 'R@100': 0.1125, 'nDCG@10': 0.1863}
+  cu/tham_do k=500 CA1 {'P@10': 0.1553, 'R@100': 0.1175, 'nDCG@10': 0.1652} | CA2 α=0,2 {'P@10': 0.1705, 'R@100': 0.1084, 'nDCG@10': 0.1858}
+  cu/tham_do T3 a=0.1: {'a': 0.1, 'so_vong_cg': 5, 'phan_du_tuong_doi_max': 6.06e-08, 'thoi_gian_s': 1.38, 'P@10': 0.1668, 'R@100': 0.1068, 'nDCG@10': 0.1823}
+  cu/tham_do T3 a=0.2: {'a': 0.2, 'so_vong_cg': 6, 'phan_du_tuong_doi_max': 1.55e-07, 'thoi_gian_s': 1.83, 'P@10': 0.1685, 'R@100': 0.108, 'nDCG@10': 0.1832}
+  cu/tham_do T3 a=0.3: {'a': 0.3, 'so_vong_cg': 7, 'phan_du_tuong_doi_max': 2.21e-07, 'thoi_gian_s': 2.13, 'P@10': 0.1692, 'R@100': 0.1096, 'nDCG@10': 0.1841}
+  cu/tham_do T3 a=0.5: {'a': 0.5, 'so_vong_cg': 9, 'phan_du_tuong_doi_max': 6.26e-07, 'thoi_gian_s': 2.61, 'P@10': 0.1699, 'R@100': 0.1128, 'nDCG@10': 0.1846}
+  cu/tham_do T3 a=0.7: {'a': 0.7, 'so_vong_cg': 13, 'phan_du_tuong_doi_max': 4.33e-07, 'thoi_gian_s': 3.51, 'P@10': 0.1696, 'R@100': 0.1154, 'nDCG@10': 0.183}
+  cu/tham_do T3 a=0.9: {'a': 0.9, 'so_vong_cg': 20, 'phan_du_tuong_doi_max': 6.27e-07, 'thoi_gian_s': 5.73, 'P@10': 0.1638, 'R@100': 0.1175, 'nDCG@10': 0.1753}
+  cu/tham_do chọn: {"CA1": {"k": 100, "quy_tac": "nDCG@10 cao nhất của riêng phương pháp (hoà: R@100, rồi k nhỏ hơn); như L1 trong H2b", "o_bien_luoi": true, "P@10": 0.172, "R@100": 0.1422, "nDCG@10": 0.1797}, "CA2": {"k": 100, "alpha": 0.2, "ma": "CA2_k100_a0.2", "so_cau_hinh_dat": 6, "so_cau_hinh": 6, "nguong_ndcg": 0.1796, "alpha_o_bien_luoi_tren": true, "k_o_bien_luoi": true, "P@10": 0.177, "R@100": 0.1194, "nDCG@10": 0.1922}, "T3": {"a": 0.5, "quy_tac": "nDCG@10 cao nhất của riêng T3 (hoà: R@100 cao hơn, rồi a nhỏ hơn); checklist ngày 15, quyết định 18/12/2026", "o_bien_luoi": false, "P@10": 0.1699, "R@100": 0.1128, "nDCG@10": 0.1846}}
+  kiểm tra đặc: {"kich_thuoc": [800, 6415], "nnz": 46619, "Sx_lech_max": 1.39e-15, "STy_lech_max": 8.88e-16, "sigma_20_S4_ARPACK_lech_LAPACK_max": 1.22e-15, "so_thanh_phan_lien_thong": 1, "boi_sigma_1_LAPACK": 0, "boi_sigma_1_S2": 0, "sigma_20_S2_lech_LAPACK_max": 1.11e-15, "sigma_S2_duoi_1_lech_LAPACK_duoi_1_max": 1.11e-15, "S2_so_buoc": 130, "T_can_c_lech_can_r": 1.46e-16, "sigma_max_T": 1.0, "sigma_1_S": 0.8346739503787685, "cong_thuc_chuyen_lech_max": 9.95e-14, "bo_nho_S_dac_MB": 39.2, "bo_nho_T_thua_MB": 0.54, "so_tham_do": {"Sx": 3.4e-15, "sigma_20": 2.8e-15}}
+  chinh/tt50 T2 (1.5, 0.5) {'P@10': 0.1874, 'R@100': 0.1247, 'nDCG@10': 0.1959}
+  SVD {"so_buoc": 2000, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 1.0386673657440174e-09, "thoi_gian_s": 142.21}
+  chinh/tt50 k=100 L1 {'P@10': 0.1938, 'R@100': 0.1853, 'nDCG@10': 0.1931}
+  chinh/tt50 k=200 L1 {'P@10': 0.1896, 'R@100': 0.1722, 'nDCG@10': 0.191}
+  chinh/tt50 k=300 L1 {'P@10': 0.189, 'R@100': 0.1619, 'nDCG@10': 0.193}
+  chinh/tt50 k=500 L1 {'P@10': 0.1804, 'R@100': 0.1514, 'nDCG@10': 0.1862}
+  chinh/tt50 k=800 L1 {'P@10': 0.1812, 'R@100': 0.1419, 'nDCG@10': 0.1875}
+  SVD CA {"so_buoc": 2400, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 3.916087395971703e-12, "thoi_gian_s": 203.06}
+  chinh/tt50 k=100 CA1 {'P@10': 0.2136, 'R@100': 0.2154, 'nDCG@10': 0.2218} | CA2 α=0,2 {'P@10': 0.2086, 'R@100': 0.1514, 'nDCG@10': 0.2151}
+  chinh/tt50 k=200 CA1 {'P@10': 0.212, 'R@100': 0.2069, 'nDCG@10': 0.2166} | CA2 α=0,2 {'P@10': 0.2034, 'R@100': 0.1471, 'nDCG@10': 0.2114}
+  chinh/tt50 k=300 CA1 {'P@10': 0.2118, 'R@100': 0.1975, 'nDCG@10': 0.2191} | CA2 α=0,2 {'P@10': 0.205, 'R@100': 0.1434, 'nDCG@10': 0.2124}
+  chinh/tt50 k=500 CA1 {'P@10': 0.2044, 'R@100': 0.1806, 'nDCG@10': 0.2099} | CA2 α=0,2 {'P@10': 0.2016, 'R@100': 0.1378, 'nDCG@10': 0.2092}
+  chinh/tt50 k=800 CA1 {'P@10': 0.1914, 'R@100': 0.1628, 'nDCG@10': 0.1962} | CA2 α=0,2 {'P@10': 0.1954, 'R@100': 0.1332, 'nDCG@10': 0.2037}
+  chinh/tt50 k=50 (phụ) CA1 {'P@10': 0.2002, 'R@100': 0.2111, 'nDCG@10': 0.2067}
+  đối chiếu S2–S4: {'so_sigma': 50, 'lech_max': 1.33e-15, 'lech_tuong_doi_max': 2.54e-15, 'thoi_gian_S4_s': 0.6}
+  chinh/tt50 T3 a=0.1: {'a': 0.1, 'so_vong_cg': 5, 'phan_du_tuong_doi_max': 6.31e-08, 'thoi_gian_s': 0.56, 'P@10': 0.191, 'R@100': 0.1299, 'nDCG@10': 0.1996}
+  chinh/tt50 T3 a=0.2: {'a': 0.2, 'so_vong_cg': 6, 'phan_du_tuong_doi_max': 1.72e-07, 'thoi_gian_s': 0.71, 'P@10': 0.1936, 'R@100': 0.1328, 'nDCG@10': 0.203}
+  chinh/tt50 T3 a=0.3: {'a': 0.3, 'so_vong_cg': 7, 'phan_du_tuong_doi_max': 2.85e-07, 'thoi_gian_s': 1.02, 'P@10': 0.1976, 'R@100': 0.136, 'nDCG@10': 0.2062}
+  chinh/tt50 T3 a=0.5: {'a': 0.5, 'so_vong_cg': 9, 'phan_du_tuong_doi_max': 8.86e-07, 'thoi_gian_s': 1.08, 'P@10': 0.202, 'R@100': 0.1426, 'nDCG@10': 0.2092}
+  chinh/tt50 T3 a=0.7: {'a': 0.7, 'so_vong_cg': 13, 'phan_du_tuong_doi_max': 5.82e-07, 'thoi_gian_s': 1.71, 'P@10': 0.2046, 'R@100': 0.1518, 'nDCG@10': 0.2133}
+  chinh/tt50 T3 a=0.9: {'a': 0.9, 'so_vong_cg': 20, 'phan_du_tuong_doi_max': 9.98e-07, 'thoi_gian_s': 2.21, 'P@10': 0.1962, 'R@100': 0.1538, 'nDCG@10': 0.2038}
+  chinh/tt50 chọn: {"L1": {"k": 100, "quy_tac": "nDCG@10 cao nhất của riêng phương pháp (hoà: R@100, rồi k nhỏ hơn); như L1 trong H2b", "o_bien_luoi": true, "P@10": 0.1938, "R@100": 0.1853, "nDCG@10": 0.1931}, "H2": {"k": 100, "alpha": 0.5, "ma": "H2_k100_a0.5", "so_cau_hinh_dat": 30, "so_cau_hinh": 30, "nguong_ndcg": 0.1939, "alpha_o_bien_luoi_tren": true, "k_o_bien_luoi": true, "P@10": 0.2046, "R@100": 0.1654, "nDCG@10": 0.2141}, "CA1": {"k": 100, "quy_tac": "nDCG@10 cao nhất của riêng phương pháp (hoà: R@100, rồi k nhỏ hơn); như L1 trong H2b", "o_bien_luoi": true, "P@10": 0.2136, "R@100": 0.2154, "nDCG@10": 0.2218}, "CA2": {"k": 100, "alpha": 0.5, "ma": "CA2_k100_a0.5", "so_cau_hinh_dat": 30, "so_cau_hinh": 30, "nguong_ndcg": 0.1939, "alpha_o_bien_luoi_tren": true, "k_o_bien_luoi": true, "P@10": 0.224, "R@100": 0.1937, "nDCG@10": 0.232}, "T3": {"a": 0.7, "quy_tac": "nDCG@10 cao nhất của riêng T3 (hoà: R@100 cao hơn, rồi a nhỏ hơn); checklist ngày 15, quyết định 18/12/2026", "o_bien_luoi": false, "P@10": 0.2046, "R@100": 0.1518, "nDCG@10": 0.2133}}
+chinh so sánh: {"CA1_tru_L1": [0.0287, 0.0301], "CA2_tru_T2": [0.0361, 0.069], "CA2_tru_H2": [0.0179, 0.0283], "CA1_tru_T2": [0.0259, 0.0907], "H2_tru_T2": [0.0182, 0.0407], "CA1_tru_L1_k100": [0.0287, 0.0301], "CA1_tru_L1_k200": [0.0256, 0.0347], "CA1_tru_L1_k300": [0.026, 0.0356], "CA1_tru_L1_k500": [0.0237, 0.0292], "CA1_tru_L1_k800": [0.0087, 0.0209], "CA1_k50_tru_CA1_k100": [-0.015, -0.0043], "CA2_k50_a0.5_tru_CA2_k100_a0.5": [-0.0022, -0.0027], "T3_tru_T2": [0.0175, 0.0271], "T3_a0.1_tru_T2": [0.0038, 0.0052], "T3_a0.2_tru_T2": [0.0071, 0.0081], "T3_a0.3_tru_T2": [0.0104, 0.0113], "T3_a0.5_tru_T2": [0.0133, 0.0179], "T3_a0.7_tru_T2": [0.0175, 0.0271], "T3_a0.9_tru_T2": [0.0079, 0.0291]}
+  mo_rong/tt50 T2 (0.9, 0.75) {'P@10': 0.1171, 'R@100': 0.1116, 'nDCG@10': 0.1296}
+  SVD {"so_buoc": 2150, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 1.4207521467050173e-10, "thoi_gian_s": 255.03}
+  mo_rong/tt50 k=100 L1 {'P@10': 0.0979, 'R@100': 0.1352, 'nDCG@10': 0.101}
+  mo_rong/tt50 k=200 L1 {'P@10': 0.1016, 'R@100': 0.136, 'nDCG@10': 0.1062}
+  mo_rong/tt50 k=300 L1 {'P@10': 0.1072, 'R@100': 0.1346, 'nDCG@10': 0.1113}
+  mo_rong/tt50 k=500 L1 {'P@10': 0.1086, 'R@100': 0.1319, 'nDCG@10': 0.1145}
+  mo_rong/tt50 k=800 L1 {'P@10': 0.1097, 'R@100': 0.1279, 'nDCG@10': 0.1176}
+  SVD CA {"so_buoc": 2700, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 2.199737881978186e-12, "thoi_gian_s": 388.44}
+  mo_rong/tt50 k=100 CA1 {'P@10': 0.0894, 'R@100': 0.1276, 'nDCG@10': 0.0929} | CA2 α=0,2 {'P@10': 0.1233, 'R@100': 0.1272, 'nDCG@10': 0.1357}
+  mo_rong/tt50 k=200 CA1 {'P@10': 0.1161, 'R@100': 0.165, 'nDCG@10': 0.12} | CA2 α=0,2 {'P@10': 0.1275, 'R@100': 0.1337, 'nDCG@10': 0.1395}
+  mo_rong/tt50 k=300 CA1 {'P@10': 0.1243, 'R@100': 0.1733, 'nDCG@10': 0.1303} | CA2 α=0,2 {'P@10': 0.1289, 'R@100': 0.1329, 'nDCG@10': 0.1407}
+  mo_rong/tt50 k=500 CA1 {'P@10': 0.1177, 'R@100': 0.1698, 'nDCG@10': 0.1255} | CA2 α=0,2 {'P@10': 0.1273, 'R@100': 0.1296, 'nDCG@10': 0.1396}
+  mo_rong/tt50 k=800 CA1 {'P@10': 0.1109, 'R@100': 0.1567, 'nDCG@10': 0.1186} | CA2 α=0,2 {'P@10': 0.1239, 'R@100': 0.1252, 'nDCG@10': 0.1366}
+  mo_rong/tt50 k=50 (phụ) CA1 {'P@10': 0.0492, 'R@100': 0.0667, 'nDCG@10': 0.054}
+  mo_rong/tt50 T3 a=0.1: {'a': 0.1, 'so_vong_cg': 5, 'phan_du_tuong_doi_max': 6.36e-08, 'thoi_gian_s': 3.75, 'P@10': 0.1197, 'R@100': 0.1198, 'nDCG@10': 0.1324}
+  mo_rong/tt50 T3 a=0.2: {'a': 0.2, 'so_vong_cg': 6, 'phan_du_tuong_doi_max': 1.79e-07, 'thoi_gian_s': 3.36, 'P@10': 0.1223, 'R@100': 0.123, 'nDCG@10': 0.1347}
+  mo_rong/tt50 T3 a=0.3: {'a': 0.3, 'so_vong_cg': 7, 'phan_du_tuong_doi_max': 3e-07, 'thoi_gian_s': 4.01, 'P@10': 0.1265, 'R@100': 0.1261, 'nDCG@10': 0.1383}
+  mo_rong/tt50 T3 a=0.5: {'a': 0.5, 'so_vong_cg': 9, 'phan_du_tuong_doi_max': 8.93e-07, 'thoi_gian_s': 5.21, 'P@10': 0.1282, 'R@100': 0.1326, 'nDCG@10': 0.1406}
+  mo_rong/tt50 T3 a=0.7: {'a': 0.7, 'so_vong_cg': 13, 'phan_du_tuong_doi_max': 6.14e-07, 'thoi_gian_s': 7.31, 'P@10': 0.1303, 'R@100': 0.1383, 'nDCG@10': 0.142}
+  mo_rong/tt50 T3 a=0.9: {'a': 0.9, 'so_vong_cg': 21, 'phan_du_tuong_doi_max': 5.4e-07, 'thoi_gian_s': 11.36, 'P@10': 0.1244, 'R@100': 0.1363, 'nDCG@10': 0.1312}
+  mo_rong/tt50 chọn: {"L1": {"k": 800, "quy_tac": "nDCG@10 cao nhất của riêng phương pháp (hoà: R@100, rồi k nhỏ hơn); như L1 trong H2b", "o_bien_luoi": true, "P@10": 0.1097, "R@100": 0.1279, "nDCG@10": 0.1176}, "H2": {"k": 100, "alpha": 0.5, "ma": "H2_k100_a0.5", "so_cau_hinh_dat": 30, "so_cau_hinh": 30, "nguong_ndcg": 0.1276, "alpha_o_bien_luoi_tren": true, "k_o_bien_luoi": true, "P@10": 0.1249, "R@100": 0.1382, "nDCG@10": 0.1372}, "CA1": {"k": 300, "quy_tac": "nDCG@10 cao nhất của riêng phương pháp (hoà: R@100, rồi k nhỏ hơn); như L1 trong H2b", "o_bien_luoi": false, "P@10": 0.1243, "R@100": 0.1733, "nDCG@10": 0.1303}, "CA2": {"k": 300, "alpha": 0.5, "ma": "CA2_k300_a0.5", "so_cau_hinh_dat": 30, "so_cau_hinh": 30, "nguong_ndcg": 0.1276, "alpha_o_bien_luoi_tren": true, "k_o_bien_luoi": false, "P@10": 0.1396, "R@100": 0.1662, "nDCG@10": 0.1493}, "T3": {"a": 0.7, "quy_tac": "nDCG@10 cao nhất của riêng T3 (hoà: R@100 cao hơn, rồi a nhỏ hơn); checklist ngày 15, quyết định 18/12/2026", "o_bien_luoi": false, "P@10": 0.1303, "R@100": 0.1383, "nDCG@10": 0.142}}
+mo_rong so sánh: {"CA1_tru_L1": [0.0127, 0.0454], "CA2_tru_T2": [0.0197, 0.0546], "CA2_tru_H2": [0.0121, 0.0281], "CA1_tru_T2": [0.0007, 0.0617], "H2_tru_T2": [0.0076, 0.0266], "CA1_tru_L1_k100": [-0.0082, -0.0077], "CA1_tru_L1_k200": [0.0138, 0.029], "CA1_tru_L1_k300": [0.019, 0.0387], "CA1_tru_L1_k500": [0.0109, 0.0379], "CA1_tru_L1_k800": [0.001, 0.0287], "CA1_k50_tru_CA1_k100": [-0.0389, -0.0608], "CA2_k50_a0.5_tru_CA2_k100_a0.5": [-0.007, -0.0177], "T3_tru_T2": [0.0124, 0.0267], "T3_a0.1_tru_T2": [0.0028, 0.0082], "T3_a0.2_tru_T2": [0.0051, 0.0114], "T3_a0.3_tru_T2": [0.0087, 0.0145], "T3_a0.5_tru_T2": [0.011, 0.021], "T3_a0.7_tru_T2": [0.0124, 0.0267], "T3_a0.9_tru_T2": [0.0015, 0.0246]}
+xong 1190.6 s

@@ -60,7 +60,13 @@ Chạy mọi lệnh trong thư mục gốc của repo.
 | Mở demo tại `http://localhost:8501` | `docker compose --profile demo up demo` |
 | Tạo bản có GPU (PyTorch CUDA, tải vài GB) | `docker compose --profile gpu build gpu` |
 
-Các script đánh giá nhận `--tap phat_trien|kiem_thu` (cột `tap` trong `configs/truy_van_*_v2.csv`), mặc định `phat_trien`. Tập kiểm thử chỉ được dùng một lần, sau khi cấu hình đã khoá.
+Các script đánh giá và chọn tham số chỉ nhận `--tap phat_trien` (cột `tap` trong `configs/truy_van_*_v2.csv`). Tập kiểm thử chỉ được dùng một lần, sau khi cấu hình đã khoá, qua script vỏ dưới đây.
+
+Sau khi khoá, tập kiểm thử chỉ được chấm bằng `sh results/kiem_thu/_chay_cham_khoa.sh "<ghi chú máy>" <chế độ>`. Script vỏ kiểm tag `khoa-cau-hinh` tồn tại (ở chế độ chấm tập kiểm thử không nhận tag khác, và script vỏ phải trùng bản ở tag), dựng worktree `../SVD_Citation_khoa` ở đúng commit của tag, kiểm worktree sạch, và kiểm nhãn image `svd-citation:khoa` trùng `moi_truong.image_id`. Container dùng service `cham` (mọi `/data` chỉ đọc) với `LAB_IMAGE=svd-citation:khoa`. Nhánh chính vẫn commit được sau tag. Container chạy từ worktree. `results/kiem_thu/_cham_khoa.py` chấm mọi phương pháp với cấu hình trong `configs/khoa.json` và tự ghi kết luận theo quy tắc khoá (mức ý nghĩa 0,05, Holm theo từng tập). Chế độ `kiem_tra` chỉ kiểm tag, worktree và image; `chay_kho` chấm truy vấn phát triển từ một worktree riêng `../SVD_Citation_khoa_thu`, chép kết quả về `results/kiem_thu/chay_kho/` rồi xoá worktree đó. Lỗi kỹ thuật trước khi in số thì chạy lại đúng một lần với cờ `--dung_lai`. Các script chọn tham số của chương 12–15 (và `results/l2/_l2.py`) chỉ nhận `--tap phat_trien`.
+
+Khi gắn tag, ghim image đã khoá: `docker tag <image_id> svd-citation:khoa`, với `<image_id>` là `moi_truong.image_id` trong `configs/khoa.json`, rồi lưu bản dự phòng `docker save svd-citation:khoa -o ../SVD_Citation_image_khoa.tar` (ngoài repo) và ghi SHA-256 của file. Không xoá nhãn `svd-citation:khoa` trước ngày 20. Mất nhãn thì kiểm SHA-256, `docker load -i ../SVD_Citation_image_khoa.tar` rồi `docker tag <image_id> svd-citation:khoa`; ID phải trùng `moi_truong.image_id`. Không build lại image.
+
+Ngày 20 chạy bản script vỏ lấy từ tag, từ thư mục repo chính: `git show khoa-cau-hinh:results/kiem_thu/_chay_cham_khoa.sh > ../_chay_cham_khoa_tag.sh` (trong Git Bash) rồi `sh ../_chay_cham_khoa_tag.sh "<ghi chú máy>" <chế độ tập kiểm thử>`. Script dừng nếu có container đang chạy (`docker ps -q` không rỗng). "Đã in số" là có file `cham_khoa_<tập kiểm thử>*` hoặc log có dòng `SO_CHI_SO`; khi đó không chạy lại.
 
 ## Báo cáo và kết quả
 
@@ -79,3 +85,8 @@ Mỗi chương báo cáo dẫn tới mã đo và số liệu trong `results/`. T
 | [`report/09_svd_s3_s6.md`](report/09_svd_s3_s6.md) | SVD ngẫu nhiên (S3), CountSketch, Block Krylov (S6) | `results/svd/s3_s6.json` |
 | [`report/10_n1.md`](report/10_n1.md) | So sánh thuật toán SVD (N1) | `results/n1/` |
 | [`report/11_n2_n9.md`](report/11_n2_n9.md) | Ổn định số (N2), SVD trên 103 GB gộp và không gộp (N9) | `results/n2/`, `results/n9/` |
+| [`report/12_danh_gia.md`](report/12_danh_gia.md) | Chỉ số đánh giá, kiểm định, T1 và T2 | `results/danh_gia/` |
+| [`report/13_lsa_l1.md`](report/13_lsa_l1.md) | LSA (L1), folding-in | `results/l1/` |
+| [`report/14_ket_hop_h1_h2_e1.md`](report/14_ket_hop_h1_h2_e1.md) | Kết hợp H1, H2, H3; E1, P1 | `results/ket_hop/` |
+| [`report/15_phan_tich_tuong_ung_ca.md`](report/15_phan_tich_tuong_ung_ca.md) | Phân tích tương ứng CA1, CA2; T3 | `results/ca/` |
+| [`report/16_khoa_cau_hinh.md`](report/16_khoa_cau_hinh.md) | Tái lập, L2, khoá cấu hình và script chấm ngày 20 | `results/khoa/`, `results/l2/`, `results/kiem_thu/`, `configs/khoa.json` |

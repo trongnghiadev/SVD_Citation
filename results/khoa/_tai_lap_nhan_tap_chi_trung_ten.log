@@ -1,0 +1,2875 @@
+chinh {
+ "so_tap_chi": 71,
+ "ung_vien": [
+  {
+   "a": "Advanced Materials Research",
+   "b": "Applied Mechanics and Materials",
+   "ly_do": [
+    "cùng gốc DOI 10.4028/www"
+   ],
+   "so_bai_a": {
+    "kho": 183,
+    "phat_trien": 20
+   },
+   "so_bai_b": {
+    "kho": 160,
+    "phat_trien": 17
+   },
+   "goc_doi_a": "10.4028/www",
+   "goc_doi_b": "10.4028/www"
+  },
+  {
+   "a": "Advanced Materials Research",
+   "b": "Key Engineering Materials",
+   "ly_do": [
+    "cùng gốc DOI 10.4028/www"
+   ],
+   "so_bai_a": {
+    "kho": 183,
+    "phat_trien": 20
+   },
+   "so_bai_b": {
+    "kho": 52,
+    "phat_trien": 8
+   },
+   "goc_doi_a": "10.4028/www",
+   "goc_doi_b": "10.4028/www"
+  },
+  {
+   "a": "Advanced Materials Research",
+   "b": "Materials Science Forum",
+   "ly_do": [
+    "cùng gốc DOI 10.4028/www"
+   ],
+   "so_bai_a": {
+    "kho": 183,
+    "phat_trien": 20
+   },
+   "so_bai_b": {
+    "kho": 48,
+    "phat_trien": 6
+   },
+   "goc_doi_a": "10.4028/www",
+   "goc_doi_b": "10.4028/www"
+  },
+  {
+   "a": "Applied Mechanics and Materials",
+   "b": "Key Engineering Materials",
+   "ly_do": [
+    "cùng gốc DOI 10.4028/www"
+   ],
+   "so_bai_a": {
+    "kho": 160,
+    "phat_trien": 17
+   },
+   "so_bai_b": {
+    "kho": 52,
+    "phat_trien": 8
+   },
+   "goc_doi_a": "10.4028/www",
+   "goc_doi_b": "10.4028/www"
+  },
+  {
+   "a": "Applied Mechanics and Materials",
+   "b": "Materials Science Forum",
+   "ly_do": [
+    "cùng gốc DOI 10.4028/www"
+   ],
+   "so_bai_a": {
+    "kho": 160,
+    "phat_trien": 17
+   },
+   "so_bai_b": {
+    "kho": 48,
+    "phat_trien": 6
+   },
+   "goc_doi_a": "10.4028/www",
+   "goc_doi_b": "10.4028/www"
+  },
+  {
+   "a": "Applied Physics Letters",
+   "b": "Journal of Applied Physics",
+   "ly_do": [
+    "cùng gốc DOI 10.1063/1"
+   ],
+   "so_bai_a": {
+    "kho": 151,
+    "phat_trien": 11
+   },
+   "so_bai_b": {
+    "kho": 190,
+    "phat_trien": 13
+   },
+   "goc_doi_a": "10.1063/1",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "Applied Physics Letters",
+   "b": "Review of Scientific Instruments",
+   "ly_do": [
+    "cùng gốc DOI 10.1063/1"
+   ],
+   "so_bai_a": {
+    "kho": 151,
+    "phat_trien": 11
+   },
+   "so_bai_b": {
+    "kho": 62,
+    "phat_trien": 6
+   },
+   "goc_doi_a": "10.1063/1",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "Applied Physics Letters",
+   "b": "The Journal of Chemical Physics",
+   "ly_do": [
+    "cùng gốc DOI 10.1063/1"
+   ],
+   "so_bai_a": {
+    "kho": 151,
+    "phat_trien": 11
+   },
+   "so_bai_b": {
+    "kho": 163,
+    "phat_trien": 11
+   },
+   "goc_doi_a": "10.1063/1",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "Chemical Communications",
+   "b": "RSC Advances",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 63,
+    "phat_trien": 5
+   },
+   "so_bai_b": {
+    "kho": 56,
+    "phat_trien": 3
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "Japanese Journal of Applied Physics",
+   "b": "Journal of Applied Physics",
+   "ly_do": [
+    "tên này nằm trong tên kia"
+   ],
+   "so_bai_a": {
+    "kho": 90,
+    "phat_trien": 9
+   },
+   "so_bai_b": {
+    "kho": 190,
+    "phat_trien": 13
+   },
+   "goc_doi_a": "10.1143/jjap",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "Journal of Applied Physics",
+   "b": "Review of Scientific Instruments",
+   "ly_do": [
+    "cùng gốc DOI 10.1063/1"
+   ],
+   "so_bai_a": {
+    "kho": 190,
+    "phat_trien": 13
+   },
+   "so_bai_b": {
+    "kho": 62,
+    "phat_trien": 6
+   },
+   "goc_doi_a": "10.1063/1",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "Journal of Applied Physics",
+   "b": "The Journal of Chemical Physics",
+   "ly_do": [
+    "cùng gốc DOI 10.1063/1"
+   ],
+   "so_bai_a": {
+    "kho": 190,
+    "phat_trien": 13
+   },
+   "so_bai_b": {
+    "kho": 163,
+    "phat_trien": 11
+   },
+   "goc_doi_a": "10.1063/1",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "Key Engineering Materials",
+   "b": "Materials Science Forum",
+   "ly_do": [
+    "cùng gốc DOI 10.4028/www"
+   ],
+   "so_bai_a": {
+    "kho": 52,
+    "phat_trien": 8
+   },
+   "so_bai_b": {
+    "kho": 48,
+    "phat_trien": 6
+   },
+   "goc_doi_a": "10.4028/www",
+   "goc_doi_b": "10.4028/www"
+  },
+  {
+   "a": "Physical Review",
+   "b": "Physical Review A",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 51,
+    "phat_trien": 8
+   },
+   "so_bai_b": {
+    "kho": 119,
+    "phat_trien": 16
+   },
+   "goc_doi_a": "10.1103/physrev",
+   "goc_doi_b": "10.1103/physreva"
+  },
+  {
+   "a": "Physical Review",
+   "b": "Physical Review B",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 51,
+    "phat_trien": 8
+   },
+   "so_bai_b": {
+    "kho": 246,
+    "phat_trien": 19
+   },
+   "goc_doi_a": "10.1103/physrev",
+   "goc_doi_b": "10.1103/physrevb"
+  },
+  {
+   "a": "Physical Review",
+   "b": "Physical Review C",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 51,
+    "phat_trien": 8
+   },
+   "so_bai_b": {
+    "kho": 70,
+    "phat_trien": 4
+   },
+   "goc_doi_a": "10.1103/physrev",
+   "goc_doi_b": "10.1103/physrevc"
+  },
+  {
+   "a": "Physical Review",
+   "b": "Physical Review D",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 51,
+    "phat_trien": 8
+   },
+   "so_bai_b": {
+    "kho": 108,
+    "phat_trien": 13
+   },
+   "goc_doi_a": "10.1103/physrev",
+   "goc_doi_b": "10.1103/physrevd"
+  },
+  {
+   "a": "Physical Review",
+   "b": "Physical Review E",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 51,
+    "phat_trien": 8
+   },
+   "so_bai_b": {
+    "kho": 68,
+    "phat_trien": 8
+   },
+   "goc_doi_a": "10.1103/physrev",
+   "goc_doi_b": "10.1103/physreve"
+  },
+  {
+   "a": "Physical Review A",
+   "b": "Physical Review B",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 119,
+    "phat_trien": 16
+   },
+   "so_bai_b": {
+    "kho": 246,
+    "phat_trien": 19
+   },
+   "goc_doi_a": "10.1103/physreva",
+   "goc_doi_b": "10.1103/physrevb"
+  },
+  {
+   "a": "Physical Review A",
+   "b": "Physical Review C",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 119,
+    "phat_trien": 16
+   },
+   "so_bai_b": {
+    "kho": 70,
+    "phat_trien": 4
+   },
+   "goc_doi_a": "10.1103/physreva",
+   "goc_doi_b": "10.1103/physrevc"
+  },
+  {
+   "a": "Physical Review A",
+   "b": "Physical Review D",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 119,
+    "phat_trien": 16
+   },
+   "so_bai_b": {
+    "kho": 108,
+    "phat_trien": 13
+   },
+   "goc_doi_a": "10.1103/physreva",
+   "goc_doi_b": "10.1103/physrevd"
+  },
+  {
+   "a": "Physical Review A",
+   "b": "Physical Review E",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 119,
+    "phat_trien": 16
+   },
+   "so_bai_b": {
+    "kho": 68,
+    "phat_trien": 8
+   },
+   "goc_doi_a": "10.1103/physreva",
+   "goc_doi_b": "10.1103/physreve"
+  },
+  {
+   "a": "Physical Review B",
+   "b": "Physical Review C",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 246,
+    "phat_trien": 19
+   },
+   "so_bai_b": {
+    "kho": 70,
+    "phat_trien": 4
+   },
+   "goc_doi_a": "10.1103/physrevb",
+   "goc_doi_b": "10.1103/physrevc"
+  },
+  {
+   "a": "Physical Review B",
+   "b": "Physical Review D",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 246,
+    "phat_trien": 19
+   },
+   "so_bai_b": {
+    "kho": 108,
+    "phat_trien": 13
+   },
+   "goc_doi_a": "10.1103/physrevb",
+   "goc_doi_b": "10.1103/physrevd"
+  },
+  {
+   "a": "Physical Review B",
+   "b": "Physical Review E",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 246,
+    "phat_trien": 19
+   },
+   "so_bai_b": {
+    "kho": 68,
+    "phat_trien": 8
+   },
+   "goc_doi_a": "10.1103/physrevb",
+   "goc_doi_b": "10.1103/physreve"
+  },
+  {
+   "a": "Physical Review C",
+   "b": "Physical Review D",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 70,
+    "phat_trien": 4
+   },
+   "so_bai_b": {
+    "kho": 108,
+    "phat_trien": 13
+   },
+   "goc_doi_a": "10.1103/physrevc",
+   "goc_doi_b": "10.1103/physrevd"
+  },
+  {
+   "a": "Physical Review C",
+   "b": "Physical Review E",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 70,
+    "phat_trien": 4
+   },
+   "so_bai_b": {
+    "kho": 68,
+    "phat_trien": 8
+   },
+   "goc_doi_a": "10.1103/physrevc",
+   "goc_doi_b": "10.1103/physreve"
+  },
+  {
+   "a": "Physical Review D",
+   "b": "Physical Review E",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 108,
+    "phat_trien": 13
+   },
+   "so_bai_b": {
+    "kho": 68,
+    "phat_trien": 8
+   },
+   "goc_doi_a": "10.1103/physrevd",
+   "goc_doi_b": "10.1103/physreve"
+  },
+  {
+   "a": "Review of Scientific Instruments",
+   "b": "The Journal of Chemical Physics",
+   "ly_do": [
+    "cùng gốc DOI 10.1063/1"
+   ],
+   "so_bai_a": {
+    "kho": 62,
+    "phat_trien": 6
+   },
+   "so_bai_b": {
+    "kho": 163,
+    "phat_trien": 11
+   },
+   "goc_doi_a": "10.1063/1",
+   "goc_doi_b": "10.1063/1"
+  }
+ ]
+}
+mo_rong {
+ "so_tap_chi": 320,
+ "ung_vien": [
+  {
+   "a": "Advanced Materials Research",
+   "b": "Applied Mechanics and Materials",
+   "ly_do": [
+    "cùng gốc DOI 10.4028/www"
+   ],
+   "so_bai_a": {
+    "kho": 183,
+    "phat_trien": 16
+   },
+   "so_bai_b": {
+    "kho": 168,
+    "phat_trien": 17
+   },
+   "goc_doi_a": "10.4028/www",
+   "goc_doi_b": "10.4028/www"
+  },
+  {
+   "a": "Advanced Materials Research",
+   "b": "Key Engineering Materials",
+   "ly_do": [
+    "cùng gốc DOI 10.4028/www"
+   ],
+   "so_bai_a": {
+    "kho": 183,
+    "phat_trien": 16
+   },
+   "so_bai_b": {
+    "kho": 52,
+    "phat_trien": 8
+   },
+   "goc_doi_a": "10.4028/www",
+   "goc_doi_b": "10.4028/www"
+  },
+  {
+   "a": "Advanced Materials Research",
+   "b": "Materials Science Forum",
+   "ly_do": [
+    "cùng gốc DOI 10.4028/www"
+   ],
+   "so_bai_a": {
+    "kho": 183,
+    "phat_trien": 16
+   },
+   "so_bai_b": {
+    "kho": 54,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.4028/www",
+   "goc_doi_b": "10.4028/www"
+  },
+  {
+   "a": "American Journal of Clinical Pathology",
+   "b": "Journal of Clinical Pathology",
+   "ly_do": [
+    "tên này nằm trong tên kia"
+   ],
+   "so_bai_a": {
+    "kho": 26,
+    "phat_trien": 1
+   },
+   "so_bai_b": {
+    "kho": 17,
+    "phat_trien": 1
+   },
+   "goc_doi_a": "10.1093/ajcp",
+   "goc_doi_b": "10.1136/jcp"
+  },
+  {
+   "a": "American Journal of Physiology-Heart and Circulatory Physiology",
+   "b": "The Journal of Physiology",
+   "ly_do": [
+    "tên này nằm trong tên kia"
+   ],
+   "so_bai_a": {
+    "kho": 29,
+    "phat_trien": 4
+   },
+   "so_bai_b": {
+    "kho": 34,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1152/ajpheart",
+   "goc_doi_b": "10.1113/jphysiol"
+  },
+  {
+   "a": "Applied Mechanics and Materials",
+   "b": "Key Engineering Materials",
+   "ly_do": [
+    "cùng gốc DOI 10.4028/www"
+   ],
+   "so_bai_a": {
+    "kho": 168,
+    "phat_trien": 17
+   },
+   "so_bai_b": {
+    "kho": 52,
+    "phat_trien": 8
+   },
+   "goc_doi_a": "10.4028/www",
+   "goc_doi_b": "10.4028/www"
+  },
+  {
+   "a": "Applied Mechanics and Materials",
+   "b": "Materials Science Forum",
+   "ly_do": [
+    "cùng gốc DOI 10.4028/www"
+   ],
+   "so_bai_a": {
+    "kho": 168,
+    "phat_trien": 17
+   },
+   "so_bai_b": {
+    "kho": 54,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.4028/www",
+   "goc_doi_b": "10.4028/www"
+  },
+  {
+   "a": "Applied Physics Letters",
+   "b": "Journal of Applied Physics",
+   "ly_do": [
+    "cùng gốc DOI 10.1063/1"
+   ],
+   "so_bai_a": {
+    "kho": 144,
+    "phat_trien": 18
+   },
+   "so_bai_b": {
+    "kho": 197,
+    "phat_trien": 14
+   },
+   "goc_doi_a": "10.1063/1",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "Applied Physics Letters",
+   "b": "Journal of Mathematical Physics",
+   "ly_do": [
+    "cùng gốc DOI 10.1063/1"
+   ],
+   "so_bai_a": {
+    "kho": 144,
+    "phat_trien": 18
+   },
+   "so_bai_b": {
+    "kho": 41,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1063/1",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "Applied Physics Letters",
+   "b": "Physics of Fluids",
+   "ly_do": [
+    "cùng gốc DOI 10.1063/1"
+   ],
+   "so_bai_a": {
+    "kho": 144,
+    "phat_trien": 18
+   },
+   "so_bai_b": {
+    "kho": 34,
+    "phat_trien": 1
+   },
+   "goc_doi_a": "10.1063/1",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "Applied Physics Letters",
+   "b": "Physics of Plasmas",
+   "ly_do": [
+    "cùng gốc DOI 10.1063/1"
+   ],
+   "so_bai_a": {
+    "kho": 144,
+    "phat_trien": 18
+   },
+   "so_bai_b": {
+    "kho": 24,
+    "phat_trien": 3
+   },
+   "goc_doi_a": "10.1063/1",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "Applied Physics Letters",
+   "b": "Review of Scientific Instruments",
+   "ly_do": [
+    "cùng gốc DOI 10.1063/1"
+   ],
+   "so_bai_a": {
+    "kho": 144,
+    "phat_trien": 18
+   },
+   "so_bai_b": {
+    "kho": 67,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1063/1",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "Applied Physics Letters",
+   "b": "The Journal of Chemical Physics",
+   "ly_do": [
+    "cùng gốc DOI 10.1063/1"
+   ],
+   "so_bai_a": {
+    "kho": 144,
+    "phat_trien": 18
+   },
+   "so_bai_b": {
+    "kho": 163,
+    "phat_trien": 17
+   },
+   "goc_doi_a": "10.1063/1",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "Atmospheric Chemistry and Physics",
+   "b": "Atmospheric Chemistry and Physics Discussions",
+   "ly_do": [
+    "tên này nằm trong tên kia"
+   ],
+   "so_bai_a": {
+    "kho": 19,
+    "phat_trien": 1
+   },
+   "so_bai_b": {
+    "kho": 20,
+    "phat_trien": 1
+   },
+   "goc_doi_a": "10.5194/acp",
+   "goc_doi_b": "10.5194/acpd"
+  },
+  {
+   "a": "British Journal of Dermatology",
+   "b": "British Journal of Haematology",
+   "ly_do": [
+    "difflib >= 0,9",
+    "cùng gốc DOI 10.1111/j.1365-2"
+   ],
+   "so_bai_a": {
+    "kho": 14,
+    "phat_trien": 2
+   },
+   "so_bai_b": {
+    "kho": 19,
+    "phat_trien": 3
+   },
+   "goc_doi_a": "10.1111/j.1365-2",
+   "goc_doi_b": "10.1111/j.1365-2"
+  },
+  {
+   "a": "British Journal of Dermatology",
+   "b": "Clinical Endocrinology",
+   "ly_do": [
+    "cùng gốc DOI 10.1111/j.1365-2"
+   ],
+   "so_bai_a": {
+    "kho": 14,
+    "phat_trien": 2
+   },
+   "so_bai_b": {
+    "kho": 17,
+    "phat_trien": 0
+   },
+   "goc_doi_a": "10.1111/j.1365-2",
+   "goc_doi_b": "10.1111/j.1365-2"
+  },
+  {
+   "a": "British Journal of Dermatology",
+   "b": "Geophysical Journal International",
+   "ly_do": [
+    "cùng gốc DOI 10.1111/j.1365-2"
+   ],
+   "so_bai_a": {
+    "kho": 14,
+    "phat_trien": 2
+   },
+   "so_bai_b": {
+    "kho": 20,
+    "phat_trien": 0
+   },
+   "goc_doi_a": "10.1111/j.1365-2",
+   "goc_doi_b": "10.1111/j.1365-2"
+  },
+  {
+   "a": "British Journal of Dermatology",
+   "b": "Journal of Food Science",
+   "ly_do": [
+    "cùng gốc DOI 10.1111/j.1365-2"
+   ],
+   "so_bai_a": {
+    "kho": 14,
+    "phat_trien": 2
+   },
+   "so_bai_b": {
+    "kho": 24,
+    "phat_trien": 4
+   },
+   "goc_doi_a": "10.1111/j.1365-2",
+   "goc_doi_b": "10.1111/j.1365-2"
+  },
+  {
+   "a": "British Journal of Haematology",
+   "b": "British Journal of Pharmacology",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 19,
+    "phat_trien": 3
+   },
+   "so_bai_b": {
+    "kho": 34,
+    "phat_trien": 4
+   },
+   "goc_doi_a": "10.1111/j.1365-2",
+   "goc_doi_b": "10.1111/j.1476-5"
+  },
+  {
+   "a": "British Journal of Haematology",
+   "b": "Clinical Endocrinology",
+   "ly_do": [
+    "cùng gốc DOI 10.1111/j.1365-2"
+   ],
+   "so_bai_a": {
+    "kho": 19,
+    "phat_trien": 3
+   },
+   "so_bai_b": {
+    "kho": 17,
+    "phat_trien": 0
+   },
+   "goc_doi_a": "10.1111/j.1365-2",
+   "goc_doi_b": "10.1111/j.1365-2"
+  },
+  {
+   "a": "British Journal of Haematology",
+   "b": "Geophysical Journal International",
+   "ly_do": [
+    "cùng gốc DOI 10.1111/j.1365-2"
+   ],
+   "so_bai_a": {
+    "kho": 19,
+    "phat_trien": 3
+   },
+   "so_bai_b": {
+    "kho": 20,
+    "phat_trien": 0
+   },
+   "goc_doi_a": "10.1111/j.1365-2",
+   "goc_doi_b": "10.1111/j.1365-2"
+  },
+  {
+   "a": "British Journal of Haematology",
+   "b": "Journal of Food Science",
+   "ly_do": [
+    "cùng gốc DOI 10.1111/j.1365-2"
+   ],
+   "so_bai_a": {
+    "kho": 19,
+    "phat_trien": 3
+   },
+   "so_bai_b": {
+    "kho": 24,
+    "phat_trien": 4
+   },
+   "goc_doi_a": "10.1111/j.1365-2",
+   "goc_doi_b": "10.1111/j.1365-2"
+  },
+  {
+   "a": "Chemical Communications",
+   "b": "CrystEngComm",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 62,
+    "phat_trien": 4
+   },
+   "so_bai_b": {
+    "kho": 22,
+    "phat_trien": 1
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "Chemical Communications",
+   "b": "Dalton Transactions",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 62,
+    "phat_trien": 4
+   },
+   "so_bai_b": {
+    "kho": 25,
+    "phat_trien": 3
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "Chemical Communications",
+   "b": "Journal of the Chemical Society, Chemical Communications",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 62,
+    "phat_trien": 4
+   },
+   "so_bai_b": {
+    "kho": 21,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "Chemical Communications",
+   "b": "Nanoscale",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 62,
+    "phat_trien": 4
+   },
+   "so_bai_b": {
+    "kho": 21,
+    "phat_trien": 3
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "Chemical Communications",
+   "b": "New Journal of Chemistry",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 62,
+    "phat_trien": 4
+   },
+   "so_bai_b": {
+    "kho": 21,
+    "phat_trien": 1
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "Chemical Communications",
+   "b": "Physical Chemistry Chemical Physics",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 62,
+    "phat_trien": 4
+   },
+   "so_bai_b": {
+    "kho": 36,
+    "phat_trien": 0
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "Chemical Communications",
+   "b": "RSC Advances",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 62,
+    "phat_trien": 4
+   },
+   "so_bai_b": {
+    "kho": 59,
+    "phat_trien": 5
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "Circulation",
+   "b": "Circulation Research",
+   "ly_do": [
+    "cùng gốc DOI 10.1161/01"
+   ],
+   "so_bai_a": {
+    "kho": 36,
+    "phat_trien": 7
+   },
+   "so_bai_b": {
+    "kho": 23,
+    "phat_trien": 0
+   },
+   "goc_doi_a": "10.1161/01",
+   "goc_doi_b": "10.1161/01"
+  },
+  {
+   "a": "Circulation",
+   "b": "Hypertension",
+   "ly_do": [
+    "cùng gốc DOI 10.1161/01"
+   ],
+   "so_bai_a": {
+    "kho": 36,
+    "phat_trien": 7
+   },
+   "so_bai_b": {
+    "kho": 17,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1161/01",
+   "goc_doi_b": "10.1161/01"
+  },
+  {
+   "a": "Circulation Research",
+   "b": "Hypertension",
+   "ly_do": [
+    "cùng gốc DOI 10.1161/01"
+   ],
+   "so_bai_a": {
+    "kho": 23,
+    "phat_trien": 0
+   },
+   "so_bai_b": {
+    "kho": 17,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1161/01",
+   "goc_doi_b": "10.1161/01"
+  },
+  {
+   "a": "Clinical Endocrinology",
+   "b": "Geophysical Journal International",
+   "ly_do": [
+    "cùng gốc DOI 10.1111/j.1365-2"
+   ],
+   "so_bai_a": {
+    "kho": 17,
+    "phat_trien": 0
+   },
+   "so_bai_b": {
+    "kho": 20,
+    "phat_trien": 0
+   },
+   "goc_doi_a": "10.1111/j.1365-2",
+   "goc_doi_b": "10.1111/j.1365-2"
+  },
+  {
+   "a": "Clinical Endocrinology",
+   "b": "Journal of Food Science",
+   "ly_do": [
+    "cùng gốc DOI 10.1111/j.1365-2"
+   ],
+   "so_bai_a": {
+    "kho": 17,
+    "phat_trien": 0
+   },
+   "so_bai_b": {
+    "kho": 24,
+    "phat_trien": 4
+   },
+   "goc_doi_a": "10.1111/j.1365-2",
+   "goc_doi_b": "10.1111/j.1365-2"
+  },
+  {
+   "a": "CrystEngComm",
+   "b": "Dalton Transactions",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 22,
+    "phat_trien": 1
+   },
+   "so_bai_b": {
+    "kho": 25,
+    "phat_trien": 3
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "CrystEngComm",
+   "b": "Journal of the Chemical Society, Chemical Communications",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 22,
+    "phat_trien": 1
+   },
+   "so_bai_b": {
+    "kho": 21,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "CrystEngComm",
+   "b": "Nanoscale",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 22,
+    "phat_trien": 1
+   },
+   "so_bai_b": {
+    "kho": 21,
+    "phat_trien": 3
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "CrystEngComm",
+   "b": "New Journal of Chemistry",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 22,
+    "phat_trien": 1
+   },
+   "so_bai_b": {
+    "kho": 21,
+    "phat_trien": 1
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "CrystEngComm",
+   "b": "Physical Chemistry Chemical Physics",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 22,
+    "phat_trien": 1
+   },
+   "so_bai_b": {
+    "kho": 36,
+    "phat_trien": 0
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "CrystEngComm",
+   "b": "RSC Advances",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 22,
+    "phat_trien": 1
+   },
+   "so_bai_b": {
+    "kho": 59,
+    "phat_trien": 5
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "DMW - Deutsche Medizinische Wochenschrift",
+   "b": "Endoscopy",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 39,
+    "phat_trien": 6
+   },
+   "so_bai_b": {
+    "kho": 22,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "DMW - Deutsche Medizinische Wochenschrift",
+   "b": "Planta Medica",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 39,
+    "phat_trien": 6
+   },
+   "so_bai_b": {
+    "kho": 24,
+    "phat_trien": 5
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "DMW - Deutsche Medizinische Wochenschrift",
+   "b": "RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 39,
+    "phat_trien": 6
+   },
+   "so_bai_b": {
+    "kho": 31,
+    "phat_trien": 3
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "DMW - Deutsche Medizinische Wochenschrift",
+   "b": "Synlett",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 39,
+    "phat_trien": 6
+   },
+   "so_bai_b": {
+    "kho": 18,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "DMW - Deutsche Medizinische Wochenschrift",
+   "b": "The Thoracic and Cardiovascular Surgeon",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 39,
+    "phat_trien": 6
+   },
+   "so_bai_b": {
+    "kho": 16,
+    "phat_trien": 1
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "DMW - Deutsche Medizinische Wochenschrift",
+   "b": "Thrombosis and Haemostasis",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 39,
+    "phat_trien": 6
+   },
+   "so_bai_b": {
+    "kho": 19,
+    "phat_trien": 1
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "DMW - Deutsche Medizinische Wochenschrift",
+   "b": "Zeitschrift für Gastroenterologie",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 39,
+    "phat_trien": 6
+   },
+   "so_bai_b": {
+    "kho": 21,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "Dalton Transactions",
+   "b": "Journal of the Chemical Society, Chemical Communications",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 25,
+    "phat_trien": 3
+   },
+   "so_bai_b": {
+    "kho": 21,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "Dalton Transactions",
+   "b": "Nanoscale",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 25,
+    "phat_trien": 3
+   },
+   "so_bai_b": {
+    "kho": 21,
+    "phat_trien": 3
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "Dalton Transactions",
+   "b": "New Journal of Chemistry",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 25,
+    "phat_trien": 3
+   },
+   "so_bai_b": {
+    "kho": 21,
+    "phat_trien": 1
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "Dalton Transactions",
+   "b": "Physical Chemistry Chemical Physics",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 25,
+    "phat_trien": 3
+   },
+   "so_bai_b": {
+    "kho": 36,
+    "phat_trien": 0
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "Dalton Transactions",
+   "b": "RSC Advances",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 25,
+    "phat_trien": 3
+   },
+   "so_bai_b": {
+    "kho": 59,
+    "phat_trien": 5
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "Endoscopy",
+   "b": "Planta Medica",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 22,
+    "phat_trien": 2
+   },
+   "so_bai_b": {
+    "kho": 24,
+    "phat_trien": 5
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "Endoscopy",
+   "b": "RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 22,
+    "phat_trien": 2
+   },
+   "so_bai_b": {
+    "kho": 31,
+    "phat_trien": 3
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "Endoscopy",
+   "b": "Synlett",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 22,
+    "phat_trien": 2
+   },
+   "so_bai_b": {
+    "kho": 18,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "Endoscopy",
+   "b": "The Thoracic and Cardiovascular Surgeon",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 22,
+    "phat_trien": 2
+   },
+   "so_bai_b": {
+    "kho": 16,
+    "phat_trien": 1
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "Endoscopy",
+   "b": "Thrombosis and Haemostasis",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 22,
+    "phat_trien": 2
+   },
+   "so_bai_b": {
+    "kho": 19,
+    "phat_trien": 1
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "Endoscopy",
+   "b": "Zeitschrift für Gastroenterologie",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 22,
+    "phat_trien": 2
+   },
+   "so_bai_b": {
+    "kho": 21,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "European Journal of Immunology",
+   "b": "The Journal of Immunology",
+   "ly_do": [
+    "tên này nằm trong tên kia"
+   ],
+   "so_bai_a": {
+    "kho": 24,
+    "phat_trien": 1
+   },
+   "so_bai_b": {
+    "kho": 29,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1002/eji",
+   "goc_doi_b": "10.4049/jimmunol"
+  },
+  {
+   "a": "European Journal of Inorganic Chemistry",
+   "b": "European Journal of Organic Chemistry",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 18,
+    "phat_trien": 1
+   },
+   "so_bai_b": {
+    "kho": 33,
+    "phat_trien": 3
+   },
+   "goc_doi_a": "10.1002/ejic",
+   "goc_doi_b": "10.1002/ejoc"
+  },
+  {
+   "a": "European Journal of Neuroscience",
+   "b": "Journal of Neuroscience",
+   "ly_do": [
+    "tên này nằm trong tên kia"
+   ],
+   "so_bai_a": {
+    "kho": 18,
+    "phat_trien": 3
+   },
+   "so_bai_b": {
+    "kho": 21,
+    "phat_trien": 2
+   },
+   "goc_doi_a": null,
+   "goc_doi_b": "10.1523/jneurosci"
+  },
+  {
+   "a": "European Journal of Neuroscience",
+   "b": "The Journal of Neuroscience",
+   "ly_do": [
+    "tên này nằm trong tên kia"
+   ],
+   "so_bai_a": {
+    "kho": 18,
+    "phat_trien": 3
+   },
+   "so_bai_b": {
+    "kho": 20,
+    "phat_trien": 3
+   },
+   "goc_doi_a": null,
+   "goc_doi_b": "10.1523/jneurosci"
+  },
+  {
+   "a": "European Journal of Organic Chemistry",
+   "b": "The Journal of Organic Chemistry",
+   "ly_do": [
+    "tên này nằm trong tên kia"
+   ],
+   "so_bai_a": {
+    "kho": 33,
+    "phat_trien": 3
+   },
+   "so_bai_b": {
+    "kho": 58,
+    "phat_trien": 3
+   },
+   "goc_doi_a": "10.1002/ejoc",
+   "goc_doi_b": "10.1021/jo"
+  },
+  {
+   "a": "Geophysical Journal International",
+   "b": "Journal of Food Science",
+   "ly_do": [
+    "cùng gốc DOI 10.1111/j.1365-2"
+   ],
+   "so_bai_a": {
+    "kho": 20,
+    "phat_trien": 0
+   },
+   "so_bai_b": {
+    "kho": 24,
+    "phat_trien": 4
+   },
+   "goc_doi_a": "10.1111/j.1365-2",
+   "goc_doi_b": "10.1111/j.1365-2"
+  },
+  {
+   "a": "JAMA: The Journal of the American Medical Association",
+   "b": "Journal of the American Medical Association",
+   "ly_do": [
+    "tên này nằm trong tên kia",
+    "cùng gốc DOI 10.1001/jama"
+   ],
+   "so_bai_a": {
+    "kho": 56,
+    "phat_trien": 4
+   },
+   "so_bai_b": {
+    "kho": 38,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1001/jama",
+   "goc_doi_b": "10.1001/jama"
+  },
+  {
+   "a": "Japanese Journal of Applied Physics",
+   "b": "Journal of Applied Physics",
+   "ly_do": [
+    "tên này nằm trong tên kia"
+   ],
+   "so_bai_a": {
+    "kho": 95,
+    "phat_trien": 7
+   },
+   "so_bai_b": {
+    "kho": 197,
+    "phat_trien": 14
+   },
+   "goc_doi_a": "10.1143/jjap",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "Journal of Applied Physics",
+   "b": "Journal of Mathematical Physics",
+   "ly_do": [
+    "cùng gốc DOI 10.1063/1"
+   ],
+   "so_bai_a": {
+    "kho": 197,
+    "phat_trien": 14
+   },
+   "so_bai_b": {
+    "kho": 41,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1063/1",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "Journal of Applied Physics",
+   "b": "Physics of Fluids",
+   "ly_do": [
+    "cùng gốc DOI 10.1063/1"
+   ],
+   "so_bai_a": {
+    "kho": 197,
+    "phat_trien": 14
+   },
+   "so_bai_b": {
+    "kho": 34,
+    "phat_trien": 1
+   },
+   "goc_doi_a": "10.1063/1",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "Journal of Applied Physics",
+   "b": "Physics of Plasmas",
+   "ly_do": [
+    "cùng gốc DOI 10.1063/1"
+   ],
+   "so_bai_a": {
+    "kho": 197,
+    "phat_trien": 14
+   },
+   "so_bai_b": {
+    "kho": 24,
+    "phat_trien": 3
+   },
+   "goc_doi_a": "10.1063/1",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "Journal of Applied Physics",
+   "b": "Review of Scientific Instruments",
+   "ly_do": [
+    "cùng gốc DOI 10.1063/1"
+   ],
+   "so_bai_a": {
+    "kho": 197,
+    "phat_trien": 14
+   },
+   "so_bai_b": {
+    "kho": 67,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1063/1",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "Journal of Applied Physics",
+   "b": "The Journal of Chemical Physics",
+   "ly_do": [
+    "cùng gốc DOI 10.1063/1"
+   ],
+   "so_bai_a": {
+    "kho": 197,
+    "phat_trien": 14
+   },
+   "so_bai_b": {
+    "kho": 163,
+    "phat_trien": 17
+   },
+   "goc_doi_a": "10.1063/1",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "Journal of Geophysical Research",
+   "b": "Journal of Geophysical Research: Atmospheres",
+   "ly_do": [
+    "tên này nằm trong tên kia"
+   ],
+   "so_bai_a": {
+    "kho": 71,
+    "phat_trien": 6
+   },
+   "so_bai_b": {
+    "kho": 21,
+    "phat_trien": 0
+   },
+   "goc_doi_a": null,
+   "goc_doi_b": null
+  },
+  {
+   "a": "Journal of Geophysical Research",
+   "b": "Journal of Geophysical Research: Space Physics",
+   "ly_do": [
+    "tên này nằm trong tên kia"
+   ],
+   "so_bai_a": {
+    "kho": 71,
+    "phat_trien": 6
+   },
+   "so_bai_b": {
+    "kho": 22,
+    "phat_trien": 1
+   },
+   "goc_doi_a": null,
+   "goc_doi_b": null
+  },
+  {
+   "a": "Journal of Infectious Diseases",
+   "b": "The Journal of Infectious Diseases",
+   "ly_do": [
+    "tên chuẩn hoá trùng"
+   ],
+   "so_bai_a": {
+    "kho": 16,
+    "phat_trien": 2
+   },
+   "so_bai_b": {
+    "kho": 23,
+    "phat_trien": 0
+   },
+   "goc_doi_a": "10.1093/infdis",
+   "goc_doi_b": null
+  },
+  {
+   "a": "Journal of Mathematical Physics",
+   "b": "Physics of Fluids",
+   "ly_do": [
+    "cùng gốc DOI 10.1063/1"
+   ],
+   "so_bai_a": {
+    "kho": 41,
+    "phat_trien": 2
+   },
+   "so_bai_b": {
+    "kho": 34,
+    "phat_trien": 1
+   },
+   "goc_doi_a": "10.1063/1",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "Journal of Mathematical Physics",
+   "b": "Physics of Plasmas",
+   "ly_do": [
+    "cùng gốc DOI 10.1063/1"
+   ],
+   "so_bai_a": {
+    "kho": 41,
+    "phat_trien": 2
+   },
+   "so_bai_b": {
+    "kho": 24,
+    "phat_trien": 3
+   },
+   "goc_doi_a": "10.1063/1",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "Journal of Mathematical Physics",
+   "b": "Review of Scientific Instruments",
+   "ly_do": [
+    "cùng gốc DOI 10.1063/1"
+   ],
+   "so_bai_a": {
+    "kho": 41,
+    "phat_trien": 2
+   },
+   "so_bai_b": {
+    "kho": 67,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1063/1",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "Journal of Mathematical Physics",
+   "b": "The Journal of Chemical Physics",
+   "ly_do": [
+    "cùng gốc DOI 10.1063/1"
+   ],
+   "so_bai_a": {
+    "kho": 41,
+    "phat_trien": 2
+   },
+   "so_bai_b": {
+    "kho": 163,
+    "phat_trien": 17
+   },
+   "goc_doi_a": "10.1063/1",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "Journal of Neuroscience",
+   "b": "The Journal of Neuroscience",
+   "ly_do": [
+    "tên chuẩn hoá trùng",
+    "cùng gốc DOI 10.1523/jneurosci"
+   ],
+   "so_bai_a": {
+    "kho": 21,
+    "phat_trien": 2
+   },
+   "so_bai_b": {
+    "kho": 20,
+    "phat_trien": 3
+   },
+   "goc_doi_a": "10.1523/jneurosci",
+   "goc_doi_b": "10.1523/jneurosci"
+  },
+  {
+   "a": "Journal of Urology",
+   "b": "Journal of Virology",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 83,
+    "phat_trien": 6
+   },
+   "so_bai_b": {
+    "kho": 43,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1016/j.juro",
+   "goc_doi_b": "10.1128/jvi"
+  },
+  {
+   "a": "Journal of Vacuum Science & Technology A: Vacuum, Surfaces, and Films",
+   "b": "Journal of Vacuum Science & Technology B: Microelectronics and Nanometer Structures",
+   "ly_do": [
+    "cùng gốc DOI 10.1116/1"
+   ],
+   "so_bai_a": {
+    "kho": 19,
+    "phat_trien": 1
+   },
+   "so_bai_b": {
+    "kho": 20,
+    "phat_trien": 0
+   },
+   "goc_doi_a": "10.1116/1",
+   "goc_doi_b": "10.1116/1"
+  },
+  {
+   "a": "Journal of the American Ceramic Society",
+   "b": "Journal of the American Chemical Society",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 30,
+    "phat_trien": 1
+   },
+   "so_bai_b": {
+    "kho": 61,
+    "phat_trien": 6
+   },
+   "goc_doi_a": "10.1111/j.1151-2",
+   "goc_doi_b": "10.1021/ja"
+  },
+  {
+   "a": "Journal of the American Ceramic Society",
+   "b": "Journal of the American Geriatrics Society",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 30,
+    "phat_trien": 1
+   },
+   "so_bai_b": {
+    "kho": 20,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1111/j.1151-2",
+   "goc_doi_b": "10.1111/j.1532-5"
+  },
+  {
+   "a": "Journal of the Chemical Society, Chemical Communications",
+   "b": "Nanoscale",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 21,
+    "phat_trien": 2
+   },
+   "so_bai_b": {
+    "kho": 21,
+    "phat_trien": 3
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "Journal of the Chemical Society, Chemical Communications",
+   "b": "New Journal of Chemistry",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 21,
+    "phat_trien": 2
+   },
+   "so_bai_b": {
+    "kho": 21,
+    "phat_trien": 1
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "Journal of the Chemical Society, Chemical Communications",
+   "b": "Physical Chemistry Chemical Physics",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 21,
+    "phat_trien": 2
+   },
+   "so_bai_b": {
+    "kho": 36,
+    "phat_trien": 0
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "Journal of the Chemical Society, Chemical Communications",
+   "b": "RSC Advances",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 21,
+    "phat_trien": 2
+   },
+   "so_bai_b": {
+    "kho": 59,
+    "phat_trien": 5
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "Key Engineering Materials",
+   "b": "Materials Science Forum",
+   "ly_do": [
+    "cùng gốc DOI 10.4028/www"
+   ],
+   "so_bai_a": {
+    "kho": 52,
+    "phat_trien": 8
+   },
+   "so_bai_b": {
+    "kho": 54,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.4028/www",
+   "goc_doi_b": "10.4028/www"
+  },
+  {
+   "a": "Nanoscale",
+   "b": "New Journal of Chemistry",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 21,
+    "phat_trien": 3
+   },
+   "so_bai_b": {
+    "kho": 21,
+    "phat_trien": 1
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "Nanoscale",
+   "b": "Physical Chemistry Chemical Physics",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 21,
+    "phat_trien": 3
+   },
+   "so_bai_b": {
+    "kho": 36,
+    "phat_trien": 0
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "Nanoscale",
+   "b": "RSC Advances",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 21,
+    "phat_trien": 3
+   },
+   "so_bai_b": {
+    "kho": 59,
+    "phat_trien": 5
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "New Journal of Chemistry",
+   "b": "Physical Chemistry Chemical Physics",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 21,
+    "phat_trien": 1
+   },
+   "so_bai_b": {
+    "kho": 36,
+    "phat_trien": 0
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "New Journal of Chemistry",
+   "b": "RSC Advances",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 21,
+    "phat_trien": 1
+   },
+   "so_bai_b": {
+    "kho": 59,
+    "phat_trien": 5
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "Physica Status Solidi (a)",
+   "b": "physica status solidi (b)",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 18,
+    "phat_trien": 2
+   },
+   "so_bai_b": {
+    "kho": 24,
+    "phat_trien": 5
+   },
+   "goc_doi_a": "10.1002/pssa",
+   "goc_doi_b": "10.1002/pssb"
+  },
+  {
+   "a": "Physical Chemistry Chemical Physics",
+   "b": "RSC Advances",
+   "ly_do": [
+    "cùng gốc DOI 10.1039/c"
+   ],
+   "so_bai_a": {
+    "kho": 36,
+    "phat_trien": 0
+   },
+   "so_bai_b": {
+    "kho": 59,
+    "phat_trien": 5
+   },
+   "goc_doi_a": "10.1039/c",
+   "goc_doi_b": "10.1039/c"
+  },
+  {
+   "a": "Physical Review",
+   "b": "Physical Review A",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 58,
+    "phat_trien": 6
+   },
+   "so_bai_b": {
+    "kho": 119,
+    "phat_trien": 12
+   },
+   "goc_doi_a": "10.1103/physrev",
+   "goc_doi_b": "10.1103/physreva"
+  },
+  {
+   "a": "Physical Review",
+   "b": "Physical Review B",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 58,
+    "phat_trien": 6
+   },
+   "so_bai_b": {
+    "kho": 245,
+    "phat_trien": 21
+   },
+   "goc_doi_a": "10.1103/physrev",
+   "goc_doi_b": "10.1103/physrevb"
+  },
+  {
+   "a": "Physical Review",
+   "b": "Physical Review C",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 58,
+    "phat_trien": 6
+   },
+   "so_bai_b": {
+    "kho": 67,
+    "phat_trien": 8
+   },
+   "goc_doi_a": "10.1103/physrev",
+   "goc_doi_b": "10.1103/physrevc"
+  },
+  {
+   "a": "Physical Review",
+   "b": "Physical Review D",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 58,
+    "phat_trien": 6
+   },
+   "so_bai_b": {
+    "kho": 116,
+    "phat_trien": 15
+   },
+   "goc_doi_a": "10.1103/physrev",
+   "goc_doi_b": "10.1103/physrevd"
+  },
+  {
+   "a": "Physical Review",
+   "b": "Physical Review E",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 58,
+    "phat_trien": 6
+   },
+   "so_bai_b": {
+    "kho": 63,
+    "phat_trien": 10
+   },
+   "goc_doi_a": "10.1103/physrev",
+   "goc_doi_b": "10.1103/physreve"
+  },
+  {
+   "a": "Physical Review A",
+   "b": "Physical Review B",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 119,
+    "phat_trien": 12
+   },
+   "so_bai_b": {
+    "kho": 245,
+    "phat_trien": 21
+   },
+   "goc_doi_a": "10.1103/physreva",
+   "goc_doi_b": "10.1103/physrevb"
+  },
+  {
+   "a": "Physical Review A",
+   "b": "Physical Review C",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 119,
+    "phat_trien": 12
+   },
+   "so_bai_b": {
+    "kho": 67,
+    "phat_trien": 8
+   },
+   "goc_doi_a": "10.1103/physreva",
+   "goc_doi_b": "10.1103/physrevc"
+  },
+  {
+   "a": "Physical Review A",
+   "b": "Physical Review D",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 119,
+    "phat_trien": 12
+   },
+   "so_bai_b": {
+    "kho": 116,
+    "phat_trien": 15
+   },
+   "goc_doi_a": "10.1103/physreva",
+   "goc_doi_b": "10.1103/physrevd"
+  },
+  {
+   "a": "Physical Review A",
+   "b": "Physical Review E",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 119,
+    "phat_trien": 12
+   },
+   "so_bai_b": {
+    "kho": 63,
+    "phat_trien": 10
+   },
+   "goc_doi_a": "10.1103/physreva",
+   "goc_doi_b": "10.1103/physreve"
+  },
+  {
+   "a": "Physical Review B",
+   "b": "Physical Review C",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 245,
+    "phat_trien": 21
+   },
+   "so_bai_b": {
+    "kho": 67,
+    "phat_trien": 8
+   },
+   "goc_doi_a": "10.1103/physrevb",
+   "goc_doi_b": "10.1103/physrevc"
+  },
+  {
+   "a": "Physical Review B",
+   "b": "Physical Review D",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 245,
+    "phat_trien": 21
+   },
+   "so_bai_b": {
+    "kho": 116,
+    "phat_trien": 15
+   },
+   "goc_doi_a": "10.1103/physrevb",
+   "goc_doi_b": "10.1103/physrevd"
+  },
+  {
+   "a": "Physical Review B",
+   "b": "Physical Review E",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 245,
+    "phat_trien": 21
+   },
+   "so_bai_b": {
+    "kho": 63,
+    "phat_trien": 10
+   },
+   "goc_doi_a": "10.1103/physrevb",
+   "goc_doi_b": "10.1103/physreve"
+  },
+  {
+   "a": "Physical Review C",
+   "b": "Physical Review D",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 67,
+    "phat_trien": 8
+   },
+   "so_bai_b": {
+    "kho": 116,
+    "phat_trien": 15
+   },
+   "goc_doi_a": "10.1103/physrevc",
+   "goc_doi_b": "10.1103/physrevd"
+  },
+  {
+   "a": "Physical Review C",
+   "b": "Physical Review E",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 67,
+    "phat_trien": 8
+   },
+   "so_bai_b": {
+    "kho": 63,
+    "phat_trien": 10
+   },
+   "goc_doi_a": "10.1103/physrevc",
+   "goc_doi_b": "10.1103/physreve"
+  },
+  {
+   "a": "Physical Review D",
+   "b": "Physical Review E",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 116,
+    "phat_trien": 15
+   },
+   "so_bai_b": {
+    "kho": 63,
+    "phat_trien": 10
+   },
+   "goc_doi_a": "10.1103/physrevd",
+   "goc_doi_b": "10.1103/physreve"
+  },
+  {
+   "a": "Physics of Fluids",
+   "b": "Physics of Plasmas",
+   "ly_do": [
+    "cùng gốc DOI 10.1063/1"
+   ],
+   "so_bai_a": {
+    "kho": 34,
+    "phat_trien": 1
+   },
+   "so_bai_b": {
+    "kho": 24,
+    "phat_trien": 3
+   },
+   "goc_doi_a": "10.1063/1",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "Physics of Fluids",
+   "b": "Review of Scientific Instruments",
+   "ly_do": [
+    "cùng gốc DOI 10.1063/1"
+   ],
+   "so_bai_a": {
+    "kho": 34,
+    "phat_trien": 1
+   },
+   "so_bai_b": {
+    "kho": 67,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1063/1",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "Physics of Fluids",
+   "b": "The Journal of Chemical Physics",
+   "ly_do": [
+    "cùng gốc DOI 10.1063/1"
+   ],
+   "so_bai_a": {
+    "kho": 34,
+    "phat_trien": 1
+   },
+   "so_bai_b": {
+    "kho": 163,
+    "phat_trien": 17
+   },
+   "goc_doi_a": "10.1063/1",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "Physics of Plasmas",
+   "b": "Review of Scientific Instruments",
+   "ly_do": [
+    "cùng gốc DOI 10.1063/1"
+   ],
+   "so_bai_a": {
+    "kho": 24,
+    "phat_trien": 3
+   },
+   "so_bai_b": {
+    "kho": 67,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1063/1",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "Physics of Plasmas",
+   "b": "The Journal of Chemical Physics",
+   "ly_do": [
+    "cùng gốc DOI 10.1063/1"
+   ],
+   "so_bai_a": {
+    "kho": 24,
+    "phat_trien": 3
+   },
+   "so_bai_b": {
+    "kho": 163,
+    "phat_trien": 17
+   },
+   "goc_doi_a": "10.1063/1",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "Planta Medica",
+   "b": "RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 24,
+    "phat_trien": 5
+   },
+   "so_bai_b": {
+    "kho": 31,
+    "phat_trien": 3
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "Planta Medica",
+   "b": "Synlett",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 24,
+    "phat_trien": 5
+   },
+   "so_bai_b": {
+    "kho": 18,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "Planta Medica",
+   "b": "The Thoracic and Cardiovascular Surgeon",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 24,
+    "phat_trien": 5
+   },
+   "so_bai_b": {
+    "kho": 16,
+    "phat_trien": 1
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "Planta Medica",
+   "b": "Thrombosis and Haemostasis",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 24,
+    "phat_trien": 5
+   },
+   "so_bai_b": {
+    "kho": 19,
+    "phat_trien": 1
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "Planta Medica",
+   "b": "Zeitschrift für Gastroenterologie",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 24,
+    "phat_trien": 5
+   },
+   "so_bai_b": {
+    "kho": 21,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "Review of Scientific Instruments",
+   "b": "The Journal of Chemical Physics",
+   "ly_do": [
+    "cùng gốc DOI 10.1063/1"
+   ],
+   "so_bai_a": {
+    "kho": 67,
+    "phat_trien": 2
+   },
+   "so_bai_b": {
+    "kho": 163,
+    "phat_trien": 17
+   },
+   "goc_doi_a": "10.1063/1",
+   "goc_doi_b": "10.1063/1"
+  },
+  {
+   "a": "RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren",
+   "b": "Synlett",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 31,
+    "phat_trien": 3
+   },
+   "so_bai_b": {
+    "kho": 18,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren",
+   "b": "The Thoracic and Cardiovascular Surgeon",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 31,
+    "phat_trien": 3
+   },
+   "so_bai_b": {
+    "kho": 16,
+    "phat_trien": 1
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren",
+   "b": "Thrombosis and Haemostasis",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 31,
+    "phat_trien": 3
+   },
+   "so_bai_b": {
+    "kho": 19,
+    "phat_trien": 1
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "RöFo - Fortschritte auf dem Gebiet der Röntgenstrahlen und der bildgebenden Verfahren",
+   "b": "Zeitschrift für Gastroenterologie",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 31,
+    "phat_trien": 3
+   },
+   "so_bai_b": {
+    "kho": 21,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "Synlett",
+   "b": "The Thoracic and Cardiovascular Surgeon",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 18,
+    "phat_trien": 2
+   },
+   "so_bai_b": {
+    "kho": 16,
+    "phat_trien": 1
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "Synlett",
+   "b": "Thrombosis and Haemostasis",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 18,
+    "phat_trien": 2
+   },
+   "so_bai_b": {
+    "kho": 19,
+    "phat_trien": 1
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "Synlett",
+   "b": "Zeitschrift für Gastroenterologie",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 18,
+    "phat_trien": 2
+   },
+   "so_bai_b": {
+    "kho": 21,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "The Journal of Physical Chemistry A",
+   "b": "The Journal of Physical Chemistry B",
+   "ly_do": [
+    "difflib >= 0,9",
+    "cùng gốc DOI 10.1021/jp"
+   ],
+   "so_bai_a": {
+    "kho": 40,
+    "phat_trien": 5
+   },
+   "so_bai_b": {
+    "kho": 50,
+    "phat_trien": 8
+   },
+   "goc_doi_a": "10.1021/jp",
+   "goc_doi_b": "10.1021/jp"
+  },
+  {
+   "a": "The Journal of Physical Chemistry A",
+   "b": "The Journal of Physical Chemistry C",
+   "ly_do": [
+    "difflib >= 0,9",
+    "cùng gốc DOI 10.1021/jp"
+   ],
+   "so_bai_a": {
+    "kho": 40,
+    "phat_trien": 5
+   },
+   "so_bai_b": {
+    "kho": 37,
+    "phat_trien": 3
+   },
+   "goc_doi_a": "10.1021/jp",
+   "goc_doi_b": "10.1021/jp"
+  },
+  {
+   "a": "The Journal of Physical Chemistry B",
+   "b": "The Journal of Physical Chemistry C",
+   "ly_do": [
+    "difflib >= 0,9",
+    "cùng gốc DOI 10.1021/jp"
+   ],
+   "so_bai_a": {
+    "kho": 50,
+    "phat_trien": 8
+   },
+   "so_bai_b": {
+    "kho": 37,
+    "phat_trien": 3
+   },
+   "goc_doi_a": "10.1021/jp",
+   "goc_doi_b": "10.1021/jp"
+  },
+  {
+   "a": "The Thoracic and Cardiovascular Surgeon",
+   "b": "Thrombosis and Haemostasis",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 16,
+    "phat_trien": 1
+   },
+   "so_bai_b": {
+    "kho": 19,
+    "phat_trien": 1
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "The Thoracic and Cardiovascular Surgeon",
+   "b": "Zeitschrift für Gastroenterologie",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 16,
+    "phat_trien": 1
+   },
+   "so_bai_b": {
+    "kho": 21,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "Thrombosis and Haemostasis",
+   "b": "Zeitschrift für Gastroenterologie",
+   "ly_do": [
+    "cùng gốc DOI 10.1055/s"
+   ],
+   "so_bai_a": {
+    "kho": 19,
+    "phat_trien": 1
+   },
+   "so_bai_b": {
+    "kho": 21,
+    "phat_trien": 2
+   },
+   "goc_doi_a": "10.1055/s",
+   "goc_doi_b": "10.1055/s"
+  },
+  {
+   "a": "Transactions of the Japan Society of Mechanical Engineers Series B",
+   "b": "Transactions of the Japan Society of Mechanical Engineers Series C",
+   "ly_do": [
+    "difflib >= 0,9"
+   ],
+   "so_bai_a": {
+    "kho": 18,
+    "phat_trien": 2
+   },
+   "so_bai_b": {
+    "kho": 26,
+    "phat_trien": 1
+   },
+   "goc_doi_a": "10.1299/kikaib",
+   "goc_doi_b": "10.1299/kikaic"
+  }
+ ],
+ "cap_gop": [
+  {
+   "a": "Journal of the American Medical Association",
+   "b": "JAMA: The Journal of the American Medical Association",
+   "a_kho": 38,
+   "a_phat_trien": 2,
+   "b_kho": 56,
+   "b_phat_trien": 4
+  },
+  {
+   "a": "The Journal of Neuroscience",
+   "b": "Journal of Neuroscience",
+   "a_kho": 20,
+   "a_phat_trien": 3,
+   "b_kho": 21,
+   "b_phat_trien": 2
+  },
+  {
+   "a": "The Journal of Infectious Diseases",
+   "b": "Journal of Infectious Diseases",
+   "a_kho": 23,
+   "a_phat_trien": 0,
+   "b_kho": 16,
+   "b_phat_trien": 2
+  },
+  {
+   "a": "Chemical Communications",
+   "b": "Journal of the Chemical Society, Chemical Communications",
+   "a_kho": 62,
+   "a_phat_trien": 4,
+   "b_kho": 21,
+   "b_phat_trien": 2
+  }
+ ],
+ "so_truy_van_phat_trien_anh_huong": 19,
+ "nhan_goc": {
+  "T1": {
+   "P@10": 0.1019,
+   "R@100": 0.1078,
+   "nDCG@10": 0.1095
+  },
+  "T2": {
+   "P@10": 0.1146,
+   "R@100": 0.1102,
+   "nDCG@10": 0.1271
+  }
+ },
+ "nhan_gop": {
+  "T1": {
+   "P@10": 0.1022,
+   "R@100": 0.1073,
+   "nDCG@10": 0.1098
+  },
+  "T2": {
+   "P@10": 0.1152,
+   "R@100": 0.1098,
+   "nDCG@10": 0.1276
+  }
+ },
+ "chenh_gop_tru_goc": {
+  "T1": {
+   "P@10": 0.0003,
+   "R@100": -0.0005,
+   "nDCG@10": 0.0003
+  },
+  "T2": {
+   "P@10": 0.0006,
+   "R@100": -0.0004,
+   "nDCG@10": 0.0005
+  }
+ }
+}

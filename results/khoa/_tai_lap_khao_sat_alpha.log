@@ -1,0 +1,19 @@
+  chinh/alpha_phu T1 {'P@10': 0.1712, 'R@100': 0.1221, 'nDCG@10': 0.183} | T2 chọn (1.5, 0.5) {'P@10': 0.1874, 'R@100': 0.1247, 'nDCG@10': 0.1959} | T2 mặc định {'P@10': 0.1844, 'R@100': 0.1255, 'nDCG@10': 0.1933}
+  SVD {"so_buoc": 2000, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 1.0386673657440174e-09, "thoi_gian_s": 145.13}
+  chinh/alpha_phu k=100 L1 {'P@10': 0.1938, 'R@100': 0.1853, 'nDCG@10': 0.1931} | H2 α=0,2 None
+  chinh/alpha_phu k=200 L1 {'P@10': 0.1896, 'R@100': 0.1722, 'nDCG@10': 0.191} | H2 α=0,2 None
+  chinh/alpha_phu k=300 L1 {'P@10': 0.189, 'R@100': 0.1619, 'nDCG@10': 0.193} | H2 α=0,2 None
+  chinh/alpha_phu k=500 L1 {'P@10': 0.1804, 'R@100': 0.1514, 'nDCG@10': 0.1862} | H2 α=0,2 None
+  chinh/alpha_phu k=800 L1 {'P@10': 0.1812, 'R@100': 0.1419, 'nDCG@10': 0.1875} | H2 α=0,2 None
+  chinh/alpha_phu chọn: {"H2": {"k": 100, "alpha": 0.9, "ma": "H2_k100_a0.9", "so_cau_hinh_dat": 20, "so_cau_hinh": 30, "nguong_ndcg": 0.1939, "P@10": 0.2012, "R@100": 0.1838, "nDCG@10": 0.2037}, "H1": {"k": 100, "alpha": 1.0, "ma": "H1_k100_a1.0", "so_cau_hinh_dat": 30, "so_cau_hinh": 30, "nguong_ndcg": 0.181, "P@10": 0.1938, "R@100": 0.1853, "nDCG@10": 0.1931}}
+chinh {"tot_nhat_alpha_tren_0_5": {"chon": [100, 0.9], "so_cau_hinh_dat": 15, "P@10": 0.2012, "R@100": 0.1838, "nDCG@10": 0.2037}, "tai_lap_so_voi_quet": {"T2": {"nDCG@10": 0.0, "R@100": 0.0}, "H2_a0.5": {"k100": 0.0, "k200": 0.0, "k300": 0.0, "k500": 0.0, "k800": 0.0}}, "alpha_1_khac_L1_so_phan_tu": {"k100": 0, "k200": 0, "k300": 0, "k500": 0, "k800": 0}}
+  mo_rong/alpha_phu T1 {'P@10': 0.1039, 'R@100': 0.1097, 'nDCG@10': 0.1117} | T2 chọn (0.9, 0.75) {'P@10': 0.1171, 'R@100': 0.1116, 'nDCG@10': 0.1296} | T2 mặc định {'P@10': 0.1162, 'R@100': 0.1118, 'nDCG@10': 0.1291}
+  SVD {"so_buoc": 2150, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 1.4207521467050173e-10, "thoi_gian_s": 251.64}
+  mo_rong/alpha_phu k=100 L1 {'P@10': 0.0979, 'R@100': 0.1352, 'nDCG@10': 0.101} | H2 α=0,2 None
+  mo_rong/alpha_phu k=200 L1 {'P@10': 0.1016, 'R@100': 0.136, 'nDCG@10': 0.1062} | H2 α=0,2 None
+  mo_rong/alpha_phu k=300 L1 {'P@10': 0.1072, 'R@100': 0.1346, 'nDCG@10': 0.1113} | H2 α=0,2 None
+  mo_rong/alpha_phu k=500 L1 {'P@10': 0.1086, 'R@100': 0.1319, 'nDCG@10': 0.1145} | H2 α=0,2 None
+  mo_rong/alpha_phu k=800 L1 {'P@10': 0.1097, 'R@100': 0.1279, 'nDCG@10': 0.1176} | H2 α=0,2 None
+  mo_rong/alpha_phu chọn: {"H2": {"k": 100, "alpha": 0.6, "ma": "H2_k100_a0.6", "so_cau_hinh_dat": 11, "so_cau_hinh": 30, "nguong_ndcg": 0.1276, "P@10": 0.121, "R@100": 0.14, "nDCG@10": 0.1319}, "H1": {"k": 100, "alpha": 0.7, "ma": "H1_k100_a0.7", "so_cau_hinh_dat": 27, "so_cau_hinh": 30, "nguong_ndcg": 0.1097, "P@10": 0.1141, "R@100": 0.1416, "nDCG@10": 0.1238}}
+mo_rong {"tot_nhat_alpha_tren_0_5": {"chon": [100, 0.6], "so_cau_hinh_dat": 6, "P@10": 0.121, "R@100": 0.14, "nDCG@10": 0.1319}, "tai_lap_so_voi_quet": {"T2": {"nDCG@10": 0.0, "R@100": 0.0}, "H2_a0.5": {"k100": 0.0, "k200": 0.0, "k300": 0.0, "k500": 0.0, "k800": 0.0}}, "alpha_1_khac_L1_so_phan_tu": {"k100": 0, "k200": 0, "k300": 0, "k500": 0, "k800": 0}}
+xong 431.3 s

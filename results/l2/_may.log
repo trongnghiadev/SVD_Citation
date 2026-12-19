@@ -1,0 +1,9 @@
+== 2026-12-19T02:57:28+07:00 truoc khi chay L2 (ra results/l2). Ghi chu: Laptop i5-10300H, docker ps rỗng, 4 luồng BLAS; lần 1
+== het docker ps
+== 2026-12-19T03:09:12+07:00 sau khi chay L2 (ra results/l2)
+== het docker ps
+== 2026-12-19T03:09:13+07:00 truoc khi chay L2 (ra results/l2/_lan_2). Ghi chu: Laptop i5-10300H, 4 luồng BLAS; lần 2 kiểm tất định
+== het docker ps
+== 2026-12-19T03:09:35+07:00 chay _e1_l1_day_du.py song song voi lan 2 cua L2 (chi anh huong thoi gian)
+== 2026-12-19T03:26:58+07:00 sau khi chay L2 (ra results/l2/_lan_2)
+== het docker ps

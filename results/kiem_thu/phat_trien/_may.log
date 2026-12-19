@@ -1,0 +1,27 @@
+== 2026-12-19T03:51:48+07:00 truoc khi cham (phat_trien). Ghi chu: Laptop i5-10300H, docker ps rỗng, 4 luồng BLAS; chạy thử trên truy vấn phát triển
+HEAD 1341c3c5e36750218be2ec6c68073bd7a570772d
+image sha256:fa932eda7a0a6e879baf439dd1fa8839c772ce7b7304cef32270e168cf38b28d
+== het docker ps
+== 2026-12-19T04:07:26+07:00 sau khi cham (phat_trien), ma thoat 1
+== het docker ps
+== 2026-12-19T04:08:01+07:00 truoc khi cham (phat_trien). Ghi chu: Laptop i5-10300H, docker ps rỗng, 4 luồng BLAS; chạy thử lần 2 sau khi sửa KeyError
+HEAD 1341c3c5e36750218be2ec6c68073bd7a570772d
+image sha256:fa932eda7a0a6e879baf439dd1fa8839c772ce7b7304cef32270e168cf38b28d
+== het docker ps
+== 2026-12-19T04:52:58+07:00 sau khi cham (phat_trien), ma thoat 0
+== het docker ps
+== 2026-12-19T05:03:32+07:00 truoc khi cham (che do phat_trien, tap phat_trien). Ghi chu: Laptop i5-10300H, docker ps rỗng, 4 luồng BLAS; chạy thử vòng 3 (quy tắc kết luận)
+thu muc <LAB2>/SVD_Citation | HEAD 1341c3c5e36750218be2ec6c68073bd7a570772d | tag khong dung | image sha256:fa932eda7a0a6e879baf439dd1fa8839c772ce7b7304cef32270e168cf38b28d
+== het docker ps
+== 2026-12-19T05:48:13+07:00 sau khi cham (che do phat_trien), ma thoat 0
+== het docker ps
+== 2026-12-19T05:58:34+07:00 truoc khi cham (che do phat_trien, tap phat_trien). Ghi chu: vong 4 lan 2: may chi chay viec nay
+thu muc <LAB2>/SVD_Citation | HEAD 1341c3c5e36750218be2ec6c68073bd7a570772d | tag khong dung  | image svd-citation:cpu sha256:fa932eda7a0a6e879baf439dd1fa8839c772ce7b7304cef32270e168cf38b28d
+== het docker ps
+== 2026-12-19T06:42:53+07:00 sau khi cham (che do phat_trien), ma thoat 0
+== het docker ps
+== 2026-12-19T07:00:14+07:00 truoc khi cham (che do phat_trien, tap phat_trien). Ghi chu: vong 6: may chi chay viec nay
+thu muc SVD_Citation | HEAD 1341c3c5e36750218be2ec6c68073bd7a570772d | tag khong dung  | image svd-citation:cpu sha256:fa932eda7a0a6e879baf439dd1fa8839c772ce7b7304cef32270e168cf38b28d
+== het docker ps
+== 2026-12-19T08:06:44+07:00 sau khi cham (che do phat_trien), ma thoat 0
+== het docker ps

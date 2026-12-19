@@ -1,0 +1,73 @@
+--- 1. tap kiem thu, KHOA_TAG=thu-khac -> dung
+    Dừng: chế độ này chỉ dùng tag khoa-cau-hinh (KHOA_TAG=thu-khac)
+    (ma thoat 1)
+--- 2. tap kiem thu, vo ngoai cay lech ban o tag -> dung
+    Dừng: script vỏ đang chạy khác bản ở tag khoa-cau-hinh
+    (ma thoat 1)
+--- 3. tap kiem thu, vo trong cay da sua -> dung
+    Dừng: script vỏ đang chạy khác bản ở tag khoa-cau-hinh
+    (ma thoat 1)
+--- 4. kiem_tra (tag co cham_khoa_phat_trien.json da commit) -> dat
+    Preparing worktree (detached HEAD 94e2bac)
+    Đạt: tag khoa-cau-hinh = 94e2bacfabe5a272010324763dd818fd1b8fafe4; worktree <repo_tam>/SVD_Citation_khoa ở đúng commit đó và sạch.
+    Đạt: svd-citation:khoa = sha256:fa932eda7a0a6e879baf439dd1fa8839c772ce7b7304cef32270e168cf38b28d trùng khoa.json.
+    (ma thoat 0)
+--- 5. tap kiem thu bang ban lay tu tag (git show), co cham_khoa_phat_trien.json -> qua moi buoc kiem, dung truoc docker
+    Đạt: tag khoa-cau-hinh = 94e2bacfabe5a272010324763dd818fd1b8fafe4; worktree <repo_tam>/SVD_Citation_khoa ở đúng commit đó và sạch.
+    Đạt: svd-citation:khoa = sha256:fa932eda7a0a6e879baf439dd1fa8839c772ce7b7304cef32270e168cf38b28d trùng khoa.json.
+    Đạt mọi bước kiểm; dừng trước docker (chế độ thử).
+    (ma thoat 3)
+--- 6. kiem_tra voi tag co image_id sai (worktree rieng) -> dung
+    Preparing worktree (detached HEAD 86badf6)
+    Đạt: tag thu-sai-id = 86badf6bea368e2109c0c6f00827b6903d01a651; worktree <repo_tam>/wt_sai_id ở đúng commit đó và sạch.
+    Dừng: ID của svd-citation:khoa (sha256:fa932eda7a0a6e879baf439dd1fa8839c772ce7b7304cef32270e168cf38b28d) khác moi_truong.image_id (sha256:0000000000000000000000000000000000000000000000000000000000000000)
+    (ma thoat 1)
+--- 7. chay_kho -> qua moi buoc kiem, dung truoc docker, xoa worktree thu
+    Preparing worktree (detached HEAD 94e2bac)
+    Đạt: tag khoa-cau-hinh = 94e2bacfabe5a272010324763dd818fd1b8fafe4; worktree <repo_tam>/SVD_Citation_khoa_thu ở đúng commit đó và sạch.
+    Đạt: svd-citation:khoa = sha256:fa932eda7a0a6e879baf439dd1fa8839c772ce7b7304cef32270e168cf38b28d trùng khoa.json.
+    Đạt mọi bước kiểm; dừng trước docker (chế độ thử).
+    Đã xoá worktree thử.
+    (ma thoat 3)
+    worktree thu da xoa
+--- 8. --dung_lai o che do khac -> dung
+    Dừng: --dung_lai chỉ dùng cho chế độ chấm tập kiểm thử
+    (ma thoat 1)
+--- 9. --dung_lai khi chua co lan chay nao -> dung
+    Dừng: chưa có lần chạy nào (không có _da_bat_dau_cham); không dùng --dung_lai
+    (ma thoat 1)
+--- 10. co file danh dau, khong --dung_lai -> dung
+    Dừng: đã có một lần chạy chưa in số; chỉ chạy lại bằng --dung_lai khi lỗi kỹ thuật
+    (ma thoat 1)
+--- 11. co file danh dau, chua in so, --dung_lai -> xoa va dung lai worktree, dung truoc docker
+    Preparing worktree (detached HEAD 94e2bac)
+    Đạt: tag khoa-cau-hinh = 94e2bacfabe5a272010324763dd818fd1b8fafe4; worktree <repo_tam>/SVD_Citation_khoa ở đúng commit đó và sạch.
+    Đạt: svd-citation:khoa = sha256:fa932eda7a0a6e879baf439dd1fa8839c772ce7b7304cef32270e168cf38b28d trùng khoa.json.
+    Đạt mọi bước kiểm; dừng trước docker (chế độ thử).
+    (ma thoat 3)
+--- 12. da chay lai mot lan -> dung
+    Dừng: đã chạy lại một lần; quy tắc chỉ cho chạy lại đúng một lần
+    (ma thoat 1)
+--- 13. co csv so o cay chinh -> dung
+    Dừng: đã in số (có file số <repo_tam>/SVD_Citation/results/kiem_thu/kiem_thu/cham_khoa_kiem_thu_chinh.csv); không chạy lại
+    (ma thoat 1)
+--- 14. co json so trong worktree -> dung
+    Dừng: đã in số (có file số <repo_tam>/SVD_Citation_khoa/results/kiem_thu/cham_khoa_kiem_thu.json); không chạy lại
+    (ma thoat 1)
+--- 15. log co dong so chi so -> dung
+    Dừng: đã in số (log có dòng số chỉ số); không chạy lại
+    (ma thoat 1)
+--- 16. khong dung o goc repo (thu muc con results) -> dung
+    Dừng: không đứng ở gốc repo (đang ở results/); chạy từ gốc repo chính
+    (ma thoat 1)
+--- 17. tap kiem thu, KHOA_WORKTREE khac mac dinh -> dung
+    Dừng: chế độ này chỉ dùng worktree <repo_tam>/SVD_Citation_khoa (KHOA_WORKTREE=<repo_tam>/wt_khac)
+    (ma thoat 1)
+    khong dung worktree khac
+--- 18. docker ps khong rong -> dung (kiem truoc 'da in so': co ca file so van bao docker ps)
+    Dừng: đang có container chạy (docker ps không rỗng); dừng chúng trước khi chấm
+    (ma thoat 1)
+--- git worktree list
+<repo_tam>/SVD_Citation      18994e0 [master]
+<repo_tam>/SVD_Citation_khoa 94e2bac (detached HEAD)
+da xoa repo tam

@@ -1,0 +1,767 @@
+{
+ "mo_ta": "Cấu hình khoá trước khi chạy tập kiểm thử (đề cương 3.5, 4.6, 5.3; checklist ngày 15). Mọi tham số chọn trên truy vấn phát triển, mỗi tập riêng, so trên trung bình đầy đủ. Từ tag khoa-cau-hinh không đổi tham số hay quy tắc. Ngày 20 chạy tập kiểm thử đúng một lần với các cấu hình dưới đây, không chọn lại tham số trên tập kiểm thử.",
+ "ngay_khoa": "2026-12-19",
+ "ngay_khoa_ghi_chu": "ngày chốt các lựa chọn cuối (Holm theo từng tập, L2, mức ý nghĩa và quy tắc kết luận: 19/12/2026; tham số các phương pháp khác chọn ngày 18/12/2026); tag khoa-cau-hinh gắn ở commit chứa file này (ngày ghi trong git)",
+ "ma_nguon": {
+  "commit_tai_lap": "1341c3c5e36750218be2ec6c68073bd7a570772d",
+  "blob_git": {
+   "src/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+   "src/abstracts.py": "7a964dee2db2958f938c892eb629c89e55df640d",
+   "src/ca.py": "45344004ebedea8949582acf4665565c62987c39",
+   "src/data.py": "1ada3ea78f4c21694e48c49971ef3eeda5728eb0",
+   "src/do_thi.py": "03b9c76754d802a227fd246bbb079fa69bebc9fa",
+   "src/evaluation.py": "306930f7000abf448bcffe461c0b0436dcb52279",
+   "src/preprocess.py": "2ecbdf3c7dbce68f278205685d347de15093f468",
+   "src/retrieval.py": "47a19cdd234f293285a473bfc452a872393ff851",
+   "src/stop_word_duc.txt": "d293d6e6312268c43217326597e7b306d2ae36cd",
+   "src/svd.py": "c8790d6ca54557000e003057568513e6ae8b13cd",
+   "src/weighting.py": "090ca10bcc8770f1b0bce7f6b455ed2913dd18fe",
+   "configs/gop_tap_chi.csv": "ebfab95e6835eb9d9a1e13b940086b7ddc3c734b",
+   "configs/truy_van_cham_tay.csv": "bd64530e34f2a7beb2cbe3ab6b11107f9f73b9d0",
+   "configs/truy_van_chinh_v2.csv": "a2755ece2553ac1e67b7fb6bdf4e5c648df0e64d",
+   "configs/truy_van_mo_rong_v2.csv": "48be65d44fd227081707166ed8378bc5806eafe2",
+   "results/danh_gia/_danh_gia_t1_t2.py": "45fc2474312f763487d9113bad75e46cc41dc886",
+   "results/l1/_l1.py": "ba5c920d98faad962e68c5f5163913d672074291",
+   "results/ket_hop/_ket_hop.py": "379a11f229783eedfc9c442a46661d8ed16a3688",
+   "results/ca/_ca.py": "28eb0b25c195627ba204ac9253d69d9179595f7b",
+   "results/l2/_l2.py": "6049ef1dd099c42f38bc58df1579fee766f64c76",
+   "results/kiem_thu/_cham_khoa.py": "c97d515e22a1c5d24ea9484bfdaa5987e0cbec25",
+   "results/kiem_thu/_chay_cham_khoa.sh": "ffef7d7196b90a1b0060679e6364ae9d6c8feeda",
+   "Dockerfile": "812370737b8c3081e2c862d112d66ff57592cdf4",
+   "compose.yaml": "36448b6a0970de39634122243f1dd0eb9c2e8b23",
+   "requirements.txt": "4949389e8cacfa6395321e6a1a242336dd2028a6"
+  },
+  "ghi_chu": "blob_git: mã băm blob git (CRLF đổi thành LF, trừ .csv) của mọi file mã và cấu hình ảnh hưởng tới điểm, trừ chính khoa.json. Phương án worktree: sau tag, nhánh chính vẫn được commit (ngày 16–17 có thể sửa src/); ngày 20 không chạy ở cây chính mà ở worktree ../SVD_Citation_khoa dựng ở đúng commit của tag. results/kiem_thu/_chay_cham_khoa.sh chỉ đòi tag tồn tại, worktree ở đúng commit của tag và worktree sạch (không đòi HEAD = tag hay cây chính sạch); container gắn worktree vào /lab, không gắn cây chính. _cham_khoa.py từ chối chấm tập kiểm thử nếu /lab/.git không phải file worktree khoá hoặc một file trong danh sách này khác bản khoá. tests/test_khoa.py so chặt các file configs/; file mã lệch thì bỏ qua có lý do (đã sửa sau tag, ngày 20 vẫn chạy mã của tag)."
+ },
+ "moi_truong": {
+  "openblas_num_threads": 4,
+  "omp_num_threads": 4,
+  "image_id": "sha256:fa932eda7a0a6e879baf439dd1fa8839c772ce7b7304cef32270e168cf38b28d",
+  "phien_ban": {
+   "python": "3.12.16",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "scikit-learn": "1.9.1",
+   "nltk": "3.10.4"
+  },
+  "blas": [
+   {
+    "internal_api": "openblas",
+    "num_threads": 4,
+    "version": "0.3.34.237.2"
+   }
+  ],
+  "ghi_chu": "SVD S2 tất định với cùng BLAS và cùng số luồng; _cham_khoa.py kiểm lại các mục này"
+ },
+ "file_khoa_sha256": {
+  "configs/truy_van_chinh_v2.csv": "2ff40cb65f8dd4a0b72992cf1e79ce4d2f076c240532249ce9f7cfa5a99356a1",
+  "configs/truy_van_mo_rong_v2.csv": "6c04d4470bc5847cf38138cc90df55cda0345f0ae0c660f0b519f0ed30b4635b",
+  "configs/gop_tap_chi.csv": "c003b157d29aebe2051c3102092ba90c8ef33373e0b38717e4b8cf00a2d8ac9a",
+  "configs/truy_van_cham_tay.csv": "834fb4a7535a41b9c072fe9e90d1a6d2bebba25d8d1632a959d837be84c9e97f"
+ },
+ "du_lieu": {
+  "ban_ghi": "/data/nho/docs.json",
+  "tom_tat": "/data/tom_tat/tom_tat_sach.jsonl",
+  "sha256": {
+   "/data/nho/docs.json": "593e7060913cb12214edd1ef60a9cb3e3caf1aaafeae4fb823ddb93ad7f5e719",
+   "/data/tom_tat/tom_tat_sach.jsonl": "0ae64cb86b1ddd9dca4c3060c6dfaaa5aa6c38ec810fe31b93de7fd291c419d9"
+  },
+  "co": {
+   "so_ban_ghi_docs": 159141,
+   "so_dong_tom_tat": 55951
+  },
+  "file_doc": "kho chỉ đọc hai file trên (src.data.doc_ban_ghi, src.abstracts.doc_tom_tat_sach) và các file configs/ ở file_khoa_sha256",
+  "tom_tat_toi_thieu_tu": 20,
+  "van_ban_tai_lieu": "tiêu đề kèm tóm tắt",
+  "van_ban_truy_van": "chỉ tiêu đề",
+  "tap": {
+   "chinh": {
+    "file_truy_van": "configs/truy_van_chinh_v2.csv",
+    "so_truy_van_phat_trien": 500,
+    "kho_truoc_buoc_7": 5496,
+    "kho_sau_buoc_7": 5496
+   },
+   "mo_rong": {
+    "file_truy_van": "configs/truy_van_mo_rong_v2.csv",
+    "so_truy_van_phat_trien": 1000,
+    "kho_truoc_buoc_7": 11677,
+    "kho_sau_buoc_7": 11677
+   }
+  },
+  "quy_tac": "kho = bài của tập trừ mọi truy vấn phát triển và kiểm thử; truy vấn đưa vào bằng folding-in"
+ },
+ "tien_xu_ly": {
+  "so_buoc": 7,
+  "che_do": "tieu_de_tom_tat",
+  "lop": "src.preprocess.TienXuLy",
+  "buoc": [
+   "1: bỏ thẻ, giải mã HTML, lệnh LaTeX (giữ nội dung), email, URL, chuỗi có từ 2 dấu _, tiền tố cố định, trích dẫn trang bìa, [ITAL], câu khuôn mẫu",
+   "2: chữ thường, tách chuỗi chữ cái Unicode dài từ 3",
+   "3: bỏ số và từ ngắn",
+   "4: bỏ stop word tiếng Anh và tiếng Đức",
+   "5: stemming Snowball (english), có nhớ đệm",
+   "6: bỏ từ có df < 2 hoặc df > ngưỡng × số tài liệu của kho",
+   "7: bỏ tài liệu còn dưới 2 từ"
+  ],
+  "do_dai_tu_toi_thieu": 3,
+  "df_toi_thieu": 2,
+  "ti_le_df_toi_da": {
+   "tieu_de_tom_tat": 0.5,
+   "tieu_de": 0.1
+  },
+  "so_tu_toi_thieu_moi_tai_lieu": 2,
+  "stop_word": {
+   "anh": "scikit-learn ENGLISH_STOP_WORDS trừ các từ giữ lại",
+   "duc": "NLTK german (src/stop_word_duc.txt) trừ các từ không bỏ",
+   "giu_lai": [
+    "amount",
+    "back",
+    "bill",
+    "bottom",
+    "cry",
+    "detail",
+    "empty",
+    "fill",
+    "fire",
+    "front",
+    "full",
+    "interest",
+    "mill",
+    "mine",
+    "move",
+    "side",
+    "system",
+    "thick",
+    "thin",
+    "top"
+   ],
+   "khong_bo_duc": [
+    "allen",
+    "bin",
+    "bis",
+    "dir",
+    "ins",
+    "man",
+    "mein",
+    "mich",
+    "mir",
+    "war"
+   ],
+   "so_tu": 513,
+   "sha256_danh_sach": "ae1d507785bf416a22354f1834aefae9b084037105e70018a599f2f832392f6c"
+  },
+  "stemming": true,
+  "thuat_toan_stem": "Snowball english (NLTK)",
+  "df_tinh_tren": "kho tài liệu sau bước 7, không dùng truy vấn"
+ },
+ "trong_so": {
+  "tf_idf": {
+   "cong_thuc": "(1 + ln tf) · ln(n / df), chuẩn hoá mỗi cột về độ dài 1",
+   "lop": "src.weighting.TfIdf"
+  },
+  "bm25": {
+   "cong_thuc": "ln(1 + (n − df + 0,5)/(df + 0,5)) · tf(k1 + 1)/(tf + k1(1 − b + b·|d|/avgdl))",
+   "lop": "src.weighting.BM25",
+   "luoi_k1": [
+    0.6,
+    0.9,
+    1.2,
+    1.5,
+    2.0
+   ],
+   "luoi_b": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "mac_dinh": {
+    "k1": 1.2,
+    "b": 0.75
+   },
+   "tham_so_theo_tap": {
+    "chinh": {
+     "k1": 1.5,
+     "b": 0.5
+    },
+    "mo_rong": {
+     "k1": 0.9,
+     "b": 0.75
+    }
+   }
+  },
+  "kieu_so": "float64"
+ },
+ "svd": {
+  "thuat_toan": "S2",
+  "mo_ta": "Golub–Kahan–Lanczos, tái trực giao đầy đủ hai lần",
+  "seed": 0,
+  "tol": 1e-08,
+  "tieu_chi_dung": "β_j |e_jᵀ x_i| ≤ tol · θ_1 với mọi i ≤ k",
+  "k_max": 800,
+  "cach": "tính một lần ở k_max rồi cắt cho các k nhỏ hơn",
+  "kiem_tra_moi": 50,
+  "so_buoc_toi_da": "min(min(m, n), 4 · k_max)",
+  "ma_tran_LSA": "L1: tf×idf từ × tài liệu; L2: BM25 (k1, b của T2) từ × tài liệu, cột chuẩn hoá về độ dài 1",
+  "ma_tran_CA": "S = D_r^(−1/2)(P − r cᵀ)D_c^(−1/2) qua toán tử thưa",
+  "khong_lien_thong": "CA: dừng chương trình nếu đồ thị tài liệu – từ có hơn một thành phần liên thông hoặc S2 trả σ > 0,999 (hai kho đều liên thông)",
+  "truy_van": "LSA: U_kᵀq rồi cosine với Σ_k v_j; CA: (q/Σq) D_c^(−1/2) V_k rồi cosine"
+ },
+ "luoi": {
+  "k": [
+   100,
+   200,
+   300,
+   500,
+   800
+  ],
+  "alpha": [
+   0.0,
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5
+  ],
+  "a_T3": [
+   0.1,
+   0.2,
+   0.3,
+   0.5,
+   0.7,
+   0.9
+  ],
+  "dung_sai_chon": 0.002,
+  "khao_sat_phu_khong_chon": {
+   "k": 50,
+   "alpha_tren_0_5": [
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+   ]
+  }
+ },
+ "quy_tac_chon": {
+  "buoc_1": "(k1, b) theo nDCG@10 cao nhất của riêng BM25 trên lưới k1 × b",
+  "hoa_buoc_1": "so chính xác trên trung bình đầy đủ (không dung sai): nDCG@10 bằng nhau thì R@100 cao hơn, rồi k1 nhỏ hơn, rồi b nhỏ hơn (max trên lưới đã sắp tăng dần với khoá (nDCG@10, R@100))",
+  "buoc_2": "(k, α) có R@100 cao nhất trong các cấu hình có nDCG@10 không thấp hơn tham chiếu quá 0,002",
+  "hoa_buoc_2": "R@100 bằng nhau (đến 1e-12): nDCG@10 cao hơn, rồi k nhỏ hơn, rồi α nhỏ hơn",
+  "nguong_buoc_2": "đạt khi nDCG@10 ≥ nDCG@10(tham chiếu) − 0,002 − 1e-12 (src.retrieval.chon_cau_hinh)",
+  "du_phong_H3": "H3 không có α = 0 nên có thể không k nào đạt ngưỡng; khi đó lấy k có nDCG@10 cao nhất (so chính xác, hoà lấy k nhỏ hơn) và ghi chú. Ở cả hai tập trên truy vấn phát triển H3 đều đạt ngưỡng, nên nhánh này không dùng",
+  "k_rieng": "L1, L2, CA1: nDCG@10 cao nhất của riêng phương pháp; hoà (so chính xác): R@100 cao hơn, rồi k nhỏ hơn",
+  "a_T3": "nDCG@10 cao nhất của riêng T3; hoà: R@100 cao hơn, rồi a nhỏ hơn",
+  "so_sanh": "trung bình đầy đủ (float64), không làm tròn; mỗi tập chọn riêng",
+  "min_max": "theo từng truy vấn; max = min cho điểm 0 ở mọi tài liệu; kết hợp chỉ coi truy vấn rỗng khi rỗng với cả hai nguồn",
+  "rrf": "hạng tính trên toàn kho, tài liệu hoà điểm nhận cùng hạng, hằng số 60"
+ },
+ "cau_hinh": {
+  "chinh": {
+   "kho": {
+    "so_tai_lieu_sau_buoc_7": 5496,
+    "so_tu": 11220
+   },
+   "T1": {
+    "mo_ta": "tf×idf, cosine; không có tham số"
+   },
+   "T2": {
+    "k1": 1.5,
+    "b": 0.5,
+    "quy_tac": "nDCG@10 cao nhất của riêng BM25 trên lưới k1 × b (mục 4.6 bước 1)"
+   },
+   "L1": {
+    "k": 100,
+    "quy_tac": "nDCG@10 cao nhất của riêng L1 (hoà: R@100, rồi k nhỏ hơn); dùng cho cặp T2 − L1 (H2b) và cho L1 trong E1"
+   },
+   "L2": {
+    "k": 200,
+    "k1": 1.5,
+    "b": 0.5,
+    "ma_tran": "W của BM25 (k1, b của T2), mỗi cột chuẩn hoá về độ dài 1 (src.retrieval.ma_tran_l2)",
+    "truy_van": "vector 0/1 của BM25, chiếu U_kᵀq, cosine với Σ_k v_j (src.retrieval.diem_l2)",
+    "quy_tac": "nDCG@10 cao nhất của riêng L2 (hoà: R@100, rồi k nhỏ hơn); mức Bổ trợ, mô tả kèm L2 − L1, không thuộc họ Holm nào"
+   },
+   "H1": {
+    "k": 100,
+    "alpha": 0.5,
+    "tham_chieu": "T1",
+    "quy_tac": "mục 4.6 bước 2 với T1 làm tham chiếu"
+   },
+   "H2": {
+    "k": 100,
+    "alpha": 0.5,
+    "k1": 1.5,
+    "b": 0.5,
+    "tham_chieu": "T2",
+    "quy_tac": "mục 4.6 bước 2: R@100 cao nhất trong các cấu hình có nDCG@10 ≥ nDCG@10(T2) − 0,002"
+   },
+   "H3": {
+    "k": 100,
+    "hang_so_rrf": 60,
+    "tham_chieu": "T2",
+    "quy_tac": "mục 4.6 bước 2 trên lưới k, BM25 làm tham chiếu (như ngày 13); nếu không k nào đạt ngưỡng thì lấy k có nDCG@10 cao nhất và ghi chú",
+    "dat_nguong": true
+   },
+   "CA1": {
+    "k": 100,
+    "F": "số đếm thô tài liệu × từ (sau tiền xử lý)",
+    "quy_tac": "nDCG@10 cao nhất của riêng CA1 (hoà: R@100, rồi k nhỏ hơn), như L1 trong H2b"
+   },
+   "CA2": {
+    "k": 100,
+    "alpha": 0.5,
+    "k1": 1.5,
+    "b": 0.5,
+    "tham_chieu": "T2",
+    "quy_tac": "mục 4.6 bước 2, BM25 làm tham chiếu"
+   },
+   "T3": {
+    "a": 0.7,
+    "so_lang_gieng": 20,
+    "tol_cg": 1e-06,
+    "b": "điểm BM25 của T2 (k1, b đã chọn)",
+    "quy_tac": "nDCG@10 cao nhất của riêng T3 (hoà: R@100 cao hơn, rồi a nhỏ hơn), mục 4.8"
+   },
+   "E1": {
+    "tai_lieu": "bài còn lại sau bước 7 ở cả hai chế độ (cùng tài liệu, cùng truy vấn)",
+    "so_tai_lieu_chung_phat_trien": 5446,
+    "T2_va_H2_co_dinh": {
+     "k1": 1.5,
+     "b": 0.5,
+     "k": 100,
+     "alpha": 0.5,
+     "ghi_chu": "cấu hình chọn ở tiêu đề kèm tóm tắt, dùng cho cả hai chế độ"
+    },
+    "L1_k_theo_che_do": {
+     "tieu_de": 800,
+     "tieu_de_tom_tat": 100
+    },
+    "nguong_df_theo_che_do": {
+     "tieu_de": 0.1,
+     "tieu_de_tom_tat": 0.5
+    },
+    "phuong_an_chinh_H2c": "H2c: (T2_co_dinh - L1_chon)_tieu_de - (T2_co_dinh - L1_chon)_tom_tat",
+    "do_nhay": [
+     "T2_co_dinh - L1_k100",
+     "T2_co_dinh - L1_co_dinh"
+    ],
+    "cau_hinh_chon_rieng_moi_che_do_mo_ta": {
+     "tieu_de": {
+      "T2": {
+       "k1": 0.9,
+       "b": 0.5
+      },
+      "L1": {
+       "k": 800
+      },
+      "H2": {
+       "k": 100,
+       "alpha": 0.2
+      }
+     },
+     "tieu_de_tom_tat": {
+      "T2": {
+       "k1": 1.5,
+       "b": 0.5
+      },
+      "L1": {
+       "k": 100
+      },
+      "H2": {
+       "k": 100,
+       "alpha": 0.5
+      }
+     }
+    }
+   },
+   "P1": {
+    "ket_luan": "giữ stemming",
+    "cau_hinh": "không stemming, cùng ngưỡng df 0,5, với cấu hình cố định của tập: T1; T2 (k1, b của tập); L1_co_dinh ở k của H2 (không phải k chọn riêng của L1) và L1 ở k = 100; H2 (k, α của tập)",
+    "L1_co_dinh_k": 100,
+    "so_voi": "bản có stemming cùng cấu hình: T1, T2, L1 ở k của H2, L1 k = 100, H2"
+   }
+  },
+  "mo_rong": {
+   "kho": {
+    "so_tai_lieu_sau_buoc_7": 11677,
+    "so_tu": 20623
+   },
+   "T1": {
+    "mo_ta": "tf×idf, cosine; không có tham số"
+   },
+   "T2": {
+    "k1": 0.9,
+    "b": 0.75,
+    "quy_tac": "nDCG@10 cao nhất của riêng BM25 trên lưới k1 × b (mục 4.6 bước 1)"
+   },
+   "L1": {
+    "k": 800,
+    "quy_tac": "nDCG@10 cao nhất của riêng L1 (hoà: R@100, rồi k nhỏ hơn); dùng cho cặp T2 − L1 (H2b) và cho L1 trong E1"
+   },
+   "L2": {
+    "k": 800,
+    "k1": 0.9,
+    "b": 0.75,
+    "ma_tran": "W của BM25 (k1, b của T2), mỗi cột chuẩn hoá về độ dài 1 (src.retrieval.ma_tran_l2)",
+    "truy_van": "vector 0/1 của BM25, chiếu U_kᵀq, cosine với Σ_k v_j (src.retrieval.diem_l2)",
+    "quy_tac": "nDCG@10 cao nhất của riêng L2 (hoà: R@100, rồi k nhỏ hơn); mức Bổ trợ, mô tả kèm L2 − L1, không thuộc họ Holm nào"
+   },
+   "H1": {
+    "k": 100,
+    "alpha": 0.5,
+    "tham_chieu": "T1",
+    "quy_tac": "mục 4.6 bước 2 với T1 làm tham chiếu"
+   },
+   "H2": {
+    "k": 100,
+    "alpha": 0.5,
+    "k1": 0.9,
+    "b": 0.75,
+    "tham_chieu": "T2",
+    "quy_tac": "mục 4.6 bước 2: R@100 cao nhất trong các cấu hình có nDCG@10 ≥ nDCG@10(T2) − 0,002"
+   },
+   "H3": {
+    "k": 300,
+    "hang_so_rrf": 60,
+    "tham_chieu": "T2",
+    "quy_tac": "mục 4.6 bước 2 trên lưới k, BM25 làm tham chiếu (như ngày 13); nếu không k nào đạt ngưỡng thì lấy k có nDCG@10 cao nhất và ghi chú",
+    "dat_nguong": true
+   },
+   "CA1": {
+    "k": 300,
+    "F": "số đếm thô tài liệu × từ (sau tiền xử lý)",
+    "quy_tac": "nDCG@10 cao nhất của riêng CA1 (hoà: R@100, rồi k nhỏ hơn), như L1 trong H2b"
+   },
+   "CA2": {
+    "k": 300,
+    "alpha": 0.5,
+    "k1": 0.9,
+    "b": 0.75,
+    "tham_chieu": "T2",
+    "quy_tac": "mục 4.6 bước 2, BM25 làm tham chiếu"
+   },
+   "T3": {
+    "a": 0.7,
+    "so_lang_gieng": 20,
+    "tol_cg": 1e-06,
+    "b": "điểm BM25 của T2 (k1, b đã chọn)",
+    "quy_tac": "nDCG@10 cao nhất của riêng T3 (hoà: R@100 cao hơn, rồi a nhỏ hơn), mục 4.8"
+   },
+   "E1": {
+    "tai_lieu": "bài còn lại sau bước 7 ở cả hai chế độ (cùng tài liệu, cùng truy vấn)",
+    "so_tai_lieu_chung_phat_trien": 11517,
+    "T2_va_H2_co_dinh": {
+     "k1": 0.9,
+     "b": 0.75,
+     "k": 100,
+     "alpha": 0.5,
+     "ghi_chu": "cấu hình chọn ở tiêu đề kèm tóm tắt, dùng cho cả hai chế độ"
+    },
+    "L1_k_theo_che_do": {
+     "tieu_de": 800,
+     "tieu_de_tom_tat": 800
+    },
+    "nguong_df_theo_che_do": {
+     "tieu_de": 0.1,
+     "tieu_de_tom_tat": 0.5
+    },
+    "phuong_an_chinh_H2c": "H2c: (T2_co_dinh - L1_chon)_tieu_de - (T2_co_dinh - L1_chon)_tom_tat",
+    "do_nhay": [
+     "T2_co_dinh - L1_k100",
+     "T2_co_dinh - L1_co_dinh"
+    ],
+    "cau_hinh_chon_rieng_moi_che_do_mo_ta": {
+     "tieu_de": {
+      "T2": {
+       "k1": 0.9,
+       "b": 0.5
+      },
+      "L1": {
+       "k": 800
+      },
+      "H2": {
+       "k": 200,
+       "alpha": 0.1
+      }
+     },
+     "tieu_de_tom_tat": {
+      "T2": {
+       "k1": 0.9,
+       "b": 0.75
+      },
+      "L1": {
+       "k": 800
+      },
+      "H2": {
+       "k": 100,
+       "alpha": 0.5
+      }
+     }
+    }
+   },
+   "P1": {
+    "ket_luan": "giữ stemming",
+    "cau_hinh": "không stemming, cùng ngưỡng df 0,5, với cấu hình cố định của tập: T1; T2 (k1, b của tập); L1_co_dinh ở k của H2 (không phải k chọn riêng của L1) và L1 ở k = 100; H2 (k, α của tập)",
+    "L1_co_dinh_k": 100,
+    "so_voi": "bản có stemming cùng cấu hình: T1, T2, L1 ở k của H2, L1 k = 100, H2"
+   }
+  }
+ },
+ "diem_chan_bien_luoi": [
+  "chinh: L1 k = 100 ở biên dưới của lưới k",
+  "chinh: CA1 k = 100 ở biên dưới của lưới k",
+  "chinh: H3 k = 100 ở biên dưới của lưới k",
+  "chinh: H1 k = 100 ở biên dưới của lưới k",
+  "chinh: H1 α = 0.5 ở biên trên của lưới α (điểm chặn của lưới, mục 4.6)",
+  "chinh: H2 k = 100 ở biên dưới của lưới k",
+  "chinh: H2 α = 0.5 ở biên trên của lưới α (điểm chặn của lưới, mục 4.6)",
+  "chinh: CA2 k = 100 ở biên dưới của lưới k",
+  "chinh: CA2 α = 0.5 ở biên trên của lưới α (điểm chặn của lưới, mục 4.6)",
+  "chinh: E1 (tieu_de) L1 k = 800 ở biên trên của lưới k",
+  "chinh: E1 (tieu_de_tom_tat) L1 k = 100 ở biên dưới của lưới k",
+  "mo_rong: L1 k = 800 ở biên trên của lưới k",
+  "mo_rong: L2 k = 800 ở biên trên của lưới k",
+  "mo_rong: H1 k = 100 ở biên dưới của lưới k",
+  "mo_rong: H1 α = 0.5 ở biên trên của lưới α (điểm chặn của lưới, mục 4.6)",
+  "mo_rong: H2 k = 100 ở biên dưới của lưới k",
+  "mo_rong: H2 α = 0.5 ở biên trên của lưới α (điểm chặn của lưới, mục 4.6)",
+  "mo_rong: CA2 α = 0.5 ở biên trên của lưới α (điểm chặn của lưới, mục 4.6)",
+  "mo_rong: E1 (tieu_de) L1 k = 800 ở biên trên của lưới k",
+  "mo_rong: E1 (tieu_de_tom_tat) L1 k = 800 ở biên trên của lưới k"
+ ],
+ "danh_gia": {
+  "chi_so": {
+   "nDCG@10": "độ lợi nhị phân, mẫu là DCG lý tưởng với min(10, R)",
+   "P@10": "mẫu luôn là 10",
+   "R@100": "chia cho min(100, R)"
+  },
+  "do_sau_xep_hang": 100,
+  "ten_chi_so": [
+   "P@10",
+   "R@100",
+   "nDCG@10"
+  ],
+  "pha_hoa": {
+   "cach": "hoán vị ngẫu nhiên cố định của kho",
+   "seed": 0
+  },
+  "truy_van_rong": "mọi chỉ số bằng 0, vẫn tính vào trung bình",
+  "bootstrap": {
+   "loai": "theo cụm tạp chí, phương pháp phân vị",
+   "so_lan": 10000,
+   "seed": 20261228,
+   "muc": 0.95,
+   "kem": "bootstrap theo truy vấn chỉ báo kèm"
+  },
+  "hoan_vi": {
+   "loai": "theo cặp, đổi dấu tổng chênh của từng tạp chí, hai phía, p = (1 + #)/(B + 1)",
+   "so_lan": 10000,
+   "seed": 20261228
+  },
+  "holm": {
+   "cap_chinh": [
+    {
+     "cap": "T2 − T1",
+     "chi_so": "nDCG@10",
+     "gia_thuyet": "H2a",
+     "chieu": "> 0",
+     "nguon_chieu": "đề cương mục 2, RQ2: BM25 tốt hơn TF-IDF ở nDCG@10"
+    },
+    {
+     "cap": "T2 − L1",
+     "chi_so": "nDCG@10",
+     "gia_thuyet": "H2b",
+     "L1": "k chọn riêng của tập",
+     "chieu": "> 0",
+     "nguon_chieu": "đề cương mục 2, RQ2: LSA thuần kém BM25 ở nDCG@10"
+    },
+    {
+     "cap": "H2 − T2",
+     "chi_so": "R@100",
+     "gia_thuyet": "H3",
+     "chieu": "> 0",
+     "nguon_chieu": "đề cương mục 2, RQ3: kết hợp tăng R@100 mà không làm giảm nDCG@10 quá 0,005"
+    },
+    {
+     "cap": "H2 − H1",
+     "chi_so": "nDCG@10",
+     "gia_thuyet": "đóng góp của BM25",
+     "chieu": "> 0",
+     "nguon_chieu": "đề cương 5.1 (H1: tách đóng góp của BM25): thay tf×idf bằng BM25 trong kết hợp tốt hơn"
+    }
+   ],
+   "cap_bo_tro_hieu_chinh_rieng": [
+    {
+     "cap": "CA1 − L1",
+     "chi_so": "nDCG@10",
+     "chieu": "> 0",
+     "nguon_chieu": "đề cương 5.1: loại ảnh hưởng của tổng hàng và cột có giúp LSA không"
+    },
+    {
+     "cap": "CA2 − T2",
+     "chi_so": "R@100",
+     "chieu": "> 0",
+     "nguon_chieu": "đề cương 5.1: BM25 + CA có hơn BM25 không"
+    }
+   ],
+   "bao_rieng_khong_hieu_chinh": [
+    {
+     "cap": "T3 − T2",
+     "chi_so": [
+      "R@100",
+      "nDCG@10"
+     ],
+     "cau_hoi": "tăng R@100 mà không cần SVD"
+    },
+    {
+     "cap": "H3 − T2",
+     "chi_so": [
+      "R@100",
+      "nDCG@10"
+     ],
+     "cau_hoi": "RRF so với BM25"
+    },
+    {
+     "cap": "L2 − L1",
+     "chi_so": [
+      "nDCG@10",
+      "R@100"
+     ],
+     "cau_hoi": "trọng số đầu vào của LSA"
+    },
+    {
+     "muc": "E1 (H2c)",
+     "chi_so": [
+      "nDCG@10",
+      "R@100"
+     ],
+     "so_sanh": "(T2_co_dinh − L1_chon)_tiêu đề − (T2_co_dinh − L1_chon)_tóm tắt; kèm từng phương pháp tóm tắt − tiêu đề và độ nhạy với L1 k = 100"
+    },
+    {
+     "muc": "P1",
+     "chi_so": [
+      "nDCG@10",
+      "R@100"
+     ],
+     "so_sanh": "không stemming − stemming, từng phương pháp"
+    },
+    {
+     "muc": "độ nhạy theo k",
+     "chi_so": [
+      "nDCG@10"
+     ],
+     "so_sanh": "T2 − L1 ở mọi k, chỉ mô tả"
+    }
+   ],
+   "pham_vi_ho": "mỗi tập là một họ riêng: 4 cặp chính hiệu chỉnh với m = 4 trong tập chính và riêng m = 4 trong tập mở rộng; 2 cặp bổ trợ hiệu chỉnh riêng với m = 2 trong từng tập (quyết định của sinh viên, 19/12/2026). Không có quy tắc kết luận gộp hai tập; hai tập báo cạnh nhau.",
+   "m": {
+    "cap_chinh": 4,
+    "cap_bo_tro": 2
+   },
+   "p_vao_holm": "p hoán vị hai phía của đúng chỉ số ghi ở từng cặp"
+  },
+  "dieu_kien_H3": {
+   "cap": "H2 − T2",
+   "chi_so": "nDCG@10",
+   "dat_khi": "cận dưới CI 95% bootstrap cụm > −0,005",
+   "nguong": -0.005
+  },
+  "ket_luan_ci_rong": "chưa đủ bằng chứng, không phải không có khác biệt",
+  "muc_y_nghia": 0.05,
+  "quy_tac_ket_luan": {
+   "ap_dung": "6 cặp trong hai họ Holm của mỗi tập; số đầy đủ (không làm tròn); CI là CI 95% bootstrap cụm",
+   "tieu_chi": "tiêu chí quyết định duy nhất là p sau Holm; CI cụm 95% (chưa hiệu chỉnh) chỉ để ghi lý do",
+   "thu_tu": "xét điều kiện H3 trước, rồi đến p sau Holm",
+   "khong_dat_H3": "cặp H2 − T2 (R@100): cận dưới CI cụm nDCG@10 của H2 − T2 không > −0,005 → \"không đạt (hỏng điều kiện nDCG@10)\"",
+   "dat": "p_holm ≤ muc_y_nghia và chênh A − B > 0 (với H3: thêm điều kiện nDCG@10 đạt)",
+   "nguoc_gia_thuyet": "p_holm ≤ muc_y_nghia và chênh < 0",
+   "chua_du_bang_chung": "p_holm > muc_y_nghia, bất kể CI. Nếu CI cụm 95% chưa hiệu chỉnh không chứa 0 thì lý do ghi \"CI cụm chưa hiệu chỉnh không chứa 0 nhưng p sau Holm > 0,05; hai phương pháp khác nhau\"; nếu chênh < 0 thì lý do ghi chiều ngược",
+   "bao_rieng": "các mục báo riêng không có kết luận đạt/không đạt; chỉ báo chênh, CI, p chưa hiệu chỉnh",
+   "ham": "results/kiem_thu/_cham_khoa.py::ket_luan"
+  }
+ },
+ "nhan": {
+  "dinh_nghia": "cùng tạp chí sau gộp tên",
+  "ham": "src.evaluation.nhan_danh_gia",
+  "bang_gop": "configs/gop_tap_chi.csv",
+  "so_cap_gop": 4,
+  "dung_cho": "ma trận liên quan và cụm tạp chí của bootstrap, hoán vị"
+ },
+ "tai_lap": {
+  "file": "results/khoa/tai_lap.json",
+  "commit": "1341c3c5e36750218be2ec6c68073bd7a570772d",
+  "ket_qua": {
+   "giong_het": 31,
+   "trung_byte": 6
+  },
+  "ghi_chu": "chạy lại từ docs.json và tóm tắt đã lưu trong một container mới; json/csv giống hệt"
+ },
+ "nguon_so_lieu": {
+  "quet": "results/ket_hop/quet_phat_trien.json",
+  "e1": "results/ket_hop/e1_phat_trien.json",
+  "p1": "results/ket_hop/p1_phat_trien.json",
+  "ca": "results/ca/ca_phat_trien.json",
+  "l1": "results/l1/l1_phat_trien.json",
+  "danh_gia": "results/danh_gia/danh_gia_t1_t2_phat_trien.json",
+  "l2": "results/l2/l2_phat_trien.json",
+  "e1_day_du": "results/khoa/e1_l1_day_du.json"
+ },
+ "cham_tay": {
+  "nguon": "đề cương 5.4; truy vấn ở configs/truy_van_cham_tay.csv (6 câu, viết trước khi xem kết quả)",
+  "kho": "mo_rong",
+  "ly_do_kho": "6 câu thuộc 6 lĩnh vực (y khoa đến lịch sử); kho mở rộng có nhiều tạp chí hơn và gấp đôi số bài nên ít câu không có bài liên quan; kho là bài của tập mở rộng trừ mọi truy vấn phát triển và kiểm thử của tập mở rộng, như khi chấm tự động",
+  "luu_y_kho": "kho mở rộng vẫn chứa bài của các truy vấn kiểm thử TẬP CHÍNH dưới dạng tài liệu (chúng chỉ bị bỏ khỏi kho của tập chính). Chấm tay diễn ra sau tag, với câu truy vấn tự viết, không dùng nhãn tạp chí của các bài đó, nên không ảnh hưởng tham số đã khoá",
+  "phuong_phap": {
+   "T2": {
+    "k1": 0.9,
+    "b": 0.75
+   },
+   "L1": {
+    "k": 800
+   },
+   "H2": {
+    "k": 100,
+    "alpha": 0.5
+   },
+   "ghi_chu": "đúng cấu hình khoá của tập mở rộng; tiền xử lý tiêu đề kèm tóm tắt, ngưỡng df 0,5; câu truy vấn đi qua bien_doi_truy_van như một tiêu đề"
+  },
+  "top": 10,
+  "so_cap_toi_da": 180,
+  "gop": "hợp top 10 của ba phương pháp theo từng truy vấn, bỏ cặp (truy vấn, DOI) trùng; số cặp ≤ 180",
+  "xao_tron": {
+   "seed": 20260105,
+   "cach": "numpy.random.default_rng(seed).permutation trên danh sách cặp đã sắp theo (mã truy vấn, DOI); file cho người chấm không có tên phương pháp hay hạng"
+  },
+  "cham_lai": {
+   "so_cap": 30,
+   "seed": 20260111,
+   "sau_it_nhat_ngay": 5,
+   "kappa": "có trọng số bậc hai",
+   "cach_rut": "numpy.random.default_rng(20260111).choice(n, 30, replace=False) trên danh sách n cặp đã sắp theo (mã truy vấn, DOI); người chấm không xem nhãn lần đầu"
+  },
+  "thang": {
+   "0": "không liên quan",
+   "1": "liên quan một phần",
+   "2": "rất liên quan"
+  },
+  "noi_luu": "file cặp có tiêu đề và tóm tắt chỉ lưu ở /data/tom_tat/cham_tay/; repo chỉ lưu mã truy vấn, DOI, nhãn và bảng ánh xạ phương pháp (mở sau khi chấm xong)",
+  "chi_so": "nDCG@10 (độ lợi 0, 1, 2) và P@10 (nhãn ≥ 1) trên nhãn lần chấm đầu"
+ },
+ "cau_hoi_can_xac_nhan_truoc_tag": [],
+ "chay_kiem_thu": {
+  "so_lan": 1,
+  "dieu_kien": "tag bắt buộc là khoa-cau-hinh (KHOA_TAG khác thì dừng); script vỏ trùng bản ở tag; worktree ../SVD_Citation_khoa ở đúng commit của tag và sạch; nhãn image svd-citation:khoa trùng moi_truong.image_id; container gắn worktree (không đòi HEAD = tag hay cây chính sạch); worktree này chỉ dùng cho tập kiểm thử; docker ps -q rỗng trước khi chấm (có container đang chạy thì dừng)",
+  "chay_kho": "sh results/kiem_thu/_chay_cham_khoa.sh \"<ghi chú máy>\" chay_kho (dựng worktree riêng ../SVD_Citation_khoa_thu, kiểm tag, worktree và image, chấm truy vấn phát triển, chép kết quả về results/kiem_thu/chay_kho/ rồi xoá worktree thử); chế độ kiem_tra chỉ kiểm, dừng trước docker",
+  "lenh": "git show khoa-cau-hinh:results/kiem_thu/_chay_cham_khoa.sh > ../_chay_cham_khoa_tag.sh (trong Git Bash); sh ../_chay_cham_khoa_tag.sh \"<ghi chú máy>\" kiem_thu (chạy từ thư mục repo chính; dùng bản script vỏ lấy từ tag, script tự so blob của chính nó với tag)",
+  "script": "results/kiem_thu/_cham_khoa.py",
+  "vo": "results/kiem_thu/_chay_cham_khoa.sh",
+  "chay_thu_phat_trien": "results/kiem_thu/doi_chieu_phat_trien.json",
+  "chay_lai": "Lỗi kỹ thuật trước khi in số (OOM, mất điện, lỗi môi trường) thì được chạy lại đúng một lần trên worktree dựng mới; xoá worktree cũ bằng `git worktree remove --force`; ghi cả hai lần vào `_may.log`. Có file đánh dấu results/kiem_thu/kiem_thu/_da_bat_dau_cham mà không có file cham_khoa_kiem_thu* nào (ở cây chính hay trong worktree) và log không có dòng số chỉ số (dòng bắt đầu bằng SO_CHI_SO) thì được chạy lại một lần bằng --dung_lai. Có bất kỳ file số nào thì không chạy lại. Script vỏ tự kiểm các điều kiện này. _cham_khoa.py chấm xong cả hai tập rồi mới ghi mọi file số (csv, json) và in dòng SO_CHI_SO, nên hỏng giữa chừng thì không có số nào.",
+  "lenh_chay_lai": "sh ../_chay_cham_khoa_tag.sh \"<ghi chú máy>\" kiem_thu --dung_lai",
+  "image": "svd-citation:khoa: nhãn gắn lúc gắn tag (docker tag <image_id> svd-citation:khoa), ID phải trùng moi_truong.image_id; không xoá nhãn này trước ngày 20",
+  "service": "cham trong compose.yaml (mọi /data chỉ đọc)",
+  "du_phong_image": "lúc gắn tag: docker save svd-citation:khoa -o ../SVD_Citation_image_khoa.tar (ngoài repo) và ghi SHA-256 của file tar. Mất nhãn thì kiểm SHA-256 của file, docker load -i ../SVD_Citation_image_khoa.tar rồi docker tag <image_id> svd-citation:khoa; ID phải trùng moi_truong.image_id. Không build lại image",
+  "luu_y": "script chỉ đọc cấu hình trong file này, không có nhánh chọn tham số; kiểm SHA truy vấn, SHA dữ liệu, blob mã, môi trường và tag trước khi chấm"
+ }
+}

@@ -24,7 +24,23 @@ services:
   lab:
     <<: *chung
     build: {context: ., target: cpu}
-    image: svd-citation:cpu
+    image: ${LAB_IMAGE:-svd-citation:cpu}   # script chấm đặt LAB_IMAGE=svd-citation:khoa (image đã khoá)
+
+  # Chỉ để chấm cấu hình khoá (results/kiem_thu/_chay_cham_khoa.sh): mọi /data chỉ đọc, không build.
+  # Ghi kết quả vào results/kiem_thu/ của thư mục gắn ở /lab (worktree của tag).
+  cham:
+    working_dir: /lab
+    image: ${LAB_IMAGE:-svd-citation:cpu}
+    volumes:
+      - .:/lab
+      - ../DATA:/data/goc:ro
+      - ../du_lieu_nho:/data/nho:ro
+      - ../parquet_103gb:/data/day_du:ro
+      - ../du_lieu_day_du:/data/tham_do/day_du:ro
+      - ../thuc_nghiem_tham_do:/data/tham_do/ma:ro
+      - ../tom_tat:/data/tom_tat:ro
+    mem_limit: 6g
+    profiles: [cham]
 
   demo:
     <<: *chung

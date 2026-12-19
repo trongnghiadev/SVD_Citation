@@ -223,6 +223,28 @@ def truy_van_rong_lsa(m: TfIdf, lsa: LSA, truy_van: Sequence[Sequence[str]]) -> 
     return lsa.truy_van_rong(m.bien_doi_truy_van(truy_van))
 
 
+def ma_tran_l2(m: BM25) -> sp.csr_matrix:
+    """L2: ma trận BM25 :math:`W` (từ × tài liệu) của ``m`` với :math:`(k_1,b)` hiện tại, mỗi cột chuẩn hoá về độ
+    dài 1: :math:`\\tilde W=W\\,\\mathrm{diag}(1/\\|w_j\\|)` (đề cương mục 5.1, thí nghiệm L2).
+
+    Song song với L1: L1 phân tích :math:`A` (tf×idf, cột độ dài 1) và chiếu truy vấn tf×idf; L2 phân tích
+    :math:`\\tilde W` và chiếu **vector truy vấn của BM25** (0/1, ``BM25.bien_doi_truy_van``), tức đúng phía truy
+    vấn của :math:`s=W^Tq`. Khi giữ đủ hạng, cosine LSA trên :math:`\\tilde W` bằng
+    :math:`\\tilde w_j^Tq/\\|q'\\|` với :math:`q'` là hình chiếu của :math:`q` lên không gian cột, tức thứ hạng của
+    BM25 trên tài liệu đã chuẩn hoá độ dài; L2 ở *k* nhỏ là bản giảm chiều của nó, như L1 đối với T1.
+    Cột độ dài 0 (tài liệu không còn từ nào) giữ 0.
+    """
+    if m.W is None:
+        raise RuntimeError("BM25 chưa hoc()")
+    from src.weighting import chuan_hoa_cot
+    return chuan_hoa_cot(m.W)
+
+
+def diem_l2(m: BM25, lsa: LSA, truy_van: Sequence[Sequence[str]]) -> np.ndarray:
+    """L2: cosine LSA giữa vector 0/1 của truy vấn và tài liệu; ``lsa`` phải học trên ``ma_tran_l2(m)``."""
+    return lsa.diem(m.bien_doi_truy_van(truy_van))
+
+
 # ---------------------------------------------------------------------------
 # Top k bằng argpartition
 # ---------------------------------------------------------------------------

@@ -244,7 +244,8 @@ def ket_qua_that(docs, tap, bang):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--tap", choices=("phat_trien", "kiem_thu"), default="phat_trien")
+    ap.add_argument("--tap", choices=("phat_trien",), default="phat_trien",
+                    help="chỉ truy vấn phát triển: script này chọn tham số trên tập được truyền vào; tập kiểm thử chỉ chấm bằng results/kiem_thu/_cham_khoa.py (cấu hình khoá)")
     a = ap.parse_args()
     if a.tap != "phat_trien" and not co_tag_khoa():
         raise SystemExit("Từ chối: chưa có tag khoa-cau-hinh; chỉ chạy phần phát triển (đề cương mục 3.5).")

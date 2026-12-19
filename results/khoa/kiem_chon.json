@@ -1,0 +1,605 @@
+{
+ "ghi_chu": "áp lại quy tắc trên trung bình làm tròn 4 chữ số; chọn thật dùng số đầy đủ; sat_nhau: khoảng cách < 0.0002",
+ "canh_bao_lam_tron": [],
+ "ket_qua": {
+  "chinh": {
+   "T2": {
+    "chon": [
+     1.5,
+     0.5
+    ],
+    "nDCG@10": 0.1959,
+    "R@100": 0.1247,
+    "thu_hai": [
+     0.9,
+     0.5
+    ],
+    "nDCG@10_thu_hai": 0.1958,
+    "khoang_cach_nDCG@10": 0.0001,
+    "sat_nhau": true,
+    "script_chon": [
+     1.5,
+     0.5
+    ],
+    "khop_script": true
+   },
+   "L1": {
+    "chon": 100,
+    "nDCG@10": 0.1931,
+    "R@100": 0.1853,
+    "thu_hai": 300,
+    "nDCG@10_thu_hai": 0.193,
+    "khoang_cach_nDCG@10": 0.0001,
+    "sat_nhau": true,
+    "script_chon": 100,
+    "khop_script": true
+   },
+   "H1": {
+    "chon": [
+     100,
+     0.5
+    ],
+    "R@100": 0.1699,
+    "nDCG@10": 0.2096,
+    "so_dat": 30,
+    "so_cau_hinh": 30,
+    "nguong_ndcg": 0.181,
+    "du_tren_nguong_nDCG@10": 0.0286,
+    "thu_hai": [
+     100,
+     0.4
+    ],
+    "R@100_thu_hai": 0.1625,
+    "khoang_cach_R@100": 0.0074,
+    "sat_nhau": false,
+    "cau_hinh_sat_nguong": [],
+    "script_chon": [
+     100,
+     0.5
+    ],
+    "khop_script": true
+   },
+   "H2": {
+    "chon": [
+     100,
+     0.5
+    ],
+    "R@100": 0.1654,
+    "nDCG@10": 0.2141,
+    "so_dat": 30,
+    "so_cau_hinh": 30,
+    "nguong_ndcg": 0.1939,
+    "du_tren_nguong_nDCG@10": 0.0202,
+    "thu_hai": [
+     100,
+     0.4
+    ],
+    "R@100_thu_hai": 0.1581,
+    "khoang_cach_R@100": 0.0073,
+    "sat_nhau": false,
+    "cau_hinh_sat_nguong": [],
+    "script_chon": [
+     100,
+     0.5
+    ],
+    "khop_script": true
+   },
+   "H3": {
+    "chon": 100,
+    "R@100": 0.1689,
+    "nDCG@10": 0.2097,
+    "so_dat": 5,
+    "so_cau_hinh": 5,
+    "nguong_ndcg": 0.1939,
+    "du_tren_nguong_nDCG@10": 0.0158,
+    "thu_hai": 200,
+    "R@100_thu_hai": 0.1586,
+    "khoang_cach_R@100": 0.0103,
+    "sat_nhau": false,
+    "cau_hinh_sat_nguong": [],
+    "script_chon": 100,
+    "khop_script": true
+   },
+   "CA1": {
+    "chon": 100,
+    "nDCG@10": 0.2218,
+    "R@100": 0.2154,
+    "thu_hai": 300,
+    "nDCG@10_thu_hai": 0.2191,
+    "khoang_cach_nDCG@10": 0.0027,
+    "sat_nhau": false,
+    "script_chon": 100,
+    "khop_script": true
+   },
+   "CA2": {
+    "chon": [
+     100,
+     0.5
+    ],
+    "R@100": 0.1937,
+    "nDCG@10": 0.232,
+    "so_dat": 30,
+    "so_cau_hinh": 30,
+    "nguong_ndcg": 0.1939,
+    "du_tren_nguong_nDCG@10": 0.0381,
+    "thu_hai": [
+     200,
+     0.5
+    ],
+    "R@100_thu_hai": 0.1863,
+    "khoang_cach_R@100": 0.0074,
+    "sat_nhau": false,
+    "cau_hinh_sat_nguong": [],
+    "script_chon": [
+     100,
+     0.5
+    ],
+    "khop_script": true
+   },
+   "T3": {
+    "chon": 0.7,
+    "nDCG@10": 0.2133,
+    "R@100": 0.1518,
+    "thu_hai": 0.5,
+    "nDCG@10_thu_hai": 0.2092,
+    "khoang_cach_nDCG@10": 0.0041,
+    "sat_nhau": false,
+    "script_chon": 0.7,
+    "khop_script": true
+   },
+   "L2": {
+    "chon": 200,
+    "nDCG@10": 0.1734,
+    "R@100": 0.1541,
+    "thu_hai": 100,
+    "nDCG@10_thu_hai": 0.1725,
+    "khoang_cach_nDCG@10": 0.0009,
+    "sat_nhau": false,
+    "script_chon": 200,
+    "khop_script": true
+   },
+   "E1_tieu_de_L1": {
+    "chon": 800,
+    "nDCG@10": 0.1256,
+    "R@100": 0.0908,
+    "thu_hai": 500,
+    "nDCG@10_thu_hai": 0.1164,
+    "khoang_cach_nDCG@10": 0.0092,
+    "sat_nhau": false,
+    "script_chon": 800,
+    "khop_script": true,
+    "khop_day_du": true,
+    "nDCG@10_day_du": {
+     "100": {
+      "P@10": 0.0886,
+      "R@100": 0.08312181438454985,
+      "nDCG@10": 0.09395132320355523
+     },
+     "200": {
+      "P@10": 0.0994,
+      "R@100": 0.0882764481715316,
+      "nDCG@10": 0.104202520810898
+     },
+     "300": {
+      "P@10": 0.10479999999999999,
+      "R@100": 0.08874656387304677,
+      "nDCG@10": 0.10670589312846004
+     },
+     "500": {
+      "P@10": 0.11120000000000001,
+      "R@100": 0.08870491398892548,
+      "nDCG@10": 0.11641710519574323
+     },
+     "800": {
+      "P@10": 0.12120000000000002,
+      "R@100": 0.09078680494091886,
+      "nDCG@10": 0.12557773533351763
+     }
+    },
+    "chenh_day_du_hang_1_tru_hang_2": 0.009160630137774392
+   },
+   "E1_tieu_de_H2": {
+    "chon": [
+     100,
+     0.2
+    ],
+    "R@100": 0.0954,
+    "nDCG@10": 0.148,
+    "so_dat": 15,
+    "so_cau_hinh": 30,
+    "nguong_ndcg": 0.1449,
+    "du_tren_nguong_nDCG@10": 0.0031,
+    "thu_hai": [
+     200,
+     0.2
+    ],
+    "R@100_thu_hai": 0.0945,
+    "khoang_cach_R@100": 0.0009,
+    "sat_nhau": false,
+    "cau_hinh_sat_nguong": [],
+    "script_chon": [
+     100,
+     0.2
+    ],
+    "khop_script": true
+   },
+   "E1_tieu_de_tom_tat_L1": {
+    "chon": 100,
+    "nDCG@10": 0.1946,
+    "R@100": 0.1866,
+    "thu_hai": 300,
+    "nDCG@10_thu_hai": 0.1946,
+    "khoang_cach_nDCG@10": 0.0,
+    "sat_nhau": true,
+    "script_chon": 100,
+    "khop_script": true,
+    "khop_day_du": true,
+    "nDCG@10_day_du": {
+     "100": {
+      "P@10": 0.19419999999999998,
+      "R@100": 0.18659553055597553,
+      "nDCG@10": 0.19457722519364148
+     },
+     "200": {
+      "P@10": 0.19140000000000001,
+      "R@100": 0.1735012792117842,
+      "nDCG@10": 0.19360711677739806
+     },
+     "300": {
+      "P@10": 0.18939999999999999,
+      "R@100": 0.1626315409895774,
+      "nDCG@10": 0.19457555627567705
+     },
+     "500": {
+      "P@10": 0.1824,
+      "R@100": 0.15166797175346075,
+      "nDCG@10": 0.18800237628586347
+     },
+     "800": {
+      "P@10": 0.1802,
+      "R@100": 0.14234252445612758,
+      "nDCG@10": 0.18727483845143084
+     }
+    },
+    "chenh_day_du_hang_1_tru_hang_2": 1.6689179644369112e-06
+   },
+   "E1_tieu_de_tom_tat_H2": {
+    "chon": [
+     100,
+     0.5
+    ],
+    "R@100": 0.1657,
+    "nDCG@10": 0.2143,
+    "so_dat": 30,
+    "so_cau_hinh": 30,
+    "nguong_ndcg": 0.1949,
+    "du_tren_nguong_nDCG@10": 0.0194,
+    "thu_hai": [
+     100,
+     0.4
+    ],
+    "R@100_thu_hai": 0.1585,
+    "khoang_cach_R@100": 0.0072,
+    "sat_nhau": false,
+    "cau_hinh_sat_nguong": [],
+    "script_chon": [
+     100,
+     0.5
+    ],
+    "khop_script": true
+   }
+  },
+  "mo_rong": {
+   "T2": {
+    "chon": [
+     0.9,
+     0.75
+    ],
+    "nDCG@10": 0.1296,
+    "R@100": 0.1116,
+    "thu_hai": [
+     1.2,
+     0.75
+    ],
+    "nDCG@10_thu_hai": 0.1291,
+    "khoang_cach_nDCG@10": 0.0005,
+    "sat_nhau": false,
+    "script_chon": [
+     0.9,
+     0.75
+    ],
+    "khop_script": true
+   },
+   "L1": {
+    "chon": 800,
+    "nDCG@10": 0.1176,
+    "R@100": 0.1279,
+    "thu_hai": 500,
+    "nDCG@10_thu_hai": 0.1145,
+    "khoang_cach_nDCG@10": 0.0031,
+    "sat_nhau": false,
+    "script_chon": 800,
+    "khop_script": true
+   },
+   "H1": {
+    "chon": [
+     100,
+     0.5
+    ],
+    "R@100": 0.1392,
+    "nDCG@10": 0.1307,
+    "so_dat": 30,
+    "so_cau_hinh": 30,
+    "nguong_ndcg": 0.1097,
+    "du_tren_nguong_nDCG@10": 0.021,
+    "thu_hai": [
+     100,
+     0.4
+    ],
+    "R@100_thu_hai": 0.1358,
+    "khoang_cach_R@100": 0.0034,
+    "sat_nhau": false,
+    "cau_hinh_sat_nguong": [],
+    "script_chon": [
+     100,
+     0.5
+    ],
+    "khop_script": true
+   },
+   "H2": {
+    "chon": [
+     100,
+     0.5
+    ],
+    "R@100": 0.1382,
+    "nDCG@10": 0.1372,
+    "so_dat": 30,
+    "so_cau_hinh": 30,
+    "nguong_ndcg": 0.1276,
+    "du_tren_nguong_nDCG@10": 0.0096,
+    "thu_hai": [
+     100,
+     0.4
+    ],
+    "R@100_thu_hai": 0.1342,
+    "khoang_cach_R@100": 0.004,
+    "sat_nhau": false,
+    "cau_hinh_sat_nguong": [],
+    "script_chon": [
+     100,
+     0.5
+    ],
+    "khop_script": true
+   },
+   "H3": {
+    "chon": 300,
+    "R@100": 0.1335,
+    "nDCG@10": 0.1277,
+    "so_dat": 3,
+    "so_cau_hinh": 5,
+    "nguong_ndcg": 0.1276,
+    "du_tren_nguong_nDCG@10": 0.0001,
+    "thu_hai": 500,
+    "R@100_thu_hai": 0.1308,
+    "khoang_cach_R@100": 0.0027,
+    "sat_nhau": false,
+    "cau_hinh_sat_nguong": [
+     300,
+     500
+    ],
+    "script_chon": 300,
+    "khop_script": true
+   },
+   "CA1": {
+    "chon": 300,
+    "nDCG@10": 0.1303,
+    "R@100": 0.1733,
+    "thu_hai": 500,
+    "nDCG@10_thu_hai": 0.1255,
+    "khoang_cach_nDCG@10": 0.0048,
+    "sat_nhau": false,
+    "script_chon": 300,
+    "khop_script": true
+   },
+   "CA2": {
+    "chon": [
+     300,
+     0.5
+    ],
+    "R@100": 0.1662,
+    "nDCG@10": 0.1493,
+    "so_dat": 30,
+    "so_cau_hinh": 30,
+    "nguong_ndcg": 0.1276,
+    "du_tren_nguong_nDCG@10": 0.0217,
+    "thu_hai": [
+     200,
+     0.5
+    ],
+    "R@100_thu_hai": 0.1634,
+    "khoang_cach_R@100": 0.0028,
+    "sat_nhau": false,
+    "cau_hinh_sat_nguong": [],
+    "script_chon": [
+     300,
+     0.5
+    ],
+    "khop_script": true
+   },
+   "T3": {
+    "chon": 0.7,
+    "nDCG@10": 0.142,
+    "R@100": 0.1383,
+    "thu_hai": 0.5,
+    "nDCG@10_thu_hai": 0.1406,
+    "khoang_cach_nDCG@10": 0.0014,
+    "sat_nhau": false,
+    "script_chon": 0.7,
+    "khop_script": true
+   },
+   "L2": {
+    "chon": 800,
+    "nDCG@10": 0.1021,
+    "R@100": 0.113,
+    "thu_hai": 500,
+    "nDCG@10_thu_hai": 0.0994,
+    "khoang_cach_nDCG@10": 0.0027,
+    "sat_nhau": false,
+    "script_chon": 800,
+    "khop_script": true
+   },
+   "E1_tieu_de_L1": {
+    "chon": 800,
+    "nDCG@10": 0.0701,
+    "R@100": 0.0702,
+    "thu_hai": 500,
+    "nDCG@10_thu_hai": 0.0608,
+    "khoang_cach_nDCG@10": 0.0093,
+    "sat_nhau": false,
+    "script_chon": 800,
+    "khop_script": true,
+    "khop_day_du": true,
+    "nDCG@10_day_du": {
+     "100": {
+      "P@10": 0.0432,
+      "R@100": 0.05150426195073051,
+      "nDCG@10": 0.04835881966352913
+     },
+     "200": {
+      "P@10": 0.04710000000000001,
+      "R@100": 0.056988812100124776,
+      "nDCG@10": 0.05079027424969393
+     },
+     "300": {
+      "P@10": 0.0522,
+      "R@100": 0.05991253990168698,
+      "nDCG@10": 0.055225449916339
+     },
+     "500": {
+      "P@10": 0.0557,
+      "R@100": 0.06628486194176177,
+      "nDCG@10": 0.060780974322033096
+     },
+     "800": {
+      "P@10": 0.0651,
+      "R@100": 0.07021332298204078,
+      "nDCG@10": 0.07013298707382669
+     }
+    },
+    "chenh_day_du_hang_1_tru_hang_2": 0.009352012751793592
+   },
+   "E1_tieu_de_H2": {
+    "chon": [
+     200,
+     0.1
+    ],
+    "R@100": 0.0818,
+    "nDCG@10": 0.0986,
+    "so_dat": 15,
+    "so_cau_hinh": 30,
+    "nguong_ndcg": 0.0961,
+    "du_tren_nguong_nDCG@10": 0.0025,
+    "thu_hai": [
+     100,
+     0.1
+    ],
+    "R@100_thu_hai": 0.0817,
+    "khoang_cach_R@100": 0.0001,
+    "sat_nhau": true,
+    "cau_hinh_sat_nguong": [],
+    "script_chon": [
+     200,
+     0.1
+    ],
+    "khop_script": true
+   },
+   "E1_tieu_de_tom_tat_L1": {
+    "chon": 800,
+    "nDCG@10": 0.1176,
+    "R@100": 0.1298,
+    "thu_hai": 500,
+    "nDCG@10_thu_hai": 0.1151,
+    "khoang_cach_nDCG@10": 0.0025,
+    "sat_nhau": false,
+    "script_chon": 800,
+    "khop_script": true,
+    "khop_day_du": true,
+    "nDCG@10_day_du": {
+     "100": {
+      "P@10": 0.096,
+      "R@100": 0.13475254169354506,
+      "nDCG@10": 0.10068797358304303
+     },
+     "200": {
+      "P@10": 0.1,
+      "R@100": 0.1351355588413635,
+      "nDCG@10": 0.10494238110417686
+     },
+     "300": {
+      "P@10": 0.1065,
+      "R@100": 0.13300751036343844,
+      "nDCG@10": 0.11054567126139639
+     },
+     "500": {
+      "P@10": 0.1078,
+      "R@100": 0.13371595891223478,
+      "nDCG@10": 0.11506032751171888
+     },
+     "800": {
+      "P@10": 0.1093,
+      "R@100": 0.1298103330101305,
+      "nDCG@10": 0.11757553855418772
+     }
+    },
+    "chenh_day_du_hang_1_tru_hang_2": 0.0025152110424688373
+   },
+   "E1_tieu_de_tom_tat_H2": {
+    "chon": [
+     100,
+     0.5
+    ],
+    "R@100": 0.1377,
+    "nDCG@10": 0.1363,
+    "so_dat": 30,
+    "so_cau_hinh": 30,
+    "nguong_ndcg": 0.1266,
+    "du_tren_nguong_nDCG@10": 0.0097,
+    "thu_hai": [
+     100,
+     0.4
+    ],
+    "R@100_thu_hai": 0.1338,
+    "khoang_cach_R@100": 0.0039,
+    "sat_nhau": false,
+    "cau_hinh_sat_nguong": [],
+    "script_chon": [
+     100,
+     0.5
+    ],
+    "khop_script": true
+   }
+  }
+ },
+ "diem_chan_bien_luoi": [
+  "chinh: L1 k = 100 ở biên dưới của lưới k",
+  "chinh: CA1 k = 100 ở biên dưới của lưới k",
+  "chinh: H3 k = 100 ở biên dưới của lưới k",
+  "chinh: H1 k = 100 ở biên dưới của lưới k",
+  "chinh: H1 α = 0.5 ở biên trên của lưới α (điểm chặn của lưới, mục 4.6)",
+  "chinh: H2 k = 100 ở biên dưới của lưới k",
+  "chinh: H2 α = 0.5 ở biên trên của lưới α (điểm chặn của lưới, mục 4.6)",
+  "chinh: CA2 k = 100 ở biên dưới của lưới k",
+  "chinh: CA2 α = 0.5 ở biên trên của lưới α (điểm chặn của lưới, mục 4.6)",
+  "chinh: E1 (tieu_de) L1 k = 800 ở biên trên của lưới k",
+  "chinh: E1 (tieu_de_tom_tat) L1 k = 100 ở biên dưới của lưới k",
+  "mo_rong: L1 k = 800 ở biên trên của lưới k",
+  "mo_rong: L2 k = 800 ở biên trên của lưới k",
+  "mo_rong: H1 k = 100 ở biên dưới của lưới k",
+  "mo_rong: H1 α = 0.5 ở biên trên của lưới α (điểm chặn của lưới, mục 4.6)",
+  "mo_rong: H2 k = 100 ở biên dưới của lưới k",
+  "mo_rong: H2 α = 0.5 ở biên trên của lưới α (điểm chặn của lưới, mục 4.6)",
+  "mo_rong: CA2 α = 0.5 ở biên trên của lưới α (điểm chặn của lưới, mục 4.6)",
+  "mo_rong: E1 (tieu_de) L1 k = 800 ở biên trên của lưới k",
+  "mo_rong: E1 (tieu_de_tom_tat) L1 k = 800 ở biên trên của lưới k"
+ ]
+}

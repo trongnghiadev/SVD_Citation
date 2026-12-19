@@ -1,0 +1,21 @@
+  chinh/nguong_10 SVD {"so_buoc": 2000, "thoi_gian_s": 138.95, "gap_tuyet_doi": {"50": 0.016783, "100": 0.0027067}, "phan_du_uoc_luong_tuyet_doi_max": 1.466e-08, "phan_du_that_tuyet_doi_max_i_le_51": 1.063e-13, "r_tren_gap_50": 8.738e-07}
+  chinh/nguong_10 L1_k50 {"P@10": 0.1904, "R@100": 0.1901, "nDCG@10": 0.1952, "so_hang_top_k_khac_xep_hang": 0}
+  chinh/nguong_10 L1_k100 {"P@10": 0.1936, "R@100": 0.1846, "nDCG@10": 0.197, "so_hang_top_k_khac_xep_hang": 0}
+  chinh/nguong_10 đối chiếu k=50 thẳng {"so_buoc": 200, "thoi_gian_s": 0.94, "phan_du_max_tuong_doi": 9.655e-09, "lech_sigma_tuong_doi_max": 1.968e-15, "sin_goc_V50_max": 1.374e-07, "so_truy_van_top100_khac": 0, "chenh_chi_so": {"nDCG@10": 0.0, "P@10": 0.0, "R@100": 0.0}}
+chinh/nguong_10 so sánh nDCG@10/R@100: {"L1_k50_tru_L1_k100": [-0.0018, 0.0055], "L1_k50_tru_T2": [0.0066, 0.0671], "L1_k50_tru_T1": [0.0129, 0.0705], "L1_k100_tru_T2": [0.0083, 0.0616]}
+  chinh/nguong_50 SVD {"so_buoc": 2000, "thoi_gian_s": 143.97, "gap_tuyet_doi": {"50": 0.0079764, "100": 0.003503}, "phan_du_uoc_luong_tuyet_doi_max": 1.071e-08, "phan_du_that_tuyet_doi_max_i_le_51": 1.104e-13, "r_tren_gap_50": 1.343e-06}
+  chinh/nguong_50 L1_k50 {"P@10": 0.1974, "R@100": 0.1921, "nDCG@10": 0.1983, "so_hang_top_k_khac_xep_hang": 0}
+  chinh/nguong_50 L1_k100 {"P@10": 0.1938, "R@100": 0.1853, "nDCG@10": 0.1931, "so_hang_top_k_khac_xep_hang": 0}
+  chinh/nguong_50 đối chiếu k=50 thẳng {"so_buoc": 200, "thoi_gian_s": 1.15, "phan_du_max_tuong_doi": 1.372e-09, "lech_sigma_tuong_doi_max": 1.943e-15, "sin_goc_V50_max": 3.65e-08, "so_truy_van_top100_khac": 0, "chenh_chi_so": {"nDCG@10": 0.0, "P@10": 0.0, "R@100": 0.0}}
+chinh/nguong_50 so sánh nDCG@10/R@100: {"L1_k50_tru_L1_k100": [0.0052, 0.0068], "L1_k50_tru_T2": [0.005, 0.0665], "L1_k50_tru_T1": [0.0154, 0.07], "L1_k100_tru_T2": [-0.0002, 0.0598]}
+  mo_rong/nguong_10 SVD {"so_buoc": 2150, "thoi_gian_s": 251.73, "gap_tuyet_doi": {"50": 0.0081521, "100": 0.0037805}, "phan_du_uoc_luong_tuyet_doi_max": 3.727e-09, "phan_du_that_tuyet_doi_max_i_le_51": 1.313e-13, "r_tren_gap_50": 4.571e-07}
+  mo_rong/nguong_10 L1_k50 {"P@10": 0.0913, "R@100": 0.1284, "nDCG@10": 0.0927, "so_hang_top_k_khac_xep_hang": 0}
+  mo_rong/nguong_10 L1_k100 {"P@10": 0.0942, "R@100": 0.133, "nDCG@10": 0.0985, "so_hang_top_k_khac_xep_hang": 0}
+  mo_rong/nguong_10 đối chiếu k=50 thẳng {"so_buoc": 200, "thoi_gian_s": 2.17, "phan_du_max_tuong_doi": 3.526e-10, "lech_sigma_tuong_doi_max": 1.878e-15, "sin_goc_V50_max": 4.712e-08, "so_truy_van_top100_khac": 0, "chenh_chi_so": {"nDCG@10": 0.0, "P@10": 0.0, "R@100": 0.0}}
+mo_rong/nguong_10 so sánh nDCG@10/R@100: {"L1_k50_tru_L1_k100": [-0.0058, -0.0046], "L1_k50_tru_T2": [-0.0349, 0.0186], "L1_k50_tru_T1": [-0.017, 0.0211], "L1_k100_tru_T2": [-0.0291, 0.0232]}
+  mo_rong/nguong_50 SVD {"so_buoc": 2150, "thoi_gian_s": 254.49, "gap_tuyet_doi": {"50": 0.011929, "100": 0.0019275}, "phan_du_uoc_luong_tuyet_doi_max": 1.966e-09, "phan_du_that_tuyet_doi_max_i_le_51": 1.652e-13, "r_tren_gap_50": 1.648e-07}
+  mo_rong/nguong_50 L1_k50 {"P@10": 0.0903, "R@100": 0.129, "nDCG@10": 0.0928, "so_hang_top_k_khac_xep_hang": 0}
+  mo_rong/nguong_50 L1_k100 {"P@10": 0.0979, "R@100": 0.1352, "nDCG@10": 0.101, "so_hang_top_k_khac_xep_hang": 0}
+  mo_rong/nguong_50 đối chiếu k=50 thẳng {"so_buoc": 190, "thoi_gian_s": 2.06, "phan_du_max_tuong_doi": 1.11e-09, "lech_sigma_tuong_doi_max": 2.437e-15, "sin_goc_V50_max": 3.332e-08, "so_truy_van_top100_khac": 0, "chenh_chi_so": {"nDCG@10": 0.0, "P@10": 0.0, "R@100": 0.0}}
+mo_rong/nguong_50 so sánh nDCG@10/R@100: {"L1_k50_tru_L1_k100": [-0.0082, -0.0062], "L1_k50_tru_T2": [-0.0363, 0.0173], "L1_k50_tru_T1": [-0.0189, 0.0193], "L1_k100_tru_T2": [-0.0281, 0.0235]}
+xong 829.6 s

@@ -1,0 +1,19 @@
+{
+ "ghi_chu": "so lần 1 (results/l2) với lần 2 (results/l2/_lan_2, container khác); json bỏ qua 'may' và các trường thời gian, so kiểu chặt",
+ "ket_qua": {
+  "l2_phat_trien.json": {
+   "so_la": 557,
+   "lech": []
+  },
+  "l2_theo_k_phat_trien.png": {
+   "trung_byte": true
+  },
+  "theo_truy_van_chinh_phat_trien.csv": {
+   "trung_byte": true
+  },
+  "theo_truy_van_mo_rong_phat_trien.csv": {
+   "trung_byte": true
+  }
+ },
+ "tat_ca_giong": true
+}
