@@ -1,0 +1,429 @@
+{
+ "tat_ca_khop": true,
+ "ket_qua": {
+  "chinh": {
+   "trung_binh": {
+    "T1": {
+     "khop": true,
+     "moi": {
+      "P@10": 0.1712,
+      "R@100": 0.1221,
+      "nDCG@10": 0.183
+     },
+     "da_commit": {
+      "P@10": 0.1712,
+      "R@100": 0.1221,
+      "nDCG@10": 0.183
+     }
+    },
+    "T2": {
+     "khop": true,
+     "moi": {
+      "P@10": 0.1874,
+      "R@100": 0.1247,
+      "nDCG@10": 0.1959
+     },
+     "da_commit": {
+      "P@10": 0.1874,
+      "R@100": 0.1247,
+      "nDCG@10": 0.1959
+     }
+    },
+    "L1": {
+     "khop": true,
+     "moi": {
+      "P@10": 0.1938,
+      "R@100": 0.1853,
+      "nDCG@10": 0.1931
+     },
+     "da_commit": {
+      "P@10": 0.1938,
+      "R@100": 0.1853,
+      "nDCG@10": 0.1931
+     }
+    },
+    "H1": {
+     "khop": true,
+     "moi": {
+      "P@10": 0.201,
+      "R@100": 0.1699,
+      "nDCG@10": 0.2096
+     },
+     "da_commit": {
+      "P@10": 0.201,
+      "R@100": 0.1699,
+      "nDCG@10": 0.2096
+     }
+    },
+    "H2": {
+     "khop": true,
+     "moi": {
+      "P@10": 0.2046,
+      "R@100": 0.1654,
+      "nDCG@10": 0.2141
+     },
+     "da_commit": {
+      "P@10": 0.2046,
+      "R@100": 0.1654,
+      "nDCG@10": 0.2141
+     }
+    },
+    "H3": {
+     "khop": true,
+     "moi": {
+      "P@10": 0.201,
+      "R@100": 0.1689,
+      "nDCG@10": 0.2097
+     },
+     "da_commit": {
+      "P@10": 0.201,
+      "R@100": 0.1689,
+      "nDCG@10": 0.2097
+     }
+    },
+    "CA1": {
+     "khop": true,
+     "moi": {
+      "P@10": 0.2136,
+      "R@100": 0.2154,
+      "nDCG@10": 0.2218
+     },
+     "da_commit": {
+      "P@10": 0.2136,
+      "R@100": 0.2154,
+      "nDCG@10": 0.2218
+     }
+    },
+    "CA2": {
+     "khop": true,
+     "moi": {
+      "P@10": 0.224,
+      "R@100": 0.1937,
+      "nDCG@10": 0.232
+     },
+     "da_commit": {
+      "P@10": 0.224,
+      "R@100": 0.1937,
+      "nDCG@10": 0.232
+     }
+    },
+    "T3": {
+     "khop": true,
+     "moi": {
+      "P@10": 0.2046,
+      "R@100": 0.1518,
+      "nDCG@10": 0.2133
+     },
+     "da_commit": {
+      "P@10": 0.2046,
+      "R@100": 0.1518,
+      "nDCG@10": 0.2133
+     }
+    },
+    "L2": {
+     "khop": true,
+     "moi": {
+      "P@10": 0.1694,
+      "R@100": 0.1541,
+      "nDCG@10": 0.1734
+     },
+     "da_commit": {
+      "P@10": 0.1694,
+      "R@100": 0.1541,
+      "nDCG@10": 0.1734
+     }
+    },
+    "E1 T2_co_dinh|tieu_de": {
+     "khop": true
+    },
+    "E1 H2_co_dinh|tieu_de": {
+     "khop": true
+    },
+    "E1 L1_k100|tieu_de": {
+     "khop": true
+    },
+    "E1 L1_chon|tieu_de": {
+     "khop": true
+    },
+    "E1 T2_co_dinh|tieu_de_tom_tat": {
+     "khop": true
+    },
+    "E1 H2_co_dinh|tieu_de_tom_tat": {
+     "khop": true
+    },
+    "E1 L1_k100|tieu_de_tom_tat": {
+     "khop": true
+    },
+    "E1 L1_chon|tieu_de_tom_tat": {
+     "khop": true
+    },
+    "P1 T1": {
+     "khop": true
+    },
+    "P1 T2_co_dinh": {
+     "khop": true
+    },
+    "P1 L1_co_dinh": {
+     "khop": true
+    },
+    "P1 H2_co_dinh": {
+     "khop": true
+    },
+    "P1 L1_k100": {
+     "khop": true
+    }
+   },
+   "so_sanh": {
+    "T2 − T1": true,
+    "T2 − L1": true,
+    "H2 − T2": true,
+    "H2 − H1": true,
+    "CA1 − L1": true,
+    "CA2 − T2": true,
+    "T3 − T2": true,
+    "H3 − T2": true,
+    "L2 − L1": true,
+    "P1 khong_stem_tru_stem": true,
+    "E1 T2_co_dinh: tom_tat_tru_tieu_de": true,
+    "E1 L1_chon: tom_tat_tru_tieu_de": true,
+    "E1 L1_k100: tom_tat_tru_tieu_de": true,
+    "E1 H2_co_dinh: tom_tat_tru_tieu_de": true,
+    "E1 H2c: (T2_co_dinh - L1_chon)_tieu_de - (T2_co_dinh - L1_chon)_tom_tat": true,
+    "E1 H2c: (T2_co_dinh - L1_k100)_tieu_de - (T2_co_dinh - L1_k100)_tom_tat": true
+   },
+   "theo_truy_van": {
+    "results/ket_hop/theo_truy_van_chinh_phat_trien.csv:T1": true,
+    "results/ket_hop/theo_truy_van_chinh_phat_trien.csv:T2": true,
+    "results/ket_hop/theo_truy_van_chinh_phat_trien.csv:L1": true,
+    "results/ket_hop/theo_truy_van_chinh_phat_trien.csv:H1": true,
+    "results/ket_hop/theo_truy_van_chinh_phat_trien.csv:H2": true,
+    "results/ket_hop/theo_truy_van_chinh_phat_trien.csv:H3": true,
+    "results/ca/theo_truy_van_chinh_phat_trien.csv:CA1": true,
+    "results/ca/theo_truy_van_chinh_phat_trien.csv:CA2": true,
+    "results/ca/theo_truy_van_chinh_phat_trien.csv:T3": true,
+    "results/l2/theo_truy_van_chinh_phat_trien.csv:L2": true,
+    "results/ket_hop/e1_theo_truy_van_chinh_phat_trien.csv:T2_co_dinh|tieu_de": true,
+    "results/ket_hop/e1_theo_truy_van_chinh_phat_trien.csv:L1_chon|tieu_de": true,
+    "results/ket_hop/e1_theo_truy_van_chinh_phat_trien.csv:L1_k100|tieu_de": true,
+    "results/ket_hop/e1_theo_truy_van_chinh_phat_trien.csv:H2_co_dinh|tieu_de": true,
+    "results/ket_hop/e1_theo_truy_van_chinh_phat_trien.csv:T2_co_dinh|tieu_de_tom_tat": true,
+    "results/ket_hop/e1_theo_truy_van_chinh_phat_trien.csv:L1_chon|tieu_de_tom_tat": true,
+    "results/ket_hop/e1_theo_truy_van_chinh_phat_trien.csv:L1_k100|tieu_de_tom_tat": true,
+    "results/ket_hop/e1_theo_truy_van_chinh_phat_trien.csv:H2_co_dinh|tieu_de_tom_tat": true
+   },
+   "tat_ca_khop": true
+  },
+  "mo_rong": {
+   "trung_binh": {
+    "T1": {
+     "khop": true,
+     "moi": {
+      "P@10": 0.1039,
+      "R@100": 0.1097,
+      "nDCG@10": 0.1117
+     },
+     "da_commit": {
+      "P@10": 0.1039,
+      "R@100": 0.1097,
+      "nDCG@10": 0.1117
+     }
+    },
+    "T2": {
+     "khop": true,
+     "moi": {
+      "P@10": 0.1171,
+      "R@100": 0.1116,
+      "nDCG@10": 0.1296
+     },
+     "da_commit": {
+      "P@10": 0.1171,
+      "R@100": 0.1116,
+      "nDCG@10": 0.1296
+     }
+    },
+    "L1": {
+     "khop": true,
+     "moi": {
+      "P@10": 0.1097,
+      "R@100": 0.1279,
+      "nDCG@10": 0.1176
+     },
+     "da_commit": {
+      "P@10": 0.1097,
+      "R@100": 0.1279,
+      "nDCG@10": 0.1176
+     }
+    },
+    "H1": {
+     "khop": true,
+     "moi": {
+      "P@10": 0.1207,
+      "R@100": 0.1392,
+      "nDCG@10": 0.1307
+     },
+     "da_commit": {
+      "P@10": 0.1207,
+      "R@100": 0.1392,
+      "nDCG@10": 0.1307
+     }
+    },
+    "H2": {
+     "khop": true,
+     "moi": {
+      "P@10": 0.1249,
+      "R@100": 0.1382,
+      "nDCG@10": 0.1372
+     },
+     "da_commit": {
+      "P@10": 0.1249,
+      "R@100": 0.1382,
+      "nDCG@10": 0.1372
+     }
+    },
+    "H3": {
+     "khop": true,
+     "moi": {
+      "P@10": 0.1188,
+      "R@100": 0.1335,
+      "nDCG@10": 0.1277
+     },
+     "da_commit": {
+      "P@10": 0.1188,
+      "R@100": 0.1335,
+      "nDCG@10": 0.1277
+     }
+    },
+    "CA1": {
+     "khop": true,
+     "moi": {
+      "P@10": 0.1243,
+      "R@100": 0.1733,
+      "nDCG@10": 0.1303
+     },
+     "da_commit": {
+      "P@10": 0.1243,
+      "R@100": 0.1733,
+      "nDCG@10": 0.1303
+     }
+    },
+    "CA2": {
+     "khop": true,
+     "moi": {
+      "P@10": 0.1396,
+      "R@100": 0.1662,
+      "nDCG@10": 0.1493
+     },
+     "da_commit": {
+      "P@10": 0.1396,
+      "R@100": 0.1662,
+      "nDCG@10": 0.1493
+     }
+    },
+    "T3": {
+     "khop": true,
+     "moi": {
+      "P@10": 0.1303,
+      "R@100": 0.1383,
+      "nDCG@10": 0.142
+     },
+     "da_commit": {
+      "P@10": 0.1303,
+      "R@100": 0.1383,
+      "nDCG@10": 0.142
+     }
+    },
+    "L2": {
+     "khop": true,
+     "moi": {
+      "P@10": 0.0951,
+      "R@100": 0.113,
+      "nDCG@10": 0.1021
+     },
+     "da_commit": {
+      "P@10": 0.0951,
+      "R@100": 0.113,
+      "nDCG@10": 0.1021
+     }
+    },
+    "E1 T2_co_dinh|tieu_de": {
+     "khop": true
+    },
+    "E1 H2_co_dinh|tieu_de": {
+     "khop": true
+    },
+    "E1 L1_k100|tieu_de": {
+     "khop": true
+    },
+    "E1 L1_chon|tieu_de": {
+     "khop": true
+    },
+    "E1 T2_co_dinh|tieu_de_tom_tat": {
+     "khop": true
+    },
+    "E1 H2_co_dinh|tieu_de_tom_tat": {
+     "khop": true
+    },
+    "E1 L1_k100|tieu_de_tom_tat": {
+     "khop": true
+    },
+    "E1 L1_chon|tieu_de_tom_tat": {
+     "khop": true
+    },
+    "P1 T1": {
+     "khop": true
+    },
+    "P1 T2_co_dinh": {
+     "khop": true
+    },
+    "P1 L1_co_dinh": {
+     "khop": true
+    },
+    "P1 H2_co_dinh": {
+     "khop": true
+    },
+    "P1 L1_k100": {
+     "khop": true
+    }
+   },
+   "so_sanh": {
+    "T2 − T1": true,
+    "T2 − L1": true,
+    "H2 − T2": true,
+    "H2 − H1": true,
+    "CA1 − L1": true,
+    "CA2 − T2": true,
+    "T3 − T2": true,
+    "H3 − T2": true,
+    "L2 − L1": true,
+    "P1 khong_stem_tru_stem": true,
+    "E1 T2_co_dinh: tom_tat_tru_tieu_de": true,
+    "E1 L1_chon: tom_tat_tru_tieu_de": true,
+    "E1 L1_k100: tom_tat_tru_tieu_de": true,
+    "E1 H2_co_dinh: tom_tat_tru_tieu_de": true,
+    "E1 H2c: (T2_co_dinh - L1_chon)_tieu_de - (T2_co_dinh - L1_chon)_tom_tat": true,
+    "E1 H2c: (T2_co_dinh - L1_k100)_tieu_de - (T2_co_dinh - L1_k100)_tom_tat": true
+   },
+   "theo_truy_van": {
+    "results/ket_hop/theo_truy_van_mo_rong_phat_trien.csv:T1": true,
+    "results/ket_hop/theo_truy_van_mo_rong_phat_trien.csv:T2": true,
+    "results/ket_hop/theo_truy_van_mo_rong_phat_trien.csv:L1": true,
+    "results/ket_hop/theo_truy_van_mo_rong_phat_trien.csv:H1": true,
+    "results/ket_hop/theo_truy_van_mo_rong_phat_trien.csv:H2": true,
+    "results/ket_hop/theo_truy_van_mo_rong_phat_trien.csv:H3": true,
+    "results/ca/theo_truy_van_mo_rong_phat_trien.csv:CA1": true,
+    "results/ca/theo_truy_van_mo_rong_phat_trien.csv:CA2": true,
+    "results/ca/theo_truy_van_mo_rong_phat_trien.csv:T3": true,
+    "results/l2/theo_truy_van_mo_rong_phat_trien.csv:L2": true,
+    "results/ket_hop/e1_theo_truy_van_mo_rong_phat_trien.csv:T2_co_dinh|tieu_de": true,
+    "results/ket_hop/e1_theo_truy_van_mo_rong_phat_trien.csv:L1_chon|tieu_de": true,
+    "results/ket_hop/e1_theo_truy_van_mo_rong_phat_trien.csv:L1_k100|tieu_de": true,
+    "results/ket_hop/e1_theo_truy_van_mo_rong_phat_trien.csv:H2_co_dinh|tieu_de": true,
+    "results/ket_hop/e1_theo_truy_van_mo_rong_phat_trien.csv:T2_co_dinh|tieu_de_tom_tat": true,
+    "results/ket_hop/e1_theo_truy_van_mo_rong_phat_trien.csv:L1_chon|tieu_de_tom_tat": true,
+    "results/ket_hop/e1_theo_truy_van_mo_rong_phat_trien.csv:L1_k100|tieu_de_tom_tat": true,
+    "results/ket_hop/e1_theo_truy_van_mo_rong_phat_trien.csv:H2_co_dinh|tieu_de_tom_tat": true
+   },
+   "tat_ca_khop": true
+  }
+ }
+}

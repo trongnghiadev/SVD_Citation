@@ -1,0 +1,20 @@
+ Container svd-citation-cham-run-db6562b46d9d Creating 
+ Container svd-citation-cham-run-db6562b46d9d Created 
+  SVD {"so_buoc": 2000, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 1.0386673657440174e-09, "thoi_gian_s": 135.69}
+  SVD {"so_buoc": 2000, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 1.4427428129129147e-09, "thoi_gian_s": 119.58}
+  SVD CA {"so_buoc": 2400, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 3.916087395971703e-12, "thoi_gian_s": 168.24}
+  SVD {"so_buoc": 1800, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 5.234976986622016e-10, "thoi_gian_s": 64.12}
+  SVD {"so_buoc": 2000, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 6.6085070863853e-10, "thoi_gian_s": 126.28}
+  SVD {"so_buoc": 2150, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 3.7576275317512865e-09, "thoi_gian_s": 183.41}
+  SVD {"so_buoc": 2150, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 1.4207521467050173e-10, "thoi_gian_s": 219.22}
+  SVD {"so_buoc": 2150, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 8.617055360270208e-14, "thoi_gian_s": 212.61}
+  SVD CA {"so_buoc": 2700, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 2.199737881978186e-12, "thoi_gian_s": 330.27}
+  SVD {"so_buoc": 1950, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 1.3929613093155014e-16, "thoi_gian_s": 117.41}
+  SVD {"so_buoc": 2150, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 3.8998004067853256e-11, "thoi_gian_s": 215.44}
+  SVD {"so_buoc": 2350, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 5.569359713062404e-14, "thoi_gian_s": 299.63}
+SO_CHI_SO chinh chính: {"T1": 0.183, "T2": 0.1959, "L1": 0.1931, "L1_k100": 0.1931, "L1_kH2": 0.1931, "H1": 0.2096, "H2": 0.2141, "H3": 0.2097, "L2": 0.1734, "CA1": 0.2218, "CA2": 0.232, "T3": 0.2133}
+chinh đối chiếu phát triển: tất cả khớp = True
+SO_CHI_SO mo_rong chính: {"T1": 0.1117, "T2": 0.1296, "L1": 0.1176, "L1_k100": 0.101, "L1_kH2": 0.101, "H1": 0.1307, "H2": 0.1372, "H3": 0.1277, "L2": 0.1021, "CA1": 0.1303, "CA2": 0.1493, "T3": 0.142}
+mo_rong đối chiếu phát triển: tất cả khớp = True
+xong 2271.4 s
+ma thoat 0
