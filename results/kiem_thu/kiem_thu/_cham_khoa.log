@@ -1,0 +1,18 @@
+ Container svd-citation-cham-run-d6a03205b7dd Creating 
+ Container svd-citation-cham-run-d6a03205b7dd Created 
+  SVD {"so_buoc": 2000, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 1.0386673657440174e-09, "thoi_gian_s": 114.7}
+  SVD {"so_buoc": 2000, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 1.4427428129129147e-09, "thoi_gian_s": 113.89}
+  SVD CA {"so_buoc": 2400, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 3.916087395971703e-12, "thoi_gian_s": 158.18}
+  SVD {"so_buoc": 1800, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 5.234976986622016e-10, "thoi_gian_s": 57.95}
+  SVD {"so_buoc": 2000, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 6.6085070863853e-10, "thoi_gian_s": 112.03}
+  SVD {"so_buoc": 2150, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 3.7576275317512865e-09, "thoi_gian_s": 154.32}
+  SVD {"so_buoc": 2150, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 1.4207521467050173e-10, "thoi_gian_s": 198.99}
+  SVD {"so_buoc": 2150, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 8.617055360270208e-14, "thoi_gian_s": 201.44}
+  SVD CA {"so_buoc": 2700, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 2.199737881978186e-12, "thoi_gian_s": 312.31}
+  SVD {"so_buoc": 1950, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 1.3929613093155014e-16, "thoi_gian_s": 102.77}
+  SVD {"so_buoc": 2150, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 3.8998004067853256e-11, "thoi_gian_s": 199.99}
+  SVD {"so_buoc": 2350, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 5.569359713062404e-14, "thoi_gian_s": 292.18}
+SO_CHI_SO chinh chính: {"T1": 0.1823, "T2": 0.2014, "L1": 0.1971, "L1_k100": 0.1971, "L1_kH2": 0.1971, "H1": 0.208, "H2": 0.2173, "H3": 0.208, "L2": 0.1741, "CA1": 0.255, "CA2": 0.2417, "T3": 0.2185}
+SO_CHI_SO mo_rong chính: {"T1": 0.1092, "T2": 0.1184, "L1": 0.105, "L1_k100": 0.0929, "L1_kH2": 0.0929, "H1": 0.1207, "H2": 0.1203, "H3": 0.113, "L2": 0.0928, "CA1": 0.1222, "CA2": 0.1345, "T3": 0.1294}
+xong 2080.2 s
+ma thoat 0

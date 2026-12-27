@@ -42,11 +42,6 @@
   "sklearn": "1.9.1",
   "blas": [
    {
-    "internal_api": "openmp",
-    "num_threads": 4,
-    "version": null
-   },
-   {
     "internal_api": "openblas",
     "num_threads": 4,
     "version": "0.3.31.dev"
@@ -55,6 +50,11 @@
     "internal_api": "openblas",
     "num_threads": 4,
     "version": "0.3.34.237.2"
+   },
+   {
+    "internal_api": "openmp",
+    "num_threads": 4,
+    "version": null
    }
   ],
   "OMP_NUM_THREADS": "4"
@@ -1713,5 +1713,5 @@
    "so_tap_chi_truy_van": 283
   }
  },
- "thoi_gian_s": 2271.4
+ "thoi_gian_s": 2084.6
 }
