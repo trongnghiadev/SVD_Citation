@@ -146,3 +146,4 @@ Mỗi chương báo cáo dẫn tới mã đo và số liệu trong `results/`. T
 | [`report/18_toi_uu_huong3_4_n10_n5.md`](report/18_toi_uu_huong3_4_n10_n5.md) | Tối ưu N4 hướng 3–4, N10, cấu hình gộp N5 | `results/n4/`, `results/n10/`, `results/n5/` |
 | [`report/19_demo_phan1.md`](report/19_demo_phan1.md) | Demo, phần 1: dữ liệu tính sẵn, ứng dụng, kiểm tra | `results/demo/` |
 | [`report/20_demo_phan2.md`](report/20_demo_phan2.md) | Demo, phần 2: thời gian mở, giải thích kết quả, truy vấn trình diễn, chạy không mạng | `results/demo/` |
+| [`report/21_toi_uu_huong5_7.md`](report/21_toi_uu_huong5_7.md) | Tối ưu N4 hướng 5 (nhớ đệm stemming, feature hashing) và số luồng BLAS | `results/n4/` |

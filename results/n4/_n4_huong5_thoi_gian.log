@@ -1,0 +1,130 @@
+12:07:25 ==== chinh
+12:08:15    stemming vòng 0 / 7
+12:08:45    stemming vòng 1 / 7
+12:09:14    stemming vòng 2 / 7
+12:09:43    stemming vòng 3 / 7
+12:10:12    stemming vòng 4 / 7
+12:10:41    stemming vòng 5 / 7
+12:11:09    stemming vòng 6 / 7
+12:11:38    stemming vòng 7 / 7
+12:11:38      buoc5_tung_token {'trung_vi': 5.4508, 'min': 5.3672, 'max': 5.7027, 'so_lan': 7}
+12:11:38      buoc5_dem_lanh {'trung_vi': 0.4924, 'min': 0.4741, 'max': 0.5864, 'so_lan': 7}
+12:11:38      buoc1_5_tung_token {'trung_vi': 7.893, 'min': 7.851, 'max': 7.9879, 'so_lan': 7}
+12:11:38      buoc1_5_dem_lanh {'trung_vi': 2.9544, 'min': 2.8243, 'max': 3.0241, 'so_lan': 7}
+12:11:38      buoc1_7_tung_token {'trung_vi': 8.1549, 'min': 8.0476, 'max': 9.7059, 'so_lan': 7}
+12:11:38      buoc1_7_dem_lanh {'trung_vi': 3.0984, 'min': 2.9547, 'max': 3.1792, 'so_lan': 7}
+12:11:56   stemming {'so_token': 526765, 'so_tu_khac_nhau': 36428, 'so_goc_khac_nhau': 25938, 'cung_chuoi': True, 'trung_dem': 490337, 'truot_dem': 36428, 'ti_le_trung': 0.93085, 'bay_buoc_cung_ket_qua': True, 'nhanh_hon': {'buoc5': 11.0699, 'buoc1_5': 2.6716, 'buoc1_7': 2.632}, 'phan_stemming_trong_buoc1_7_khong_dem': 0.6684, 'bo_nho_MiB': {'bo_dem': 4.32, 'byte_moi_muc': 124, 'danh_sach_ket_qua_tung_token': 28.1, 'danh_sach_ket_qua_co_dem': 6.15}}
+12:12:00    dựng ma trận vòng 0 / 7
+12:12:04    dựng ma trận vòng 1 / 7
+12:12:08    dựng ma trận vòng 2 / 7
+12:12:12    dựng ma trận vòng 3 / 7
+12:12:16    dựng ma trận vòng 4 / 7
+12:12:19    dựng ma trận vòng 5 / 7
+12:12:23    dựng ma trận vòng 6 / 7
+12:12:27    dựng ma trận vòng 7 / 7
+12:12:27      tu_dien {'trung_vi': 0.1786, 'min': 0.1703, 'max': 0.2159, 'so_lan': 7}
+12:12:27      tu_dien_khong_loc {'trung_vi': 0.1919, 'min': 0.185, 'max': 0.2367, 'so_lan': 7}
+12:12:27      bam_khong_loc_2^12 {'trung_vi': 0.1825, 'min': 0.1777, 'max': 0.1946, 'so_lan': 7}
+12:12:27      bam_loc_o_2^12 {'trung_vi': 0.1912, 'min': 0.1724, 'max': 0.2126, 'so_lan': 7}
+12:12:27      bam_khong_loc_2^14 {'trung_vi': 0.1764, 'min': 0.1742, 'max': 0.2053, 'so_lan': 7}
+12:12:27      bam_loc_o_2^14 {'trung_vi': 0.1838, 'min': 0.1739, 'max': 0.2004, 'so_lan': 7}
+12:12:27      bam_khong_loc_2^16 {'trung_vi': 0.1849, 'min': 0.1773, 'max': 0.1949, 'so_lan': 7}
+12:12:27      bam_loc_o_2^16 {'trung_vi': 0.1957, 'min': 0.1808, 'max': 0.2178, 'so_lan': 7}
+12:12:27      bam_khong_loc_2^18 {'trung_vi': 0.1934, 'min': 0.1853, 'max': 0.2231, 'so_lan': 7}
+12:12:27      bam_loc_o_2^18 {'trung_vi': 0.1926, 'min': 0.1861, 'max': 0.2318, 'so_lan': 7}
+12:12:27      sklearn_CountVectorizer_loc {'trung_vi': 0.1796, 'min': 0.1667, 'max': 0.2104, 'so_lan': 7}
+12:12:27      sklearn_FeatureHasher_2^14 {'trung_vi': 0.1462, 'min': 0.138, 'max': 0.1711, 'so_lan': 7}
+12:12:27      sklearn_FeatureHasher_2^18 {'trung_vi': 0.1439, 'min': 0.1397, 'max': 0.1587, 'so_lan': 7}
+12:12:30   bộ nhớ tu_dien {'so_hang': 11220, 'so_hang_khac_0': 11220, 'nnz': 314956, 'tu_dien_MiB': 1.2, 'ma_tran_A_csr_MiB': 3.647, 'idf_MiB': 0.086, 'U_k100_MiB': 8.6, 'U_k100_bo_hang_0_MiB': 8.6}
+12:12:30   bộ nhớ tu_dien_khong_loc {'so_hang': 25938, 'so_hang_khac_0': 25938, 'nnz': 329674, 'tu_dien_MiB': 2.803, 'ma_tran_A_csr_MiB': 3.872, 'idf_MiB': 0.198, 'U_k100_MiB': 19.8, 'U_k100_bo_hang_0_MiB': 19.8}
+12:12:30   bộ nhớ bang_dem_df_tam_MiB 2.125
+12:12:30   bộ nhớ bam_khong_loc_2^12 {'so_hang': 4096, 'so_hang_khac_0': 4088, 'nnz': 326777, 'tu_dien_MiB': 0.0, 'ma_tran_A_csr_MiB': 3.755, 'idf_MiB': 0.031, 'U_k100_MiB': 3.1, 'U_k100_bo_hang_0_MiB': 3.1}
+12:12:30   bộ nhớ bam_loc_o_2^12 {'so_hang': 4096, 'so_hang_khac_0': 4065, 'nnz': 326754, 'tu_dien_MiB': 0.0, 'ma_tran_A_csr_MiB': 3.755, 'idf_MiB': 0.031, 'U_k100_MiB': 3.1, 'U_k100_bo_hang_0_MiB': 3.1}
+12:12:30   bộ nhớ bam_khong_loc_2^14 {'so_hang': 16384, 'so_hang_khac_0': 13061, 'nnz': 328949, 'tu_dien_MiB': 0.0, 'ma_tran_A_csr_MiB': 3.827, 'idf_MiB': 0.125, 'U_k100_MiB': 12.5, 'U_k100_bo_hang_0_MiB': 10.0}
+12:12:30   bộ nhớ bam_loc_o_2^14 {'so_hang': 16384, 'so_hang_khac_0': 10012, 'nnz': 325900, 'tu_dien_MiB': 0.0, 'ma_tran_A_csr_MiB': 3.792, 'idf_MiB': 0.125, 'U_k100_MiB': 12.5, 'U_k100_bo_hang_0_MiB': 7.6}
+12:12:30   bộ nhớ bam_khong_loc_2^16 {'so_hang': 65536, 'so_hang_khac_0': 21474, 'nnz': 329410, 'tu_dien_MiB': 0.0, 'ma_tran_A_csr_MiB': 4.02, 'idf_MiB': 0.5, 'U_k100_MiB': 50.0, 'U_k100_bo_hang_0_MiB': 16.4}
+12:12:30   bộ nhớ bam_loc_o_2^16 {'so_hang': 65536, 'so_hang_khac_0': 11486, 'nnz': 319422, 'tu_dien_MiB': 0.0, 'ma_tran_A_csr_MiB': 3.905, 'idf_MiB': 0.5, 'U_k100_MiB': 50.0, 'U_k100_bo_hang_0_MiB': 8.8}
+12:12:30   bộ nhớ bam_khong_loc_2^18 {'so_hang': 262144, 'so_hang_khac_0': 24707, 'nnz': 329637, 'tu_dien_MiB': 0.0, 'ma_tran_A_csr_MiB': 4.772, 'idf_MiB': 2.0, 'U_k100_MiB': 200.0, 'U_k100_bo_hang_0_MiB': 18.8}
+12:12:30   bộ nhớ bam_loc_o_2^18 {'so_hang': 262144, 'so_hang_khac_0': 11362, 'nnz': 316292, 'tu_dien_MiB': 0.0, 'ma_tran_A_csr_MiB': 4.62, 'idf_MiB': 2.0, 'U_k100_MiB': 200.0, 'U_k100_bo_hang_0_MiB': 8.7}
+12:13:22    S2 k=100 vòng 0 / 5
+12:14:10    S2 k=100 vòng 1 / 5
+12:15:09    S2 k=100 vòng 2 / 5
+12:16:25    S2 k=100 vòng 3 / 5
+12:17:08    S2 k=100 vòng 4 / 5
+12:17:50    S2 k=100 vòng 5 / 5
+12:17:50      tu_dien {'trung_vi': 4.0794, 'min': 3.3926, 'max': 11.2896, 'so_lan': 5}
+12:17:50      tu_dien_khong_loc {'trung_vi': 7.6193, 'min': 6.3419, 'max': 9.1586, 'so_lan': 5}
+12:17:50      bam_khong_loc_2^12 {'trung_vi': 2.4994, 'min': 1.993, 'max': 7.1096, 'so_lan': 5}
+12:17:50      bam_loc_o_2^12 {'trung_vi': 2.3704, 'min': 2.0174, 'max': 3.1132, 'so_lan': 5}
+12:17:50      bam_khong_loc_2^14 {'trung_vi': 4.5785, 'min': 3.7654, 'max': 5.5908, 'so_lan': 5}
+12:17:50      bam_loc_o_2^14 {'trung_vi': 4.2314, 'min': 3.4033, 'max': 4.7261, 'so_lan': 5}
+12:17:50      bam_khong_loc_2^16 {'trung_vi': 6.4402, 'min': 5.2191, 'max': 7.9077, 'so_lan': 5}
+12:17:50      bam_loc_o_2^16 {'trung_vi': 4.012, 'min': 3.3864, 'max': 5.3048, 'so_lan': 5}
+12:17:50      bam_khong_loc_2^18 {'trung_vi': 6.9209, 'min': 5.9843, 'max': 10.3813, 'so_lan': 5}
+12:17:50      bam_loc_o_2^18 {'trung_vi': 4.1095, 'min': 3.3832, 'max': 4.1918, 'so_lan': 5}
+12:17:50 xong chinh 634.9 s
+12:18:12 ==== mo_rong
+12:20:17    stemming vòng 0 / 7
+12:21:37    stemming vòng 1 / 7
+12:23:20    stemming vòng 2 / 7
+12:24:30    stemming vòng 3 / 7
+12:25:48    stemming vòng 4 / 7
+12:26:59    stemming vòng 5 / 7
+12:28:02    stemming vòng 6 / 7
+12:29:13    stemming vòng 7 / 7
+12:29:13      buoc5_tung_token {'trung_vi': 12.7827, 'min': 12.0717, 'max': 18.2194, 'so_lan': 7}
+12:29:13      buoc5_dem_lanh {'trung_vi': 1.1093, 'min': 0.9104, 'max': 1.6436, 'so_lan': 7}
+12:29:13      buoc1_5_tung_token {'trung_vi': 20.4196, 'min': 17.4826, 'max': 25.0502, 'so_lan': 7}
+12:29:13      buoc1_5_dem_lanh {'trung_vi': 6.4, 'min': 6.0818, 'max': 7.3486, 'so_lan': 7}
+12:29:13      buoc1_7_tung_token {'trung_vi': 21.2534, 'min': 17.9993, 'max': 44.9609, 'so_lan': 7}
+12:29:13      buoc1_7_dem_lanh {'trung_vi': 9.1321, 'min': 6.5347, 'max': 11.7687, 'so_lan': 7}
+12:29:51   stemming {'so_token': 1218548, 'so_tu_khac_nhau': 67778, 'so_goc_khac_nhau': 50830, 'cung_chuoi': True, 'trung_dem': 1150770, 'truot_dem': 67778, 'ti_le_trung': 0.94438, 'bay_buoc_cung_ket_qua': True, 'nhanh_hon': {'buoc5': 11.5232, 'buoc1_5': 3.1906, 'buoc1_7': 2.3273}, 'phan_stemming_trong_buoc1_7_khong_dem': 0.6014, 'bo_nho_MiB': {'bo_dem': 8.25, 'byte_moi_muc': 128, 'danh_sach_ket_qua_tung_token': 64.94, 'danh_sach_ket_qua_co_dem': 13.36}}
+12:29:58    dựng ma trận vòng 0 / 7
+12:30:06    dựng ma trận vòng 1 / 7
+12:30:13    dựng ma trận vòng 2 / 7
+12:30:20    dựng ma trận vòng 3 / 7
+12:30:29    dựng ma trận vòng 4 / 7
+12:30:36    dựng ma trận vòng 5 / 7
+12:30:45    dựng ma trận vòng 6 / 7
+12:30:52    dựng ma trận vòng 7 / 7
+12:30:52      tu_dien {'trung_vi': 0.4456, 'min': 0.4035, 'max': 0.7485, 'so_lan': 7}
+12:30:52      tu_dien_khong_loc {'trung_vi': 0.575, 'min': 0.4853, 'max': 0.7851, 'so_lan': 7}
+12:30:52      bam_khong_loc_2^12 {'trung_vi': 0.4289, 'min': 0.3959, 'max': 0.781, 'so_lan': 7}
+12:30:52      bam_loc_o_2^12 {'trung_vi': 0.4519, 'min': 0.4261, 'max': 0.7948, 'so_lan': 7}
+12:30:52      bam_khong_loc_2^14 {'trung_vi': 0.4236, 'min': 0.3854, 'max': 0.5425, 'so_lan': 7}
+12:30:52      bam_loc_o_2^14 {'trung_vi': 0.4336, 'min': 0.4189, 'max': 0.4664, 'so_lan': 7}
+12:30:52      bam_khong_loc_2^16 {'trung_vi': 0.4422, 'min': 0.4024, 'max': 0.6733, 'so_lan': 7}
+12:30:52      bam_loc_o_2^16 {'trung_vi': 0.4516, 'min': 0.4351, 'max': 0.4934, 'so_lan': 7}
+12:30:52      bam_khong_loc_2^18 {'trung_vi': 0.4568, 'min': 0.4155, 'max': 0.6251, 'so_lan': 7}
+12:30:52      bam_loc_o_2^18 {'trung_vi': 0.4842, 'min': 0.4488, 'max': 0.6168, 'so_lan': 7}
+12:30:52      sklearn_CountVectorizer_loc {'trung_vi': 0.4118, 'min': 0.3752, 'max': 0.5012, 'so_lan': 7}
+12:30:52      sklearn_FeatureHasher_2^14 {'trung_vi': 0.3545, 'min': 0.3278, 'max': 0.4338, 'so_lan': 7}
+12:30:52      sklearn_FeatureHasher_2^18 {'trung_vi': 0.3586, 'min': 0.3287, 'max': 0.4454, 'so_lan': 7}
+12:30:58   bộ nhớ tu_dien {'so_hang': 20623, 'so_hang_khac_0': 20623, 'nnz': 718247, 'tu_dien_MiB': 1.889, 'ma_tran_A_csr_MiB': 8.298, 'idf_MiB': 0.157, 'U_k800_MiB': 125.9, 'U_k800_bo_hang_0_MiB': 125.9}
+12:30:58   bộ nhớ tu_dien_khong_loc {'so_hang': 50830, 'so_hang_khac_0': 50830, 'nnz': 748454, 'tu_dien_MiB': 5.578, 'ma_tran_A_csr_MiB': 8.759, 'idf_MiB': 0.388, 'U_k800_MiB': 310.2, 'U_k800_bo_hang_0_MiB': 310.2}
+12:30:58   bộ nhớ bang_dem_df_tam_MiB 4.246
+12:30:58   bộ nhớ bam_khong_loc_2^12 {'so_hang': 4096, 'so_hang_khac_0': 4096, 'nnz': 741028, 'tu_dien_MiB': 0.0, 'ma_tran_A_csr_MiB': 8.496, 'idf_MiB': 0.031, 'U_k800_MiB': 25.0, 'U_k800_bo_hang_0_MiB': 25.0}
+12:30:58   bộ nhớ bam_loc_o_2^12 {'so_hang': 4096, 'so_hang_khac_0': 4096, 'nnz': 741028, 'tu_dien_MiB': 0.0, 'ma_tran_A_csr_MiB': 8.496, 'idf_MiB': 0.031, 'U_k800_MiB': 25.0, 'U_k800_bo_hang_0_MiB': 25.0}
+12:30:58   bộ nhớ bam_khong_loc_2^14 {'so_hang': 16384, 'so_hang_khac_0': 15650, 'nnz': 746520, 'tu_dien_MiB': 0.0, 'ma_tran_A_csr_MiB': 8.606, 'idf_MiB': 0.125, 'U_k800_MiB': 100.0, 'U_k800_bo_hang_0_MiB': 95.5}
+12:30:58   bộ nhớ bam_loc_o_2^14 {'so_hang': 16384, 'so_hang_khac_0': 14329, 'nnz': 745199, 'tu_dien_MiB': 0.0, 'ma_tran_A_csr_MiB': 8.591, 'idf_MiB': 0.125, 'U_k800_MiB': 100.0, 'U_k800_bo_hang_0_MiB': 87.5}
+12:30:58   bộ nhớ bam_khong_loc_2^16 {'so_hang': 65536, 'so_hang_khac_0': 35431, 'nnz': 747748, 'tu_dien_MiB': 0.0, 'ma_tran_A_csr_MiB': 8.807, 'idf_MiB': 0.5, 'U_k800_MiB': 400.0, 'U_k800_bo_hang_0_MiB': 216.3}
+12:30:58   bộ nhớ bam_loc_o_2^16 {'so_hang': 65536, 'so_hang_khac_0': 21406, 'nnz': 733723, 'tu_dien_MiB': 0.0, 'ma_tran_A_csr_MiB': 8.647, 'idf_MiB': 0.5, 'U_k800_MiB': 400.0, 'U_k800_bo_hang_0_MiB': 130.7}
+12:30:58   bộ nhớ bam_khong_loc_2^18 {'so_hang': 262144, 'so_hang_khac_0': 46125, 'nnz': 748334, 'tu_dien_MiB': 0.0, 'ma_tran_A_csr_MiB': 9.564, 'idf_MiB': 2.0, 'U_k800_MiB': 1600.0, 'U_k800_bo_hang_0_MiB': 281.5}
+12:30:58   bộ nhớ bam_loc_o_2^18 {'so_hang': 262144, 'so_hang_khac_0': 21296, 'nnz': 723505, 'tu_dien_MiB': 0.0, 'ma_tran_A_csr_MiB': 9.28, 'idf_MiB': 2.0, 'U_k800_MiB': 1600.0, 'U_k800_bo_hang_0_MiB': 130.0}
+12:32:27    S2 k=100 vòng 0 / 5
+12:33:46    S2 k=100 vòng 1 / 5
+12:34:58    S2 k=100 vòng 2 / 5
+12:36:08    S2 k=100 vòng 3 / 5
+12:37:18    S2 k=100 vòng 4 / 5
+12:38:30    S2 k=100 vòng 5 / 5
+12:38:30      tu_dien {'trung_vi': 6.3522, 'min': 6.0125, 'max': 6.918, 'so_lan': 5}
+12:38:30      tu_dien_khong_loc {'trung_vi': 11.6118, 'min': 11.2121, 'max': 12.9661, 'so_lan': 5}
+12:38:30      bam_khong_loc_2^12 {'trung_vi': 3.5577, 'min': 3.4158, 'max': 4.0009, 'so_lan': 5}
+12:38:30      bam_loc_o_2^12 {'trung_vi': 3.4698, 'min': 3.2161, 'max': 3.9134, 'so_lan': 5}
+12:38:30      bam_khong_loc_2^14 {'trung_vi': 5.5467, 'min': 5.289, 'max': 6.5345, 'so_lan': 5}
+12:38:30      bam_loc_o_2^14 {'trung_vi': 5.6239, 'min': 5.4694, 'max': 9.4059, 'so_lan': 5}
+12:38:30      bam_khong_loc_2^16 {'trung_vi': 8.8978, 'min': 8.6597, 'max': 9.535, 'so_lan': 5}
+12:38:30      bam_loc_o_2^16 {'trung_vi': 6.5846, 'min': 6.4054, 'max': 7.4659, 'so_lan': 5}
+12:38:30      bam_khong_loc_2^18 {'trung_vi': 11.0041, 'min': 10.6019, 'max': 11.8603, 'so_lan': 5}
+12:38:30      bam_loc_o_2^18 {'trung_vi': 6.5919, 'min': 6.3024, 'max': 7.1481, 'so_lan': 5}
+12:38:30 xong mo_rong 1234.7 s

@@ -1,0 +1,166 @@
+{
+ "kich_thuoc": {
+  "U": [
+   11220,
+   400
+  ],
+  "Y": [
+   11220,
+   100
+  ]
+ },
+ "so_vong": 9,
+ "ghi_chu": "không có container nào khác chạy; ứng dụng người dùng trên Windows vẫn mở",
+ "thoi_gian_ms": {
+  "gemv_400_cot_x50": {
+   "1": {
+    "trung_vi": 253.63,
+    "min": 241.31,
+    "max": 270.03,
+    "cpu_tren_dong_ho": 1.0
+   },
+   "2": {
+    "trung_vi": 245.21,
+    "min": 239.48,
+    "max": 250.9,
+    "cpu_tren_dong_ho": 2.0
+   },
+   "3": {
+    "trung_vi": 245.82,
+    "min": 238.94,
+    "max": 256.45,
+    "cpu_tren_dong_ho": 2.99
+   },
+   "4": {
+    "trung_vi": 249.53,
+    "min": 240.97,
+    "max": 271.47,
+    "cpu_tren_dong_ho": 3.98
+   },
+   "5": {
+    "trung_vi": 252.2,
+    "min": 244.42,
+    "max": 259.61,
+    "cpu_tren_dong_ho": 4.97
+   },
+   "6": {
+    "trung_vi": 249.86,
+    "min": 245.15,
+    "max": 262.48,
+    "cpu_tren_dong_ho": 5.95
+   },
+   "7": {
+    "trung_vi": 264.13,
+    "min": 255.25,
+    "max": 275.93,
+    "cpu_tren_dong_ho": 6.92
+   },
+   "8": {
+    "trung_vi": 281.27,
+    "min": 271.91,
+    "max": 297.05,
+    "cpu_tren_dong_ho": 7.89
+   }
+  },
+  "gemm_UtY_x10": {
+   "1": {
+    "trung_vi": 223.21,
+    "min": 212.49,
+    "max": 227.89,
+    "cpu_tren_dong_ho": 1.0
+   },
+   "2": {
+    "trung_vi": 138.14,
+    "min": 125.66,
+    "max": 162.27,
+    "cpu_tren_dong_ho": 1.99
+   },
+   "3": {
+    "trung_vi": 114.77,
+    "min": 104.43,
+    "max": 132.47,
+    "cpu_tren_dong_ho": 2.97
+   },
+   "4": {
+    "trung_vi": 108.09,
+    "min": 99.74,
+    "max": 119.39,
+    "cpu_tren_dong_ho": 3.92
+   },
+   "5": {
+    "trung_vi": 99.54,
+    "min": 93.33,
+    "max": 104.87,
+    "cpu_tren_dong_ho": 4.91
+   },
+   "6": {
+    "trung_vi": 91.27,
+    "min": 88.01,
+    "max": 101.66,
+    "cpu_tren_dong_ho": 5.84
+   },
+   "7": {
+    "trung_vi": 84.6,
+    "min": 81.08,
+    "max": 98.45,
+    "cpu_tren_dong_ho": 6.83
+   },
+   "8": {
+    "trung_vi": 84.0,
+    "min": 75.32,
+    "max": 117.14,
+    "cpu_tren_dong_ho": 7.77
+   }
+  },
+  "qr_householder_100_cot_x3": {
+   "1": {
+    "trung_vi": 271.19,
+    "min": 260.3,
+    "max": 285.71,
+    "cpu_tren_dong_ho": 1.0
+   },
+   "2": {
+    "trung_vi": 205.49,
+    "min": 179.48,
+    "max": 223.03,
+    "cpu_tren_dong_ho": 1.97
+   },
+   "3": {
+    "trung_vi": 191.07,
+    "min": 177.51,
+    "max": 271.18,
+    "cpu_tren_dong_ho": 2.93
+   },
+   "4": {
+    "trung_vi": 181.26,
+    "min": 169.96,
+    "max": 342.65,
+    "cpu_tren_dong_ho": 3.91
+   },
+   "5": {
+    "trung_vi": 171.94,
+    "min": 161.83,
+    "max": 192.97,
+    "cpu_tren_dong_ho": 4.85
+   },
+   "6": {
+    "trung_vi": 189.52,
+    "min": 172.84,
+    "max": 200.32,
+    "cpu_tren_dong_ho": 5.79
+   },
+   "7": {
+    "trung_vi": 174.42,
+    "min": 160.19,
+    "max": 219.27,
+    "cpu_tren_dong_ho": 6.79
+   },
+   "8": {
+    "trung_vi": 184.64,
+    "min": 173.23,
+    "max": 210.59,
+    "cpu_tren_dong_ho": 7.72
+   }
+  }
+ }
+}

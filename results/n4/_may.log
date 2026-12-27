@@ -40,3 +40,48 @@ ma thoat 0
 ma thoat 0
 ---- 2026-12-19 12:49:34 docker ps sau: results/n4/_n4_huong4.py chinh
 ---- het
+---- 2026-12-27 18:42:09 docker ps truoc: results/n4/_n4_huong5_chat_luong.py chinh
+---- het
+ma thoat 0
+---- 2026-12-27 18:50:46 docker ps sau: results/n4/_n4_huong5_chat_luong.py chinh
+---- het
+---- 2026-12-27 18:58:33 docker ps truoc: results/n4/_n4_huong7_luong.py chinh
+---- het
+ma thoat 0
+---- 2026-12-27 19:07:11 docker ps sau: results/n4/_n4_huong7_luong.py chinh
+---- het
+---- 2026-12-27 19:07:11 docker ps truoc: results/n4/_n4_huong5_thoi_gian.py chinh
+---- het
+ma thoat 0
+---- 2026-12-27 19:17:51 docker ps sau: results/n4/_n4_huong5_thoi_gian.py chinh
+---- het
+---- 2026-12-27 19:17:52 docker ps truoc: results/n4/_n4_huong5_thoi_gian.py mo_rong
+---- het
+ma thoat 0
+---- 2026-12-27 19:38:32 docker ps sau: results/n4/_n4_huong5_thoi_gian.py mo_rong
+---- het
+---- 2026-12-27 19:38:32 docker ps truoc: results/n4/_n4_huong7_luong.py mo_rong
+---- het
+ma thoat 0
+---- 2026-12-27 20:47:08 docker ps sau: results/n4/_n4_huong7_luong.py mo_rong
+---- het
+---- 2026-12-27 20:47:08 docker ps truoc: results/n4/_n4_huong5_chat_luong.py mo_rong
+---- het
+ma thoat 0
+---- 2026-12-27 22:36:18 docker ps sau: results/n4/_n4_huong5_chat_luong.py mo_rong
+---- het
+---- 2026-12-27 22:38:44 docker ps truoc: results/n4/_n4_huong7_bo_sung.py 
+---- het
+ma thoat 0
+---- 2026-12-27 22:40:10 docker ps sau: results/n4/_n4_huong7_bo_sung.py 
+---- het
+---- 2026-12-27 22:40:43 docker ps truoc: results/n4/_n4_huong7_luong.py chinh
+---- het
+ma thoat 0
+---- 2026-12-27 22:46:17 docker ps sau: results/n4/_n4_huong7_luong.py chinh
+---- het
+---- 2026-12-27 22:46:34 docker ps truoc: results/n4/_n4_huong7_luong.py mo_rong
+---- het
+ma thoat 0
+---- 2026-12-27 23:52:31 docker ps sau: results/n4/_n4_huong7_luong.py mo_rong
+---- het

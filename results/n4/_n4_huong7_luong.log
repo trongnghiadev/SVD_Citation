@@ -1,0 +1,335 @@
+11:58:46 ==== chinh CPU 8 luồng thật {'1': [1, 1], '2': [2, 2], '4': [4, 4], '8': [8, 8]}
+12:00:33   phép nền Ax_thua_va_Aty_thua_x100 {'1': (91.445, 1.0, 1.0001), '2': (90.318, 1.0125, 1.0001), '4': (90.625, 1.009, 1.0), '8': (93.154, 0.9817, 1.0001)}
+12:00:33   phép nền AX_thua_100_cot_x10 {'1': (180.298, 1.0, 1.0), '2': (186.046, 0.9691, 1.0), '4': (178.397, 1.0107, 1.0), '8': (173.538, 1.039, 1.0)}
+12:00:33   phép nền gemv_tai_truc_giao_400_cot_x50 {'1': (280.597, 1.0, 1.0), '2': (268.482, 1.0451, 1.9915), '4': (270.211, 1.0384, 3.9653), '8': (473.641, 0.5924, 7.9229)}
+12:00:33   phép nền gemm_UtY_400x100_x10 {'1': (259.582, 1.0, 1.0), '2': (161.364, 1.6087, 1.9903), '4': (136.26, 1.905, 3.9855), '8': (137.007, 1.8947, 7.8522)}
+12:00:33   phép nền qr_householder_100_cot_x3 {'1': (359.482, 1.0, 1.0), '2': (269.999, 1.3314, 1.9804), '4': (224.294, 1.6027, 3.9346), '8': (2021.311, 0.1778, 7.9416)}
+12:00:33   phép nền qr_chon_tru_100_cot_x3 {'1': (346.419, 1.0, 1.0), '2': (253.098, 1.3687, 1.9758), '4': (301.095, 1.1505, 3.9278), '8': (1888.523, 0.1834, 7.9407)}
+12:01:21   chấm bm25 {'1': (15.06, 1.0, 1.0003), '2': (15.373, 0.9797, 1.0005), '4': (13.968, 1.0782, 1.0004), '8': (14.743, 1.0215, 1.0005)}
+12:01:21   chấm lsa {'1': (14.935, 1.0, 1.0004), '2': (14.127, 1.0572, 1.7702), '4': (13.161, 1.1348, 3.1751), '8': (27.197, 0.5491, 6.404)}
+12:01:21   chấm ket_hop {'1': (66.014, 1.0, 1.0001), '2': (67.007, 0.9852, 1.0001), '4': (65.006, 1.0155, 1.0001), '8': (63.623, 1.0376, 1.0001)}
+12:01:21   chấm top_k {'1': (30.962, 1.0, 1.0002), '2': (30.001, 1.032, 1.0002), '4': (29.785, 1.0395, 1.0002), '8': (31.413, 0.9857, 1.0002)}
+12:01:21   chấm toan_bo {'1': (230.244, 1.0, 1.0), '2': (230.253, 1.0, 1.7387), '4': (228.615, 1.0071, 3.288), '8': (282.674, 0.8145, 6.1006)}
+12:01:21   kiểm chấm {'1': {'lech_diem_lsa_max': 0.0, 'lech_diem_bm25_max': 0.0, 'so_truy_van_khac_top100_T2_L1_H2': [0, 0, 0]}, '2': {'lech_diem_lsa_max': 0.0, 'lech_diem_bm25_max': 0.0, 'so_truy_van_khac_top100_T2_L1_H2': [0, 0, 0]}, '4': {'lech_diem_lsa_max': 0.0, 'lech_diem_bm25_max': 0.0, 'so_truy_van_khac_top100_T2_L1_H2': [0, 0, 0]}, '8': {'lech_diem_lsa_max': 0.0, 'lech_diem_bm25_max': 0.0, 'so_truy_van_khac_top100_T2_L1_H2': [0, 0, 0]}}
+12:01:31     svd vòng 1 S6 2 luồng 1.2589 s, CPU 2.8457 {'nhan_thua': 0.2656, 'truc_giao_khoi': 0.6617, 'rayleigh_ritz': 0.2002, 'con_lai': 0.1272}
+12:01:36     svd vòng 1 S2 4 luồng 4.1396 s, CPU 4.0701 {'nhan_thua': 0.4825, 'uoc_luong_phan_du': 0.1676, 'tai_truc_giao_va_con_lai': 3.4853}
+12:01:45     svd vòng 1 S4 8 luồng 8.4972 s, CPU 7.8627 {'nhan_thua': 0.6411, 'arpack_va_con_lai': 7.8533}
+12:01:46     svd vòng 1 S4 1 luồng 1.4157 s, CPU 0.9998 {'nhan_thua': 0.4369, 'arpack_va_con_lai': 0.9755}
+12:01:48     svd vòng 1 S4 2 luồng 1.4663 s, CPU 2.0272 {'nhan_thua': 0.4747, 'arpack_va_con_lai': 0.9877}
+12:01:56     svd vòng 1 S6 8 luồng 6.9386 s, CPU 7.7507 {'nhan_thua': 0.4999, 'truc_giao_khoi': 4.237, 'rayleigh_ritz': 2.0126, 'con_lai': 0.1856}
+12:02:01     svd vòng 1 S2 1 luồng 4.2749 s, CPU 0.999 {'nhan_thua': 0.4257, 'uoc_luong_phan_du': 0.1396, 'tai_truc_giao_va_con_lai': 3.7063}
+12:02:13     svd vòng 1 S2 8 luồng 11.8173 s, CPU 7.9573 {'nhan_thua': 0.7291, 'uoc_luong_phan_du': 0.2372, 'tai_truc_giao_va_con_lai': 10.8484}
+12:02:15     svd vòng 1 S4 4 luồng 1.5048 s, CPU 4.0226 {'nhan_thua': 0.5403, 'arpack_va_con_lai': 0.9613}
+12:02:17     svd vòng 1 S6 4 luồng 2.0488 s, CPU 6.4798 {'nhan_thua': 0.465, 'truc_giao_khoi': 1.2152, 'rayleigh_ritz': 0.2242, 'con_lai': 0.1394}
+12:02:19     svd vòng 1 S6 1 luồng 1.2619 s, CPU 1.0 {'nhan_thua': 0.2367, 'truc_giao_khoi': 0.6246, 'rayleigh_ritz': 0.2401, 'con_lai': 0.1577}
+12:02:24     svd vòng 1 S2 2 luồng 4.0332 s, CPU 2.0166 {'nhan_thua': 0.4407, 'uoc_luong_phan_du': 0.1552, 'tai_truc_giao_va_con_lai': 3.4331}
+12:02:25     svd vòng 2 S6 1 luồng 1.2046 s, CPU 1.0 {'nhan_thua': 0.224, 'truc_giao_khoi': 0.5987, 'rayleigh_ritz': 0.2397, 'con_lai': 0.1389}
+12:02:31     svd vòng 2 S6 8 luồng 5.836 s, CPU 7.7958 {'nhan_thua': 0.479, 'truc_giao_khoi': 3.2644, 'rayleigh_ritz': 1.9218, 'con_lai': 0.1674}
+12:02:33     svd vòng 2 S4 1 luồng 1.5407 s, CPU 0.9999 {'nhan_thua': 0.4595, 'arpack_va_con_lai': 1.0783}
+12:02:41     svd vòng 2 S4 8 luồng 8.396 s, CPU 7.8553 {'nhan_thua': 0.7995, 'arpack_va_con_lai': 7.5926}
+12:02:42     svd vòng 2 S4 2 luồng 1.3156 s, CPU 2.0255 {'nhan_thua': 0.4647, 'arpack_va_con_lai': 0.8484}
+12:02:47     svd vòng 2 S2 1 luồng 4.0721 s, CPU 1.0 {'nhan_thua': 0.4021, 'uoc_luong_phan_du': 0.1454, 'tai_truc_giao_va_con_lai': 3.5216}
+12:02:51     svd vòng 2 S2 2 luồng 3.9194 s, CPU 2.0149 {'nhan_thua': 0.4498, 'uoc_luong_phan_du': 0.1476, 'tai_truc_giao_va_con_lai': 3.3194}
+12:02:52     svd vòng 2 S6 2 luồng 1.3037 s, CPU 2.7954 {'nhan_thua': 0.2794, 'truc_giao_khoi': 0.6458, 'rayleigh_ritz': 0.2379, 'con_lai': 0.138}
+12:02:56     svd vòng 2 S2 4 luồng 4.0738 s, CPU 4.0461 {'nhan_thua': 0.5075, 'uoc_luong_phan_du': 0.1629, 'tai_truc_giao_va_con_lai': 3.4006}
+12:02:58     svd vòng 2 S6 4 luồng 1.3953 s, CPU 6.4752 {'nhan_thua': 0.3604, 'truc_giao_khoi': 0.6849, 'rayleigh_ritz': 0.1988, 'con_lai': 0.1482}
+12:02:59     svd vòng 2 S4 4 luồng 1.3522 s, CPU 4.1291 {'nhan_thua': 0.5137, 'arpack_va_con_lai': 0.8361}
+12:03:11     svd vòng 2 S2 8 luồng 11.5021 s, CPU 7.9545 {'nhan_thua': 0.6321, 'uoc_luong_phan_du': 0.211, 'tai_truc_giao_va_con_lai': 10.6545}
+12:03:15     svd vòng 3 S2 4 luồng 3.9794 s, CPU 4.0591 {'nhan_thua': 0.4922, 'uoc_luong_phan_du': 0.1658, 'tai_truc_giao_va_con_lai': 3.3185}
+12:03:20     svd vòng 3 S2 1 luồng 4.3833 s, CPU 0.9996 {'nhan_thua': 0.4357, 'uoc_luong_phan_du': 0.1417, 'tai_truc_giao_va_con_lai': 3.8034}
+12:03:21     svd vòng 3 S6 2 luồng 1.4179 s, CPU 2.7808 {'nhan_thua': 0.3197, 'truc_giao_khoi': 0.6954, 'rayleigh_ritz': 0.2495, 'con_lai': 0.1496}
+12:03:23     svd vòng 3 S6 4 luồng 1.4422 s, CPU 6.4378 {'nhan_thua': 0.3577, 'truc_giao_khoi': 0.7132, 'rayleigh_ritz': 0.2236, 'con_lai': 0.1441}
+12:03:30     svd vòng 3 S6 8 luồng 6.4184 s, CPU 7.8373 {'nhan_thua': 0.4914, 'truc_giao_khoi': 3.7127, 'rayleigh_ritz': 1.9644, 'con_lai': 0.2454}
+12:03:36     svd vòng 3 S4 8 luồng 6.5169 s, CPU 7.8396 {'nhan_thua': 0.6856, 'arpack_va_con_lai': 5.828}
+12:03:38     svd vòng 3 S4 2 luồng 1.2798 s, CPU 2.0357 {'nhan_thua': 0.4617, 'arpack_va_con_lai': 0.8153}
+12:03:39     svd vòng 3 S4 4 luồng 1.3022 s, CPU 4.0759 {'nhan_thua': 0.5178, 'arpack_va_con_lai': 0.782}
+12:03:52     svd vòng 3 S2 8 luồng 12.3253 s, CPU 7.9619 {'nhan_thua': 0.7372, 'uoc_luong_phan_du': 0.2364, 'tai_truc_giao_va_con_lai': 11.349}
+12:03:53     svd vòng 3 S4 1 luồng 1.4457 s, CPU 0.9999 {'nhan_thua': 0.4318, 'arpack_va_con_lai': 1.0096}
+12:03:55     svd vòng 3 S6 1 luồng 1.2615 s, CPU 0.996 {'nhan_thua': 0.2388, 'truc_giao_khoi': 0.6167, 'rayleigh_ritz': 0.243, 'con_lai': 0.1604}
+12:03:58     svd vòng 3 S2 2 luồng 3.8624 s, CPU 2.0141 {'nhan_thua': 0.4311, 'uoc_luong_phan_du': 0.1466, 'tai_truc_giao_va_con_lai': 3.282}
+12:04:04     svd vòng 4 S6 8 luồng 5.7395 s, CPU 7.7946 {'nhan_thua': 0.5143, 'truc_giao_khoi': 3.5023, 'rayleigh_ritz': 1.5142, 'con_lai': 0.2058}
+12:04:11     svd vòng 4 S4 8 luồng 6.852 s, CPU 7.8296 {'nhan_thua': 0.7231, 'arpack_va_con_lai': 6.1244}
+12:04:16     svd vòng 4 S2 4 luồng 4.8244 s, CPU 4.051 {'nhan_thua': 0.5625, 'uoc_luong_phan_du': 0.173, 'tai_truc_giao_va_con_lai': 4.0862}
+12:04:18     svd vòng 4 S6 4 luồng 1.5303 s, CPU 6.4453 {'nhan_thua': 0.3898, 'truc_giao_khoi': 0.7928, 'rayleigh_ritz': 0.2137, 'con_lai': 0.1315}
+12:04:22     svd vòng 4 S2 1 luồng 3.9965 s, CPU 0.9989 {'nhan_thua': 0.4089, 'uoc_luong_phan_du': 0.1385, 'tai_truc_giao_va_con_lai': 3.4467}
+12:04:26     svd vòng 4 S2 2 luồng 3.8921 s, CPU 2.0145 {'nhan_thua': 0.4484, 'uoc_luong_phan_du': 0.147, 'tai_truc_giao_va_con_lai': 3.2927}
+12:04:28     svd vòng 4 S4 1 luồng 1.4036 s, CPU 0.9999 {'nhan_thua': 0.4361, 'arpack_va_con_lai': 0.9635}
+12:04:29     svd vòng 4 S4 4 luồng 1.458 s, CPU 4.1445 {'nhan_thua': 0.5276, 'arpack_va_con_lai': 0.9276}
+12:04:31     svd vòng 4 S6 2 luồng 1.4142 s, CPU 2.854 {'nhan_thua': 0.3119, 'truc_giao_khoi': 0.7327, 'rayleigh_ritz': 0.2116, 'con_lai': 0.1555}
+12:04:33     svd vòng 4 S4 2 luồng 1.5574 s, CPU 2.0255 {'nhan_thua': 0.5083, 'arpack_va_con_lai': 1.0448}
+12:04:44     svd vòng 4 S2 8 luồng 11.7035 s, CPU 7.9495 {'nhan_thua': 0.7182, 'uoc_luong_phan_du': 0.2268, 'tai_truc_giao_va_con_lai': 10.7559}
+12:04:46     svd vòng 4 S6 1 luồng 1.4022 s, CPU 1.0 {'nhan_thua': 0.2507, 'truc_giao_khoi': 0.6579, 'rayleigh_ritz': 0.3382, 'con_lai': 0.1529}
+12:04:50     svd vòng 5 S2 2 luồng 3.9518 s, CPU 2.0163 {'nhan_thua': 0.4427, 'uoc_luong_phan_du': 0.1524, 'tai_truc_giao_va_con_lai': 3.3543}
+12:04:54     svd vòng 5 S2 1 luồng 4.0536 s, CPU 0.9993 {'nhan_thua': 0.4136, 'uoc_luong_phan_du': 0.1431, 'tai_truc_giao_va_con_lai': 3.4935}
+12:04:56     svd vòng 5 S6 1 luồng 1.2768 s, CPU 0.9967 {'nhan_thua': 0.2252, 'truc_giao_khoi': 0.656, 'rayleigh_ritz': 0.2314, 'con_lai': 0.159}
+12:04:59     svd vòng 5 S2 4 luồng 3.8253 s, CPU 4.0514 {'nhan_thua': 0.4815, 'uoc_luong_phan_du': 0.1607, 'tai_truc_giao_va_con_lai': 3.1805}
+12:05:01     svd vòng 5 S6 4 luồng 1.7284 s, CPU 6.3114 {'nhan_thua': 0.3788, 'truc_giao_khoi': 0.8503, 'rayleigh_ritz': 0.3313, 'con_lai': 0.1651}
+12:05:03     svd vòng 5 S6 2 luồng 1.3869 s, CPU 2.7721 {'nhan_thua': 0.3043, 'truc_giao_khoi': 0.6586, 'rayleigh_ritz': 0.2696, 'con_lai': 0.1511}
+12:05:11     svd vòng 5 S4 8 luồng 8.3688 s, CPU 7.8516 {'nhan_thua': 0.7157, 'arpack_va_con_lai': 7.6499}
+12:05:13     svd vòng 5 S4 4 luồng 1.3098 s, CPU 4.09 {'nhan_thua': 0.5166, 'arpack_va_con_lai': 0.7902}
+12:05:15     svd vòng 5 S4 1 luồng 1.5042 s, CPU 0.9999 {'nhan_thua': 0.4491, 'arpack_va_con_lai': 1.0526}
+12:05:26     svd vòng 5 S2 8 luồng 11.3064 s, CPU 7.9629 {'nhan_thua': 0.638, 'uoc_luong_phan_du': 0.219, 'tai_truc_giao_va_con_lai': 10.4452}
+12:05:28     svd vòng 5 S4 2 luồng 1.4877 s, CPU 2.0224 {'nhan_thua': 0.499, 'arpack_va_con_lai': 0.9858}
+12:05:33     svd vòng 5 S6 8 luồng 5.1483 s, CPU 7.8467 {'nhan_thua': 0.467, 'truc_giao_khoi': 2.6736, 'rayleigh_ritz': 1.7844, 'con_lai': 0.2194}
+12:05:34     svd vòng 6 S6 2 luồng 1.296 s, CPU 2.8469 {'nhan_thua': 0.2928, 'truc_giao_khoi': 0.6532, 'rayleigh_ritz': 0.2068, 'con_lai': 0.1399}
+12:05:41     svd vòng 6 S6 8 luồng 6.1855 s, CPU 7.7931 {'nhan_thua': 0.443, 'truc_giao_khoi': 3.5694, 'rayleigh_ritz': 2.0016, 'con_lai': 0.1686}
+12:05:45     svd vòng 6 S2 2 luồng 4.2038 s, CPU 2.016 {'nhan_thua': 0.479, 'uoc_luong_phan_du': 0.1511, 'tai_truc_giao_va_con_lai': 3.57}
+12:05:58     svd vòng 6 S2 8 luồng 12.501 s, CPU 7.9556 {'nhan_thua': 0.7155, 'uoc_luong_phan_du': 0.2439, 'tai_truc_giao_va_con_lai': 11.5374}
+12:06:02     svd vòng 6 S2 4 luồng 4.0944 s, CPU 4.0455 {'nhan_thua': 0.4919, 'uoc_luong_phan_du': 0.1622, 'tai_truc_giao_va_con_lai': 3.4372}
+12:06:04     svd vòng 6 S4 1 luồng 1.4234 s, CPU 1.0 {'nhan_thua': 0.4434, 'arpack_va_con_lai': 0.9758}
+12:06:05     svd vòng 6 S4 4 luồng 1.4711 s, CPU 4.1186 {'nhan_thua': 0.5205, 'arpack_va_con_lai': 0.9468}
+12:06:12     svd vòng 6 S4 8 luồng 6.5633 s, CPU 7.8086 {'nhan_thua': 0.637, 'arpack_va_con_lai': 5.9219}
+12:06:16     svd vòng 6 S2 1 luồng 4.0906 s, CPU 0.9999 {'nhan_thua': 0.4259, 'uoc_luong_phan_du': 0.1382, 'tai_truc_giao_va_con_lai': 3.5235}
+12:06:18     svd vòng 6 S6 4 luồng 1.4517 s, CPU 6.4636 {'nhan_thua': 0.3732, 'truc_giao_khoi': 0.7327, 'rayleigh_ritz': 0.204, 'con_lai': 0.1383}
+12:06:19     svd vòng 6 S4 2 luồng 1.285 s, CPU 2.0229 {'nhan_thua': 0.4567, 'arpack_va_con_lai': 0.8255}
+12:06:21     svd vòng 6 S6 1 luồng 1.3338 s, CPU 1.0 {'nhan_thua': 0.2656, 'truc_giao_khoi': 0.6046, 'rayleigh_ritz': 0.2956, 'con_lai': 0.1639}
+12:06:22     svd vòng 7 S6 4 luồng 1.5273 s, CPU 6.5083 {'nhan_thua': 0.3704, 'truc_giao_khoi': 0.8213, 'rayleigh_ritz': 0.207, 'con_lai': 0.126}
+12:06:24     svd vòng 7 S4 1 luồng 1.5594 s, CPU 0.9973 {'nhan_thua': 0.4783, 'arpack_va_con_lai': 1.0776}
+12:06:25     svd vòng 7 S6 1 luồng 1.2178 s, CPU 0.9999 {'nhan_thua': 0.2269, 'truc_giao_khoi': 0.6054, 'rayleigh_ritz': 0.2433, 'con_lai': 0.1394}
+12:06:29     svd vòng 7 S2 4 luồng 3.9977 s, CPU 4.0703 {'nhan_thua': 0.471, 'uoc_luong_phan_du': 0.1666, 'tai_truc_giao_va_con_lai': 3.3574}
+12:06:35     svd vòng 7 S6 8 luồng 5.9372 s, CPU 7.8003 {'nhan_thua': 0.4932, 'truc_giao_khoi': 3.8831, 'rayleigh_ritz': 1.3287, 'con_lai': 0.2289}
+12:06:37     svd vòng 7 S4 4 luồng 1.5384 s, CPU 4.1124 {'nhan_thua': 0.5298, 'arpack_va_con_lai': 1.0061}
+12:06:49     svd vòng 7 S2 8 luồng 12.0418 s, CPU 7.9499 {'nhan_thua': 0.7305, 'uoc_luong_phan_du': 0.2305, 'tai_truc_giao_va_con_lai': 11.0781}
+12:06:51     svd vòng 7 S6 2 luồng 1.3452 s, CPU 2.8104 {'nhan_thua': 0.2891, 'truc_giao_khoi': 0.6666, 'rayleigh_ritz': 0.2246, 'con_lai': 0.1577}
+12:06:55     svd vòng 7 S2 1 luồng 4.4405 s, CPU 0.999 {'nhan_thua': 0.4248, 'uoc_luong_phan_du': 0.1459, 'tai_truc_giao_va_con_lai': 3.8674}
+12:06:57     svd vòng 7 S4 2 luồng 1.3914 s, CPU 2.0301 {'nhan_thua': 0.4717, 'arpack_va_con_lai': 0.9155}
+12:07:06     svd vòng 7 S4 8 luồng 8.6142 s, CPU 7.8566 {'nhan_thua': 0.6928, 'arpack_va_con_lai': 7.9168}
+12:07:10     svd vòng 7 S2 2 luồng 4.0646 s, CPU 2.0151 {'nhan_thua': 0.4489, 'uoc_luong_phan_du': 0.1552, 'tai_truc_giao_va_con_lai': 3.4578}
+12:07:10   kiểm S2 1 {'so_buoc': 400, 'lech_sigma_tuong_doi_max': 1.943e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1938, 'R@100': 0.1853, 'nDCG@10': 0.1931}, 'H2': {'P@10': 0.2046, 'R@100': 0.1654, 'nDCG@10': 0.2141}}
+12:07:10   kiểm S2 2 {'so_buoc': 400, 'lech_sigma_tuong_doi_max': 1.132e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1938, 'R@100': 0.1853, 'nDCG@10': 0.1931}, 'H2': {'P@10': 0.2046, 'R@100': 0.1654, 'nDCG@10': 0.2141}}
+12:07:10   kiểm S2 4 {'so_buoc': 400, 'lech_sigma_tuong_doi_max': 0.0, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1938, 'R@100': 0.1853, 'nDCG@10': 0.1931}, 'H2': {'P@10': 0.2046, 'R@100': 0.1654, 'nDCG@10': 0.2141}}
+12:07:10   kiểm S2 8 {'so_buoc': 400, 'lech_sigma_tuong_doi_max': 1.222e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1938, 'R@100': 0.1853, 'nDCG@10': 0.1931}, 'H2': {'P@10': 0.2046, 'R@100': 0.1654, 'nDCG@10': 0.2141}}
+12:07:10   kiểm S4 1 {'so_buoc': 415, 'lech_sigma_tuong_doi_max': 2.429e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1938, 'R@100': 0.1853, 'nDCG@10': 0.1931}, 'H2': {'P@10': 0.2046, 'R@100': 0.1654, 'nDCG@10': 0.2141}}
+12:07:10   kiểm S4 2 {'so_buoc': 415, 'lech_sigma_tuong_doi_max': 3.441e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1938, 'R@100': 0.1853, 'nDCG@10': 0.1931}, 'H2': {'P@10': 0.2046, 'R@100': 0.1654, 'nDCG@10': 0.2141}}
+12:07:10   kiểm S4 4 {'so_buoc': 415, 'lech_sigma_tuong_doi_max': 0.0, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1938, 'R@100': 0.1853, 'nDCG@10': 0.1931}, 'H2': {'P@10': 0.2046, 'R@100': 0.1654, 'nDCG@10': 0.2141}}
+12:07:10   kiểm S4 8 {'so_buoc': 415, 'lech_sigma_tuong_doi_max': 2.94e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1938, 'R@100': 0.1853, 'nDCG@10': 0.1931}, 'H2': {'P@10': 0.2046, 'R@100': 0.1654, 'nDCG@10': 0.2141}}
+12:07:10   kiểm S6 1 {'so_buoc': None, 'lech_sigma_tuong_doi_max': 1.557e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1922, 'R@100': 0.186, 'nDCG@10': 0.1931}, 'H2': {'P@10': 0.2038, 'R@100': 0.1649, 'nDCG@10': 0.214}}
+12:07:10   kiểm S6 2 {'so_buoc': None, 'lech_sigma_tuong_doi_max': 1.691e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1922, 'R@100': 0.186, 'nDCG@10': 0.1931}, 'H2': {'P@10': 0.2038, 'R@100': 0.1649, 'nDCG@10': 0.214}}
+12:07:10   kiểm S6 4 {'so_buoc': None, 'lech_sigma_tuong_doi_max': 0.0, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1922, 'R@100': 0.186, 'nDCG@10': 0.1931}, 'H2': {'P@10': 0.2038, 'R@100': 0.1649, 'nDCG@10': 0.214}}
+12:07:10   kiểm S6 8 {'so_buoc': None, 'lech_sigma_tuong_doi_max': 1.954e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1922, 'R@100': 0.186, 'nDCG@10': 0.1931}, 'H2': {'P@10': 0.2038, 'R@100': 0.1649, 'nDCG@10': 0.214}}
+12:07:10   phần nhân thưa {'S2': {'ti_le': 0.1038, 'can_amdahl': {'1': 1.0, '2': 1.8118, '4': 3.0498, '8': 4.6325}}, 'S4': {'ti_le': 0.3067, 'can_amdahl': {'1': 1.0, '2': 1.5306, '4': 2.0832, '8': 2.5422}}, 'S6': {'ti_le': 0.1876, 'can_amdahl': {'1': 1.0, '2': 1.6841, '4': 2.5597, '8': 3.4587}}}
+12:07:10 xong chinh 514.1 s
+12:38:48 ==== mo_rong CPU 8 luồng thật {'1': [1, 1], '2': [2, 2], '4': [4, 4], '8': [8, 8]}
+12:41:48   phép nền Ax_thua_va_Aty_thua_x100 {'1': (191.648, 1.0, 1.0), '2': (196.82, 0.9737, 1.0), '4': (198.099, 0.9674, 1.0), '8': (188.047, 1.0192, 1.0)}
+12:41:48   phép nền AX_thua_100_cot_x10 {'1': (646.963, 1.0, 0.9999), '2': (572.418, 1.1302, 0.9999), '4': (602.163, 1.0744, 1.0), '8': (565.431, 1.1442, 1.0)}
+12:41:48   phép nền gemv_tai_truc_giao_400_cot_x50 {'1': (445.478, 1.0, 1.0), '2': (397.814, 1.1198, 1.9928), '4': (405.43, 1.0988, 3.9834), '8': (672.231, 0.6627, 7.9504)}
+12:41:48   phép nền gemm_UtY_400x100_x10 {'1': (454.352, 1.0, 1.0), '2': (270.651, 1.6787, 1.9933), '4': (241.18, 1.8839, 3.9715), '8': (204.738, 2.2192, 7.8883)}
+12:41:48   phép nền qr_householder_100_cot_x3 {'1': (740.529, 1.0, 1.0), '2': (633.334, 1.1693, 1.9892), '4': (631.491, 1.1727, 3.9719), '8': (2678.708, 0.2765, 7.9346)}
+12:41:48   phép nền qr_chon_tru_100_cot_x3 {'1': (721.471, 1.0, 1.0), '2': (761.724, 0.9472, 1.9896), '4': (647.52, 1.1142, 3.964), '8': (2826.471, 0.2553, 7.9153)}
+12:45:23   chấm bm25 {'1': (68.146, 1.0, 1.0001), '2': (67.848, 1.0044, 1.0001), '4': (82.265, 0.8284, 1.0001), '8': (80.355, 0.8481, 1.0001)}
+12:45:23   chấm lsa {'1': (554.086, 1.0, 1.0), '2': (368.606, 1.5032, 1.9236), '4': (366.79, 1.5106, 3.7383), '8': (417.522, 1.3271, 7.4003)}
+12:45:23   chấm ket_hop {'1': (412.437, 1.0, 0.9999), '2': (373.914, 1.103, 0.9999), '4': (343.28, 1.2015, 1.0), '8': (413.733, 0.9969, 0.9999)}
+12:45:23   chấm top_k {'1': (159.681, 1.0, 1.0), '2': (157.184, 1.0159, 1.0001), '4': (185.939, 0.8588, 1.0), '8': (160.918, 0.9923, 1.0)}
+12:45:23   chấm toan_bo {'1': (1877.773, 1.0, 0.997), '2': (1505.186, 1.2475, 1.4207), '4': (1495.345, 1.2557, 2.225), '8': (1538.877, 1.2202, 4.0165)}
+12:45:23   kiểm chấm {'1': {'lech_diem_lsa_max': 0.0, 'lech_diem_bm25_max': 0.0, 'so_truy_van_khac_top100_T2_L1_H2': [0, 0, 0]}, '2': {'lech_diem_lsa_max': 0.0, 'lech_diem_bm25_max': 0.0, 'so_truy_van_khac_top100_T2_L1_H2': [0, 0, 0]}, '4': {'lech_diem_lsa_max': 0.0, 'lech_diem_bm25_max': 0.0, 'so_truy_van_khac_top100_T2_L1_H2': [0, 0, 0]}, '8': {'lech_diem_lsa_max': 0.0, 'lech_diem_bm25_max': 0.0, 'so_truy_van_khac_top100_T2_L1_H2': [0, 0, 0]}}
+12:56:04     svd vòng 1 S2 4 luồng 337.0544 s, CPU 3.1939 {'nhan_thua': 7.1002, 'uoc_luong_phan_du': 93.0118, 'tai_truc_giao_va_con_lai': 236.9325}
+12:56:31     svd vòng 1 S6 1 luồng 22.5939 s, CPU 0.9973 {'nhan_thua': 2.5908, 'truc_giao_khoi': 11.0598, 'rayleigh_ritz': 7.4876, 'con_lai': 1.4387}
+13:02:33     svd vòng 1 S2 8 luồng 359.2932 s, CPU 6.4999 {'nhan_thua': 8.7304, 'uoc_luong_phan_du': 76.3703, 'tai_truc_giao_va_con_lai': 274.1735}
+13:02:54     svd vòng 1 S6 4 luồng 16.6054 s, CPU 4.4235 {'nhan_thua': 2.4721, 'truc_giao_khoi': 8.6158, 'rayleigh_ritz': 4.2468, 'con_lai': 1.2625}
+13:03:13     svd vòng 1 S6 2 luồng 17.3912 s, CPU 2.1576 {'nhan_thua': 2.301, 'truc_giao_khoi': 8.6884, 'rayleigh_ritz': 5.0545, 'con_lai': 1.3336}
+13:08:11     svd vòng 1 S2 1 luồng 294.8719 s, CPU 0.9998 {'nhan_thua': 5.2094, 'uoc_luong_phan_du': 73.666, 'tai_truc_giao_va_con_lai': 215.9895}
+13:12:58     svd vòng 1 S2 2 luồng 284.9863 s, CPU 1.7453 {'nhan_thua': 5.5535, 'uoc_luong_phan_du': 75.1333, 'tai_truc_giao_va_con_lai': 204.2884}
+13:13:50     svd vòng 1 S6 8 luồng 49.4846 s, CPU 7.552 {'nhan_thua': 2.9107, 'truc_giao_khoi': 27.245, 'rayleigh_ritz': 17.9572, 'con_lai': 1.3633}
+13:14:07     svd vòng 2 S6 2 luồng 16.9403 s, CPU 2.176 {'nhan_thua': 2.3002, 'truc_giao_khoi': 9.0878, 'rayleigh_ritz': 4.2711, 'con_lai': 1.2723}
+13:19:01     svd vòng 2 S2 1 luồng 293.8292 s, CPU 0.9998 {'nhan_thua': 5.0822, 'uoc_luong_phan_du': 73.6933, 'tai_truc_giao_va_con_lai': 215.0454}
+13:22:18     svd vòng 2 S2 2 luồng 197.3192 s, CPU 1.7341 {'nhan_thua': 4.085, 'uoc_luong_phan_du': 55.1427, 'tai_truc_giao_va_con_lai': 138.0834}
+13:22:31     svd vòng 2 S6 1 luồng 12.9653 s, CPU 0.9977 {'nhan_thua': 1.3325, 'truc_giao_khoi': 6.4459, 'rayleigh_ritz': 4.3036, 'con_lai': 0.8728}
+13:25:54     svd vòng 2 S2 4 luồng 202.1443 s, CPU 3.2163 {'nhan_thua': 4.6246, 'uoc_luong_phan_du': 55.4347, 'tai_truc_giao_va_con_lai': 142.0777}
+13:26:05     svd vòng 2 S6 4 luồng 10.9159 s, CPU 4.7965 {'nhan_thua': 1.8304, 'truc_giao_khoi': 5.1073, 'rayleigh_ritz': 3.0779, 'con_lai': 0.8896}
+13:29:51     svd vòng 2 S2 8 luồng 226.6041 s, CPU 6.2898 {'nhan_thua': 5.3729, 'uoc_luong_phan_du': 56.8614, 'tai_truc_giao_va_con_lai': 164.3597}
+13:30:10     svd vòng 2 S6 8 luồng 18.8703 s, CPU 7.4468 {'nhan_thua': 2.0537, 'truc_giao_khoi': 12.685, 'rayleigh_ritz': 3.139, 'con_lai': 0.9819}
+13:30:21     svd vòng 3 S6 4 luồng 10.3736 s, CPU 4.8541 {'nhan_thua': 1.7917, 'truc_giao_khoi': 4.7195, 'rayleigh_ritz': 3.0369, 'con_lai': 0.8193}
+13:30:32     svd vòng 3 S6 2 luồng 10.9572 s, CPU 2.3101 {'nhan_thua': 1.4758, 'truc_giao_khoi': 5.3332, 'rayleigh_ritz': 3.3019, 'con_lai': 0.84}
+13:30:51     svd vòng 3 S6 8 luồng 18.6655 s, CPU 7.4258 {'nhan_thua': 1.9862, 'truc_giao_khoi': 12.3988, 'rayleigh_ritz': 3.1854, 'con_lai': 1.0845}
+13:34:12     svd vòng 3 S2 4 luồng 200.9005 s, CPU 3.2069 {'nhan_thua': 4.5467, 'uoc_luong_phan_du': 55.7547, 'tai_truc_giao_va_con_lai': 140.5904}
+13:37:55     svd vòng 3 S2 8 luồng 223.1094 s, CPU 6.2978 {'nhan_thua': 5.43, 'uoc_luong_phan_du': 55.9779, 'tai_truc_giao_va_con_lai': 161.6937}
+13:38:10     svd vòng 3 S6 1 luồng 14.6838 s, CPU 0.997 {'nhan_thua': 1.5954, 'truc_giao_khoi': 7.3444, 'rayleigh_ritz': 4.7797, 'con_lai': 0.9553}
+13:41:37     svd vòng 3 S2 1 luồng 206.8018 s, CPU 0.9998 {'nhan_thua': 3.9558, 'uoc_luong_phan_du': 56.6895, 'tai_truc_giao_va_con_lai': 146.1463}
+13:45:05     svd vòng 3 S2 2 luồng 207.9584 s, CPU 1.7352 {'nhan_thua': 4.144, 'uoc_luong_phan_du': 57.6658, 'tai_truc_giao_va_con_lai': 146.1381}
+13:45:26     svd vòng 4 S6 8 luồng 20.8297 s, CPU 7.2606 {'nhan_thua': 2.3892, 'truc_giao_khoi': 13.3833, 'rayleigh_ritz': 3.7873, 'con_lai': 1.262}
+13:45:38     svd vòng 4 S6 4 luồng 12.5124 s, CPU 4.7017 {'nhan_thua': 1.9114, 'truc_giao_khoi': 5.9935, 'rayleigh_ritz': 3.5135, 'con_lai': 1.0878}
+13:45:51     svd vòng 4 S6 2 luồng 13.2092 s, CPU 2.2558 {'nhan_thua': 1.8004, 'truc_giao_khoi': 6.708, 'rayleigh_ritz': 3.7135, 'con_lai': 0.9782}
+13:46:06     svd vòng 4 S6 1 luồng 14.9135 s, CPU 0.9986 {'nhan_thua': 1.4739, 'truc_giao_khoi': 7.6599, 'rayleigh_ritz': 4.6883, 'con_lai': 1.0843}
+13:46:26     svd vòng 5 S6 8 luồng 19.2386 s, CPU 7.3585 {'nhan_thua': 2.2267, 'truc_giao_khoi': 12.1469, 'rayleigh_ritz': 3.7809, 'con_lai': 1.0749}
+13:46:41     svd vòng 5 S6 1 luồng 14.8905 s, CPU 0.9976 {'nhan_thua': 1.6082, 'truc_giao_khoi': 7.4071, 'rayleigh_ritz': 4.8898, 'con_lai': 0.975}
+13:46:53     svd vòng 5 S6 2 luồng 12.1189 s, CPU 2.2711 {'nhan_thua': 1.682, 'truc_giao_khoi': 5.8115, 'rayleigh_ritz': 3.6882, 'con_lai': 0.9301}
+13:47:05     svd vòng 5 S6 4 luồng 12.439 s, CPU 4.7341 {'nhan_thua': 1.9195, 'truc_giao_khoi': 6.012, 'rayleigh_ritz': 3.5151, 'con_lai': 0.9845}
+13:47:05   kiểm S2 1 {'so_buoc': 2150, 'lech_sigma_tuong_doi_max': 1.189e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1097, 'R@100': 0.1279, 'nDCG@10': 0.1176}, 'H2': {'P@10': 0.1249, 'R@100': 0.1382, 'nDCG@10': 0.1372}}
+13:47:05   kiểm S2 2 {'so_buoc': 2150, 'lech_sigma_tuong_doi_max': 1.048e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1097, 'R@100': 0.1279, 'nDCG@10': 0.1176}, 'H2': {'P@10': 0.1249, 'R@100': 0.1382, 'nDCG@10': 0.1372}}
+13:47:05   kiểm S2 4 {'so_buoc': 2150, 'lech_sigma_tuong_doi_max': 0.0, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1097, 'R@100': 0.1279, 'nDCG@10': 0.1176}, 'H2': {'P@10': 0.1249, 'R@100': 0.1382, 'nDCG@10': 0.1372}}
+13:47:05   kiểm S2 8 {'so_buoc': 2150, 'lech_sigma_tuong_doi_max': 1.523e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1097, 'R@100': 0.1279, 'nDCG@10': 0.1176}, 'H2': {'P@10': 0.1249, 'R@100': 0.1382, 'nDCG@10': 0.1372}}
+13:47:05   kiểm S6 1 {'so_buoc': None, 'lech_sigma_tuong_doi_max': 1.545e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1124, 'R@100': 0.1318, 'nDCG@10': 0.1202}, 'H2': {'P@10': 0.1249, 'R@100': 0.1382, 'nDCG@10': 0.1372}}
+13:47:05   kiểm S6 2 {'so_buoc': None, 'lech_sigma_tuong_doi_max': 1.632e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1124, 'R@100': 0.1318, 'nDCG@10': 0.1202}, 'H2': {'P@10': 0.1249, 'R@100': 0.1382, 'nDCG@10': 0.1372}}
+13:47:05   kiểm S6 4 {'so_buoc': None, 'lech_sigma_tuong_doi_max': 0.0, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1124, 'R@100': 0.1318, 'nDCG@10': 0.1202}, 'H2': {'P@10': 0.1249, 'R@100': 0.1382, 'nDCG@10': 0.1372}}
+13:47:05   kiểm S6 8 {'so_buoc': None, 'lech_sigma_tuong_doi_max': 1.325e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1124, 'R@100': 0.1318, 'nDCG@10': 0.1202}, 'H2': {'P@10': 0.1249, 'R@100': 0.1382, 'nDCG@10': 0.1372}}
+13:47:05   phần nhân thưa {'S2': {'ti_le': 0.0173, 'can_amdahl': {'1': 1.0, '2': 1.966, '4': 3.8027, '8': 7.136}}, 'S6': {'ti_le': 0.1071, 'can_amdahl': {'1': 1.0, '2': 1.8065, '4': 3.027, '8': 4.5714}}}
+13:47:05 xong mo_rong 4110.5 s
+15:40:09   bổ sung gemv_400_cot_x50 {'1': (253.63, 241.31, 270.03), '2': (245.21, 239.48, 250.9), '3': (245.82, 238.94, 256.45), '4': (249.53, 240.97, 271.47), '5': (252.2, 244.42, 259.61), '6': (249.86, 245.15, 262.48), '7': (264.13, 255.25, 275.93), '8': (281.27, 271.91, 297.05)}
+15:40:09   bổ sung gemm_UtY_x10 {'1': (223.21, 212.49, 227.89), '2': (138.14, 125.66, 162.27), '3': (114.77, 104.43, 132.47), '4': (108.09, 99.74, 119.39), '5': (99.54, 93.33, 104.87), '6': (91.27, 88.01, 101.66), '7': (84.6, 81.08, 98.45), '8': (84.0, 75.32, 117.14)}
+15:40:09   bổ sung qr_householder_100_cot_x3 {'1': (271.19, 260.3, 285.71), '2': (205.49, 179.48, 223.03), '3': (191.07, 177.51, 271.18), '4': (181.26, 169.96, 342.65), '5': (171.94, 161.83, 192.97), '6': (189.52, 172.84, 200.32), '7': (174.42, 160.19, 219.27), '8': (184.64, 173.23, 210.59)}
+15:40:54 ==== chinh CPU 8 luồng thật {'1': [1, 1], '2': [2, 2], '4': [4, 4], '8': [8, 8]}
+15:41:58   phép nền Ax_thua_va_Aty_thua_x100 {'1': (79.701, 1.0, 1.0001), '2': (80.099, 0.995, 1.0001), '4': (80.686, 0.9878, 1.0001), '8': (80.774, 0.9867, 1.0001)}
+15:41:58   phép nền AX_thua_100_cot_x10 {'1': (143.495, 1.0, 1.0), '2': (144.411, 0.9937, 1.0), '4': (140.495, 1.0214, 1.0), '8': (141.759, 1.0122, 1.0)}
+15:41:58   phép nền gemv_tai_truc_giao_400_cot_x50 {'1': (248.468, 1.0, 1.0), '2': (242.834, 1.0232, 1.9937), '4': (249.602, 0.9955, 3.9854), '8': (286.797, 0.8664, 7.8997)}
+15:41:58   phép nền gemm_UtY_400x100_x10 {'1': (224.056, 1.0, 1.0), '2': (141.12, 1.5877, 1.9927), '4': (105.094, 2.132, 3.9376), '8': (83.317, 2.6892, 7.758)}
+15:41:58   phép nền qr_householder_100_cot_x3 {'1': (264.716, 1.0, 1.0), '2': (194.432, 1.3615, 1.9671), '4': (159.584, 1.6588, 3.8984), '8': (152.561, 1.7351, 7.7394)}
+15:41:58   phép nền qr_chon_tru_100_cot_x3 {'1': (255.566, 1.0, 1.0), '2': (189.58, 1.3481, 1.9737), '4': (169.535, 1.5075, 3.8906), '8': (173.567, 1.4724, 7.7329)}
+15:42:43   chấm bm25 {'1': (13.31, 1.0, 1.0004), '2': (13.915, 0.9565, 1.0004), '4': (13.897, 0.9578, 1.0004), '8': (13.9, 0.9576, 1.0005)}
+15:42:43   chấm lsa {'1': (15.491, 1.0, 1.0004), '2': (12.351, 1.2542, 1.6624), '4': (11.506, 1.3464, 2.831), '8': (15.017, 1.0316, 6.3956)}
+15:42:43   chấm ket_hop {'1': (62.115, 1.0, 1.0001), '2': (59.222, 1.0488, 1.0001), '4': (61.732, 1.0062, 1.0001), '8': (60.944, 1.0192, 1.0001)}
+15:42:43   chấm top_k {'1': (28.688, 1.0, 1.0002), '2': (28.025, 1.0237, 1.0002), '4': (28.204, 1.0171, 1.0002), '8': (27.853, 1.03, 1.0002)}
+15:42:43   chấm toan_bo {'1': (209.667, 1.0, 1.0), '2': (191.517, 1.0948, 1.7434), '4': (212.996, 0.9844, 3.2837), '8': (227.366, 0.9222, 6.4541)}
+15:42:43   kiểm chấm {'1': {'lech_diem_lsa_max': 0.0, 'lech_diem_bm25_max': 0.0, 'so_truy_van_khac_top100_T2_L1_H2': [0, 0, 0]}, '2': {'lech_diem_lsa_max': 0.0, 'lech_diem_bm25_max': 0.0, 'so_truy_van_khac_top100_T2_L1_H2': [0, 0, 0]}, '4': {'lech_diem_lsa_max': 0.0, 'lech_diem_bm25_max': 0.0, 'so_truy_van_khac_top100_T2_L1_H2': [0, 0, 0]}, '8': {'lech_diem_lsa_max': 0.0, 'lech_diem_bm25_max': 0.0, 'so_truy_van_khac_top100_T2_L1_H2': [0, 0, 0]}}
+15:42:51     svd vòng 1 S6 2 luồng 1.1382 s, CPU 2.8428 {'nhan_thua': 0.2353, 'truc_giao_khoi': 0.5725, 'rayleigh_ritz': 0.2043, 'con_lai': 0.1234}
+15:42:55     svd vòng 1 S2 4 luồng 3.5514 s, CPU 4.0468 {'nhan_thua': 0.426, 'uoc_luong_phan_du': 0.1475, 'tai_truc_giao_va_con_lai': 2.9738}
+15:42:57     svd vòng 1 S4 8 luồng 1.463 s, CPU 7.4495 {'nhan_thua': 0.5272, 'arpack_va_con_lai': 0.9336}
+15:42:59     svd vòng 1 S4 1 luồng 1.3572 s, CPU 1.0 {'nhan_thua': 0.4233, 'arpack_va_con_lai': 0.9295}
+15:43:01     svd vòng 1 S4 2 luồng 1.1228 s, CPU 2.02 {'nhan_thua': 0.4205, 'arpack_va_con_lai': 0.6978}
+15:43:05     svd vòng 1 S6 8 luồng 4.031 s, CPU 7.7948 {'nhan_thua': 0.4267, 'truc_giao_khoi': 3.1702, 'rayleigh_ritz': 0.2448, 'con_lai': 0.1851}
+15:43:09     svd vòng 1 S2 1 luồng 3.5563 s, CPU 0.9988 {'nhan_thua': 0.3715, 'uoc_luong_phan_du': 0.1287, 'tai_truc_giao_va_con_lai': 3.052}
+15:43:14     svd vòng 1 S2 8 luồng 4.7477 s, CPU 7.9445 {'nhan_thua': 0.5007, 'uoc_luong_phan_du': 0.1739, 'tai_truc_giao_va_con_lai': 4.0706}
+15:43:16     svd vòng 1 S4 4 luồng 1.1035 s, CPU 4.1422 {'nhan_thua': 0.4539, 'arpack_va_con_lai': 0.6468}
+15:43:17     svd vòng 1 S6 4 luồng 1.1845 s, CPU 6.4965 {'nhan_thua': 0.3016, 'truc_giao_khoi': 0.5729, 'rayleigh_ritz': 0.1854, 'con_lai': 0.1205}
+15:43:19     svd vòng 1 S6 1 luồng 1.1191 s, CPU 0.9999 {'nhan_thua': 0.2003, 'truc_giao_khoi': 0.5558, 'rayleigh_ritz': 0.2264, 'con_lai': 0.1321}
+15:43:23     svd vòng 1 S2 2 luồng 3.5234 s, CPU 2.0166 {'nhan_thua': 0.3898, 'uoc_luong_phan_du': 0.1392, 'tai_truc_giao_va_con_lai': 2.9918}
+15:43:24     svd vòng 2 S6 1 luồng 1.0829 s, CPU 1.0 {'nhan_thua': 0.2039, 'truc_giao_khoi': 0.5223, 'rayleigh_ritz': 0.2217, 'con_lai': 0.1308}
+15:43:28     svd vòng 2 S6 8 luồng 3.7491 s, CPU 7.7756 {'nhan_thua': 0.3995, 'truc_giao_khoi': 2.5415, 'rayleigh_ritz': 0.6459, 'con_lai': 0.1593}
+15:43:29     svd vòng 2 S4 1 luồng 1.2017 s, CPU 1.0 {'nhan_thua': 0.397, 'arpack_va_con_lai': 0.8018}
+15:43:31     svd vòng 2 S4 8 luồng 1.4287 s, CPU 7.4674 {'nhan_thua': 0.5335, 'arpack_va_con_lai': 0.8912}
+15:43:32     svd vòng 2 S4 2 luồng 1.0832 s, CPU 2.0188 {'nhan_thua': 0.4182, 'arpack_va_con_lai': 0.6608}
+15:43:36     svd vòng 2 S2 1 luồng 3.5287 s, CPU 0.9999 {'nhan_thua': 0.3718, 'uoc_luong_phan_du': 0.1279, 'tai_truc_giao_va_con_lai': 3.0255}
+15:43:40     svd vòng 2 S2 2 luồng 3.7339 s, CPU 2.0145 {'nhan_thua': 0.4021, 'uoc_luong_phan_du': 0.1381, 'tai_truc_giao_va_con_lai': 3.1897}
+15:43:41     svd vòng 2 S6 2 luồng 1.2374 s, CPU 2.8609 {'nhan_thua': 0.2375, 'truc_giao_khoi': 0.6639, 'rayleigh_ritz': 0.1882, 'con_lai': 0.1435}
+15:43:45     svd vòng 2 S2 4 luồng 3.5633 s, CPU 4.0422 {'nhan_thua': 0.4127, 'uoc_luong_phan_du': 0.1452, 'tai_truc_giao_va_con_lai': 3.0029}
+15:43:46     svd vòng 2 S6 4 luồng 1.3039 s, CPU 6.4242 {'nhan_thua': 0.3423, 'truc_giao_khoi': 0.6297, 'rayleigh_ritz': 0.2061, 'con_lai': 0.1233}
+15:43:48     svd vòng 2 S4 4 luồng 1.6509 s, CPU 4.1219 {'nhan_thua': 0.5148, 'arpack_va_con_lai': 1.1338}
+15:43:53     svd vòng 2 S2 8 luồng 4.9867 s, CPU 7.9464 {'nhan_thua': 0.5194, 'uoc_luong_phan_du': 0.1789, 'tai_truc_giao_va_con_lai': 4.2851}
+15:43:57     svd vòng 3 S2 4 luồng 3.6179 s, CPU 4.0438 {'nhan_thua': 0.4218, 'uoc_luong_phan_du': 0.1512, 'tai_truc_giao_va_con_lai': 3.0391}
+15:44:01     svd vòng 3 S2 1 luồng 3.6584 s, CPU 1.0 {'nhan_thua': 0.3936, 'uoc_luong_phan_du': 0.1276, 'tai_truc_giao_va_con_lai': 3.1343}
+15:44:02     svd vòng 3 S6 2 luồng 1.1142 s, CPU 2.8406 {'nhan_thua': 0.2212, 'truc_giao_khoi': 0.5505, 'rayleigh_ritz': 0.2012, 'con_lai': 0.1366}
+15:44:03     svd vòng 3 S6 4 luồng 1.221 s, CPU 6.4466 {'nhan_thua': 0.3182, 'truc_giao_khoi': 0.5649, 'rayleigh_ritz': 0.2057, 'con_lai': 0.1274}
+15:44:07     svd vòng 3 S6 8 luồng 3.1976 s, CPU 7.7908 {'nhan_thua': 0.3839, 'truc_giao_khoi': 2.3304, 'rayleigh_ritz': 0.3536, 'con_lai': 0.1267}
+15:44:08     svd vòng 3 S4 8 luồng 1.4928 s, CPU 7.4841 {'nhan_thua': 0.5242, 'arpack_va_con_lai': 0.9648}
+15:44:10     svd vòng 3 S4 2 luồng 1.106 s, CPU 2.0477 {'nhan_thua': 0.4316, 'arpack_va_con_lai': 0.67}
+15:44:11     svd vòng 3 S4 4 luồng 1.1078 s, CPU 4.1232 {'nhan_thua': 0.4614, 'arpack_va_con_lai': 0.6439}
+15:44:15     svd vòng 3 S2 8 luồng 4.3723 s, CPU 7.947 {'nhan_thua': 0.5056, 'uoc_luong_phan_du': 0.1745, 'tai_truc_giao_va_con_lai': 3.688}
+15:44:17     svd vòng 3 S4 1 luồng 1.2288 s, CPU 1.0 {'nhan_thua': 0.4065, 'arpack_va_con_lai': 0.8181}
+15:44:18     svd vòng 3 S6 1 luồng 1.0912 s, CPU 0.9987 {'nhan_thua': 0.1965, 'truc_giao_khoi': 0.5221, 'rayleigh_ritz': 0.2308, 'con_lai': 0.1369}
+15:44:21     svd vòng 3 S2 2 luồng 3.4727 s, CPU 2.0129 {'nhan_thua': 0.3951, 'uoc_luong_phan_du': 0.1314, 'tai_truc_giao_va_con_lai': 2.9436}
+15:44:25     svd vòng 4 S6 8 luồng 3.1055 s, CPU 7.7767 {'nhan_thua': 0.3375, 'truc_giao_khoi': 2.3672, 'rayleigh_ritz': 0.26, 'con_lai': 0.1366}
+15:44:26     svd vòng 4 S4 8 luồng 1.4166 s, CPU 7.4824 {'nhan_thua': 0.5224, 'arpack_va_con_lai': 0.8919}
+15:44:30     svd vòng 4 S2 4 luồng 3.7222 s, CPU 4.0735 {'nhan_thua': 0.429, 'uoc_luong_phan_du': 0.1454, 'tai_truc_giao_va_con_lai': 3.1445}
+15:44:32     svd vòng 4 S6 4 luồng 1.2661 s, CPU 6.4783 {'nhan_thua': 0.3194, 'truc_giao_khoi': 0.6306, 'rayleigh_ritz': 0.1885, 'con_lai': 0.1245}
+15:44:35     svd vòng 4 S2 1 luồng 3.6598 s, CPU 0.9999 {'nhan_thua': 0.3805, 'uoc_luong_phan_du': 0.128, 'tai_truc_giao_va_con_lai': 3.1489}
+15:44:39     svd vòng 4 S2 2 luồng 3.5334 s, CPU 2.0163 {'nhan_thua': 0.3905, 'uoc_luong_phan_du': 0.1301, 'tai_truc_giao_va_con_lai': 3.0081}
+15:44:41     svd vòng 4 S4 1 luồng 1.3454 s, CPU 0.9999 {'nhan_thua': 0.4002, 'arpack_va_con_lai': 0.9412}
+15:44:42     svd vòng 4 S4 4 luồng 1.1102 s, CPU 4.1429 {'nhan_thua': 0.457, 'arpack_va_con_lai': 0.6503}
+15:44:43     svd vòng 4 S6 2 luồng 1.125 s, CPU 2.8392 {'nhan_thua': 0.2361, 'truc_giao_khoi': 0.5704, 'rayleigh_ritz': 0.1887, 'con_lai': 0.125}
+15:44:44     svd vòng 4 S4 2 luồng 1.1269 s, CPU 2.0331 {'nhan_thua': 0.4291, 'arpack_va_con_lai': 0.694}
+15:44:49     svd vòng 4 S2 8 luồng 4.5433 s, CPU 7.9366 {'nhan_thua': 0.5151, 'uoc_luong_phan_du': 0.1875, 'tai_truc_giao_va_con_lai': 3.8367}
+15:44:50     svd vòng 4 S6 1 luồng 1.1221 s, CPU 0.9999 {'nhan_thua': 0.2013, 'truc_giao_khoi': 0.5542, 'rayleigh_ritz': 0.2267, 'con_lai': 0.1375}
+15:44:54     svd vòng 5 S2 2 luồng 3.5385 s, CPU 2.014 {'nhan_thua': 0.4067, 'uoc_luong_phan_du': 0.1311, 'tai_truc_giao_va_con_lai': 2.9973}
+15:44:58     svd vòng 5 S2 1 luồng 3.5706 s, CPU 0.9985 {'nhan_thua': 0.3813, 'uoc_luong_phan_du': 0.1289, 'tai_truc_giao_va_con_lai': 3.0561}
+15:44:59     svd vòng 5 S6 1 luồng 1.0756 s, CPU 1.0 {'nhan_thua': 0.198, 'truc_giao_khoi': 0.5244, 'rayleigh_ritz': 0.2252, 'con_lai': 0.1255}
+15:45:02     svd vòng 5 S2 4 luồng 3.5518 s, CPU 4.043 {'nhan_thua': 0.4279, 'uoc_luong_phan_du': 0.146, 'tai_truc_giao_va_con_lai': 2.9751}
+15:45:04     svd vòng 5 S6 4 luồng 1.1959 s, CPU 6.4522 {'nhan_thua': 0.3216, 'truc_giao_khoi': 0.5649, 'rayleigh_ritz': 0.1866, 'con_lai': 0.1204}
+15:45:05     svd vòng 5 S6 2 luồng 1.1852 s, CPU 2.8094 {'nhan_thua': 0.2415, 'truc_giao_khoi': 0.5754, 'rayleigh_ritz': 0.2408, 'con_lai': 0.1234}
+15:45:07     svd vòng 5 S4 8 luồng 1.434 s, CPU 7.4346 {'nhan_thua': 0.5116, 'arpack_va_con_lai': 0.9165}
+15:45:08     svd vòng 5 S4 4 luồng 1.0705 s, CPU 4.1147 {'nhan_thua': 0.4501, 'arpack_va_con_lai': 0.6177}
+15:45:09     svd vòng 5 S4 1 luồng 1.2082 s, CPU 1.0 {'nhan_thua': 0.4056, 'arpack_va_con_lai': 0.7995}
+15:45:14     svd vòng 5 S2 8 luồng 4.4473 s, CPU 7.949 {'nhan_thua': 0.4955, 'uoc_luong_phan_du': 0.1746, 'tai_truc_giao_va_con_lai': 3.7731}
+15:45:15     svd vòng 5 S4 2 luồng 1.0929 s, CPU 2.0247 {'nhan_thua': 0.4123, 'arpack_va_con_lai': 0.6783}
+15:45:19     svd vòng 5 S6 8 luồng 4.2057 s, CPU 7.7412 {'nhan_thua': 0.3934, 'truc_giao_khoi': 3.3978, 'rayleigh_ritz': 0.2318, 'con_lai': 0.1801}
+15:45:21     svd vòng 6 S6 2 luồng 1.1565 s, CPU 2.8144 {'nhan_thua': 0.2475, 'truc_giao_khoi': 0.5795, 'rayleigh_ritz': 0.189, 'con_lai': 0.1372}
+15:45:24     svd vòng 6 S6 8 luồng 3.1887 s, CPU 7.7096 {'nhan_thua': 0.3387, 'truc_giao_khoi': 2.4572, 'rayleigh_ritz': 0.2207, 'con_lai': 0.1683}
+15:45:28     svd vòng 6 S2 2 luồng 3.5033 s, CPU 2.0131 {'nhan_thua': 0.3908, 'uoc_luong_phan_du': 0.1298, 'tai_truc_giao_va_con_lai': 2.9804}
+15:45:32     svd vòng 6 S2 8 luồng 4.3731 s, CPU 7.9464 {'nhan_thua': 0.5051, 'uoc_luong_phan_du': 0.1758, 'tai_truc_giao_va_con_lai': 3.688}
+15:45:36     svd vòng 6 S2 4 luồng 3.5772 s, CPU 4.0473 {'nhan_thua': 0.4308, 'uoc_luong_phan_du': 0.1535, 'tai_truc_giao_va_con_lai': 2.9899}
+15:45:37     svd vòng 6 S4 1 luồng 1.2091 s, CPU 1.0 {'nhan_thua': 0.4085, 'arpack_va_con_lai': 0.7977}
+15:45:39     svd vòng 6 S4 4 luồng 1.0962 s, CPU 4.1112 {'nhan_thua': 0.4393, 'arpack_va_con_lai': 0.6534}
+15:45:40     svd vòng 6 S4 8 luồng 1.6066 s, CPU 7.4954 {'nhan_thua': 0.5429, 'arpack_va_con_lai': 1.0596}
+15:45:44     svd vòng 6 S2 1 luồng 3.5952 s, CPU 0.9999 {'nhan_thua': 0.3793, 'uoc_luong_phan_du': 0.1264, 'tai_truc_giao_va_con_lai': 3.0852}
+15:45:45     svd vòng 6 S6 4 luồng 1.2263 s, CPU 6.3615 {'nhan_thua': 0.3339, 'truc_giao_khoi': 0.5732, 'rayleigh_ritz': 0.1972, 'con_lai': 0.1195}
+15:45:47     svd vòng 6 S4 2 luồng 1.0848 s, CPU 2.0223 {'nhan_thua': 0.4122, 'arpack_va_con_lai': 0.6701}
+15:45:48     svd vòng 6 S6 1 luồng 1.1143 s, CPU 0.9999 {'nhan_thua': 0.2032, 'truc_giao_khoi': 0.5392, 'rayleigh_ritz': 0.2185, 'con_lai': 0.1509}
+15:45:49     svd vòng 7 S6 4 luồng 1.2602 s, CPU 6.4614 {'nhan_thua': 0.324, 'truc_giao_khoi': 0.6209, 'rayleigh_ritz': 0.1932, 'con_lai': 0.1196}
+15:45:51     svd vòng 7 S4 1 luồng 1.1922 s, CPU 1.0 {'nhan_thua': 0.3889, 'arpack_va_con_lai': 0.7993}
+15:45:52     svd vòng 7 S6 1 luồng 1.1193 s, CPU 0.9999 {'nhan_thua': 0.2027, 'truc_giao_khoi': 0.5495, 'rayleigh_ritz': 0.228, 'con_lai': 0.1364}
+15:45:55     svd vòng 7 S2 4 luồng 3.5041 s, CPU 4.0529 {'nhan_thua': 0.4258, 'uoc_luong_phan_du': 0.1514, 'tai_truc_giao_va_con_lai': 2.9241}
+15:45:59     svd vòng 7 S6 8 luồng 3.1963 s, CPU 7.7882 {'nhan_thua': 0.3829, 'truc_giao_khoi': 2.4419, 'rayleigh_ritz': 0.227, 'con_lai': 0.1404}
+15:46:00     svd vòng 7 S4 4 luồng 1.089 s, CPU 4.1043 {'nhan_thua': 0.4514, 'arpack_va_con_lai': 0.6319}
+15:46:04     svd vòng 7 S2 8 luồng 4.4085 s, CPU 7.9508 {'nhan_thua': 0.4916, 'uoc_luong_phan_du': 0.1732, 'tai_truc_giao_va_con_lai': 3.7411}
+15:46:06     svd vòng 7 S6 2 luồng 1.1407 s, CPU 2.8336 {'nhan_thua': 0.2352, 'truc_giao_khoi': 0.5754, 'rayleigh_ritz': 0.2024, 'con_lai': 0.1236}
+15:46:09     svd vòng 7 S2 1 luồng 3.5138 s, CPU 0.9999 {'nhan_thua': 0.3675, 'uoc_luong_phan_du': 0.1273, 'tai_truc_giao_va_con_lai': 3.0145}
+15:46:11     svd vòng 7 S4 2 luồng 1.1783 s, CPU 2.0327 {'nhan_thua': 0.4169, 'arpack_va_con_lai': 0.758}
+15:46:12     svd vòng 7 S4 8 luồng 1.5067 s, CPU 7.4764 {'nhan_thua': 0.527, 'arpack_va_con_lai': 0.9753}
+15:46:16     svd vòng 7 S2 2 luồng 3.4783 s, CPU 2.0145 {'nhan_thua': 0.4035, 'uoc_luong_phan_du': 0.1309, 'tai_truc_giao_va_con_lai': 2.9414}
+15:46:16   kiểm S2 1 {'so_buoc': 400, 'lech_sigma_tuong_doi_max': 1.943e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1938, 'R@100': 0.1853, 'nDCG@10': 0.1931}, 'H2': {'P@10': 0.2046, 'R@100': 0.1654, 'nDCG@10': 0.2141}}
+15:46:16   kiểm S2 2 {'so_buoc': 400, 'lech_sigma_tuong_doi_max': 1.132e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1938, 'R@100': 0.1853, 'nDCG@10': 0.1931}, 'H2': {'P@10': 0.2046, 'R@100': 0.1654, 'nDCG@10': 0.2141}}
+15:46:16   kiểm S2 4 {'so_buoc': 400, 'lech_sigma_tuong_doi_max': 0.0, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1938, 'R@100': 0.1853, 'nDCG@10': 0.1931}, 'H2': {'P@10': 0.2046, 'R@100': 0.1654, 'nDCG@10': 0.2141}}
+15:46:16   kiểm S2 8 {'so_buoc': 400, 'lech_sigma_tuong_doi_max': 1.222e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1938, 'R@100': 0.1853, 'nDCG@10': 0.1931}, 'H2': {'P@10': 0.2046, 'R@100': 0.1654, 'nDCG@10': 0.2141}}
+15:46:16   kiểm S4 1 {'so_buoc': 415, 'lech_sigma_tuong_doi_max': 2.429e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1938, 'R@100': 0.1853, 'nDCG@10': 0.1931}, 'H2': {'P@10': 0.2046, 'R@100': 0.1654, 'nDCG@10': 0.2141}}
+15:46:16   kiểm S4 2 {'so_buoc': 415, 'lech_sigma_tuong_doi_max': 3.441e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1938, 'R@100': 0.1853, 'nDCG@10': 0.1931}, 'H2': {'P@10': 0.2046, 'R@100': 0.1654, 'nDCG@10': 0.2141}}
+15:46:16   kiểm S4 4 {'so_buoc': 415, 'lech_sigma_tuong_doi_max': 0.0, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1938, 'R@100': 0.1853, 'nDCG@10': 0.1931}, 'H2': {'P@10': 0.2046, 'R@100': 0.1654, 'nDCG@10': 0.2141}}
+15:46:16   kiểm S4 8 {'so_buoc': 415, 'lech_sigma_tuong_doi_max': 2.94e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1938, 'R@100': 0.1853, 'nDCG@10': 0.1931}, 'H2': {'P@10': 0.2046, 'R@100': 0.1654, 'nDCG@10': 0.2141}}
+15:46:16   kiểm S6 1 {'so_buoc': None, 'lech_sigma_tuong_doi_max': 1.557e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1922, 'R@100': 0.186, 'nDCG@10': 0.1931}, 'H2': {'P@10': 0.2038, 'R@100': 0.1649, 'nDCG@10': 0.214}}
+15:46:16   kiểm S6 2 {'so_buoc': None, 'lech_sigma_tuong_doi_max': 1.691e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1922, 'R@100': 0.186, 'nDCG@10': 0.1931}, 'H2': {'P@10': 0.2038, 'R@100': 0.1649, 'nDCG@10': 0.214}}
+15:46:16   kiểm S6 4 {'so_buoc': None, 'lech_sigma_tuong_doi_max': 0.0, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1922, 'R@100': 0.186, 'nDCG@10': 0.1931}, 'H2': {'P@10': 0.2038, 'R@100': 0.1649, 'nDCG@10': 0.214}}
+15:46:16   kiểm S6 8 {'so_buoc': None, 'lech_sigma_tuong_doi_max': 1.954e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1922, 'R@100': 0.186, 'nDCG@10': 0.1931}, 'H2': {'P@10': 0.2038, 'R@100': 0.1649, 'nDCG@10': 0.214}}
+15:46:16   phần nhân thưa {'S2': {'ti_le': 0.1062, 'can_amdahl': {'1': 1.0, '2': 1.8079, '4': 3.0333, '8': 4.5882}}, 'S4': {'ti_le': 0.3354, 'can_amdahl': {'1': 1.0, '2': 1.4976, '4': 1.9937, '8': 2.3894}}, 'S6': {'ti_le': 0.1807, 'can_amdahl': {'1': 1.0, '2': 1.694, '4': 2.5941, '8': 3.5327}}}
+15:46:16 xong chinh 331.1 s
+15:46:48 ==== mo_rong CPU 8 luồng thật {'1': [1, 1], '2': [2, 2], '4': [4, 4], '8': [8, 8]}
+15:49:14   phép nền Ax_thua_va_Aty_thua_x100 {'1': (201.692, 1.0, 1.0), '2': (198.19, 1.0177, 1.0), '4': (195.575, 1.0313, 1.0), '8': (194.228, 1.0384, 1.0)}
+15:49:14   phép nền AX_thua_100_cot_x10 {'1': (593.338, 1.0, 1.0), '2': (589.373, 1.0067, 0.9999), '4': (588.016, 1.009, 0.9999), '8': (580.897, 1.0214, 1.0)}
+15:49:14   phép nền gemv_tai_truc_giao_400_cot_x50 {'1': (472.472, 1.0, 1.0), '2': (454.859, 1.0387, 1.9959), '4': (470.767, 1.0036, 3.9873), '8': (516.062, 0.9155, 7.924)}
+15:49:14   phép nền gemm_UtY_400x100_x10 {'1': (404.057, 1.0, 1.0), '2': (268.213, 1.5065, 1.992), '4': (199.851, 2.0218, 3.9545), '8': (164.154, 2.4615, 7.8518)}
+15:49:14   phép nền qr_householder_100_cot_x3 {'1': (840.086, 1.0, 0.9999), '2': (760.731, 1.1043, 1.9906), '4': (738.966, 1.1368, 3.9706), '8': (835.571, 1.0054, 7.8991)}
+15:49:14   phép nền qr_chon_tru_100_cot_x3 {'1': (817.703, 1.0, 1.0), '2': (784.924, 1.0418, 1.9891), '4': (763.985, 1.0703, 3.9655), '8': (830.544, 0.9845, 7.8748)}
+15:52:07   chấm bm25 {'1': (60.998, 1.0, 1.0001), '2': (59.391, 1.0271, 1.0001), '4': (58.734, 1.0385, 1.0001), '8': (59.192, 1.0305, 1.0001)}
+15:52:07   chấm lsa {'1': (475.411, 1.0, 1.0), '2': (322.686, 1.4733, 1.9254), '4': (284.426, 1.6715, 3.7443), '8': (371.163, 1.2809, 7.3962)}
+15:52:07   chấm ket_hop {'1': (315.307, 1.0, 1.0), '2': (297.161, 1.0611, 1.0), '4': (292.413, 1.0783, 1.0), '8': (296.911, 1.062, 1.0)}
+15:52:07   chấm top_k {'1': (119.272, 1.0, 1.0), '2': (118.775, 1.0042, 0.9999), '4': (120.503, 0.9898, 1.0), '8': (115.854, 1.0295, 1.0)}
+15:52:07   chấm toan_bo {'1': (1464.811, 1.0, 0.9981), '2': (1259.62, 1.1629, 1.4258), '4': (1269.161, 1.1542, 2.3021), '8': (1421.895, 1.0302, 4.2383)}
+15:52:07   kiểm chấm {'1': {'lech_diem_lsa_max': 0.0, 'lech_diem_bm25_max': 0.0, 'so_truy_van_khac_top100_T2_L1_H2': [0, 0, 0]}, '2': {'lech_diem_lsa_max': 0.0, 'lech_diem_bm25_max': 0.0, 'so_truy_van_khac_top100_T2_L1_H2': [0, 0, 0]}, '4': {'lech_diem_lsa_max': 0.0, 'lech_diem_bm25_max': 0.0, 'so_truy_van_khac_top100_T2_L1_H2': [0, 0, 0]}, '8': {'lech_diem_lsa_max': 0.0, 'lech_diem_bm25_max': 0.0, 'so_truy_van_khac_top100_T2_L1_H2': [0, 0, 0]}}
+16:00:50     svd vòng 1 S2 4 luồng 255.2447 s, CPU 3.2343 {'nhan_thua': 5.2448, 'uoc_luong_phan_du': 67.7822, 'tai_truc_giao_va_con_lai': 182.2072}
+16:01:08     svd vòng 1 S6 1 luồng 16.1978 s, CPU 0.9987 {'nhan_thua': 1.8778, 'truc_giao_khoi': 8.3066, 'rayleigh_ritz': 4.918, 'con_lai': 1.088}
+16:06:04     svd vòng 1 S2 8 luồng 293.476 s, CPU 6.3335 {'nhan_thua': 6.6478, 'uoc_luong_phan_du': 70.7119, 'tai_truc_giao_va_con_lai': 216.1073}
+16:06:22     svd vòng 1 S6 4 luồng 14.7644 s, CPU 4.4954 {'nhan_thua': 2.3426, 'truc_giao_khoi': 7.2907, 'rayleigh_ritz': 3.8882, 'con_lai': 1.2315}
+16:06:38     svd vòng 1 S6 2 luồng 13.8892 s, CPU 2.2386 {'nhan_thua': 1.8046, 'truc_giao_khoi': 7.0602, 'rayleigh_ritz': 3.8514, 'con_lai': 1.1632}
+16:10:56     svd vòng 1 S2 1 luồng 256.2112 s, CPU 0.9998 {'nhan_thua': 4.5364, 'uoc_luong_phan_du': 65.7912, 'tai_truc_giao_va_con_lai': 185.8757}
+16:15:11     svd vòng 1 S2 2 luồng 252.4843 s, CPU 1.7484 {'nhan_thua': 4.7551, 'uoc_luong_phan_du': 66.1574, 'tai_truc_giao_va_con_lai': 181.5624}
+16:15:34     svd vòng 1 S6 8 luồng 20.713 s, CPU 7.3345 {'nhan_thua': 2.2585, 'truc_giao_khoi': 13.5873, 'rayleigh_ritz': 3.6372, 'con_lai': 1.2194}
+16:15:47     svd vòng 2 S6 2 luồng 13.0029 s, CPU 2.2485 {'nhan_thua': 1.7918, 'truc_giao_khoi': 6.4885, 'rayleigh_ritz': 3.5896, 'con_lai': 1.1251}
+16:19:51     svd vòng 2 S2 1 luồng 243.9144 s, CPU 0.9999 {'nhan_thua': 4.3167, 'uoc_luong_phan_du': 64.396, 'tai_truc_giao_va_con_lai': 175.1932}
+16:23:50     svd vòng 2 S2 2 luồng 238.6597 s, CPU 1.7428 {'nhan_thua': 4.5034, 'uoc_luong_phan_du': 63.8949, 'tai_truc_giao_va_con_lai': 170.2544}
+16:24:04     svd vòng 2 S6 1 luồng 14.3698 s, CPU 0.9979 {'nhan_thua': 1.5005, 'truc_giao_khoi': 7.3312, 'rayleigh_ritz': 4.5714, 'con_lai': 0.9575}
+16:28:05     svd vòng 2 S2 4 luồng 240.7163 s, CPU 3.2345 {'nhan_thua': 4.7611, 'uoc_luong_phan_du': 63.8017, 'tai_truc_giao_va_con_lai': 172.1451}
+16:28:17     svd vòng 2 S6 4 luồng 12.3464 s, CPU 4.688 {'nhan_thua': 1.9354, 'truc_giao_khoi': 5.816, 'rayleigh_ritz': 3.5578, 'con_lai': 1.0263}
+16:32:40     svd vòng 2 S2 8 luồng 262.9562 s, CPU 6.3292 {'nhan_thua': 5.7456, 'uoc_luong_phan_du': 64.1284, 'tai_truc_giao_va_con_lai': 193.0756}
+16:33:03     svd vòng 2 S6 8 luồng 22.1524 s, CPU 7.3681 {'nhan_thua': 2.2841, 'truc_giao_khoi': 14.8805, 'rayleigh_ritz': 3.754, 'con_lai': 1.2252}
+16:33:15     svd vòng 3 S6 4 luồng 12.0677 s, CPU 4.7388 {'nhan_thua': 1.902, 'truc_giao_khoi': 5.7678, 'rayleigh_ritz': 3.3683, 'con_lai': 1.0226}
+16:33:27     svd vòng 3 S6 2 luồng 12.3596 s, CPU 2.267 {'nhan_thua': 1.6732, 'truc_giao_khoi': 6.1032, 'rayleigh_ritz': 3.5991, 'con_lai': 0.9737}
+16:33:46     svd vòng 3 S6 8 luồng 18.4224 s, CPU 7.3321 {'nhan_thua': 2.121, 'truc_giao_khoi': 11.3719, 'rayleigh_ritz': 3.7463, 'con_lai': 1.1746}
+16:37:47     svd vòng 3 S2 4 luồng 241.0688 s, CPU 3.2298 {'nhan_thua': 4.8333, 'uoc_luong_phan_du': 64.5193, 'tai_truc_giao_va_con_lai': 171.7098}
+16:42:12     svd vòng 3 S2 8 luồng 265.0062 s, CPU 6.3302 {'nhan_thua': 5.9775, 'uoc_luong_phan_du': 64.5235, 'tai_truc_giao_va_con_lai': 194.4976}
+16:42:27     svd vòng 3 S6 1 luồng 15.1364 s, CPU 0.9976 {'nhan_thua': 1.5754, 'truc_giao_khoi': 7.8414, 'rayleigh_ritz': 4.6762, 'con_lai': 1.0368}
+16:46:30     svd vòng 3 S2 1 luồng 242.6492 s, CPU 0.9998 {'nhan_thua': 4.2961, 'uoc_luong_phan_du': 64.2668, 'tai_truc_giao_va_con_lai': 174.0801}
+16:50:31     svd vòng 3 S2 2 luồng 240.6691 s, CPU 1.7453 {'nhan_thua': 4.4703, 'uoc_luong_phan_du': 63.8705, 'tai_truc_giao_va_con_lai': 172.3173}
+16:50:51     svd vòng 4 S6 8 luồng 20.2315 s, CPU 7.4131 {'nhan_thua': 2.1376, 'truc_giao_khoi': 13.4655, 'rayleigh_ritz': 3.5461, 'con_lai': 1.0747}
+16:51:04     svd vòng 4 S6 4 luồng 13.252 s, CPU 4.5513 {'nhan_thua': 2.147, 'truc_giao_khoi': 6.4275, 'rayleigh_ritz': 3.5527, 'con_lai': 1.1179}
+16:51:17     svd vòng 4 S6 2 luồng 12.2948 s, CPU 2.2706 {'nhan_thua': 1.6781, 'truc_giao_khoi': 6.0948, 'rayleigh_ritz': 3.5413, 'con_lai': 0.9696}
+16:51:31     svd vòng 4 S6 1 luồng 14.4416 s, CPU 0.9968 {'nhan_thua': 1.5192, 'truc_giao_khoi': 7.29, 'rayleigh_ritz': 4.6097, 'con_lai': 1.0144}
+16:51:49     svd vòng 5 S6 8 luồng 18.095 s, CPU 7.3494 {'nhan_thua': 2.093, 'truc_giao_khoi': 11.1905, 'rayleigh_ritz': 3.6945, 'con_lai': 1.1084}
+16:52:04     svd vòng 5 S6 1 luồng 14.4848 s, CPU 0.998 {'nhan_thua': 1.5733, 'truc_giao_khoi': 7.3285, 'rayleigh_ritz': 4.5576, 'con_lai': 1.019}
+16:52:16     svd vòng 5 S6 2 luồng 12.2921 s, CPU 2.2764 {'nhan_thua': 1.6564, 'truc_giao_khoi': 6.0855, 'rayleigh_ritz': 3.5874, 'con_lai': 0.9556}
+16:52:29     svd vòng 5 S6 4 luồng 12.3077 s, CPU 4.7355 {'nhan_thua': 1.896, 'truc_giao_khoi': 5.8255, 'rayleigh_ritz': 3.6179, 'con_lai': 0.9615}
+16:52:29   kiểm S2 1 {'so_buoc': 2150, 'lech_sigma_tuong_doi_max': 1.189e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1097, 'R@100': 0.1279, 'nDCG@10': 0.1176}, 'H2': {'P@10': 0.1249, 'R@100': 0.1382, 'nDCG@10': 0.1372}}
+16:52:29   kiểm S2 2 {'so_buoc': 2150, 'lech_sigma_tuong_doi_max': 1.048e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1097, 'R@100': 0.1279, 'nDCG@10': 0.1176}, 'H2': {'P@10': 0.1249, 'R@100': 0.1382, 'nDCG@10': 0.1372}}
+16:52:29   kiểm S2 4 {'so_buoc': 2150, 'lech_sigma_tuong_doi_max': 0.0, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1097, 'R@100': 0.1279, 'nDCG@10': 0.1176}, 'H2': {'P@10': 0.1249, 'R@100': 0.1382, 'nDCG@10': 0.1372}}
+16:52:29   kiểm S2 8 {'so_buoc': 2150, 'lech_sigma_tuong_doi_max': 1.523e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1097, 'R@100': 0.1279, 'nDCG@10': 0.1176}, 'H2': {'P@10': 0.1249, 'R@100': 0.1382, 'nDCG@10': 0.1372}}
+16:52:29   kiểm S6 1 {'so_buoc': None, 'lech_sigma_tuong_doi_max': 1.545e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1124, 'R@100': 0.1318, 'nDCG@10': 0.1202}, 'H2': {'P@10': 0.1249, 'R@100': 0.1382, 'nDCG@10': 0.1372}}
+16:52:29   kiểm S6 2 {'so_buoc': None, 'lech_sigma_tuong_doi_max': 1.632e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1124, 'R@100': 0.1318, 'nDCG@10': 0.1202}, 'H2': {'P@10': 0.1249, 'R@100': 0.1382, 'nDCG@10': 0.1372}}
+16:52:29   kiểm S6 4 {'so_buoc': None, 'lech_sigma_tuong_doi_max': 0.0, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1124, 'R@100': 0.1318, 'nDCG@10': 0.1202}, 'H2': {'P@10': 0.1249, 'R@100': 0.1382, 'nDCG@10': 0.1372}}
+16:52:29   kiểm S6 8 {'so_buoc': None, 'lech_sigma_tuong_doi_max': 1.325e-15, 'lech_chi_so_max': 0.0, 'so_truy_van_khac_top10': {'L1': 0, 'H2': 0}, 'so_truy_van_khac_top100': {'L1': 0, 'H2': 0}, 'L1': {'P@10': 0.1124, 'R@100': 0.1318, 'nDCG@10': 0.1202}, 'H2': {'P@10': 0.1249, 'R@100': 0.1382, 'nDCG@10': 0.1372}}
+16:52:29   phần nhân thưa {'S2': {'ti_le': 0.0177, 'can_amdahl': {'1': 1.0, '2': 1.9652, '4': 3.7983, '8': 7.1182}}, 'S6': {'ti_le': 0.1086, 'can_amdahl': {'1': 1.0, '2': 1.804, '4': 3.0169, '8': 4.5446}}}
+16:52:29 xong mo_rong 3952.6 s
