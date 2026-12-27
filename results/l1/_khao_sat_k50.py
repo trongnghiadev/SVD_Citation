@@ -42,6 +42,7 @@ from src import data as dt  # noqa: E402
 from src import evaluation as ev  # noqa: E402
 from src import preprocess as pp  # noqa: E402
 from src import svd as sv  # noqa: E402
+from src.hinh import dau_phay  # noqa: E402
 from src.abstracts import doc_tom_tat_sach  # noqa: E402
 from src.retrieval import LSA, diem_bm25, diem_tf_idf, top_k, truy_van_rong  # noqa: E402
 from src.weighting import BM25, TfIdf  # noqa: E402
@@ -222,6 +223,7 @@ def ve_hinh(ra, cu, tap):
     fig.legend(h, nhan, loc="outside lower center", ncol=4, fontsize=9, frameon=False)
     ten_phan = {"phat_trien": "phát triển", "kiem_thu": "kiểm thử"}[tap]
     fig.suptitle(f"L1 theo k kèm khảo sát phụ k = 50, tiêu đề kèm tóm tắt, truy vấn {ten_phan}", fontsize=12)
+    dau_phay(fig)
     fig.savefig(os.path.join(THU_MUC, f"l1_theo_k_co_k50_{tap}.png"), dpi=150)
 
 

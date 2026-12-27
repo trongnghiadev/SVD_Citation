@@ -90,6 +90,7 @@ def bo_sung_toc_do_va_ve(ra):
     """
     import matplotlib.pyplot as plt
     fig, ax = plt.subplots(1, 2, figsize=(11, 4))
+    mau = {}
     for ten, v in ra["S1"].items():
         s = v["seed_0"]
         sai = np.array(s["lich_su_sai_so_sigma"])
@@ -103,18 +104,16 @@ def bo_sung_toc_do_va_ve(ra):
         thay = np.array([np.nan if x is None else x for x in s["lich_su_thay_doi"]])
         x = np.arange(1, len(sai) + 1)
         nhan = f"k = {v['k']}"
-        ax[0].semilogy(x, sai, label=nhan)
+        mau[v["k"]] = ax[0].semilogy(x, sai, label=nhan)[0].get_color()
         ax[1].semilogy(x, thay, label=nhan)
     for v in ra["S1"].values():
         if v["tol"] == max(x["tol"] for x in ra["S1"].values()):
             t = v["seed_0"]["so_vong"]
             for a in ax:
-                a.axvline(t, color="grey", ls=":", lw=1)
-            ax[0].text(t + 1, 2e-5, f"k = {v['k']} dừng ở ε = {v['tol']:g} ({t} vòng)", rotation=90, fontsize=7,
-                       va="bottom", color="grey")
+                a.axvline(t, color=mau[v["k"]], ls=":", lw=1.2, label=f"k = {v['k']}: dừng ở vòng {t} khi ε = 10⁻⁴")
     ax[0].set(xlabel="Vòng lặp t", ylabel=r"max$_{i\leq k}|\tilde\sigma_i^{(t)}-\sigma_i|/\sigma_i$",
               title="Sai số giá trị kỳ dị so với S0")
-    ax[1].set(xlabel="Vòng lặp t", ylabel="Thay đổi tương đối lớn nhất giữa hai vòng", title="Đại lượng dùng để dừng")
+    ax[1].set(xlabel="Vòng lặp t", ylabel="Thay đổi tương đối lớn nhất\ngiữa hai vòng", title="Đại lượng dùng để dừng")
     for a in ax:
         a.grid(True, which="both", alpha=0.3)
         a.legend(fontsize=8)

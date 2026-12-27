@@ -33,6 +33,7 @@ from _do_s1 import gon, thong_tin_may  # noqa: E402
 from src import data as dt  # noqa: E402
 from src import preprocess as pp  # noqa: E402
 from src.abstracts import doc_tom_tat_sach  # noqa: E402
+from src.hinh import dau_phay  # noqa: E402
 from src.svd import do_chat_luong, frobenius_binh_phuong, golub_kahan_lanczos, phan_tich_sigma_ma  # noqa: E402
 from src.weighting import TfIdf  # noqa: E402
 
@@ -300,8 +301,8 @@ def ve(ra):
                        label=f"{nhan}, {'không' if kieu.startswith('khong') else 'có'} tái trực giao")
     ax[0].axhline(90, color="grey", lw=0.8, ls="--")
     ax[0].text(30, 91.5, "thăm dò: 90/100 ở 400 bước", fontsize=7, color="grey")
-    ax[0].set(xlabel="Số bước j", ylabel="Số cặp kề nhau trùng (< 1e-8·θ₁) trong 100 θ đầu",
-              title='Giá trị kỳ dị "ma" trong phổ của B_j')
+    ax[0].set(xlabel="Số bước j", ylabel="Số cặp kề nhau trùng (lệch < 10⁻⁸·θ₁)\ntrong 100 giá trị θ đầu",
+              title='Giá trị kỳ dị "ma" trong phổ của Bⱼ')
     tb = ra.get("chinh", {}).get("sigma_ma", {}).get("tung_buoc")
     if tb:
         j = np.array(tb["j"])
@@ -317,7 +318,9 @@ def ve(ra):
     ax[1].set(xlabel="Số bước j", title="Tập chính, không tái trực giao: 120 bước đầu")
     for a in ax:
         a.grid(True, which="both", alpha=0.3)
-        a.legend(fontsize=7)
+    ax[0].legend(fontsize=7, loc="lower right", bbox_to_anchor=(1, 0.06))
+    ax[1].legend(fontsize=7)
+    dau_phay(fig)
     fig.tight_layout()
     fig.savefig(f"{THU_MUC}/s2_sigma_ma.png", dpi=130)
 

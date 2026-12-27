@@ -339,8 +339,18 @@ MAU = {"S0": "#7a7a7a", "S1": "#257de0", "S2": "#f47230", "S3": "#00b894", "S4":
        "S6": "#008a17"}
 DAU = {"S0": "s", "S1": "o", "S2": "D", "S3": "^", "S4": "v", "S5": "P", "S6": "X"}
 SAN = 1e-16    # sai số dưới mức này vẽ ở sàn
-# vị trí nhãn của cụm nghiệm chính xác (sai số σ ~1e-15) để nhãn không chồng nhau
-LECH_NHAN = {"S0": (6, 6), "S2": (6, -14), "S4": (-10, 14), "S5_dac": (6, 8), "S5_toan_tu": (-30, 26)}
+# vị trí nhãn (điểm in) của cụm nghiệm chính xác (sai số σ ~1e-15) để nhãn không chồng nhau
+LECH_NHAN = {"S0": (0, 10, "center"), "S2": (2, -17, "right"), "S4": (-2, -17, "left"), "S5_dac": (0, 10, "center"),
+             "S5_toan_tu": (0, 10, "center")}
+
+
+def ten_hien(ten):
+    """Nhãn trên hình của một cấu hình, ví dụ ``S6_b20_q18`` thành ``S6, b = 20, q = 18``."""
+    co_dinh = {"S2_tai_truc_giao": "S2", "S4_arpack": "S4", "S5_dac": "S5 đặc", "S5_toan_tu": "S5 toán tử",
+               "S1_eps0.0001": "S1, ε = 10⁻⁴", "S1_eps1e-06": "S1, ε = 10⁻⁶"}
+    if ten in co_dinh:
+        return co_dinh[ten]
+    return ", ".join([ten.split("_")[0]] + [f"{x[0]} = {x[1:]}" for x in ten.split("_")[1:]])
 
 
 def ve(tap):
@@ -375,9 +385,18 @@ def ve(tap):
                 ax.errorbar([x], [y], xerr=[[max(x - xlo, 0)], [max(xhi - x, 0)]],
                             yerr=[[max(y - ylo, 0)], [max(yhi - y, 0)]], fmt=DAU[nhom],
                             color=MAU[nhom], ms=8, mec="white", mew=1, elinewidth=1, capsize=0)
-                lech = LECH_NHAN.get(ten[:2] if not ten.startswith("S5") else ten, (6, 4)) if y < 1e-10 else (6, 4)
-                ax.annotate(ten.replace("_", " "), (x, y), textcoords="offset points", xytext=lech, fontsize=7,
-                            color="#191919")
+                if nhom == "S3":          # các điểm sát nhau: chỉ ghi q; q = 5 đặt dưới vì gần trùng q = 4
+                    q = ten.rsplit("_q", 1)[1]
+                    kieu = ({"xytext": (15, -6), "va": "center"} if q == "5" else
+                            {"xytext": (-2, 7), "va": "bottom", "rotation": 60})
+                    ax.annotate(f"q = {q}", (x, y), textcoords="offset points", fontsize=8, color="#191919", ha="left",
+                                **kieu)
+                    continue
+                dx, dy, ha = LECH_NHAN[ten if ten.startswith("S5") else nhom] if y < 1e-10 else (0, -17, "center")
+                ax.annotate(ten_hien(ten), (x, y), textcoords="offset points", xytext=(dx, dy), fontsize=8,
+                            color="#191919", ha=ha)
+            ax.margins(x=0.12)
+            ax.set_ylim(1e-17, 1e3)
             ax.set_xscale("log")
             ax.set_yscale("log")
             ax.grid(True, which="major", color="#e6e6e6", lw=0.6)
@@ -393,11 +412,12 @@ def ve(tap):
                [g for g in MAU if g != "S0" or tap == "chinh"], loc="upper center", ncol=7, frameon=False,
                bbox_to_anchor=(0.5, 0.965))
     tieu_de = ("Tập chính 11.155 × 5.496, tham chiếu S0" if tap == "chinh"
-               else "Tập mở rộng 20.553 × 11.677, tham chiếu S2 tái trực giao tol 1e-10 (không phải S0)")
-    fig.suptitle(f"N1 – đánh đổi thời gian/số phép nhân và sai số σ. {tieu_de}. Sai số < 1e-16 vẽ ở 1e-16.\n"
+               else "Tập mở rộng 20.553 × 11.677, tham chiếu S2 tái trực giao, tol 10⁻¹⁰ (không phải S0)")
+    fig.suptitle(f"N1 – đánh đổi thời gian/số phép nhân và sai số σ. {tieu_de}. Sai số dưới 10⁻¹⁶ vẽ ở 10⁻¹⁶.\n"
                  "Cột phải: không có S0 (dựng đặc) và S5 đặc (Gram dựng bằng tích ma trận thưa, không đi qua phép nhân theo cột).",
                  fontsize=10, y=0.995)
-    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    fig.tight_layout()
+    fig.subplots_adjust(top=0.905)
     fig.savefig(f"{THU_MUC}/n1_danh_doi_{tap}.png", dpi=130)
     plt.close(fig)
 

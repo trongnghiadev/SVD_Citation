@@ -68,6 +68,7 @@ Các script đánh giá và chọn tham số chỉ nhận `--tap phat_trien` (c�
 | Đếm bài, truy vấn và tạp chí chung của hai tập, ghi `kho_chung.json` (không tính điểm) | `docker compose run --rm lab python results/kiem_thu/_dem_kho_chung.py` |
 | So các bảng số của báo cáo với số gốc | `docker compose run --rm lab python results/kiem_thu/_tong_hop_kiem_thu.py --kiem` |
 | Vẽ lại hình | `docker compose run --rm lab python results/kiem_thu/_ve_kiem_thu.py` |
+| So các bảng của report/23 với số gốc | `docker compose run --rm lab python results/phan_tich/_tra_loi_cau_hoi.py --kiem` |
 
 Phần còn lại của mục này ghi quy trình đã dùng. Sau khi khoá, tập kiểm thử chỉ được chấm bằng `sh results/kiem_thu/_chay_cham_khoa.sh "<ghi chú máy>" <chế độ>`. Script vỏ kiểm tag `khoa-cau-hinh` tồn tại (ở chế độ chấm tập kiểm thử không nhận tag khác, và script vỏ phải trùng bản ở tag), dựng worktree `../SVD_Citation_khoa` ở đúng commit của tag, kiểm worktree sạch, và kiểm nhãn image `svd-citation:khoa` trùng `moi_truong.image_id`. Container dùng service `cham` (mọi `/data` chỉ đọc) với `LAB_IMAGE=svd-citation:khoa`. Nhánh chính vẫn commit được sau tag. Container chạy từ worktree. `results/kiem_thu/_cham_khoa.py` chấm mọi phương pháp với cấu hình trong `configs/khoa.json` và tự ghi kết luận theo quy tắc khoá (mức ý nghĩa 0,05, Holm theo từng tập). Chế độ `kiem_tra` chỉ kiểm tag, worktree và image; `chay_kho` chấm truy vấn phát triển từ một worktree riêng `../SVD_Citation_khoa_thu`, chép kết quả về `results/kiem_thu/chay_kho/` rồi xoá worktree đó. Lỗi kỹ thuật trước khi in số thì chạy lại đúng một lần với cờ `--dung_lai`. Các script chọn tham số của chương 12–15 (và `results/l2/_l2.py`) chỉ nhận `--tap phat_trien`.
 
@@ -155,3 +156,4 @@ Mỗi chương báo cáo dẫn tới mã đo và số liệu trong `results/`. T
 | [`report/20_demo_phan2.md`](report/20_demo_phan2.md) | Demo, phần 2: thời gian mở, giải thích kết quả, truy vấn trình diễn, chạy không mạng | `results/demo/` |
 | [`report/21_toi_uu_huong5_7.md`](report/21_toi_uu_huong5_7.md) | Tối ưu N4 hướng 5 (nhớ đệm stemming, feature hashing) và số luồng BLAS | `results/n4/` |
 | [`report/22_ket_qua_kiem_thu.md`](report/22_ket_qua_kiem_thu.md) | **Kết quả chính thức trên tập kiểm thử**: hai bảng kết quả, kiểm định, kết luận từng giả thuyết, so với truy vấn phát triển | `results/kiem_thu/` |
+| [`report/23_phan_tich_va_tra_loi_cau_hoi.md`](report/23_phan_tich_va_tra_loi_cau_hoi.md) | Phân tích lỗi, chiều ẩn, trả lời RQ1–RQ4, LSA và các cải tiến | `results/phan_tich/` |

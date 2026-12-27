@@ -119,7 +119,8 @@ def ve(ra):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    fig, ax = plt.subplots(1, 2, figsize=(12, 4.3))
+    from src.hinh import dau_phay, so
+    fig, ax = plt.subplots(1, 2, figsize=(12, 5.4))
     j = np.arange(1, SO_BUOC + 1)
     for tai, mau, nhan in ((False, "C3", "không tái trực giao"), (True, "C0", "có tái trực giao (CGS hai lần)")):
         d = ra["seed_0"]["co" if tai else "khong"]
@@ -130,24 +131,25 @@ def ve(ra):
                    label="|θ₁ − σ₁|/σ₁ (không tái trực giao)")
     ax[0].set_xscale("log")
     ax[0].axhline(np.sqrt(EPS), color="gray", ls=":", lw=1)
-    ax[0].text(SO_BUOC, np.sqrt(EPS) * 1.6, "√ε", ha="right", fontsize=8, color="gray")
+    ax[0].text(1.01, np.sqrt(EPS), "√ε", va="center", fontsize=9, color="gray", transform=ax[0].get_yaxis_transform())
     ax[0].axhline(EPS, color="gray", ls=":", lw=1)
-    ax[0].text(SO_BUOC, EPS * 1.6, "ε", ha="right", fontsize=8, color="gray")
+    ax[0].text(1.01, EPS, "ε", va="center", fontsize=9, color="gray", transform=ax[0].get_yaxis_transform())
     ax[0].set_xlabel("số bước j (thang log)")
-    ax[0].set_ylabel("‖I − QⱼᵀQⱼ‖_max")
+    ax[0].set_ylabel("mất trực giao: phần tử lớn nhất của |I − QⱼᵀQⱼ|")
     ax[0].set_title("Mất trực giao của cơ sở Lanczos (tập chính, seed 0)")
-    ax[0].legend(fontsize=7, loc="center left")
+    ax[0].legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2, frameon=False)
     for tai, mau, nhan in ((False, "C3", "không tái trực giao"), (True, "C0", "có tái trực giao")):
         d = ra["seed_0"]["co" if tai else "khong"]
         moc = d["moc"]
         ax[1].plot(moc, [x["sigma_that_tim_duoc"] for x in d["sigma_ma_theo_moc"]], color=mau, lw=1.4,
                    label=f"σ thật khác nhau, {nhan}")
         ax[1].plot(moc, [x["ban_sao"] for x in d["sigma_ma_theo_moc"]], color=mau, ls="--", lw=1,
-                   label=f"bản sao (ma), {nhan}")
+                   label=f"bản sao (\"ma\"), {nhan}")
     ax[1].set_xlabel("số bước j")
     ax[1].set_ylabel("số giá trị trong 100 θ lớn nhất của Bⱼ")
     ax[1].set_title("σ thật và σ \"ma\" (so với S0, ngưỡng 10⁻⁸σ₁)")
-    ax[1].legend(fontsize=7)
+    ax[1].legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2, frameon=False)
+    dau_phay(fig)
     fig.tight_layout()
     fig.savefig(f"{THU_MUC}/n2_mat_truc_giao.png", dpi=130)
 
@@ -156,17 +158,19 @@ def ve(ra):
     k = np.arange(1, s0.size + 1)
     e = np.cumsum(s0 ** 2) / fro2
     fig, ax = plt.subplots(figsize=(6.5, 4))
-    ax.plot(k, e, color="C0", label="năng lượng Σᵢ≤ₖσᵢ²/‖A‖²_F")
-    ax.plot(k, np.sqrt(np.maximum(1 - e, 0)), color="C3", label="sai số ‖A − A_k‖_F/‖A‖_F")
+    ax.plot(k, e, color="C0", label="năng lượng giữ lại: tổng σᵢ² của k chiều đầu / ‖A‖²")
+    ax.plot(k, np.sqrt(np.maximum(1 - e, 0)), color="C3", label="sai số Frobenius tương đối ‖A − Aₖ‖ / ‖A‖")
     for d in ra["nang_luong"]:
         ax.plot([d["k"]] * 2, [d["nang_luong"], d["sai_so_F_tuong_doi"]], "k.", ms=5)
-        ax.annotate(f"k={d['k']}\n{100 * d['nang_luong']:.1f}%", (d["k"], d["nang_luong"]), fontsize=7,
-                    textcoords="offset points", xytext=(3, -18))
+        ax.annotate(f"k = {d['k']}: {so(100 * d['nang_luong'], n=1)}%", (d["k"], d["nang_luong"]), fontsize=7,
+                    textcoords="offset points", xytext=(-5, 3), ha="right")
     ax.set_xscale("log")
     ax.set_xlabel("k (thang log)")
     ax.set_ylim(0, 1)
+    ax.set_ylabel("tỉ lệ so với toàn ma trận")
     ax.set_title("Năng lượng giữ lại và sai số Frobenius (S0, tập chính)")
-    ax.legend(fontsize=8)
+    ax.legend(fontsize=8, loc="upper left", bbox_to_anchor=(0, 0.86), frameon=False)
+    dau_phay(fig)
     fig.tight_layout()
     fig.savefig(f"{THU_MUC}/n2_nang_luong.png", dpi=130)
 

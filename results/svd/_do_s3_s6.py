@@ -34,6 +34,7 @@ sys.path.insert(0, ".")
 sys.path.insert(0, "results/svd")
 from _do_s1 import thong_tin_may  # noqa: E402
 from _do_s2 import ma_tran_chinh_thuc  # noqa: E402
+from src.hinh import dau_phay, so  # noqa: E402
 from src.svd import (block_krylov, do_chat_luong, frobenius_binh_phuong, golub_kahan_lanczos,  # noqa: E402
                      svd_ngau_nhien)
 
@@ -238,7 +239,7 @@ def ve(ra):
         s6 = [v for t, v in kq.items() if t.startswith("S6")][0]["tong_hop"]["do_vuot_toi_uu"]
         ax.axhline(100 * s6["trung_binh"], color=mau[ma], lw=1, ls=":")
         duoi = ma == "tham_do"                 # nhãn đặt dưới đường để không đè nhãn k = 300
-        ax.text(CAC_Q[-1], 100 * s6["trung_binh"] * (0.88 if duoi else 1.12), f"S6: {100 * s6['trung_binh']:.4f}%",
+        ax.text(CAC_Q[-1], 100 * s6["trung_binh"] * (0.88 if duoi else 1.12), f"S6: {so(100 * s6['trung_binh'], n=4)}%",
                 fontsize=7, color="#666666", ha="right", va="top" if duoi else "bottom")
     if bo and bo[0][0] == "tham_do":
         ax.plot([0, 1, 2, 4], [4.26, 1.07, 0.42, 0.11], ls="none", marker="x", ms=8, color="#191919",
@@ -253,6 +254,7 @@ def ve(ra):
     ax.legend(fontsize=7.5, frameon=False)
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
+    dau_phay(fig)
     fig.tight_layout()
     fig.savefig(HINH, dpi=130)
     ghi_log("da ve", HINH)

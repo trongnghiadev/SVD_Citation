@@ -7,8 +7,12 @@
 Chạy: ``docker compose run --rm lab python results/n4/_ve_huong5_7.py``.
 """
 import json
+import sys
 
 import matplotlib.pyplot as plt
+
+sys.path.insert(0, ".")
+from src.hinh import dau_phay  # noqa: E402
 
 CHU, LUOI = "#666666", "#e5e5e5"
 MAU = {"T1": "#257de0", "T2": "#00a37a", "L1": "#d98c00", "H2": "#d6478a"}
@@ -57,6 +61,7 @@ def hinh_bam():
             else:
                 ax.set_xlabel("số ô (băm mọi từ, không lọc); vùng xám: ±0,002", fontsize=9, color=CHU)
     axs[0, 0].legend(fontsize=8, frameon=False, loc="lower right")
+    dau_phay(fig)
     fig.tight_layout()
     fig.savefig("results/n4/n4_huong5_bam.png", dpi=150)
 
@@ -93,6 +98,7 @@ def hinh_luong():
                 ("gemm", n["gemm_UtY_400x100_x10"]), ("QR Householder", n["qr_householder_100_cot_x3"]),
                 ("QR có chọn trụ", n["qr_chon_tru_100_cot_x3"])], "Phép nền, tập mở rộng")
     axs[0].set_ylabel("hệ số tăng tốc $T_1/T_p$", fontsize=9, color=CHU)
+    dau_phay(fig)
     fig.tight_layout()
     fig.savefig("results/n4/n4_huong7_tang_toc.png", dpi=150)
 

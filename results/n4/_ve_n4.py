@@ -44,7 +44,7 @@ def hinh_bo_nho(h):
         ax.barh(y, mb, height=0.55, color="#257de0")
         ax.set_xscale("log")
         for i, v in zip(y, mb):
-            ax.text(v * 1.15, i, f"{v:,.1f} MiB".replace(",", " "), va="center", fontsize=8, color=CHU)
+            ax.text(v * 1.15, i, f"{v:,.1f}".translate(str.maketrans(",.", ".,")) + " MiB", va="center", fontsize=8, color=CHU)
         m, n = h[tap]["ma_tran"]["kich_thuoc"]
         ax.set_title(f"{nhan}: {m:,} × {n:,}; nnz {h[tap]['ma_tran']['nnz']:,}".replace(",", "."), fontsize=9,
                      color=CHU, loc="left")
@@ -67,9 +67,10 @@ def hinh_huong2(h2):
             ss = max(x["sai_so_sigma"], 1e-16)
             ax.scatter(x["thoi_gian_s_trung_vi"], ss, s=40, color=MAU[ho], marker=DAU[ho], edgecolors="white",
                        linewidths=1.0, zorder=3, label=ho)
-            if ma in ("S3_q1", "S3_q4"):
+            if ma in ("S3_q1", "S3_q2", "S3_q4"):
                 continue                       # nhãn chọn lọc: tránh chồng chữ, điểm vẫn vẽ
-            nhan = ma.replace("_tai_truc_giao", "").replace("_eps", " ε=").replace("_q", " q=").replace("_b", " b=")
+            nhan = ma.replace("_tai_truc_giao", "").replace("_eps0.0001", ", ε = 10⁻⁴").replace("_eps1e-06", ", ε = 10⁻⁶")
+            nhan = nhan.replace("_q", ", q = ").replace("_b", ", b = ")
             ax.annotate(nhan, (x["thoi_gian_s_trung_vi"], ss), xytext=(4, 3), textcoords="offset points", fontsize=7,
                         color=CHU2)
         ax.set_xscale("log")

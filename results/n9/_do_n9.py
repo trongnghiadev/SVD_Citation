@@ -35,6 +35,7 @@ sys.path.insert(0, ".")
 sys.path.insert(0, "results/n1")
 sys.path.insert(0, "results/svd")
 from _do_n1 import thong_tin_day_du  # noqa: E402
+from src.hinh import dau_phay, so  # noqa: E402
 from src.ma_tran_103gb import (chon_truy_van, cos_goc_nho_nhat, doc_parquet, dung_ma_tran, gram_gop,  # noqa: E402
                                gram_khong_gop, lech_sigma, ma_tran_khoi_tao, so_top10, svd_ngau_nhien_gram,
                                top10_loc_trung_doi)
@@ -213,13 +214,14 @@ def ve(ra):
     ax[1].bar(x - 0.2, gop, 0.4, label="D-gộp", color="C0")
     ax[1].bar(x + 0.2, du, 0.4, label="D-đủ (không gộp)", color="C3")
     for i in range(len(x)):
-        ax[1].text(x[i] - 0.2, gop[i], f"{gop[i]:.2g}", ha="center", va="bottom", fontsize=8)
+        ax[1].text(x[i] - 0.2, gop[i], so(float(f"{gop[i]:.2g}")), ha="center", va="bottom", fontsize=8)
         ax[1].text(x[i] + 0.2, du[i], f"{du[i]:.0f}", ha="center", va="bottom", fontsize=8)
     ax[1].set_yscale("log")
     ax[1].set_xticks(x, nhan)
     ax[1].set_ylabel("thời gian SVD (s, thang log)")
     ax[1].set_title("Thời gian SVD ngẫu nhiên (q = 2)")
     ax[1].legend(fontsize=8)
+    dau_phay(fig)
     fig.tight_layout()
     fig.savefig(f"{THU_MUC}/n9_lech_sigma.png", dpi=130)
 
