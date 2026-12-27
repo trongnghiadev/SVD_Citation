@@ -1,0 +1,41 @@
+{
+ "so_bai_kho": {
+  "chinh": 5496,
+  "mo_rong": 11677
+ },
+ "so_bai_kho_chung": 4631,
+ "kiem_thu": {
+  "so_truy_van_chung": 0,
+  "chinh": {
+   "so_truy_van": 500,
+   "so_tap_chi_truy_van": 71,
+   "tap_chi_truy_van_co_trong_kho_tap_kia": 71,
+   "tap_chi_truy_van_la_tap_chi_truy_van_tap_kia": 71,
+   "truy_van_la_tai_lieu_trong_kho_tap_kia": 500
+  },
+  "mo_rong": {
+   "so_truy_van": 1000,
+   "so_tap_chi_truy_van": 282,
+   "tap_chi_truy_van_co_trong_kho_tap_kia": 71,
+   "tap_chi_truy_van_la_tap_chi_truy_van_tap_kia": 71,
+   "truy_van_la_tai_lieu_trong_kho_tap_kia": 419
+  }
+ },
+ "phat_trien": {
+  "so_truy_van_chung": 33,
+  "chinh": {
+   "so_truy_van": 500,
+   "so_tap_chi_truy_van": 70,
+   "tap_chi_truy_van_co_trong_kho_tap_kia": 70,
+   "tap_chi_truy_van_la_tap_chi_truy_van_tap_kia": 69,
+   "truy_van_la_tai_lieu_trong_kho_tap_kia": 467
+  },
+  "mo_rong": {
+   "so_truy_van": 1000,
+   "so_tap_chi_truy_van": 283,
+   "tap_chi_truy_van_co_trong_kho_tap_kia": 70,
+   "tap_chi_truy_van_la_tap_chi_truy_van_tap_kia": 69,
+   "truy_van_la_tai_lieu_trong_kho_tap_kia": 446
+  }
+ }
+}
