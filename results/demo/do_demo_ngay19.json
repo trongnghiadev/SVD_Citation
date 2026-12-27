@@ -1,0 +1,965 @@
+{
+ "ghi_chu": "bộ đệm ấm, trừ lần gần nguội của bản cũ; bản mới chưa đo lúc nguội",
+ "thu_muc": "/data/tom_tat/demo/v2/mo_rong",
+ "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác",
+ "thoi_gian_import_src_demo_s": 2.63,
+ "app_lan_dau": {
+  "thoi_gian_s": 1.41,
+  "thoi_gian_lan_tim_dau_s": 0.1,
+  "loi": [],
+  "so_cot": 4,
+  "canh_bao": []
+ },
+ "nap_du_lieu": [
+  {
+   "kiem_sha": true,
+   "thoi_gian_s": 2.99,
+   "doc_npz_s": 0.519
+  },
+  {
+   "kiem_sha": false,
+   "thoi_gian_s": 0.97,
+   "doc_npz_s": 0.58
+  },
+  {
+   "kiem_sha": false,
+   "thoi_gian_s": 0.98,
+   "doc_npz_s": 0.568
+  }
+ ],
+ "kich_thuoc_byte": {
+  "X_data.npy": 5746104,
+  "X_indices.npy": 2873116,
+  "X_indptr.npy": 82624,
+  "X_shape.npy": 144,
+  "tu_vung.npy": 2392396,
+  "lsa_U.npy": 131987328,
+  "lsa_U_h2.npy": 16498528,
+  "lsa_s.npy": 6528,
+  "lsa_V.npy": 74732928,
+  "ca_U.npy": 28024928,
+  "ca_s.npy": 2528,
+  "ca_V.npy": 49495328,
+  "ca_ir.npy": 93544,
+  "ca_ic.npy": 165112,
+  "khoa_hoa.npy": 93544,
+  "tai_lieu.json": 5812777
+ },
+ "top10_cham_tay": {
+  "file": "/data/tom_tat/cham_tay/an/top10_lan1.json",
+  "co_file": true,
+  "theo_truy_van": {
+   "Q1": {
+    "T2": {
+     "so_bai_demo": 10,
+     "co_ban_cham_tay": true,
+     "trung_thu_tu": true,
+     "so_doi_chung": 10
+    },
+    "L1": {
+     "so_bai_demo": 10,
+     "co_ban_cham_tay": true,
+     "trung_thu_tu": true,
+     "so_doi_chung": 10
+    },
+    "H2": {
+     "so_bai_demo": 10,
+     "co_ban_cham_tay": true,
+     "trung_thu_tu": true,
+     "so_doi_chung": 10
+    },
+    "CA2": {
+     "so_bai_demo": 10
+    },
+    "so_bo_trung_doi": {
+     "T2": 0,
+     "L1": 0,
+     "H2": 0,
+     "CA2": 0
+    }
+   },
+   "Q2": {
+    "T2": {
+     "so_bai_demo": 10,
+     "co_ban_cham_tay": true,
+     "trung_thu_tu": true,
+     "so_doi_chung": 10
+    },
+    "L1": {
+     "so_bai_demo": 10,
+     "co_ban_cham_tay": true,
+     "trung_thu_tu": true,
+     "so_doi_chung": 10
+    },
+    "H2": {
+     "so_bai_demo": 10,
+     "co_ban_cham_tay": true,
+     "trung_thu_tu": true,
+     "so_doi_chung": 10
+    },
+    "CA2": {
+     "so_bai_demo": 10
+    },
+    "so_bo_trung_doi": {
+     "T2": 0,
+     "L1": 0,
+     "H2": 0,
+     "CA2": 0
+    }
+   },
+   "Q3": {
+    "T2": {
+     "so_bai_demo": 10,
+     "co_ban_cham_tay": true,
+     "trung_thu_tu": true,
+     "so_doi_chung": 10
+    },
+    "L1": {
+     "so_bai_demo": 10,
+     "co_ban_cham_tay": true,
+     "trung_thu_tu": true,
+     "so_doi_chung": 10
+    },
+    "H2": {
+     "so_bai_demo": 10,
+     "co_ban_cham_tay": true,
+     "trung_thu_tu": true,
+     "so_doi_chung": 10
+    },
+    "CA2": {
+     "so_bai_demo": 10
+    },
+    "so_bo_trung_doi": {
+     "T2": 0,
+     "L1": 0,
+     "H2": 0,
+     "CA2": 0
+    }
+   },
+   "Q4": {
+    "T2": {
+     "so_bai_demo": 10,
+     "co_ban_cham_tay": true,
+     "trung_thu_tu": true,
+     "so_doi_chung": 10
+    },
+    "L1": {
+     "so_bai_demo": 10,
+     "co_ban_cham_tay": true,
+     "trung_thu_tu": true,
+     "so_doi_chung": 10
+    },
+    "H2": {
+     "so_bai_demo": 10,
+     "co_ban_cham_tay": true,
+     "trung_thu_tu": true,
+     "so_doi_chung": 10
+    },
+    "CA2": {
+     "so_bai_demo": 10
+    },
+    "so_bo_trung_doi": {
+     "T2": 0,
+     "L1": 0,
+     "H2": 0,
+     "CA2": 0
+    }
+   },
+   "Q5": {
+    "T2": {
+     "so_bai_demo": 10,
+     "co_ban_cham_tay": true,
+     "trung_thu_tu": true,
+     "so_doi_chung": 10
+    },
+    "L1": {
+     "so_bai_demo": 10,
+     "co_ban_cham_tay": true,
+     "trung_thu_tu": true,
+     "so_doi_chung": 10
+    },
+    "H2": {
+     "so_bai_demo": 10,
+     "co_ban_cham_tay": true,
+     "trung_thu_tu": true,
+     "so_doi_chung": 10
+    },
+    "CA2": {
+     "so_bai_demo": 10
+    },
+    "so_bo_trung_doi": {
+     "T2": 0,
+     "L1": 0,
+     "H2": 0,
+     "CA2": 0
+    }
+   },
+   "Q6": {
+    "T2": {
+     "so_bai_demo": 10,
+     "co_ban_cham_tay": true,
+     "trung_thu_tu": true,
+     "so_doi_chung": 10
+    },
+    "L1": {
+     "so_bai_demo": 10,
+     "co_ban_cham_tay": true,
+     "trung_thu_tu": true,
+     "so_doi_chung": 10
+    },
+    "H2": {
+     "so_bai_demo": 10,
+     "co_ban_cham_tay": true,
+     "trung_thu_tu": true,
+     "so_doi_chung": 10
+    },
+    "CA2": {
+     "so_bai_demo": 10
+    },
+    "so_bo_trung_doi": {
+     "T2": 0,
+     "L1": 0,
+     "H2": 0,
+     "CA2": 0
+    }
+   },
+   "latent semantic indexing for document retrieval": {
+    "thong_bao": false,
+    "so_tu_trong_tu_vung": 5,
+    "so_bai": {
+     "T2": 10,
+     "L1": 10,
+     "H2": 10,
+     "CA2": 10
+    }
+   },
+   "zebra giraffe savannah": {
+    "thong_bao": false,
+    "so_tu_trong_tu_vung": 1,
+    "so_bai": {
+     "T2": 4,
+     "L1": 10,
+     "H2": 10,
+     "CA2": 10
+    }
+   },
+   "the of and 2024": {
+    "thong_bao": true,
+    "so_tu_trong_tu_vung": 0,
+    "so_bai": {
+     "T2": 0,
+     "L1": 0,
+     "H2": 0,
+     "CA2": 0
+    }
+   }
+  },
+  "tat_ca_trung": true
+ },
+ "thoi_gian_tim_ms_trung_vi": {
+  "Q1": 29.1,
+  "Q2": 26.6,
+  "Q3": 35.3,
+  "Q4": 35.8,
+  "Q5": 42.7,
+  "Q6": 48.5,
+  "latent semantic indexing for document retrieval": 49.1,
+  "zebra giraffe savannah": 65.0,
+  "the of and 2024": 0.0
+ },
+ "mo_demo_compose": {
+  "lan": [
+   {
+    "lan": 1,
+    "thoi_diem": "2026-12-19T15:24:39+07:00",
+    "health_ms": 4334,
+    "nap_du_lieu_s": 6.615,
+    "doc_npz_s": 6.04,
+    "so_dong_external_url": 0,
+    "docker_ps_truoc": 0,
+    "docker_ps_sau": 0,
+    "bo_dem_he_dieu_hanh": "am",
+    "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác",
+    "trang_co_du_lieu_ms": 11088,
+    "tong_ms": 15422,
+    "ket_qua_dau_ms": null,
+    "cach": "cu",
+    "nhom": "ngay_18_cu"
+   },
+   {
+    "lan": 2,
+    "thoi_diem": "2026-12-19T15:25:04+07:00",
+    "health_ms": 2995,
+    "nap_du_lieu_s": 3.915,
+    "doc_npz_s": 3.553,
+    "so_dong_external_url": 0,
+    "docker_ps_truoc": 0,
+    "docker_ps_sau": 0,
+    "bo_dem_he_dieu_hanh": "am",
+    "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác",
+    "trang_co_du_lieu_ms": 8709,
+    "tong_ms": 11704,
+    "ket_qua_dau_ms": null,
+    "cach": "cu",
+    "nhom": "ngay_18_cu"
+   },
+   {
+    "lan": 3,
+    "thoi_diem": "2026-12-19T15:25:25+07:00",
+    "health_ms": 3603,
+    "nap_du_lieu_s": 4.18,
+    "doc_npz_s": 3.798,
+    "so_dong_external_url": 0,
+    "docker_ps_truoc": 0,
+    "docker_ps_sau": 0,
+    "bo_dem_he_dieu_hanh": "am",
+    "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác",
+    "trang_co_du_lieu_ms": 8565,
+    "tong_ms": 12168,
+    "ket_qua_dau_ms": null,
+    "cach": "cu",
+    "nhom": "ngay_18_cu"
+   },
+   {
+    "lan": 4,
+    "thoi_diem": "2026-12-27T17:10:57+07:00",
+    "health_ms": 3740,
+    "nap_du_lieu_s": 5.625,
+    "doc_npz_s": 5.156,
+    "so_dong_external_url": 0,
+    "docker_ps_truoc": 0,
+    "docker_ps_sau": 0,
+    "bo_dem_he_dieu_hanh": "gần nguội (Docker Desktop vừa bật, dữ liệu chưa đọc từ khi bật)",
+    "cach": "cu",
+    "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2 bật 17:07 27/12, máy khởi động 23/12, dữ liệu demo đọc lần cuối 19/12, không container khác",
+    "trang_co_du_lieu_ms": 11699,
+    "tong_ms": 15446,
+    "ket_qua_dau_ms": null,
+    "nhom": "ngay_19_gan_nguoi_cu"
+   },
+   {
+    "lan": 5,
+    "thoi_diem": "2026-12-27T17:28:23+07:00",
+    "health_ms": 4175,
+    "nap_du_lieu_s": 3.112,
+    "doc_npz_s": 2.627,
+    "so_dong_external_url": 0,
+    "docker_ps_truoc": 0,
+    "docker_ps_sau": 0,
+    "bo_dem_he_dieu_hanh": "am",
+    "cach": "cu",
+    "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác, đo xen kẽ cũ/mới",
+    "trang_co_du_lieu_ms": 8682,
+    "tong_ms": 12865,
+    "ket_qua_dau_ms": 494,
+    "nhom": "ngay_19_dot_1_cu"
+   },
+   {
+    "lan": 6,
+    "thoi_diem": "2026-12-27T17:28:46+07:00",
+    "health_ms": 3909,
+    "nap_du_lieu_s": 4.695,
+    "doc_npz_s": 1.112,
+    "so_dong_external_url": 0,
+    "docker_ps_truoc": 0,
+    "docker_ps_sau": 0,
+    "bo_dem_he_dieu_hanh": "am",
+    "cach": "moi",
+    "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác, đo xen kẽ cũ/mới",
+    "trang_co_du_lieu_ms": 5175,
+    "tong_ms": 9096,
+    "ket_qua_dau_ms": 686,
+    "nhom": "ngay_19_dot_1_moi"
+   },
+   {
+    "lan": 7,
+    "thoi_diem": "2026-12-27T17:29:12+07:00",
+    "health_ms": 3485,
+    "nap_du_lieu_s": 3.071,
+    "doc_npz_s": 2.635,
+    "so_dong_external_url": 0,
+    "docker_ps_truoc": 0,
+    "docker_ps_sau": 0,
+    "bo_dem_he_dieu_hanh": "am",
+    "cach": "cu",
+    "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác, đo xen kẽ cũ/mới",
+    "trang_co_du_lieu_ms": 6934,
+    "tong_ms": 10474,
+    "ket_qua_dau_ms": 806,
+    "nhom": "ngay_19_dot_1_cu"
+   },
+   {
+    "lan": 8,
+    "thoi_diem": "2026-12-27T17:29:34+07:00",
+    "health_ms": 3899,
+    "nap_du_lieu_s": 4.366,
+    "doc_npz_s": 1.119,
+    "so_dong_external_url": 0,
+    "docker_ps_truoc": 0,
+    "docker_ps_sau": 0,
+    "bo_dem_he_dieu_hanh": "am",
+    "cach": "moi",
+    "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác, đo xen kẽ cũ/mới",
+    "trang_co_du_lieu_ms": 4906,
+    "tong_ms": 8815,
+    "ket_qua_dau_ms": 535,
+    "nhom": "ngay_19_dot_1_moi"
+   },
+   {
+    "lan": 9,
+    "thoi_diem": "2026-12-27T17:29:58+07:00",
+    "health_ms": 3483,
+    "nap_du_lieu_s": 2.905,
+    "doc_npz_s": 2.638,
+    "so_dong_external_url": 0,
+    "docker_ps_truoc": 0,
+    "docker_ps_sau": 0,
+    "bo_dem_he_dieu_hanh": "am",
+    "cach": "cu",
+    "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác, đo xen kẽ cũ/mới",
+    "trang_co_du_lieu_ms": 7003,
+    "tong_ms": 10493,
+    "ket_qua_dau_ms": 689,
+    "nhom": "ngay_19_dot_1_cu"
+   },
+   {
+    "lan": 10,
+    "thoi_diem": "2026-12-27T17:30:19+07:00",
+    "health_ms": 3113,
+    "nap_du_lieu_s": 4.332,
+    "doc_npz_s": 1.217,
+    "so_dong_external_url": 0,
+    "docker_ps_truoc": 0,
+    "docker_ps_sau": 0,
+    "bo_dem_he_dieu_hanh": "am",
+    "cach": "moi",
+    "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác, đo xen kẽ cũ/mới",
+    "trang_co_du_lieu_ms": 4890,
+    "tong_ms": 8010,
+    "ket_qua_dau_ms": 476,
+    "nhom": "ngay_19_dot_1_moi"
+   },
+   {
+    "lan": 11,
+    "thoi_diem": "2026-12-27T17:30:47+07:00",
+    "health_ms": 4790,
+    "nap_du_lieu_s": 3.877,
+    "doc_npz_s": 3.17,
+    "so_dong_external_url": 0,
+    "docker_ps_truoc": 0,
+    "docker_ps_sau": 0,
+    "bo_dem_he_dieu_hanh": "am",
+    "cach": "cu",
+    "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác, đo xen kẽ cũ/mới",
+    "trang_co_du_lieu_ms": 9684,
+    "tong_ms": 14481,
+    "ket_qua_dau_ms": 496,
+    "nhom": "ngay_19_dot_1_cu"
+   },
+   {
+    "lan": 12,
+    "thoi_diem": "2026-12-27T17:31:09+07:00",
+    "health_ms": 4161,
+    "nap_du_lieu_s": 4.543,
+    "doc_npz_s": 1.135,
+    "so_dong_external_url": 0,
+    "docker_ps_truoc": 0,
+    "docker_ps_sau": 0,
+    "bo_dem_he_dieu_hanh": "am",
+    "cach": "moi",
+    "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác, đo xen kẽ cũ/mới",
+    "trang_co_du_lieu_ms": 4973,
+    "tong_ms": 9145,
+    "ket_qua_dau_ms": 604,
+    "nhom": "ngay_19_dot_1_moi"
+   },
+   {
+    "lan": 13,
+    "thoi_diem": "2026-12-27T17:31:35+07:00",
+    "health_ms": 3618,
+    "nap_du_lieu_s": 2.941,
+    "doc_npz_s": 2.665,
+    "so_dong_external_url": 0,
+    "docker_ps_truoc": 0,
+    "docker_ps_sau": 0,
+    "bo_dem_he_dieu_hanh": "am",
+    "cach": "cu",
+    "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác, đo xen kẽ cũ/mới",
+    "trang_co_du_lieu_ms": 7230,
+    "tong_ms": 10856,
+    "ket_qua_dau_ms": 690,
+    "nhom": "ngay_19_dot_1_cu"
+   },
+   {
+    "lan": 14,
+    "thoi_diem": "2026-12-27T17:31:58+07:00",
+    "health_ms": 4121,
+    "nap_du_lieu_s": 4.453,
+    "doc_npz_s": 0.887,
+    "so_dong_external_url": 0,
+    "docker_ps_truoc": 0,
+    "docker_ps_sau": 0,
+    "bo_dem_he_dieu_hanh": "am",
+    "cach": "moi",
+    "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác, đo xen kẽ cũ/mới",
+    "trang_co_du_lieu_ms": 5119,
+    "tong_ms": 9252,
+    "ket_qua_dau_ms": 1124,
+    "nhom": "ngay_19_dot_1_moi"
+   },
+   {
+    "lan": 15,
+    "thoi_diem": "2026-12-27T17:34:53+07:00",
+    "health_ms": 3181,
+    "nap_du_lieu_s": 2.777,
+    "doc_npz_s": 2.469,
+    "so_dong_external_url": 0,
+    "docker_ps_truoc": 0,
+    "docker_ps_sau": 0,
+    "bo_dem_he_dieu_hanh": "am",
+    "cach": "cu",
+    "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác, đo xen kẽ cũ/mới, đợt 2",
+    "trang_co_du_lieu_ms": 6759,
+    "tong_ms": 9947,
+    "ket_qua_dau_ms": 565,
+    "nhom": "ngay_19_dot_2_cu"
+   },
+   {
+    "lan": 16,
+    "thoi_diem": "2026-12-27T17:35:16+07:00",
+    "health_ms": 3895,
+    "nap_du_lieu_s": 4.648,
+    "doc_npz_s": 1.271,
+    "so_dong_external_url": 0,
+    "docker_ps_truoc": 0,
+    "docker_ps_sau": 0,
+    "bo_dem_he_dieu_hanh": "am",
+    "cach": "moi",
+    "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác, đo xen kẽ cũ/mới, đợt 2",
+    "trang_co_du_lieu_ms": 4733,
+    "tong_ms": 8637,
+    "ket_qua_dau_ms": 771,
+    "nhom": "ngay_19_dot_2_moi"
+   },
+   {
+    "lan": 17,
+    "thoi_diem": "2026-12-27T17:35:42+07:00",
+    "health_ms": 3446,
+    "nap_du_lieu_s": 4.608,
+    "doc_npz_s": 3.954,
+    "so_dong_external_url": 0,
+    "docker_ps_truoc": 0,
+    "docker_ps_sau": 0,
+    "bo_dem_he_dieu_hanh": "am",
+    "cach": "cu",
+    "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác, đo xen kẽ cũ/mới, đợt 2",
+    "trang_co_du_lieu_ms": 9687,
+    "tong_ms": 13143,
+    "ket_qua_dau_ms": 494,
+    "nhom": "ngay_19_dot_2_cu"
+   },
+   {
+    "lan": 18,
+    "thoi_diem": "2026-12-27T17:36:05+07:00",
+    "health_ms": 3825,
+    "nap_du_lieu_s": 4.741,
+    "doc_npz_s": 1.143,
+    "so_dong_external_url": 0,
+    "docker_ps_truoc": 0,
+    "docker_ps_sau": 0,
+    "bo_dem_he_dieu_hanh": "am",
+    "cach": "moi",
+    "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác, đo xen kẽ cũ/mới, đợt 2",
+    "trang_co_du_lieu_ms": 4866,
+    "tong_ms": 8696,
+    "ket_qua_dau_ms": 692,
+    "nhom": "ngay_19_dot_2_moi"
+   },
+   {
+    "lan": 19,
+    "thoi_diem": "2026-12-27T17:36:31+07:00",
+    "health_ms": 3959,
+    "nap_du_lieu_s": 3.205,
+    "doc_npz_s": 2.94,
+    "so_dong_external_url": 0,
+    "docker_ps_truoc": 0,
+    "docker_ps_sau": 0,
+    "bo_dem_he_dieu_hanh": "am",
+    "cach": "cu",
+    "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác, đo xen kẽ cũ/mới, đợt 2",
+    "trang_co_du_lieu_ms": 7683,
+    "tong_ms": 11654,
+    "ket_qua_dau_ms": 558,
+    "nhom": "ngay_19_dot_2_cu"
+   },
+   {
+    "lan": 20,
+    "thoi_diem": "2026-12-27T17:36:55+07:00",
+    "health_ms": 3622,
+    "nap_du_lieu_s": 5.145,
+    "doc_npz_s": 1.251,
+    "so_dong_external_url": 0,
+    "docker_ps_truoc": 0,
+    "docker_ps_sau": 0,
+    "bo_dem_he_dieu_hanh": "am",
+    "cach": "moi",
+    "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác, đo xen kẽ cũ/mới, đợt 2",
+    "trang_co_du_lieu_ms": 5239,
+    "tong_ms": 8870,
+    "ket_qua_dau_ms": 600,
+    "nhom": "ngay_19_dot_2_moi"
+   },
+   {
+    "lan": 21,
+    "thoi_diem": "2026-12-27T17:37:20+07:00",
+    "health_ms": 3627,
+    "nap_du_lieu_s": 2.961,
+    "doc_npz_s": 2.68,
+    "so_dong_external_url": 0,
+    "docker_ps_truoc": 0,
+    "docker_ps_sau": 0,
+    "bo_dem_he_dieu_hanh": "am",
+    "cach": "cu",
+    "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác, đo xen kẽ cũ/mới, đợt 2",
+    "trang_co_du_lieu_ms": 7537,
+    "tong_ms": 11172,
+    "ket_qua_dau_ms": 712,
+    "nhom": "ngay_19_dot_2_cu"
+   },
+   {
+    "lan": 22,
+    "thoi_diem": "2026-12-27T17:37:44+07:00",
+    "health_ms": 4072,
+    "nap_du_lieu_s": 4.594,
+    "doc_npz_s": 1.272,
+    "so_dong_external_url": 0,
+    "docker_ps_truoc": 0,
+    "docker_ps_sau": 0,
+    "bo_dem_he_dieu_hanh": "am",
+    "cach": "moi",
+    "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác, đo xen kẽ cũ/mới, đợt 2",
+    "trang_co_du_lieu_ms": 4683,
+    "tong_ms": 8764,
+    "ket_qua_dau_ms": 785,
+    "nhom": "ngay_19_dot_2_moi"
+   },
+   {
+    "lan": 23,
+    "thoi_diem": "2026-12-27T17:38:08+07:00",
+    "health_ms": 3658,
+    "nap_du_lieu_s": 2.874,
+    "doc_npz_s": 2.634,
+    "so_dong_external_url": 0,
+    "docker_ps_truoc": 0,
+    "docker_ps_sau": 0,
+    "bo_dem_he_dieu_hanh": "am",
+    "cach": "cu",
+    "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác, đo xen kẽ cũ/mới, đợt 2",
+    "trang_co_du_lieu_ms": 7002,
+    "tong_ms": 10668,
+    "ket_qua_dau_ms": 556,
+    "nhom": "ngay_19_dot_2_cu"
+   },
+   {
+    "lan": 24,
+    "thoi_diem": "2026-12-27T17:38:30+07:00",
+    "health_ms": 3885,
+    "nap_du_lieu_s": 4.07,
+    "doc_npz_s": 1.004,
+    "so_dong_external_url": 0,
+    "docker_ps_truoc": 0,
+    "docker_ps_sau": 0,
+    "bo_dem_he_dieu_hanh": "am",
+    "cach": "moi",
+    "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác, đo xen kẽ cũ/mới, đợt 2",
+    "trang_co_du_lieu_ms": 4170,
+    "tong_ms": 8069,
+    "ket_qua_dau_ms": 1254,
+    "nhom": "ngay_19_dot_2_moi"
+   },
+   {
+    "lan": 25,
+    "thoi_diem": "2026-12-27T17:39:48+07:00",
+    "health_ms": 3072,
+    "nap_du_lieu_s": 4.89,
+    "doc_npz_s": 1.289,
+    "so_dong_external_url": 0,
+    "docker_ps_truoc": 2,
+    "docker_ps_sau": 1,
+    "bo_dem_he_dieu_hanh": "am",
+    "cach": "moi_khong_mang",
+    "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác ngoài container chuyển tiếp",
+    "trang_co_du_lieu_ms": 4946,
+    "tong_ms": 8028,
+    "ket_qua_dau_ms": 989,
+    "nhom": "ngay_19_dot_2_moi_khong_mang"
+   },
+   {
+    "lan": 26,
+    "thoi_diem": "2026-12-27T17:40:12+07:00",
+    "health_ms": 3764,
+    "nap_du_lieu_s": 4.708,
+    "doc_npz_s": 1.04,
+    "so_dong_external_url": 0,
+    "docker_ps_truoc": 1,
+    "docker_ps_sau": 1,
+    "bo_dem_he_dieu_hanh": "am",
+    "cach": "moi_khong_mang",
+    "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác ngoài container chuyển tiếp",
+    "trang_co_du_lieu_ms": 4786,
+    "tong_ms": 8561,
+    "ket_qua_dau_ms": 703,
+    "nhom": "ngay_19_dot_2_moi_khong_mang"
+   },
+   {
+    "lan": 27,
+    "thoi_diem": "2026-12-27T17:40:37+07:00",
+    "health_ms": 3608,
+    "nap_du_lieu_s": 5.632,
+    "doc_npz_s": 2.055,
+    "so_dong_external_url": 0,
+    "docker_ps_truoc": 1,
+    "docker_ps_sau": 1,
+    "bo_dem_he_dieu_hanh": "am",
+    "cach": "moi_khong_mang",
+    "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác ngoài container chuyển tiếp",
+    "trang_co_du_lieu_ms": 5699,
+    "tong_ms": 9316,
+    "ket_qua_dau_ms": 735,
+    "nhom": "ngay_19_dot_2_moi_khong_mang"
+   }
+  ],
+  "tom_tat": {
+   "ngay_18_cu": {
+    "so_lan": 3,
+    "health_ms": {
+     "trung_vi": 3603,
+     "nho_nhat": 2995,
+     "lon_nhat": 4334
+    },
+    "trang_co_du_lieu_ms": {
+     "trung_vi": 8709,
+     "nho_nhat": 8565,
+     "lon_nhat": 11088
+    },
+    "tong_ms": {
+     "trung_vi": 12168,
+     "nho_nhat": 11704,
+     "lon_nhat": 15422
+    },
+    "nap_du_lieu_s": {
+     "trung_vi": 4.18,
+     "nho_nhat": 3.915,
+     "lon_nhat": 6.615
+    },
+    "doc_npz_s": {
+     "trung_vi": 3.798,
+     "nho_nhat": 3.553,
+     "lon_nhat": 6.04
+    }
+   },
+   "ngay_19_gan_nguoi_cu": {
+    "so_lan": 1,
+    "health_ms": {
+     "trung_vi": 3740,
+     "nho_nhat": 3740,
+     "lon_nhat": 3740
+    },
+    "trang_co_du_lieu_ms": {
+     "trung_vi": 11699,
+     "nho_nhat": 11699,
+     "lon_nhat": 11699
+    },
+    "tong_ms": {
+     "trung_vi": 15446,
+     "nho_nhat": 15446,
+     "lon_nhat": 15446
+    },
+    "nap_du_lieu_s": {
+     "trung_vi": 5.625,
+     "nho_nhat": 5.625,
+     "lon_nhat": 5.625
+    },
+    "doc_npz_s": {
+     "trung_vi": 5.156,
+     "nho_nhat": 5.156,
+     "lon_nhat": 5.156
+    }
+   },
+   "ngay_19_dot_1_cu": {
+    "so_lan": 5,
+    "health_ms": {
+     "trung_vi": 3618,
+     "nho_nhat": 3483,
+     "lon_nhat": 4790
+    },
+    "trang_co_du_lieu_ms": {
+     "trung_vi": 7230,
+     "nho_nhat": 6934,
+     "lon_nhat": 9684
+    },
+    "tong_ms": {
+     "trung_vi": 10856,
+     "nho_nhat": 10474,
+     "lon_nhat": 14481
+    },
+    "ket_qua_dau_ms": {
+     "trung_vi": 689,
+     "nho_nhat": 494,
+     "lon_nhat": 806
+    },
+    "nap_du_lieu_s": {
+     "trung_vi": 3.071,
+     "nho_nhat": 2.905,
+     "lon_nhat": 3.877
+    },
+    "doc_npz_s": {
+     "trung_vi": 2.638,
+     "nho_nhat": 2.627,
+     "lon_nhat": 3.17
+    }
+   },
+   "ngay_19_dot_1_moi": {
+    "so_lan": 5,
+    "health_ms": {
+     "trung_vi": 3909,
+     "nho_nhat": 3113,
+     "lon_nhat": 4161
+    },
+    "trang_co_du_lieu_ms": {
+     "trung_vi": 4973,
+     "nho_nhat": 4890,
+     "lon_nhat": 5175
+    },
+    "tong_ms": {
+     "trung_vi": 9096,
+     "nho_nhat": 8010,
+     "lon_nhat": 9252
+    },
+    "ket_qua_dau_ms": {
+     "trung_vi": 604,
+     "nho_nhat": 476,
+     "lon_nhat": 1124
+    },
+    "nap_du_lieu_s": {
+     "trung_vi": 4.453,
+     "nho_nhat": 4.332,
+     "lon_nhat": 4.695
+    },
+    "doc_npz_s": {
+     "trung_vi": 1.119,
+     "nho_nhat": 0.887,
+     "lon_nhat": 1.217
+    }
+   },
+   "ngay_19_dot_2_cu": {
+    "so_lan": 5,
+    "health_ms": {
+     "trung_vi": 3627,
+     "nho_nhat": 3181,
+     "lon_nhat": 3959
+    },
+    "trang_co_du_lieu_ms": {
+     "trung_vi": 7537,
+     "nho_nhat": 6759,
+     "lon_nhat": 9687
+    },
+    "tong_ms": {
+     "trung_vi": 11172,
+     "nho_nhat": 9947,
+     "lon_nhat": 13143
+    },
+    "ket_qua_dau_ms": {
+     "trung_vi": 558,
+     "nho_nhat": 494,
+     "lon_nhat": 712
+    },
+    "nap_du_lieu_s": {
+     "trung_vi": 2.961,
+     "nho_nhat": 2.777,
+     "lon_nhat": 4.608
+    },
+    "doc_npz_s": {
+     "trung_vi": 2.68,
+     "nho_nhat": 2.469,
+     "lon_nhat": 3.954
+    }
+   },
+   "ngay_19_dot_2_moi": {
+    "so_lan": 5,
+    "health_ms": {
+     "trung_vi": 3885,
+     "nho_nhat": 3622,
+     "lon_nhat": 4072
+    },
+    "trang_co_du_lieu_ms": {
+     "trung_vi": 4733,
+     "nho_nhat": 4170,
+     "lon_nhat": 5239
+    },
+    "tong_ms": {
+     "trung_vi": 8696,
+     "nho_nhat": 8069,
+     "lon_nhat": 8870
+    },
+    "ket_qua_dau_ms": {
+     "trung_vi": 771,
+     "nho_nhat": 600,
+     "lon_nhat": 1254
+    },
+    "nap_du_lieu_s": {
+     "trung_vi": 4.648,
+     "nho_nhat": 4.07,
+     "lon_nhat": 5.145
+    },
+    "doc_npz_s": {
+     "trung_vi": 1.251,
+     "nho_nhat": 1.004,
+     "lon_nhat": 1.272
+    }
+   },
+   "ngay_19_dot_2_moi_khong_mang": {
+    "so_lan": 3,
+    "health_ms": {
+     "trung_vi": 3608,
+     "nho_nhat": 3072,
+     "lon_nhat": 3764
+    },
+    "trang_co_du_lieu_ms": {
+     "trung_vi": 4946,
+     "nho_nhat": 4786,
+     "lon_nhat": 5699
+    },
+    "tong_ms": {
+     "trung_vi": 8561,
+     "nho_nhat": 8028,
+     "lon_nhat": 9316
+    },
+    "ket_qua_dau_ms": {
+     "trung_vi": 735,
+     "nho_nhat": 703,
+     "lon_nhat": 989
+    },
+    "nap_du_lieu_s": {
+     "trung_vi": 4.89,
+     "nho_nhat": 4.708,
+     "lon_nhat": 5.632
+    },
+    "doc_npz_s": {
+     "trung_vi": 1.289,
+     "nho_nhat": 1.04,
+     "lon_nhat": 2.055
+    }
+   }
+  },
+  "muc_tieu_s": 10,
+  "cach_do": {
+   "health_ms": "từ `docker compose --profile demo up -d demo` đến khi /_stcore/health trả lời",
+   "trang_co_du_lieu_ms": "performance.now() trong trình duyệt khi trang hiện dòng 'Nạp dữ liệu' (gốc: lúc bắt đầu mở trang). Ngày 18: đoạn mã chạy trong trang kiểm mỗi 50 ms; ngày 19: _do_trang.mjs, trình duyệt headless, kiểm mỗi 20 ms",
+   "tong_ms": "ngày 18: health_ms + trang_co_du_lieu_ms; ngày 19: health_ms + thời gian từ lúc nhận HEALTH_MS tới lúc trang có dữ liệu và nút Tìm bấm được",
+   "ket_qua_dau_ms": "từ phím Enter tới khi trang hiện đủ 40 kết quả của câu đầu tiên",
+   "nap_du_lieu_s, doc_npz_s": "dòng DEMO_NAP_S trong log của app; cách cũ: chỉ nap_du_lieu, không tính import; cách mới: tính cả import src.demo, việc đọc file chạy song song với import",
+   "cach": "cu: mã ngày 18 (commit 28aa428), nạp ở phiên đầu tiên; moi: nạp khi server khởi động, đọc song song, ánh xạ bộ nhớ cho U của LSA; từ đợt 2 tắt theo dõi file mã (fileWatcherType = none). moi_khong_mang: như moi, container không có đường ra Internet (_tat_mang.yaml)"
+  }
+ }
+}

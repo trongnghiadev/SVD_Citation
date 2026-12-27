@@ -1,0 +1,1044 @@
+{
+ "ghi_chu": "ví dụ minh hoạ được chọn có chủ ý, không phải bằng chứng thống kê",
+ "tap": "phat_trien",
+ "A_cham_tay": {
+  "Q1": {
+   "cau": "heart attack treatment",
+   "tu_dung": [
+    "heart",
+    "attack",
+    "treatment"
+   ],
+   "tu_ngoai_tu_vung": [],
+   "T2": {
+    "nhan_theo_hang": [
+     0,
+     0,
+     2,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "so_bai_lien_quan": 3,
+    "so_bai_chua_co_nhan": 0,
+    "so_bai_khong_tu_trung": 0,
+    "lien_quan_khong_tu_trung": 0,
+    "P@10": 0.3,
+    "nDCG@10": 0.3401
+   },
+   "L1": {
+    "nhan_theo_hang": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "so_bai_lien_quan": 7,
+    "so_bai_chua_co_nhan": 0,
+    "so_bai_khong_tu_trung": 0,
+    "lien_quan_khong_tu_trung": 0,
+    "P@10": 0.7,
+    "nDCG@10": 0.6862
+   },
+   "H2": {
+    "nhan_theo_hang": [
+     0,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1
+    ],
+    "so_bai_lien_quan": 7,
+    "so_bai_chua_co_nhan": 0,
+    "so_bai_khong_tu_trung": 0,
+    "lien_quan_khong_tu_trung": 0,
+    "P@10": 0.7,
+    "nDCG@10": 0.6329
+   },
+   "CA2": {
+    "nhan_theo_hang": [
+     0,
+     1,
+     null,
+     2,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "so_bai_lien_quan": 7,
+    "so_bai_chua_co_nhan": 1,
+    "so_bai_khong_tu_trung": 0,
+    "lien_quan_khong_tu_trung": 0
+   }
+  },
+  "Q2": {
+   "cau": "high blood pressure drugs",
+   "tu_dung": [
+    "high",
+    "blood",
+    "pressur",
+    "drug"
+   ],
+   "tu_ngoai_tu_vung": [],
+   "T2": {
+    "nhan_theo_hang": [
+     1,
+     1,
+     2,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "so_bai_lien_quan": 5,
+    "so_bai_chua_co_nhan": 0,
+    "so_bai_khong_tu_trung": 0,
+    "lien_quan_khong_tu_trung": 0,
+    "P@10": 0.5,
+    "nDCG@10": 0.5943
+   },
+   "L1": {
+    "nhan_theo_hang": [
+     1,
+     0,
+     0,
+     2,
+     0,
+     1,
+     2,
+     1,
+     0,
+     0
+    ],
+    "so_bai_lien_quan": 5,
+    "so_bai_chua_co_nhan": 0,
+    "so_bai_khong_tu_trung": 0,
+    "lien_quan_khong_tu_trung": 0,
+    "P@10": 0.5,
+    "nDCG@10": 0.573
+   },
+   "H2": {
+    "nhan_theo_hang": [
+     1,
+     2,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "so_bai_lien_quan": 7,
+    "so_bai_chua_co_nhan": 0,
+    "so_bai_khong_tu_trung": 0,
+    "lien_quan_khong_tu_trung": 0,
+    "P@10": 0.7,
+    "nDCG@10": 0.7284
+   },
+   "CA2": {
+    "nhan_theo_hang": [
+     1,
+     2,
+     1,
+     2,
+     0,
+     1,
+     0,
+     0,
+     1,
+     null
+    ],
+    "so_bai_lien_quan": 6,
+    "so_bai_chua_co_nhan": 1,
+    "so_bai_khong_tu_trung": 0,
+    "lien_quan_khong_tu_trung": 0
+   }
+  },
+  "Q3": {
+   "cau": "light-emitting plastic films",
+   "tu_dung": [
+    "light",
+    "emit",
+    "plastic",
+    "film"
+   ],
+   "tu_ngoai_tu_vung": [],
+   "T2": {
+    "nhan_theo_hang": [
+     1,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     2
+    ],
+    "so_bai_lien_quan": 7,
+    "so_bai_chua_co_nhan": 0,
+    "so_bai_khong_tu_trung": 0,
+    "lien_quan_khong_tu_trung": 0,
+    "P@10": 0.7,
+    "nDCG@10": 0.5412
+   },
+   "L1": {
+    "nhan_theo_hang": [
+     0,
+     1,
+     1,
+     0,
+     1,
+     2,
+     0,
+     1,
+     1,
+     1
+    ],
+    "so_bai_lien_quan": 7,
+    "so_bai_chua_co_nhan": 0,
+    "so_bai_khong_tu_trung": 0,
+    "lien_quan_khong_tu_trung": 0,
+    "P@10": 0.7,
+    "nDCG@10": 0.4698
+   },
+   "H2": {
+    "nhan_theo_hang": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2
+    ],
+    "so_bai_lien_quan": 7,
+    "so_bai_chua_co_nhan": 0,
+    "so_bai_khong_tu_trung": 0,
+    "lien_quan_khong_tu_trung": 0,
+    "P@10": 0.7,
+    "nDCG@10": 0.5352
+   },
+   "CA2": {
+    "nhan_theo_hang": [
+     1,
+     0,
+     0,
+     1,
+     1,
+     null,
+     2,
+     1,
+     null,
+     1
+    ],
+    "so_bai_lien_quan": 6,
+    "so_bai_chua_co_nhan": 2,
+    "so_bai_khong_tu_trung": 0,
+    "lien_quan_khong_tu_trung": 0
+   }
+  },
+  "Q4": {
+   "cau": "superconductivity in copper oxides",
+   "tu_dung": [
+    "superconduct",
+    "copper",
+    "oxid"
+   ],
+   "tu_ngoai_tu_vung": [],
+   "T2": {
+    "nhan_theo_hang": [
+     1,
+     2,
+     0,
+     1,
+     1,
+     2,
+     2,
+     0,
+     0,
+     0
+    ],
+    "so_bai_lien_quan": 6,
+    "so_bai_chua_co_nhan": 0,
+    "so_bai_khong_tu_trung": 0,
+    "lien_quan_khong_tu_trung": 0,
+    "P@10": 0.6,
+    "nDCG@10": 0.7728
+   },
+   "L1": {
+    "nhan_theo_hang": [
+     1,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    "so_bai_lien_quan": 5,
+    "so_bai_chua_co_nhan": 0,
+    "so_bai_khong_tu_trung": 0,
+    "lien_quan_khong_tu_trung": 0,
+    "P@10": 0.5,
+    "nDCG@10": 0.5856
+   },
+   "H2": {
+    "nhan_theo_hang": [
+     1,
+     0,
+     2,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "so_bai_lien_quan": 4,
+    "so_bai_chua_co_nhan": 0,
+    "so_bai_khong_tu_trung": 0,
+    "lien_quan_khong_tu_trung": 0,
+    "P@10": 0.4,
+    "nDCG@10": 0.4715
+   },
+   "CA2": {
+    "nhan_theo_hang": [
+     1,
+     2,
+     1,
+     1,
+     0,
+     2,
+     2,
+     0,
+     0,
+     null
+    ],
+    "so_bai_lien_quan": 6,
+    "so_bai_chua_co_nhan": 1,
+    "so_bai_khong_tu_trung": 0,
+    "lien_quan_khong_tu_trung": 0
+   }
+  },
+  "Q5": {
+   "cau": "catalytic asymmetric hydrogenation",
+   "tu_dung": [
+    "catalyt",
+    "asymmetr",
+    "hydrogen"
+   ],
+   "tu_ngoai_tu_vung": [],
+   "T2": {
+    "nhan_theo_hang": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "so_bai_lien_quan": 7,
+    "so_bai_chua_co_nhan": 0,
+    "so_bai_khong_tu_trung": 0,
+    "lien_quan_khong_tu_trung": 0,
+    "P@10": 0.7,
+    "nDCG@10": 0.7753
+   },
+   "L1": {
+    "nhan_theo_hang": [
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "so_bai_lien_quan": 9,
+    "so_bai_chua_co_nhan": 0,
+    "so_bai_khong_tu_trung": 0,
+    "lien_quan_khong_tu_trung": 0,
+    "P@10": 0.9,
+    "nDCG@10": 0.8611
+   },
+   "H2": {
+    "nhan_theo_hang": [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "so_bai_lien_quan": 7,
+    "so_bai_chua_co_nhan": 0,
+    "so_bai_khong_tu_trung": 0,
+    "lien_quan_khong_tu_trung": 0,
+    "P@10": 0.7,
+    "nDCG@10": 0.7569
+   },
+   "CA2": {
+    "nhan_theo_hang": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     null,
+     1,
+     null
+    ],
+    "so_bai_lien_quan": 7,
+    "so_bai_chua_co_nhan": 2,
+    "so_bai_khong_tu_trung": 0,
+    "lien_quan_khong_tu_trung": 0
+   }
+  },
+  "Q6": {
+   "cau": "slavery in colonial America",
+   "tu_dung": [
+    "slaveri",
+    "coloni",
+    "america"
+   ],
+   "tu_ngoai_tu_vung": [],
+   "T2": {
+    "nhan_theo_hang": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "so_bai_lien_quan": 2,
+    "so_bai_chua_co_nhan": 0,
+    "so_bai_khong_tu_trung": 0,
+    "lien_quan_khong_tu_trung": 0,
+    "P@10": 0.2,
+    "nDCG@10": 0.6173
+   },
+   "L1": {
+    "nhan_theo_hang": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "so_bai_lien_quan": 3,
+    "so_bai_chua_co_nhan": 0,
+    "so_bai_khong_tu_trung": 1,
+    "lien_quan_khong_tu_trung": 0,
+    "P@10": 0.3,
+    "nDCG@10": 0.4649
+   },
+   "H2": {
+    "nhan_theo_hang": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "so_bai_lien_quan": 3,
+    "so_bai_chua_co_nhan": 0,
+    "so_bai_khong_tu_trung": 0,
+    "lien_quan_khong_tu_trung": 0,
+    "P@10": 0.3,
+    "nDCG@10": 0.8072
+   },
+   "CA2": {
+    "nhan_theo_hang": [
+     1,
+     1,
+     null,
+     null,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "so_bai_lien_quan": 3,
+    "so_bai_chua_co_nhan": 7,
+    "so_bai_khong_tu_trung": 2,
+    "lien_quan_khong_tu_trung": 0
+   }
+  }
+ },
+ "B_phat_trien": {
+  "so_cau": 1000,
+  "chi_so": "nDCG@10, nhãn tạp chí",
+  "L1_hon_T2": 260,
+  "T2_hon_L1": 327,
+  "bang_nhau": 413,
+  "L1_bang_0_T2_duong": 129,
+  "T2_bang_0_L1_duong": 62
+ },
+ "C_tu_viet": [
+  {
+   "cau": "whale song",
+   "bieu_thuc_chu_de": "\\bwhale|\\bcetacea|\\bdolphin|\\bhumpback",
+   "du_kien": "LSA sai: từ hiếm",
+   "tu_dung": [
+    "whale",
+    "song"
+   ],
+   "tu_ngoai_tu_vung": [],
+   "so_bai_dung_chu_de_trong_kho": 3,
+   "T2": {
+    "so_bai": 5,
+    "dung_chu_de": 2,
+    "khong_tu_trung": 0
+   },
+   "L1": {
+    "so_bai": 10,
+    "dung_chu_de": 2,
+    "khong_tu_trung": 5
+   },
+   "H2": {
+    "so_bai": 10,
+    "dung_chu_de": 2,
+    "khong_tu_trung": 5
+   },
+   "CA2": {
+    "so_bai": 10,
+    "dung_chu_de": 2,
+    "khong_tu_trung": 5
+   }
+  },
+  {
+   "cau": "honey bee navigation",
+   "bieu_thuc_chu_de": "\\bhoney ?-?bee|\\bapis\\b|\\bbees?\\b|\\bforag",
+   "du_kien": "LSA sai: từ hiếm",
+   "tu_dung": [
+    "honey",
+    "bee",
+    "navig"
+   ],
+   "tu_ngoai_tu_vung": [],
+   "so_bai_dung_chu_de_trong_kho": 29,
+   "T2": {
+    "so_bai": 10,
+    "dung_chu_de": 3,
+    "khong_tu_trung": 0
+   },
+   "L1": {
+    "so_bai": 10,
+    "dung_chu_de": 1,
+    "khong_tu_trung": 0
+   },
+   "H2": {
+    "so_bai": 10,
+    "dung_chu_de": 2,
+    "khong_tu_trung": 0
+   },
+   "CA2": {
+    "so_bai": 10,
+    "dung_chu_de": 2,
+    "khong_tu_trung": 0
+   }
+  },
+  {
+   "cau": "chess players",
+   "bieu_thuc_chu_de": "\\bchess\\b",
+   "du_kien": "LSA sai: từ hiếm",
+   "tu_dung": [
+    "player"
+   ],
+   "tu_ngoai_tu_vung": [
+    "chess"
+   ],
+   "so_bai_dung_chu_de_trong_kho": 0,
+   "T2": {
+    "so_bai": 10,
+    "dung_chu_de": 0,
+    "khong_tu_trung": 0
+   },
+   "L1": {
+    "so_bai": 10,
+    "dung_chu_de": 0,
+    "khong_tu_trung": 2
+   },
+   "H2": {
+    "so_bai": 10,
+    "dung_chu_de": 0,
+    "khong_tu_trung": 0
+   },
+   "CA2": {
+    "so_bai": 10,
+    "dung_chu_de": 0,
+    "khong_tu_trung": 0
+   }
+  },
+  {
+   "cau": "mercury poisoning",
+   "bieu_thuc_chu_de": "\\bmercury\\b|\\bmethylmercury|\\bHg\\b",
+   "du_kien": "LSA sai: từ hiếm",
+   "tu_dung": [
+    "mercuri",
+    "poison"
+   ],
+   "tu_ngoai_tu_vung": [],
+   "so_bai_dung_chu_de_trong_kho": 73,
+   "T2": {
+    "so_bai": 10,
+    "dung_chu_de": 6,
+    "khong_tu_trung": 0
+   },
+   "L1": {
+    "so_bai": 10,
+    "dung_chu_de": 10,
+    "khong_tu_trung": 0
+   },
+   "H2": {
+    "so_bai": 10,
+    "dung_chu_de": 10,
+    "khong_tu_trung": 0
+   },
+   "CA2": {
+    "so_bai": 10,
+    "dung_chu_de": 7,
+    "khong_tu_trung": 0
+   }
+  },
+  {
+   "cau": "volcano eruption",
+   "bieu_thuc_chu_de": "\\bvolcan|\\beruption|\\bmagma|\\blava\\b",
+   "du_kien": "LSA sai: từ hiếm",
+   "tu_dung": [
+    "volcano",
+    "erupt"
+   ],
+   "tu_ngoai_tu_vung": [],
+   "so_bai_dung_chu_de_trong_kho": 22,
+   "T2": {
+    "so_bai": 10,
+    "dung_chu_de": 10,
+    "khong_tu_trung": 0
+   },
+   "L1": {
+    "so_bai": 10,
+    "dung_chu_de": 10,
+    "khong_tu_trung": 0
+   },
+   "H2": {
+    "so_bai": 10,
+    "dung_chu_de": 10,
+    "khong_tu_trung": 0
+   },
+   "CA2": {
+    "so_bai": 10,
+    "dung_chu_de": 10,
+    "khong_tu_trung": 0
+   }
+  },
+  {
+   "cau": "wine tasting",
+   "bieu_thuc_chu_de": "\\bwines?\\b|\\bgrapes?\\b|\\bvineyard",
+   "du_kien": "LSA sai: từ hiếm",
+   "tu_dung": [
+    "wine",
+    "tast"
+   ],
+   "tu_ngoai_tu_vung": [],
+   "so_bai_dung_chu_de_trong_kho": 17,
+   "T2": {
+    "so_bai": 10,
+    "dung_chu_de": 8,
+    "khong_tu_trung": 0
+   },
+   "L1": {
+    "so_bai": 10,
+    "dung_chu_de": 8,
+    "khong_tu_trung": 3
+   },
+   "H2": {
+    "so_bai": 10,
+    "dung_chu_de": 8,
+    "khong_tu_trung": 0
+   },
+   "CA2": {
+    "so_bai": 10,
+    "dung_chu_de": 10,
+    "khong_tu_trung": 0
+   }
+  },
+  {
+   "cau": "malaria vaccine",
+   "bieu_thuc_chu_de": "\\bmalaria|\\bplasmodium",
+   "du_kien": "LSA sai: từ hiếm",
+   "tu_dung": [
+    "malaria",
+    "vaccin"
+   ],
+   "tu_ngoai_tu_vung": [],
+   "so_bai_dung_chu_de_trong_kho": 18,
+   "T2": {
+    "so_bai": 10,
+    "dung_chu_de": 7,
+    "khong_tu_trung": 0
+   },
+   "L1": {
+    "so_bai": 10,
+    "dung_chu_de": 1,
+    "khong_tu_trung": 0
+   },
+   "H2": {
+    "so_bai": 10,
+    "dung_chu_de": 2,
+    "khong_tu_trung": 0
+   },
+   "CA2": {
+    "so_bai": 10,
+    "dung_chu_de": 10,
+    "khong_tu_trung": 0
+   }
+  },
+  {
+   "cau": "coffee consumption",
+   "bieu_thuc_chu_de": "\\bcoffee|\\bcaffein",
+   "du_kien": "LSA sai: từ hiếm",
+   "tu_dung": [
+    "coffe",
+    "consumpt"
+   ],
+   "tu_ngoai_tu_vung": [],
+   "so_bai_dung_chu_de_trong_kho": 12,
+   "T2": {
+    "so_bai": 10,
+    "dung_chu_de": 3,
+    "khong_tu_trung": 0
+   },
+   "L1": {
+    "so_bai": 10,
+    "dung_chu_de": 0,
+    "khong_tu_trung": 0
+   },
+   "H2": {
+    "so_bai": 10,
+    "dung_chu_de": 3,
+    "khong_tu_trung": 0
+   },
+   "CA2": {
+    "so_bai": 10,
+    "dung_chu_de": 3,
+    "khong_tu_trung": 0
+   }
+  },
+  {
+   "cau": "polar bear habitat",
+   "bieu_thuc_chu_de": "\\bpolar bear|\\bursus",
+   "du_kien": "LSA sai: từ hiếm",
+   "tu_dung": [
+    "polar",
+    "bear",
+    "habitat"
+   ],
+   "tu_ngoai_tu_vung": [],
+   "so_bai_dung_chu_de_trong_kho": 0,
+   "T2": {
+    "so_bai": 10,
+    "dung_chu_de": 0,
+    "khong_tu_trung": 0
+   },
+   "L1": {
+    "so_bai": 10,
+    "dung_chu_de": 0,
+    "khong_tu_trung": 0
+   },
+   "H2": {
+    "so_bai": 10,
+    "dung_chu_de": 0,
+    "khong_tu_trung": 0
+   },
+   "CA2": {
+    "so_bai": 10,
+    "dung_chu_de": 0,
+    "khong_tu_trung": 0
+   }
+  },
+  {
+   "cau": "computer virus",
+   "bieu_thuc_chu_de": "\\bcomputer virus|\\bmalware|\\bcomputer security|\\bworms?\\b",
+   "du_kien": "LSA sai: từ nhiều nghĩa",
+   "tu_dung": [
+    "comput",
+    "virus"
+   ],
+   "tu_ngoai_tu_vung": [],
+   "so_bai_dung_chu_de_trong_kho": 12,
+   "T2": {
+    "so_bai": 10,
+    "dung_chu_de": 0,
+    "khong_tu_trung": 0
+   },
+   "L1": {
+    "so_bai": 10,
+    "dung_chu_de": 0,
+    "khong_tu_trung": 0
+   },
+   "H2": {
+    "so_bai": 10,
+    "dung_chu_de": 0,
+    "khong_tu_trung": 0
+   },
+   "CA2": {
+    "so_bai": 10,
+    "dung_chu_de": 0,
+    "khong_tu_trung": 0
+   }
+  },
+  {
+   "cau": "cancer drugs",
+   "bieu_thuc_chu_de": "\\bcancer|\\btumou?r|\\bcarcinoma|\\bantineoplastic|\\bchemotherap|\\bleuk",
+   "du_kien": "LSA giúp ích: đồng nghĩa",
+   "tu_dung": [
+    "cancer",
+    "drug"
+   ],
+   "tu_ngoai_tu_vung": [],
+   "so_bai_dung_chu_de_trong_kho": 883,
+   "T2": {
+    "so_bai": 10,
+    "dung_chu_de": 10,
+    "khong_tu_trung": 0
+   },
+   "L1": {
+    "so_bai": 10,
+    "dung_chu_de": 8,
+    "khong_tu_trung": 0
+   },
+   "H2": {
+    "so_bai": 10,
+    "dung_chu_de": 10,
+    "khong_tu_trung": 0
+   },
+   "CA2": {
+    "so_bai": 10,
+    "dung_chu_de": 10,
+    "khong_tu_trung": 0
+   }
+  },
+  {
+   "cau": "kidney failure",
+   "bieu_thuc_chu_de": "\\bkidney|\\brenal|\\bdialysis|\\bneph",
+   "du_kien": "LSA giúp ích: đồng nghĩa",
+   "tu_dung": [
+    "kidney",
+    "failur"
+   ],
+   "tu_ngoai_tu_vung": [],
+   "so_bai_dung_chu_de_trong_kho": 257,
+   "T2": {
+    "so_bai": 10,
+    "dung_chu_de": 10,
+    "khong_tu_trung": 0
+   },
+   "L1": {
+    "so_bai": 10,
+    "dung_chu_de": 5,
+    "khong_tu_trung": 0
+   },
+   "H2": {
+    "so_bai": 10,
+    "dung_chu_de": 10,
+    "khong_tu_trung": 0
+   },
+   "CA2": {
+    "so_bai": 10,
+    "dung_chu_de": 10,
+    "khong_tu_trung": 0
+   }
+  }
+ ],
+ "E_hau_kiem": {
+  "cau": "malaria vaccine",
+  "bieu_thuc": [
+   "\\bmalaria|\\bplasmodium",
+   "vaccin|immuni[sz]ation"
+  ],
+  "thu_tu_so": [
+   "sốt rét",
+   "vắc-xin",
+   "cả hai"
+  ],
+  "trong_kho": [
+   18,
+   67,
+   2
+  ],
+  "T2": {
+   "trong_top10": [
+    7,
+    5,
+    2
+   ],
+   "hang_ca_hai": [
+    1,
+    2
+   ]
+  },
+  "L1": {
+   "trong_top10": [
+    1,
+    10,
+    1
+   ],
+   "hang_ca_hai": [
+    3
+   ]
+  },
+  "H2": {
+   "trong_top10": [
+    2,
+    10,
+    2
+   ],
+   "hang_ca_hai": [
+    1,
+    2
+   ]
+  },
+  "CA2": {
+   "trong_top10": [
+    10,
+    2,
+    2
+   ],
+   "hang_ca_hai": [
+    1,
+    3
+   ]
+  }
+ },
+ "D_da_chon": [
+  {
+   "ma": "lsa_giup",
+   "cau": "heart attack treatment",
+   "tu": {
+    "heart": {
+     "df": 211,
+     "idf": 4.014,
+     "do_dai_u_L1": 0.6,
+     "do_dai_u_H2": 0.273
+    },
+    "attack": {
+     "df": 67,
+     "idf": 5.161,
+     "do_dai_u_L1": 0.329,
+     "do_dai_u_H2": 0.053
+    },
+    "treatment": {
+     "df": 1180,
+     "idf": 2.292,
+     "do_dai_u_L1": 0.776,
+     "do_dai_u_H2": 0.348
+    }
+   }
+  },
+  {
+   "ma": "bm25_hon",
+   "cau": "superconductivity in copper oxides",
+   "tu": {
+    "superconduct": {
+     "df": 70,
+     "idf": 5.117,
+     "do_dai_u_L1": 0.704,
+     "do_dai_u_H2": 0.205
+    },
+    "copper": {
+     "df": 108,
+     "idf": 4.683,
+     "do_dai_u_L1": 0.746,
+     "do_dai_u_H2": 0.131
+    },
+    "oxid": {
+     "df": 608,
+     "idf": 2.955,
+     "do_dai_u_L1": 0.907,
+     "do_dai_u_H2": 0.69
+    }
+   }
+  },
+  {
+   "ma": "lsa_sai",
+   "cau": "malaria vaccine",
+   "tu": {
+    "malaria": {
+     "df": 12,
+     "idf": 6.88,
+     "do_dai_u_L1": 0.144,
+     "do_dai_u_H2": 0.023
+    },
+    "vaccin": {
+     "df": 48,
+     "idf": 5.494,
+     "do_dai_u_L1": 0.475,
+     "do_dai_u_H2": 0.131
+    }
+   }
+  }
+ ]
+}

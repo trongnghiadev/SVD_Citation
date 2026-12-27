@@ -1,0 +1,22 @@
+# Chạy service demo KHÔNG có đường ra Internet (checklist ngày 19), dùng chồng lên compose.yaml (compose.yaml không đổi):
+#   docker compose -f compose.yaml -f results/demo/_tat_mang.yaml --profile demo up -d demo
+# Cùng image, cùng lệnh, cùng thư mục gắn với demo thường; chỉ khác mạng:
+# - demo chỉ nằm trong mạng "kin" (internal: true): không có tuyến ra ngoài, và không mở cổng ra máy chủ được.
+# - chuyen_tiep chỉ chép byte từ cổng 8501 của máy chủ vào demo, để trình duyệt trên máy chủ mở được trang.
+# Script kiểm: results/demo/_kiem_tat_mang.sh.
+services:
+  demo:
+    networks: !override [kin]
+    ports: !reset []
+    depends_on: [chuyen_tiep]
+  chuyen_tiep:
+    image: svd-citation:cpu
+    working_dir: /lab
+    volumes: ["./results/demo/_chuyen_tiep.py:/chuyen_tiep.py:ro"]
+    command: python -u /chuyen_tiep.py demo 8501
+    networks: [kin, default]
+    ports: ["127.0.0.1:8501:8501"]
+    profiles: [demo]
+networks:
+  kin:
+    internal: true

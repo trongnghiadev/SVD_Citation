@@ -1,0 +1,6 @@
+{"thoi_diem": "2026-12-27T17:39:23+07:00", "ghi_chu_may": "laptop i5-10300H, Docker Desktop WSL2, không container khác ngoài container chuyển tiếp",
+ "doi_chung_container_co_mang": {"mang": {"phan_giai_ten_doi.org": "được", "ket_noi_1.1.1.1:443": "được"}},
+ "mang_noi_bo": true, "mang_cua_container_demo": "svd-citation_kin",
+ "trong_container_demo": {"mang": {"phan_giai_ten_doi.org": "không được (gaierror)", "ket_noi_1.1.1.1:443": "không được (OSError)"}, "apptest_mo_s": 5.87, "truy_van": [{"cau": "heart attack treatment", "so_cot": 4, "loi": 0, "so_ket_qua": 40}, {"cau": "superconductivity in copper oxides", "so_cot": 4, "loi": 0, "so_ket_qua": 40}, {"cau": "malaria vaccine", "so_cot": 4, "loi": 0, "so_ket_qua": 40}], "so_lan_goi_ra_ngoai_container": 0, "dia_chi_goi_ra_ngoai": []},
+ "trinh_duyet_chan_ten_mien": {"co_trang":true,"truy_van":[{"cau":"heart attack treatment","bam_duoc":true,"du_40_ket_qua":true,"so_dong_tu_trung":40},{"cau":"superconductivity in copper oxides","bam_duoc":true,"du_40_ket_qua":true,"so_dong_tu_trung":40},{"cau":"malaria vaccine","bam_duoc":true,"du_40_ket_qua":true,"so_dong_tu_trung":40}],"so_yeu_cau":88,"may_chu_duoc_goi":["localhost:8501"],"yeu_cau_hong":["net::ERR_NAME_NOT_RESOLVED"],"loi_javascript":[],"trinh_duyet_ra_ngoai":"không được"},
+ "so_dong_loi_hoac_tai_xuong_trong_log": 0}

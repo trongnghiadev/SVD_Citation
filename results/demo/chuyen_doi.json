@@ -1,0 +1,167 @@
+{
+ "kho": "mo_rong",
+ "thu_muc_ngoai_repo": "/data/tom_tat/demo/v2/mo_rong",
+ "cau_hinh": {
+  "tap": "mo_rong",
+  "T2": {
+   "k1": 0.9,
+   "b": 0.75
+  },
+  "L1": {
+   "k": 800
+  },
+  "H2": {
+   "k": 100,
+   "alpha": 0.5
+  },
+  "CA2": {
+   "k": 300,
+   "alpha": 0.5
+  },
+  "kho": {
+   "so_tai_lieu_sau_buoc_7": 11677,
+   "so_tu": 20623
+  },
+  "svd": {
+   "thuat_toan": "S2",
+   "seed": 0,
+   "tol": 1e-08,
+   "k_max": 800,
+   "kiem_tra_moi": 50
+  }
+ },
+ "so_tai_lieu": 11677,
+ "so_tu": 20623,
+ "k_lsa_luu": 800,
+ "k_ca_luu": 300,
+ "svd": {
+  "lsa": {
+   "so_buoc": 2150,
+   "hoi_tu": true,
+   "ly_do_dung": "phan_du",
+   "phan_du_max_tuong_doi": 1.4207521467050173e-10,
+   "thoi_gian_s": 328.2
+  },
+  "ca": {
+   "so_buoc": 2700,
+   "hoi_tu": true,
+   "ly_do_dung": "phan_du",
+   "phan_du_max_tuong_doi": 2.199737881978186e-12,
+   "thoi_gian_s": 479.7
+  },
+  "tien_xu_ly_s": 16.5
+ },
+ "so_doi_trung_sau_chuan_hoa": 0,
+ "sha256": {
+  "X_data.npy": "ed4a1d9e9416ccd64c51134ad04219d0af80058534852e38b502aa5462160c20",
+  "X_indices.npy": "895f9a3414f43372023877c1d170b898b71aa9663c5cb4bc7d4143f6cef9d776",
+  "X_indptr.npy": "22244febdbf1df09461d774d214e1f9892c58a0ddb0cac6f5e2ef52a0e579b55",
+  "X_shape.npy": "2c2eb342c8589a45d9435d5132d1784e46241871a6f747d31cec4c361c8519d3",
+  "tu_vung.npy": "d93c5a786fe9cb84ebc06360ecaf0d7d633e451617ef7ffeb59800f649354247",
+  "lsa_U.npy": "f3b70d57dd882215d03e039c6e67d579cbc033301bc17ea67ab1c9cc1d280517",
+  "lsa_U_h2.npy": "de4e49dae6b550f3943822188a52611d5be6767a117756500241d09f43ab416f",
+  "lsa_s.npy": "6b6ae69f94079c0ca3a2ac36e245d66aeebc9c387bb291ca2dba04706bb428e3",
+  "lsa_V.npy": "f8221bed1fca12a3f9c6fc57245bc1da742e15f69c036745ffcab459176f400d",
+  "ca_U.npy": "9c317692af7973cf07a9db14877389ab88b24b7b6551c536c1a67d9dcc3f6bec",
+  "ca_s.npy": "79756dcb5b448a5f12a71880b05fba8a53de2d3348da7ec9a6d72888ecbb29a7",
+  "ca_V.npy": "006e01b9a27e58d7943e57dc6c0af2037b2480fc6550c71b625b2b4aa763fa82",
+  "ca_ir.npy": "36d9497fc5e3a5340696bc4de6bc9c8cdf2cd3c4de2cdf4a145eb13864068c54",
+  "ca_ic.npy": "8d10291c71afc16f35b021b53d7ca2f881f6b08c8d32a48c04c3173f725ebd62",
+  "khoa_hoa.npy": "86651a5d202844d4f74983847b82a16c325a265f313fb2c162993485e83b6c68",
+  "tai_lieu.json": "db57dd8722c237968c00c3fe61166b9c55ed2c7325e0c66bce47344d2b178f58"
+ },
+ "kich_thuoc_byte": {
+  "X_data.npy": 5746104,
+  "X_indices.npy": 2873116,
+  "X_indptr.npy": 82624,
+  "X_shape.npy": 144,
+  "tu_vung.npy": 2392396,
+  "lsa_U.npy": 131987328,
+  "lsa_U_h2.npy": 16498528,
+  "lsa_s.npy": 6528,
+  "lsa_V.npy": 74732928,
+  "ca_U.npy": 28024928,
+  "ca_s.npy": 2528,
+  "ca_V.npy": 49495328,
+  "ca_ir.npy": 93544,
+  "ca_ic.npy": 165112,
+  "khoa_hoa.npy": 93544,
+  "tai_lieu.json": 5812777
+ },
+ "so_voi_ban_1": {
+  "so_mang": 15,
+  "so_mang_khac": 0,
+  "ban_1_sha256": "3124b18422b82b3d07d386083856139b5129137c256373f48861a01ba82a9228"
+ },
+ "thoi_gian_chuyen_doi_s": 10.7,
+ "thoi_gian_nap_kiem_sha_s": 3.29,
+ "doi_chieu_phat_trien": {
+  "so_truy_van_phat_trien": 1000,
+  "so_truy_van_tach_tu_khac": 0,
+  "so_truy_van_lech_top10": {
+   "T2": 0,
+   "L1": 0,
+   "H2": 0,
+   "CA2": 0
+  },
+  "trung_binh": {
+   "T2": {
+    "demo": {
+     "P@10": 0.1171,
+     "R@100": 0.1116,
+     "nDCG@10": 0.1296
+    },
+    "da_commit": {
+     "P@10": 0.1171,
+     "R@100": 0.1116,
+     "nDCG@10": 0.1296
+    },
+    "khop": true
+   },
+   "L1": {
+    "demo": {
+     "P@10": 0.1097,
+     "R@100": 0.1279,
+     "nDCG@10": 0.1176
+    },
+    "da_commit": {
+     "P@10": 0.1097,
+     "R@100": 0.1279,
+     "nDCG@10": 0.1176
+    },
+    "khop": true
+   },
+   "H2": {
+    "demo": {
+     "P@10": 0.1249,
+     "R@100": 0.1382,
+     "nDCG@10": 0.1372
+    },
+    "da_commit": {
+     "P@10": 0.1249,
+     "R@100": 0.1382,
+     "nDCG@10": 0.1372
+    },
+    "khop": true
+   },
+   "CA2": {
+    "demo": {
+     "P@10": 0.1396,
+     "R@100": 0.1662,
+     "nDCG@10": 0.1493
+    },
+    "da_commit": {
+     "P@10": 0.1396,
+     "R@100": 0.1662,
+     "nDCG@10": 0.1493
+    },
+    "khop": true
+   }
+  },
+  "dat": true
+ },
+ "bien_moi_truong": {
+  "OPENBLAS_NUM_THREADS": "4",
+  "OMP_NUM_THREADS": null
+ }
+}

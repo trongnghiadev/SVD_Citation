@@ -1,0 +1,9 @@
+# Chạy lại bước tính sẵn để kiểm lệnh trong README (27/12/2026, bắt đầu khoảng 17:42, xong 17:55):
+#   docker compose run --rm -e OPENBLAS_NUM_THREADS=4 lab python -m src.demo
+# thêm --ra và --log trỏ tới thư mục tạm để không đè dữ liệu đang dùng; thư mục tạm đã xoá sau khi so sánh.
+# Trong lúc chạy có lượt pytest và vài script nhỏ chạy cùng máy, nên thời gian chỉ mang tính mô tả.
+svd: {"lsa": {"so_buoc": 2150, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 1.4207521467050173e-10, "thoi_gian_s": 299.5}, "ca": {"so_buoc": 2700, "hoi_tu": true, "ly_do_dung": "phan_du", "phan_du_max_tuong_doi": 2.199737881978186e-12, "thoi_gian_s": 430.6}, "tien_xu_ly_s": 13.4}
+đối chiếu: {"so_truy_van_phat_trien": 1000, "so_truy_van_tach_tu_khac": 0, "so_truy_van_lech_top10": {"T2": 0, "L1": 0, "H2": 0, "CA2": 0}, "trung_binh": {"T2": {"demo": {"P@10": 0.1171, "R@100": 0.1116, "nDCG@10": 0.1296}, "da_commit": {"P@10": 0.1171, "R@100": 0.1116, "nDCG@10": 0.1296}, "khop": true}, "L1": {"demo": {"P@10": 0.1097, "R@100": 0.1279, "nDCG@10": 0.1176}, "da_commit": {"P@10": 0.1097, "R@100": 0.1279, "nDCG@10": 0.1176}, "khop": true}, "H2": {"demo": {"P@10": 0.1249, "R@100": 0.1382, "nDCG@10": 0.1372}, "da_commit": {"P@10": 0.1249, "R@100": 0.1382, "nDCG@10": 0.1372}, "khop": true}, "CA2": {"demo": {"P@10": 0.1396, "R@100": 0.1662, "nDCG@10": 0.1493}, "da_commit": {"P@10": 0.1396, "R@100": 0.1662, "nDCG@10": 0.1493}, "khop": true}}, "dat": true}
+ma thoat 0
+thời gian tính sẵn: 750,8 s; nạp có kiểm SHA-256: 3,38 s
+so với dữ liệu chuyển từ bản 1 (/data/tom_tat/demo/v2/mo_rong): 15/15 mảng trùng từng bit, tai_lieu.json trùng

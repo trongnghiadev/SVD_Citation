@@ -57,7 +57,7 @@ Chạy mọi lệnh trong thư mục gốc của repo.
 | Kiểm tra phiên bản Python | `docker compose run --rm lab python --version` |
 | Chạy một file | `docker compose run --rm lab python src/ten_file.py` |
 | Chạy kiểm tra | `docker compose run --rm lab pytest tests/ -q` |
-| Mở demo tại `http://localhost:8501` | `docker compose --profile demo up demo` |
+| Mở demo tại `http://localhost:8501` (xem [Chạy demo](#chạy-demo)) | `docker compose --profile demo up demo` |
 | Tạo bản có GPU (PyTorch CUDA, tải vài GB) | `docker compose --profile gpu build gpu` |
 
 Các script đánh giá và chọn tham số chỉ nhận `--tap phat_trien` (cột `tap` trong `configs/truy_van_*_v2.csv`). Tập kiểm thử chỉ được dùng một lần, sau khi cấu hình đã khoá, qua script vỏ dưới đây.
@@ -67,6 +67,58 @@ Sau khi khoá, tập kiểm thử chỉ được chấm bằng `sh results/kiem_
 Khi gắn tag, ghim image đã khoá: `docker tag <image_id> svd-citation:khoa`, với `<image_id>` là `moi_truong.image_id` trong `configs/khoa.json`, rồi lưu bản dự phòng `docker save svd-citation:khoa -o ../SVD_Citation_image_khoa.tar` (ngoài repo) và ghi SHA-256 của file. Không xoá nhãn `svd-citation:khoa` trước ngày 20. Mất nhãn thì kiểm SHA-256, `docker load -i ../SVD_Citation_image_khoa.tar` rồi `docker tag <image_id> svd-citation:khoa`; ID phải trùng `moi_truong.image_id`. Không build lại image.
 
 Ngày 20 chạy bản script vỏ lấy từ tag, từ thư mục repo chính: `git show khoa-cau-hinh:results/kiem_thu/_chay_cham_khoa.sh > ../_chay_cham_khoa_tag.sh` (trong Git Bash) rồi `sh ../_chay_cham_khoa_tag.sh "<ghi chú máy>" <chế độ tập kiểm thử>`. Script dừng nếu có container đang chạy (`docker ps -q` không rỗng). "Đã in số" là có file `cham_khoa_<tập kiểm thử>*` hoặc log có dòng `SO_CHI_SO`; khi đó không chạy lại.
+
+## Chạy demo
+
+Demo nhận một câu tiếng Anh và hiện kết quả của BM25, LSA, BM25 + LSA, BM25 + CA cạnh nhau, với tham số đã khoá trong `configs/khoa.json`. Kho là tập mở rộng (11.677 bài).
+
+**Cần có:** Docker đang chạy; image `svd-citation:cpu` (tạo bằng `docker compose build lab` nếu chưa có); thư mục `../tom_tat` và `../du_lieu_nho` (xem [Dữ liệu](#dữ-liệu)); khoảng 350 MB đĩa cho dữ liệu tính sẵn; cổng 8501 còn trống.
+
+**Bước 1, chỉ làm một lần:** tính sẵn ma trận và SVD, khoảng 12–14 phút. Dữ liệu ghi vào `../tom_tat/demo/v2/mo_rong/`, ngoài repo. Cuối bước này script tự kiểm: top 10 trên 1.000 truy vấn phát triển phải trùng cấu hình khoá. Không trùng thì script báo `LỖI`, và demo coi như chưa có dữ liệu. Log đo ghi cạnh dữ liệu (`log_tinh_san.json`), không đè số liệu trong `results/demo/`; muốn ghi chỗ khác thì thêm `--log <file>`.
+
+**Dừng demo trước khi chạy lại bước 1** hoặc lệnh chuyển dạng dưới đây, vì demo đang mở đọc trực tiếp các file này.
+
+```
+docker compose run --rm -e OPENBLAS_NUM_THREADS=4 lab python -m src.demo
+```
+
+Máy đã có dữ liệu bản cũ (`../tom_tat/demo/mo_rong/ma_tran.npz`) thì không cần tính lại, chỉ chuyển dạng (dưới một phút):
+
+```
+docker compose run --rm lab python -m src.demo --chuyen-doi
+```
+
+**Bước 2, mỗi lần mở:**
+
+```
+docker compose --profile demo up demo
+```
+
+Mở http://localhost:8501. Trang hiện vòng chờ cho tới khi nạp xong. Khi bộ đệm ấm, 5 lần đo trên một máy cho 8,1–8,9 giây kể từ lúc gõ lệnh; lần đầu sau khi bật máy chưa đo với bản này và có thể vượt 10 giây.
+
+Demo không cần Internet, trừ các đường dẫn DOI mở trang của nhà xuất bản. Điều này đã thử với container không có đường ra Internet và trình duyệt chặn mọi tên miền ngoài; chưa thử rút mạng của máy.
+
+**Dừng:** nhấn `Ctrl+C` ở cửa sổ đang chạy, hoặc `docker compose --profile demo stop demo` ở cửa sổ khác.
+
+**Ba truy vấn trình diễn** (có nút bấm sẵn dưới ô tìm). Ba câu này được chọn sau khi xem kết quả, để minh hoạ, không phải bằng chứng thống kê; căn cứ và các câu đã bỏ ở [`report/20_demo_phan2.md`](report/20_demo_phan2.md):
+
+| Tình huống | Truy vấn |
+|---|---|
+| LSA giúp ích | `heart attack treatment` |
+| BM25 tốt hơn | `superconductivity in copper oxides` |
+| LSA sai | `malaria vaccine` |
+
+**Lỗi thường gặp**
+
+| Hiện tượng | Cách xử lý |
+|---|---|
+| Trang báo "Chưa có dữ liệu tính sẵn" | Chạy bước 1, rồi tải lại trang. Nếu lần chạy bước 1 trước đó báo `LỖI` thì dừng demo trước khi chạy lại |
+| Trang báo "không đọc được dữ liệu tính sẵn" | Có file hỏng hoặc ghi dở; dừng demo, chạy lại bước 1 |
+| Trang báo cấu hình trong `meta.json` khác cấu hình khoá | Dữ liệu tính sẵn cũ hơn `configs/khoa.json`; chạy lại bước 1 |
+| `ports are not available` hoặc `port is already allocated` | Cổng 8501 đang bận; dừng chương trình dùng cổng đó (có thể là một demo đang mở) |
+| Bước 1 dừng vì "SHA-256 khác khoa.json" | Tóm tắt hoặc `docs.json` khác bản đã khoá; dùng đúng bản dữ liệu của `configs/khoa.json` |
+| Trang báo không từ nào có trong từ vựng | Truy vấn phải bằng tiếng Anh và có ít nhất một từ xuất hiện trong kho |
+| `failed to connect to the docker API` hoặc `Cannot connect to the Docker daemon` | Mở Docker Desktop rồi chạy lại |
 
 ## Báo cáo và kết quả
 
@@ -91,3 +143,6 @@ Mỗi chương báo cáo dẫn tới mã đo và số liệu trong `results/`. T
 | [`report/15_phan_tich_tuong_ung_ca.md`](report/15_phan_tich_tuong_ung_ca.md) | Phân tích tương ứng CA1, CA2; T3 | `results/ca/` |
 | [`report/16_khoa_cau_hinh.md`](report/16_khoa_cau_hinh.md) | Tái lập, L2, khoá cấu hình và script chấm ngày 20 | `results/khoa/`, `results/l2/`, `results/kiem_thu/`, `configs/khoa.json` |
 | [`report/17_cham_tay_n4_huong1_2.md`](report/17_cham_tay_n4_huong1_2.md) | Chuẩn bị chấm tay lần 1; N4 hướng 1 (lưu trữ) và hướng 2 (thuật toán SVD) | `results/cham_tay/`, `results/n4/` |
+| [`report/18_toi_uu_huong3_4_n10_n5.md`](report/18_toi_uu_huong3_4_n10_n5.md) | Tối ưu N4 hướng 3–4, N10, cấu hình gộp N5 | `results/n4/`, `results/n10/`, `results/n5/` |
+| [`report/19_demo_phan1.md`](report/19_demo_phan1.md) | Demo, phần 1: dữ liệu tính sẵn, ứng dụng, kiểm tra | `results/demo/` |
+| [`report/20_demo_phan2.md`](report/20_demo_phan2.md) | Demo, phần 2: thời gian mở, giải thích kết quả, truy vấn trình diễn, chạy không mạng | `results/demo/` |

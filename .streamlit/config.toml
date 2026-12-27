@@ -5,5 +5,11 @@ gatherUsageStats = false
 serverAddress = "localhost"
 serverPort = 8501
 
+[client]
+# Ẩn nút Deploy và menu dành cho người phát triển.
+toolbarMode = "minimal"
+
 [server]
 headless = true
+# Không theo dõi file mã để tự chạy lại: demo không cần, mà việc quét mọi module đã import tốn CPU đúng lúc đang nạp dữ liệu.
+fileWatcherType = "none"

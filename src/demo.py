@@ -1,4 +1,4 @@
-"""Dữ liệu tính sẵn và truy hồi cho demo tìm kiếm (checklist ngày 18; đề cương 4.1–4.6, 4.11).
+"""Dữ liệu tính sẵn và truy hồi cho demo tìm kiếm (checklist ngày 18–19; đề cương 4.1–4.6, 4.11).
 
 Demo so sánh bốn phương pháp cạnh nhau, đúng cấu hình đã khoá trong ``configs/khoa.json`` của một tập:
 
@@ -6,18 +6,24 @@ Demo so sánh bốn phương pháp cạnh nhau, đúng cấu hình đã khoá tr
 - **H2** (BM25 + LSA: :math:`\\alpha\\tilde s_{LSA}+(1-\\alpha)\\tilde s_{BM25}`, *k* và α của H2),
 - **CA2** (BM25 + CA, cùng công thức với điểm CA thay cho LSA, *k* và α của CA2).
 
-**Hai pha.** ``tinh_san`` (chạy một lần, vài phút: tiền xử lý kho, hai SVD S2 ở :math:`k_{\\max}=800`) ghi ra
-thư mục ngoài repo (mặc định ``/data/tom_tat/demo/<tập>``):
+**Hai pha.** ``tinh_san`` (chạy một lần, khoảng 14 phút: tiền xử lý kho, hai SVD S2 ở :math:`k_{\\max}=800`) ghi ra
+thư mục ngoài repo (mặc định ``/data/tom_tat/demo/v2/<tập>``):
 
-- ``ma_tran.npz``: ma trận tần số :math:`X` (từ × tài liệu, CSR), từ vựng, :math:`U,\\sigma,V` của LSA cắt ở
-  :math:`\\max(k_{L1}, k_{H2})`, :math:`U,\\sigma,V,r^{-1/2},c^{-1/2}` của CA cắt ở :math:`k_{CA2}`, hoán vị
-  phá hoà;
+- mỗi mảng một file ``.npy`` (``nap_san.MOI_MANG``): ma trận tần số :math:`X` (từ × tài liệu, CSR), từ vựng,
+  :math:`U,\\sigma,V` của LSA cắt ở :math:`\\max(k_{L1}, k_{H2})`, :math:`U` của LSA cắt ở :math:`k_{H2}` (bản riêng,
+  để ánh xạ bộ nhớ), :math:`U,\\sigma,V,r^{-1/2},c^{-1/2}` của CA cắt ở :math:`k_{CA2}`, hoán vị phá hoà;
 - ``tai_lieu.json``: DOI, tiêu đề, tạp chí, năm và **trích đoạn** tóm tắt (tối đa ``SO_TU_TRICH`` từ) của từng
   tài liệu theo thứ tự cột của :math:`X`; tóm tắt có thể còn bản quyền nên chỉ nằm dưới ``/data/tom_tat``;
-- ``meta.json``: cấu hình, thông tin SVD, cỡ kho, SHA-256 của hai file trên.
+- ``meta.json``: cấu hình, thông tin SVD, cỡ kho, SHA-256 của các file trên. File này chỉ được đặt vào chỗ **sau khi**
+  ``kiem_tra`` đạt (``hoan_tat``); trước đó nó mang tên ``FILE_META_CHO``. Không có ``meta.json`` thì demo báo chưa có dữ
+  liệu, nên dữ liệu chưa đối chiếu hoặc đối chiếu không đạt không bao giờ được hiện.
+
+Bản 1 (ngày 18) gộp mọi mảng trong một file ``ma_tran.npz`` ở ``/data/tom_tat/demo/<tập>``. ``chuyen_doi`` (tham số
+``--chuyen-doi``) ghi lại đúng các mảng đó sang dạng mới, không tính lại SVD.
 
 ``nap_du_lieu`` (lúc mở demo) chỉ đọc các file này rồi dựng lại tf×idf, BM25 từ :math:`X` (phép toán thưa,
-dưới một giây) và hai không gian LSA, CA từ các mảng đã lưu: không tính lại SVD. Vì dùng đúng các lớp
+dưới một giây) và hai không gian LSA, CA từ các mảng đã lưu: không tính lại SVD. ``nap_san`` lo việc đọc song song,
+ánh xạ bộ nhớ và nạp một lần khi server khởi động. Vì dùng đúng các lớp
 ``TfIdf``, ``BM25``, ``LSA``, ``CA`` và cùng số liệu float64, điểm và thứ hạng trùng cấu hình khoá
 (``kiem_tra`` đối chiếu trên truy vấn phát triển).
 
@@ -28,6 +34,13 @@ Không còn từ nào thì ``tim`` trả kết quả rỗng có lời giải th�
 **Lọc trùng theo DOI** (``loc_trung_doi``): mỗi cột lấy ``SO_UNG_VIEN`` ứng viên đầu, bỏ bài có DOI (đã chuẩn hoá)
 đã gặp, giữ ``SO_HIEN`` bài đầu. Kho đã khử trùng DOI và tiêu đề ở phễu lọc (mục 3.2), nên với dữ liệu hiện tại
 bước này không đổi thứ hạng; nó là chốt chặn khi dữ liệu thay đổi.
+
+**Hiển thị** (``tieu_de_hien``, ``url_doi``): DOI và tiêu đề gốc có mã ``&lt;``, ``&rt;`` và thẻ HTML, JATS, MathML. Hai hàm
+này chỉ dùng lúc vẽ trang; dữ liệu, từ vựng và điểm giữ nguyên.
+
+**Giải thích kết quả** (``tu_trung``): với mỗi bài, các từ của truy vấn có :math:`X_{ij}>0`. :math:`X` là chính ma
+trận tần số sinh ra trọng số BM25 và tf×idf, nên "từ trùng" ở đây đúng là các từ góp điểm khi so khớp. Từ hiện ở
+dạng gốc (sau stemming), như trong từ vựng.
 """
 from __future__ import annotations
 
@@ -38,7 +51,9 @@ import os
 import re
 import sys
 import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
+from urllib.parse import quote
 
 import numpy as np
 import scipy.sparse as sp
@@ -47,25 +62,46 @@ if __name__ == "__main__" and __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src import evaluation as ev  # noqa: E402
+from src import nap_san as ns  # noqa: E402
 from src import preprocess as pp  # noqa: E402
 from src.ca import CA  # noqa: E402
+from src.nap_san import KHOA_TUYET_DOI, TAP_MAC_DINH, THU_MUC_DEMO, LoiDuLieuDemo  # noqa: E402, F401
 from src.retrieval import LSA, chuan_hoa_min_max, ket_hop_tuyen_tinh, top_k, truy_van_rong  # noqa: E402
 from src.weighting import BM25, TfIdf, dem_tf, tinh_df, tinh_idf, trong_so_tf_idf  # noqa: E402
 
 KHOA = "configs/khoa.json"                         # tương đối với gốc repo (ghi vào meta, dùng ở main)
-GOC_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-KHOA_TUYET_DOI = os.path.join(GOC_REPO, KHOA)      # mặc định của nap_du_lieu: không phụ thuộc thư mục hiện tại
-THU_MUC_DEMO = "/data/tom_tat/demo"
-TAP_MAC_DINH = "mo_rong"
+THU_MUC_BAN_1 = "/data/tom_tat/demo"               # dữ liệu ngày 18 (một file ma_tran.npz), nguồn của --chuyen-doi
 PHUONG_PHAP = ("T2", "L1", "H2", "CA2")
 TEN_PHUONG_PHAP = {"T2": "BM25", "L1": "LSA", "H2": "BM25 + LSA", "CA2": "BM25 + CA"}
 SO_HIEN = 10          # số bài hiện ở mỗi cột
 SO_UNG_VIEN = 50      # số ứng viên lấy trước khi lọc trùng DOI
 SO_TU_TRICH = 40      # độ dài tối đa (số từ) của trích đoạn tóm tắt hiện trong demo
-FILE_MA_TRAN = "ma_tran.npz"
+FILE_MA_TRAN_BAN_1 = "ma_tran.npz"
 FILE_TAI_LIEU = "tai_lieu.json"
 FILE_META = "meta.json"
-PHIEN_BAN_DU_LIEU = 1
+FILE_META_CHO = "meta.json.cho"      # meta của dữ liệu vừa ghi, chưa đối chiếu
+CACH_TAO_LAI = "Tạo lại bằng: docker compose run --rm -e OPENBLAS_NUM_THREADS=4 lab python -m src.demo"
+PHIEN_BAN_DU_LIEU = 2
+
+# Ba truy vấn trình diễn, chọn có chủ ý để minh hoạ, không phải bằng chứng thống kê. Căn cứ: nhãn chấm tay lần 1 (hai câu
+# đầu) hoặc số bài trong top 10 khớp biểu thức chủ đề (câu thứ ba); số liệu ở results/demo/chon_truy_van.json, quy trình
+# chọn và các câu đã bỏ ở report/20_demo_phan2.md. Không câu nào thuộc tập kiểm thử.
+TRUY_VAN_TRINH_DIEN = (
+    {"ma": "lsa_giup", "nhan": "LSA giúp ích", "cau": "heart attack treatment",
+     "giai_thich": "LSA giúp ích. Theo nhãn chấm tay, 7/10 bài của LSA liên quan, BM25 có 3/10. “attack” là từ ít gặp nhất trong "
+                   "ba từ nên BM25 cho nó trọng số cao nhất, và kéo lên cả bài về cơn đột quỵ, cơn đau đầu. LSA giảm vai trò "
+                   "của từ này và nghiêng về bệnh tim. Hạn chế: 7 bài đó chỉ liên quan một phần; bài duy nhất rất liên quan "
+                   "nằm ở hạng 3 của BM25."},
+    {"ma": "bm25_hon", "nhan": "BM25 tốt hơn", "cau": "superconductivity in copper oxides",
+     "giai_thich": "BM25 tốt hơn. Theo nhãn chấm tay, BM25 có 6/10 bài liên quan, trong đó 3 bài rất liên quan; LSA có 5/10 và "
+                   "1 bài rất liên quan. Đây là câu gồm thuật ngữ chính xác, nên so khớp từ là đủ. LSA kéo thêm bài chỉ nói về "
+                   "đồng (xúc tác hữu cơ, ngành công nghiệp đồng)."},
+    {"ma": "lsa_sai", "nhan": "LSA sai", "cau": "malaria vaccine",
+     "giai_thich": "LSA sai. Chỉ 1/10 bài của LSA nói về sốt rét, BM25 có 7/10. Kho chỉ có 12 bài chứa từ “malaria”, nên không "
+                   "gian LSA giữ lại rất ít thông tin của từ này và trả về bài về các loại vắc-xin khác. BM25 + LSA có 2/10, "
+                   "BM25 + CA có 10/10. Hạn chế: kho chỉ có 2 bài nói về cả sốt rét lẫn vắc-xin; ba phương pháp kia đưa cả hai "
+                   "vào top 10, LSA chỉ được 1."},
+)
 
 _RE_TIEN_TO_DOI = re.compile(r"^\s*(?:https?://(?:dx\.)?doi\.org/|doi:\s*)", re.IGNORECASE)
 
@@ -142,6 +178,38 @@ def thoat_markdown(s: str) -> str:
     return "".join("\\" + ch if ch in _KY_TU_MARKDOWN else ch for ch in str(s))
 
 
+_MA_HTML = {"&lt;": "<", "&gt;": ">", "&rt;": ">", "&amp;": "&"}      # "&rt;": cách dữ liệu gốc ghi dấu ">"
+_RE_MA_HTML = re.compile("|".join(_MA_HTML), re.IGNORECASE)
+# Thẻ: tên bắt đầu bằng chữ cái, viết liền sau "<" hoặc "</"; nếu có thêm gì thì phải là thuộc tính tên=giá trị (dữ liệu gốc có
+# khi nhân đôi dấu nháy). Nhờ vậy "p < 0.05", "a <b và c> d", "<Special Issue>", "<100>" không bị coi là thẻ.
+_RE_THE = re.compile(r"""</?([A-Za-z][\w:.-]*)(?:\s+[\w:.-]+\s*=\s*(?:"+[^"<>]*"+|'[^'<>]*'))*\s*/?>""")
+_THE_XUONG_DONG = {"br", "newline", "p"}
+
+
+def giai_ma_html(s: str) -> str:
+    """Đổi ``&lt;``, ``&gt;``, ``&rt;``, ``&amp;`` về ký tự, đúng một lượt (``&amp;lt;`` thành ``&lt;``)."""
+    return _RE_MA_HTML.sub(lambda m: _MA_HTML[m.group().lower()], str(s))
+
+
+def tieu_de_hien(s: str) -> str:
+    """Tiêu đề để hiện: giải mã ``&lt;``... rồi bỏ thẻ, giữ chữ bên trong (``CO<sub>2</sub>`` thành ``CO2``).
+    ``<sup>`` thành ``^`` để ``10<sup>12</sup>`` không đọc nhầm thành 1012. Kết quả vẫn là văn bản thường, phải qua ``thoat_markdown`` trước khi đưa vào ``st.markdown``."""
+    def thay(m: re.Match) -> str:
+        ten = m.group(1).lower()
+        if ten == "sup":
+            return "" if m.group().startswith("</") else "^"
+        return " " if ten in _THE_XUONG_DONG else ""
+
+    s = _RE_THE.sub(thay, giai_ma_html(s))
+    return re.sub(r"[ \t\r\n]{2,}", " ", s).strip()
+
+
+def url_doi(doi: str) -> str:
+    """Đường dẫn ``https://doi.org/...`` của một DOI, mã hoá mọi ký tự trừ chữ, số, ``_.-~/``. DOI kiểu cũ của Wiley có
+    ``<``, ``>``, ``;``, ``(``; để nguyên thì đường dẫn hỏng, và ngoặc đơn làm hỏng cú pháp liên kết Markdown."""
+    return "https://doi.org/" + quote(giai_ma_html(_RE_TIEN_TO_DOI.sub("", str(doi)).strip()), safe="/")
+
+
 def tach_tu_truy_van(cau: str, chi_so_tu: dict[str, int]) -> tuple[list[str], list[str]]:
     """Bước 1–5 của tiền xử lý cho một câu truy vấn (như ``TienXuLy.bien_doi_truy_van``, chế độ tiêu đề kèm tóm
     tắt có stemming). Trả ``(từ sau bước 5, từ còn lại sau khi giữ từ thuộc từ vựng)``."""
@@ -190,9 +258,11 @@ class MoHinhDemo:
 
 
 def dung_mo_hinh(X: sp.csr_matrix, tu_vung: list[str], lsa: LSA, ca: CA, tai_lieu: list[dict],
-                 cau_hinh: dict, khoa_hoa: np.ndarray | None = None, m1: TfIdf | None = None) -> MoHinhDemo:
+                 cau_hinh: dict, khoa_hoa: np.ndarray | None = None, m1: TfIdf | None = None,
+                 lsa_h2: LSA | None = None) -> MoHinhDemo:
     """Ghép các phần đã có thành ``MoHinhDemo`` (dùng chung cho lúc tính sẵn và lúc nạp). ``m1``: ``TfIdf`` đã
-    ``hoc`` trên kho (lúc tính sẵn); thiếu thì dựng lại từ ``X`` bằng ``tf_idf_tu_X`` (lúc nạp)."""
+    ``hoc`` trên kho (lúc tính sẵn); thiếu thì dựng lại từ ``X`` bằng ``tf_idf_tu_X`` (lúc nạp). ``lsa_h2``: LSA đã
+    cắt sẵn ở *k* của H2; thiếu thì cắt từ ``lsa`` (phép cắt chép cả :math:`U`, nên lúc nạp truyền bản cắt sẵn)."""
     m1 = tf_idf_tu_X(X, tu_vung) if m1 is None else m1
     m2 = BM25.tu_tf_idf(m1)
     m2.dat_tham_so(cau_hinh["T2"]["k1"], cau_hinh["T2"]["b"])
@@ -200,7 +270,10 @@ def dung_mo_hinh(X: sp.csr_matrix, tu_vung: list[str], lsa: LSA, ca: CA, tai_lie
         raise ValueError("số tài liệu khác số cột của X")
     kh = ev.khoa_hoa_ngau_nhien(m1.n) if khoa_hoa is None else np.asarray(khoa_hoa)
     lsa_l1 = lsa if lsa.k == cau_hinh["L1"]["k"] else lsa.cat(cau_hinh["L1"]["k"])
-    lsa_h2 = lsa if lsa.k == cau_hinh["H2"]["k"] else lsa.cat(cau_hinh["H2"]["k"])
+    if lsa_h2 is None:
+        lsa_h2 = lsa if lsa.k == cau_hinh["H2"]["k"] else lsa.cat(cau_hinh["H2"]["k"])
+    elif lsa_h2.k != cau_hinh["H2"]["k"]:
+        raise ValueError("lsa_h2 không ở k của H2")
     ca_k = ca if ca.k == cau_hinh["CA2"]["k"] else ca.cat(cau_hinh["CA2"]["k"])
     return MoHinhDemo(m1, m2, lsa_l1, lsa_h2, ca_k, kh, tai_lieu, cau_hinh)
 
@@ -228,8 +301,8 @@ def diem_bon_phuong_phap(mh: MoHinhDemo, tu_q: list[list[str]]) -> dict[str, tup
 @dataclass
 class KetQuaTim:
     """Kết quả một truy vấn: ``tu_sau_tien_xu_ly`` (bước 1–5), ``tu_trong_tu_vung``, ``ket_qua[mã]`` (danh sách
-    ``{hang, chi_so, diem}``, rỗng nếu phương pháp không tìm được), ``rong[mã]``, ``thong_bao`` (khác rỗng khi
-    truy vấn không dùng được), ``ghi_chu[mã]`` (ví dụ BM25 chỉ có *n* bài chứa từ của truy vấn), ``thoi_gian_ms``."""
+    ``{hang, chi_so, diem, tu_trung}``, rỗng nếu phương pháp không tìm được), ``rong[mã]``, ``thong_bao`` (khác rỗng
+    khi truy vấn không dùng được), ``ghi_chu[mã]`` (ví dụ BM25 chỉ có *n* bài chứa từ của truy vấn), ``thoi_gian_ms``."""
     cau: str
     tu_sau_tien_xu_ly: list[str]
     tu_trong_tu_vung: list[str]
@@ -239,6 +312,26 @@ class KetQuaTim:
     so_bo_trung: dict[str, int] = field(default_factory=dict)
     thoi_gian_ms: float = 0.0
     ghi_chu: dict[str, str] = field(default_factory=dict)
+
+    @property
+    def tu_ngoai_tu_vung(self) -> list[str]:
+        """Từ sau tiền xử lý nhưng không có trong từ vựng của kho (mỗi từ một lần, theo thứ tự xuất hiện)."""
+        co = set(self.tu_trong_tu_vung)
+        return [w for w in dict.fromkeys(self.tu_sau_tien_xu_ly) if w not in co]
+
+
+def tu_trung(mh: MoHinhDemo, tu_q: list[str], chi_so: list[int]) -> list[list[str]]:
+    """Với mỗi tài liệu trong ``chi_so``: các từ :math:`i` của truy vấn có :math:`X_{ij}>0`, mỗi từ một lần, theo thứ
+    tự trong truy vấn (dạng gốc từ).
+
+    Lấy từ ma trận tần số ``mh.m1.X``, ma trận mà BM25 và tf×idf dựng trọng số từ đó. BM25 cho trọng số dương đúng ở
+    các phần tử :math:`X_{ij}>0`, nên danh sách rỗng khi và chỉ khi điểm BM25 của bài bằng 0.
+    """
+    tu = [w for w in dict.fromkeys(tu_q) if w in mh.m1.chi_so]
+    if not tu or not len(chi_so):
+        return [[] for _ in chi_so]
+    co = mh.m1.X[[mh.m1.chi_so[w] for w in tu], :][:, list(chi_so)].toarray() > 0
+    return [[w for w, x in zip(tu, co[:, c]) if x] for c in range(len(chi_so))]
 
 
 def tim(mh: MoHinhDemo, cau: str, so_hien: int = SO_HIEN, so_ung_vien: int = SO_UNG_VIEN) -> KetQuaTim:
@@ -278,7 +371,8 @@ def tim(mh: MoHinhDemo, cau: str, so_hien: int = SO_HIEN, so_ung_vien: int = SO_
             xep = [j for j in xep if S[0, j] > 0]
         giu = loc_trung_doi(xep, doi, so_hien)
         bo[ma] = xep.index(giu[-1]) + 1 - len(giu) if giu else 0     # số bài trùng DOI đã bỏ
-        ket[ma] = [{"hang": i + 1, "chi_so": j, "diem": float(S[0, j])} for i, j in enumerate(giu)]
+        ket[ma] = [{"hang": i + 1, "chi_so": j, "diem": float(S[0, j]), "tu_trung": t}
+                   for i, (j, t) in enumerate(zip(giu, tu_trung(mh, tu_q, giu)))]
         if ma == "T2":
             so_duong = int((S[0] > 0).sum())        # đếm trên cả kho, không phụ thuộc lọc trùng DOI
             if so_duong < so_hien:
@@ -300,55 +394,82 @@ def sha256(duong: str) -> str:
 
 
 def luu_du_lieu(thu_muc: str, X: sp.csr_matrix, tu_vung: list[str], lsa: LSA, ca: CA, tai_lieu: list[dict],
-                cau_hinh: dict, khoa_hoa: np.ndarray, thong_tin: dict | None = None) -> dict:
-    """Ghi ``ma_tran.npz``, ``tai_lieu.json``, ``meta.json`` vào ``thu_muc``. LSA được cắt ở
-    :math:`\\max(k_{L1}, k_{H2})`, CA ở :math:`k_{CA2}` (không lưu phần không dùng). Trả nội dung ``meta``."""
+                cau_hinh: dict, khoa_hoa: np.ndarray, thong_tin: dict | None = None, ten_meta: str = FILE_META) -> dict:
+    """Ghi các mảng ``.npy``, ``tai_lieu.json``, ``meta.json`` vào ``thu_muc``. LSA được cắt ở
+    :math:`\\max(k_{L1}, k_{H2})`, CA ở :math:`k_{CA2}` (không lưu phần không dùng). Trả nội dung ``meta``.
+
+    ``meta.json`` cũ bị xoá trước và bản mới ghi sau cùng, nên nếu bị ngắt giữa chừng thì ``nap_du_lieu`` báo thiếu dữ
+    liệu chứ không đọc phải bộ file lẫn lộn. ``ten_meta``: tên file meta được ghi; ``tinh_san`` và ``chuyen_doi`` ghi
+    ``FILE_META_CHO`` để ``hoan_tat`` đổi thành ``meta.json`` sau khi đối chiếu đạt."""
     os.makedirs(thu_muc, exist_ok=True)
-    k_lsa = max(cau_hinh["L1"]["k"], cau_hinh["H2"]["k"])
+    f_meta = os.path.join(thu_muc, ten_meta)
+    for ten in {FILE_META, FILE_META_CHO, ten_meta}:
+        if os.path.exists(os.path.join(thu_muc, ten)):
+            os.remove(os.path.join(thu_muc, ten))
+    k_lsa, k_h2 = max(cau_hinh["L1"]["k"], cau_hinh["H2"]["k"]), cau_hinh["H2"]["k"]
     lsa = lsa if lsa.k == k_lsa else lsa.cat(k_lsa)
     ca = ca if ca.k == cau_hinh["CA2"]["k"] else ca.cat(cau_hinh["CA2"]["k"])
     X = sp.csr_matrix(X)
-    f_mt = os.path.join(thu_muc, FILE_MA_TRAN)
-    tam = f_mt + ".tam.npz"
-    np.savez(tam, X_data=X.data, X_indices=X.indices, X_indptr=X.indptr, X_shape=np.asarray(X.shape),
-             tu_vung=np.asarray(tu_vung, dtype=str), lsa_U=lsa.U, lsa_s=lsa.s, lsa_V=lsa.V,
-             ca_U=ca.U, ca_s=ca.s, ca_V=ca.V, ca_ir=ca.ir, ca_ic=ca.ic, khoa_hoa=np.asarray(khoa_hoa))
-    os.replace(tam, f_mt)
+    mang = {"X_data": X.data, "X_indices": X.indices, "X_indptr": X.indptr, "X_shape": np.asarray(X.shape),
+            "tu_vung": np.asarray(tu_vung, dtype=str), "lsa_U": lsa.U, "lsa_U_h2": lsa.U[:, :k_h2], "lsa_s": lsa.s,
+            "lsa_V": lsa.V, "ca_U": ca.U, "ca_s": ca.s, "ca_V": ca.V, "ca_ir": ca.ir, "ca_ic": ca.ic,
+            "khoa_hoa": np.asarray(khoa_hoa)}
+    if set(mang) != set(ns.MOI_MANG):
+        raise RuntimeError("danh sách mảng khác nap_san.MOI_MANG")
+    duong = {}
+    for ten, x in mang.items():
+        f = ns.file_mang(thu_muc, ten)
+        with open(f + ".tam", "wb") as g:
+            np.save(g, np.ascontiguousarray(x))          # xếp theo hàng: hàng của một từ nằm liền nhau trên đĩa
+        os.replace(f + ".tam", f)
+        duong[os.path.basename(f)] = f
     f_tl = os.path.join(thu_muc, FILE_TAI_LIEU)
     with open(f_tl, "w", encoding="utf-8", newline="\n") as g:
         json.dump(tai_lieu, g, ensure_ascii=False)
+    duong[FILE_TAI_LIEU] = f_tl
     meta = {"phien_ban": PHIEN_BAN_DU_LIEU, "cau_hinh": cau_hinh, "k_lsa_luu": lsa.k, "k_ca_luu": ca.k,
             "so_tai_lieu": int(X.shape[1]), "so_tu": int(X.shape[0]), "so_tu_trich": SO_TU_TRICH,
-            "sha256": {FILE_MA_TRAN: sha256(f_mt), FILE_TAI_LIEU: sha256(f_tl)},
-            "kich_thuoc_byte": {FILE_MA_TRAN: os.path.getsize(f_mt), FILE_TAI_LIEU: os.path.getsize(f_tl)},
+            "sha256": {t: sha256(f) for t, f in duong.items()},
+            "kich_thuoc_byte": {t: os.path.getsize(f) for t, f in duong.items()},
             **(thong_tin or {})}
-    with open(os.path.join(thu_muc, FILE_META), "w", encoding="utf-8", newline="\n") as g:
+    with open(f_meta + ".tam", "w", encoding="utf-8", newline="\n") as g:
         json.dump(meta, g, ensure_ascii=False, indent=1)
         g.write("\n")
+    os.replace(f_meta + ".tam", f_meta)
     return meta
 
 
-class LoiDuLieuDemo(RuntimeError):
-    """Thiếu hoặc hỏng dữ liệu tính sẵn (thông báo nói rõ lệnh tạo lại)."""
+def _doc_json(duong: str, kieu: type):
+    """Đọc một file JSON của dữ liệu tính sẵn; hỏng, rỗng hoặc sai kiểu thì ném ``LoiDuLieuDemo``."""
+    try:
+        with open(duong, encoding="utf8") as g:
+            x = json.load(g)
+    except (OSError, ValueError) as e:                    # JSONDecodeError, UnicodeDecodeError đều là ValueError
+        raise LoiDuLieuDemo(f"không đọc được dữ liệu tính sẵn: {duong} hỏng ({e}). {CACH_TAO_LAI}") from e
+    if not isinstance(x, kieu):
+        raise LoiDuLieuDemo(f"không đọc được dữ liệu tính sẵn: {duong} sai cấu trúc. {CACH_TAO_LAI}")
+    return x
 
 
-def nap_du_lieu(thu_muc: str, kiem_sha: bool = False, khoa: str | dict | None = KHOA_TUYET_DOI) -> MoHinhDemo:
+def nap_du_lieu(thu_muc: str, kiem_sha: bool = False, khoa: str | dict | None = KHOA_TUYET_DOI,
+                mang: Callable[[], dict] | None = None, ten_meta: str = FILE_META) -> MoHinhDemo:
     """Đọc dữ liệu tính sẵn và dựng ``MoHinhDemo``. Không tính SVD.
 
-    ``kiem_sha``: kiểm SHA-256 của hai file dữ liệu so với ``meta.json`` (thêm khoảng 1 giây). Thiếu file thì
-    ném ``LoiDuLieuDemo`` có hướng dẫn chạy ``python -m src.demo``.
+    ``kiem_sha``: kiểm SHA-256 của mọi file dữ liệu so với ``meta.json`` (phải đọc hết các file). Thiếu file, file rỗng
+    hoặc hỏng thì ném ``LoiDuLieuDemo`` có hướng dẫn chạy ``python -m src.demo``.
 
     ``khoa`` (đường dẫn hoặc nội dung ``khoa.json``; ``None`` để bỏ qua): cấu hình lưu trong ``meta.json`` phải
     trùng ``cau_hinh_demo(khoa, tập)``; khác (dữ liệu tạo từ cấu hình cũ, hoặc sửa tay) thì ném ``LoiDuLieuDemo``.
+
+    ``mang``: hàm trả kết quả của ``nap_san.doc_mang`` đã đọc trước trong luồng khác (lúc mở demo); thiếu thì đọc ở
+    đây. Chỉ được gọi sau khi đã kiểm đủ file và đúng cấu hình. ``ten_meta``: chỉ ``hoan_tat`` đổi, để đọc meta đang chờ.
     """
     t0 = time.perf_counter()
-    f_meta = os.path.join(thu_muc, FILE_META)
-    f_mt, f_tl = os.path.join(thu_muc, FILE_MA_TRAN), os.path.join(thu_muc, FILE_TAI_LIEU)
-    if not all(os.path.exists(f) for f in (f_meta, f_mt, f_tl)):
+    f_meta, f_tl = os.path.join(thu_muc, ten_meta), os.path.join(thu_muc, FILE_TAI_LIEU)
+    if not all(os.path.exists(f) for f in (f_meta, f_tl, *(ns.file_mang(thu_muc, t) for t in ns.MOI_MANG))):
         raise LoiDuLieuDemo(f"Chưa có dữ liệu tính sẵn ở {thu_muc}. Tạo bằng: "
-                            "docker compose run --rm lab python -m src.demo")
-    with open(f_meta, encoding="utf8") as g:
-        meta = json.load(g)
+                            "docker compose run --rm -e OPENBLAS_NUM_THREADS=4 lab python -m src.demo")
+    meta = _doc_json(f_meta, dict)
     if meta.get("phien_ban") != PHIEN_BAN_DU_LIEU:
         raise LoiDuLieuDemo("dữ liệu tính sẵn khác phiên bản mã; chạy lại python -m src.demo")
     if khoa is not None:
@@ -366,22 +487,70 @@ def nap_du_lieu(thu_muc: str, kiem_sha: bool = False, khoa: str | dict | None = 
             raise LoiDuLieuDemo("cấu hình trong meta.json khác cấu hình khoá trong khoa.json; "
                                 "chạy lại python -m src.demo")
     if kiem_sha:
-        for f, ten in ((f_mt, FILE_MA_TRAN), (f_tl, FILE_TAI_LIEU)):
-            if sha256(f) != meta["sha256"][ten]:
+        thieu = {f"{t}.npy" for t in ns.MOI_MANG} | {FILE_TAI_LIEU}
+        thieu -= set(meta.get("sha256") or {})
+        if thieu:
+            raise LoiDuLieuDemo(f"{ten_meta} thiếu SHA-256 của {', '.join(sorted(thieu))}. {CACH_TAO_LAI}")
+        for ten, h in meta["sha256"].items():
+            if sha256(os.path.join(thu_muc, ten)) != h:
                 raise LoiDuLieuDemo(f"{ten}: SHA-256 khác meta.json")
-    with np.load(f_mt) as z:
-        X = sp.csr_matrix((z["X_data"], z["X_indices"], z["X_indptr"]), shape=tuple(z["X_shape"]))
-        tu_vung = z["tu_vung"].tolist()
-        lsa = LSA(z["lsa_U"], z["lsa_s"], z["lsa_V"], {"nguon": "tinh_san"})
-        ca = CA(z["ca_U"], z["ca_s"], z["ca_V"], z["ca_ir"], z["ca_ic"], {"nguon": "tinh_san"})
-        khoa_hoa = z["khoa_hoa"]
-    t_doc = time.perf_counter() - t0
-    with open(f_tl, encoding="utf8") as g:
-        tai_lieu = json.load(g)
-    mh = dung_mo_hinh(X, tu_vung, lsa, ca, tai_lieu, meta["cau_hinh"], khoa_hoa)
-    mh.thong_tin = {"meta": meta, "thoi_gian_doc_npz_s": round(t_doc, 3),
+    try:
+        z = mang() if mang is not None else ns.doc_mang(thu_muc)
+    except (OSError, EOFError, ValueError) as e:          # file .npy rỗng: EOFError; sai định dạng hoặc cụt: ValueError
+        raise LoiDuLieuDemo(f"không đọc được dữ liệu tính sẵn ở {thu_muc}: có file .npy hỏng ({e}). {CACH_TAO_LAI}") from e
+    tai_lieu = _doc_json(f_tl, list)
+    try:
+        X = sp.csr_matrix((z["X_data"], z["X_indices"], z["X_indptr"]), shape=tuple(int(v) for v in z["X_shape"]))
+        c, tt = meta["cau_hinh"], {"nguon": "tinh_san"}
+        k2 = c["H2"]["k"]
+        lsa = LSA(z["lsa_U"], z["lsa_s"], z["lsa_V"], dict(tt))
+        lsa_h2 = LSA(z["lsa_U_h2"], z["lsa_s"][:k2], z["lsa_V"][:, :k2], dict(tt))
+        ca = CA(z["ca_U"], z["ca_s"], z["ca_V"], z["ca_ir"], z["ca_ic"], dict(tt))
+        mh = dung_mo_hinh(X, z["tu_vung"].tolist(), lsa, ca, tai_lieu, c, z["khoa_hoa"], lsa_h2=lsa_h2)
+    except (ValueError, KeyError, IndexError) as e:
+        raise LoiDuLieuDemo(f"không đọc được dữ liệu tính sẵn ở {thu_muc}: các file không khớp nhau "
+                            f"({type(e).__name__}: {e}). {CACH_TAO_LAI}") from e
+    mh.thong_tin = {"meta": meta, "thoi_gian_doc_npz_s": round(z["thoi_gian_doc_s"], 3),
                     "thoi_gian_nap_s": round(time.perf_counter() - t0, 3)}
     return mh
+
+
+def doc_ban_1(thu_muc: str) -> tuple[dict, list[dict], dict]:
+    """Đọc dữ liệu tính sẵn bản 1 (ngày 18): ``({tên: mảng}, tai_lieu, meta)``, có kiểm SHA-256."""
+    f_mt, f_tl = os.path.join(thu_muc, FILE_MA_TRAN_BAN_1), os.path.join(thu_muc, FILE_TAI_LIEU)
+    meta = _doc_json(os.path.join(thu_muc, FILE_META), dict)
+    if meta.get("phien_ban") != 1:
+        raise LoiDuLieuDemo(f"{thu_muc} không phải dữ liệu bản 1")
+    for f, ten in ((f_mt, FILE_MA_TRAN_BAN_1), (f_tl, FILE_TAI_LIEU)):
+        if not os.path.exists(f) or sha256(f) != meta["sha256"][ten]:
+            raise LoiDuLieuDemo(f"{ten}: thiếu file hoặc SHA-256 khác meta.json")
+    with np.load(f_mt) as z:
+        mang = {t: z[t] for t in z.files}
+    return mang, _doc_json(f_tl, list), meta
+
+
+def chuyen_doi(thu_muc_cu: str, thu_muc_moi: str) -> tuple[MoHinhDemo, dict, dict]:
+    """Ghi dữ liệu bản 1 sang dạng mới (mỗi mảng một file ``.npy``). Không tính lại SVD, không làm tròn: các mảng của
+    bản mới phải trùng bản cũ từng bit (so sánh ở đây, khác thì ném lỗi). Chỉ ghi meta dạng chờ (``hoan_tat`` đặt vào chỗ).
+
+    Trả ``(mô hình dựng từ bản 1 trong bộ nhớ, meta mới, log so sánh)``.
+    """
+    z, tai_lieu, meta_cu = doc_ban_1(thu_muc_cu)
+    c = meta_cu["cau_hinh"]
+    X = sp.csr_matrix((z["X_data"], z["X_indices"], z["X_indptr"]), shape=tuple(int(v) for v in z["X_shape"]))
+    lsa = LSA(z["lsa_U"], z["lsa_s"], z["lsa_V"], {"nguon": "ban_1"})
+    ca = CA(z["ca_U"], z["ca_s"], z["ca_V"], z["ca_ir"], z["ca_ic"], {"nguon": "ban_1"})
+    giu = {x: meta_cu[x] for x in ("svd", "so_doi_trung_sau_chuan_hoa", "nguon") if x in meta_cu}
+    meta = luu_du_lieu(thu_muc_moi, X, z["tu_vung"].tolist(), lsa, ca, tai_lieu, c, z["khoa_hoa"],
+                       {**giu, "chuyen_tu_ban_1_sha256": meta_cu["sha256"][FILE_MA_TRAN_BAN_1]}, FILE_META_CHO)
+    moi = ns.doc_mang(thu_muc_moi)
+    goc = {**z, "lsa_U_h2": z["lsa_U"][:, :c["H2"]["k"]]}
+    khac = [t for t in ns.MOI_MANG if goc[t].dtype != moi[t].dtype or not np.array_equal(goc[t], moi[t])]
+    if khac:
+        raise LoiDuLieuDemo(f"mảng khác bản 1 sau khi chuyển: {khac}")
+    mh = dung_mo_hinh(X, z["tu_vung"].tolist(), lsa, ca, tai_lieu, c, z["khoa_hoa"])
+    return mh, meta, {"so_mang": len(ns.MOI_MANG), "so_mang_khac": 0,
+                      "ban_1_sha256": meta_cu["sha256"][FILE_MA_TRAN_BAN_1]}
 
 
 # ---------------------------------------------------------------------------
@@ -417,7 +586,8 @@ def doc_kho(khoa: dict, tap: str):
 
 
 def tinh_san(khoa: dict, tap: str, thu_muc: str) -> tuple[MoHinhDemo, dict, dict]:
-    """Tiền xử lý kho, SVD S2 cho LSA (tf×idf) và CA (số đếm) đúng tham số ``khoa.json → svd``, rồi lưu.
+    """Tiền xử lý kho, SVD S2 cho LSA (tf×idf) và CA (số đếm) đúng tham số ``khoa.json → svd``, rồi lưu
+    với meta dạng chờ (``hoan_tat`` đặt vào chỗ).
 
     Trả ``(mô hình trong bộ nhớ, meta, ngữ cảnh để kiểm tra)``.
     """
@@ -452,7 +622,7 @@ def tinh_san(khoa: dict, tap: str, thu_muc: str) -> tuple[MoHinhDemo, dict, dict
     trung = len(doi_kho) - len({chuan_hoa_doi(d) for d in doi_kho})
     meta = luu_du_lieu(thu_muc, m1.X, p.tu_vung, lsa, ca, tai_lieu, c, kh,
                        {"svd": tt_svd, "so_doi_trung_sau_chuan_hoa": trung,
-                        "nguon": {"khoa": KHOA, "du_lieu_sha256": khoa["du_lieu"]["sha256"]}})
+                        "nguon": {"khoa": KHOA, "du_lieu_sha256": khoa["du_lieu"]["sha256"]}}, FILE_META_CHO)
     mh = dung_mo_hinh(m1.X, p.tu_vung, lsa, ca, tai_lieu, c, kh, m1=m1)     # tham chiếu: đối tượng như khi chấm
     return mh, meta, {"p": p, "bai": bai, "dq": dq, "doi_kho": doi_kho}
 
@@ -512,38 +682,86 @@ def kiem_tra(mh_nho: MoHinhDemo, mh_nap: MoHinhDemo, ngu_canh: dict, so_lo: int 
                                                                              for ma in PHUONG_PHAP)}
 
 
+def hoan_tat(mh: MoHinhDemo, thu_muc: str, ngu_canh: dict, khoa: dict) -> tuple[dict, float]:
+    """Nạp lại dữ liệu vừa ghi (kiểm SHA-256), đối chiếu bằng ``kiem_tra``; **đạt** thì đổi ``FILE_META_CHO`` thành
+    ``meta.json``. Không đạt thì để nguyên file chờ (``main`` xoá). Trả ``(kết quả đối chiếu, thời gian nạp)``."""
+    t0 = time.perf_counter()
+    mh_nap = nap_du_lieu(thu_muc, kiem_sha=True, khoa=khoa, ten_meta=FILE_META_CHO)
+    t_nap = time.perf_counter() - t0
+    kt = kiem_tra(mh, mh_nap, ngu_canh)
+    if kt["dat"]:
+        os.replace(os.path.join(thu_muc, FILE_META_CHO), os.path.join(thu_muc, FILE_META))
+    return kt, t_nap
+
+
+def kiem_thu_muc_ghi(thu_muc: str) -> None:
+    """Dừng nếu ``thu_muc`` là đường dẫn tương đối hoặc nằm trong repo: dữ liệu demo có trích đoạn tóm tắt nên không được
+    ghi vào repo. Trường hợp hay gặp: Git Bash tự đổi ``--ra /data/...`` thành ``C:/Program Files/Git/data/...``."""
+    goc = os.path.realpath(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    that = os.path.realpath(thu_muc)
+    if not os.path.isabs(thu_muc) or os.path.commonpath([goc, that]) == goc:
+        raise SystemExit(f"thư mục ghi phải là đường dẫn tuyệt đối nằm ngoài repo, nhận được: {thu_muc} "
+                         "(trong Git Bash, đặt MSYS_NO_PATHCONV=1 trước lệnh)")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Tính sẵn dữ liệu cho demo (ngày 18) và đối chiếu với cấu hình khoá")
     ap.add_argument("--kho", choices=("chinh", "mo_rong"), default=TAP_MAC_DINH,
                     help="tập dùng làm kho của demo (mặc định mo_rong)")
     ap.add_argument("--tap", choices=("phat_trien",), default="phat_trien",
                     help="truy vấn dùng để đối chiếu; demo không bao giờ dùng tập kiểm thử")
+    ap.add_argument("--chuyen-doi", nargs="?", const="", default=None, metavar="THU_MUC_CU",
+                    help=f"chuyển dữ liệu bản 1 (mặc định {THU_MUC_BAN_1}/<kho>) sang dạng mới, không tính SVD")
     ap.add_argument("--ra", default=None, help=f"thư mục ghi (mặc định {THU_MUC_DEMO}/<kho>)")
-    ap.add_argument("--log", default="results/demo/tinh_san.json", help="file log đo (trong repo, không có văn bản)")
+    ap.add_argument("--log", default=None, help="file log đo, không có văn bản (mặc định log_tinh_san.json hoặc "
+                                                "log_chuyen_doi.json trong thư mục ghi, nên không đè số liệu đã commit)")
     a = ap.parse_args(argv)
     thu_muc = a.ra or os.path.join(THU_MUC_DEMO, a.kho)
+    kiem_thu_muc_ghi(thu_muc)
+    chuyen = a.chuyen_doi is not None
+    a.log = a.log or os.path.join(thu_muc, f"log_{'chuyen_doi' if chuyen else 'tinh_san'}.json")
     with open(KHOA, encoding="utf8") as g:
         khoa = json.load(g)
     t0 = time.perf_counter()
-    mh, meta, nc = tinh_san(khoa, a.kho, thu_muc)
-    t_tinh = time.perf_counter() - t0
-    print("đã ghi", thu_muc, json.dumps(meta["svd"], ensure_ascii=False), flush=True)
-    t1 = time.perf_counter()
-    mh_nap = nap_du_lieu(thu_muc, kiem_sha=True)
-    t_nap = time.perf_counter() - t1
-    kt = kiem_tra(mh, mh_nap, nc)
+    them = {}
+    try:
+        if chuyen:
+            mh, meta, them["so_voi_ban_1"] = chuyen_doi(a.chuyen_doi or os.path.join(THU_MUC_BAN_1, a.kho), thu_muc)
+        else:
+            mh, meta, nc = tinh_san(khoa, a.kho, thu_muc)
+        t_tinh = time.perf_counter() - t0
+        print("đã ghi các mảng vào", thu_muc, "chờ đối chiếu;", json.dumps(meta["svd"], ensure_ascii=False), flush=True)
+        if chuyen:
+            p, bai, kho, _, dq = doc_kho(khoa, a.kho)
+            nc = {"p": p, "bai": bai, "dq": dq, "doi_kho": [d for d, g in zip(kho, p.giu) if g]}
+        kt, t_nap = hoan_tat(mh, thu_muc, nc, khoa)
+    except (LoiDuLieuDemo, OSError) as e:                  # OSError: hết đĩa, không ghi đè được file đang mở
+        con = os.path.exists(os.path.join(thu_muc, FILE_META))     # luu_du_lieu xoá meta cũ trước khi ghi mảng đầu tiên
+        print(f"LỖI: {e}\n" + (f"Dữ liệu đang có ở {thu_muc} chưa bị đổi." if con else
+                               f"Không có meta.json ở {thu_muc}, demo sẽ báo chưa có dữ liệu."), file=sys.stderr, flush=True)
+        return 1
+    finally:
+        f_cho = os.path.join(thu_muc, FILE_META_CHO)      # còn file này nghĩa là chưa đối chiếu xong hoặc không đạt
+        if os.path.exists(f_cho):
+            os.remove(f_cho)
     print("đối chiếu:", json.dumps(kt, ensure_ascii=False), flush=True)
     ra = {"kho": a.kho, "thu_muc_ngoai_repo": thu_muc, "cau_hinh": meta["cau_hinh"], "so_tai_lieu": meta["so_tai_lieu"],
           "so_tu": meta["so_tu"], "k_lsa_luu": meta["k_lsa_luu"], "k_ca_luu": meta["k_ca_luu"], "svd": meta["svd"],
           "so_doi_trung_sau_chuan_hoa": meta["so_doi_trung_sau_chuan_hoa"], "sha256": meta["sha256"],
-          "kich_thuoc_byte": meta["kich_thuoc_byte"], "thoi_gian_tinh_san_s": round(t_tinh, 1),
+          "kich_thuoc_byte": meta["kich_thuoc_byte"], **them,
+          ("thoi_gian_chuyen_doi_s" if chuyen else "thoi_gian_tinh_san_s"): round(t_tinh, 1),
           "thoi_gian_nap_kiem_sha_s": round(t_nap, 2), "doi_chieu_phat_trien": kt,
           "bien_moi_truong": {k: os.environ.get(k) for k in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS")}}
-    os.makedirs(os.path.dirname(a.log), exist_ok=True)
+    os.makedirs(os.path.dirname(a.log) or ".", exist_ok=True)
     with open(a.log, "w", encoding="utf-8", newline="\n") as g:
         json.dump(ra, g, ensure_ascii=False, indent=1)
         g.write("\n")
-    return 0 if kt["dat"] else 1
+    if not kt["dat"]:
+        print(f"LỖI: dữ liệu vừa tạo không trùng cấu hình khoá (số liệu ở {a.log}). Không đặt meta.json vào {thu_muc}, "
+              "demo sẽ báo chưa có dữ liệu.", file=sys.stderr, flush=True)
+        return 1
+    print("đạt; dữ liệu đã sẵn sàng ở", thu_muc, flush=True)
+    return 0
 
 
 if __name__ == "__main__":

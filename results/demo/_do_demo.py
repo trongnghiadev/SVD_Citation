@@ -1,4 +1,4 @@
-"""Đo thời gian mở demo và đối chiếu top 10 với chấm tay (checklist ngày 18).
+"""Đo thời gian mở demo và đối chiếu top 10 với chấm tay (checklist ngày 18–19).
 
 1. ``nap_du_lieu`` ``--lan`` lần trong cùng tiến trình (lần đầu: đọc file từ ổ gắn vào container), có và không
    kiểm SHA-256.
@@ -9,9 +9,12 @@
    dùng khi chấm tay lần 1 (``/data/tom_tat/cham_tay/an/top10_lan1.json``, tạo bằng
    ``results/cham_tay/_chuan_bi_cham_tay.py`` theo cấu hình khoá của tập mở rộng). CA2 không có trong file đó.
    Kiểm thêm: truy vấn ngoài từ vựng không ném lỗi.
+5. Gộp số đo mở demo bằng compose (``_do_mo_demo.sh``, ``_do_trang.mjs``) theo điều kiện: ngày 18, gần nguội, và so sánh
+   cách cũ với cách mới (ngày 19).
 
-Ghi ``results/demo/do_demo.json`` (chỉ số đo, mã truy vấn, số DOI trùng; không có văn bản).
-Chạy: ``docker compose run --rm lab python results/demo/_do_demo.py``.
+Ghi file ``--ra`` (chỉ số đo, mã truy vấn, số DOI trùng; không có văn bản). Phải nêu tên file, và script không đè file đã có
+trừ khi thêm ``--ghi-de``: ``do_demo.json`` là số đo ngày 18 (report/19), ``do_demo_ngay19.json`` là số đo ngày 19 (report/20).
+Chạy: ``docker compose run --rm lab python results/demo/_do_demo.py --ra results/demo/<tên mới>.json``.
 """
 import argparse
 import csv
@@ -26,18 +29,68 @@ sys.path.insert(0, ".")
 from src import demo as dm  # noqa: E402
 
 TOP10_CHAM_TAY = "/data/tom_tat/cham_tay/an/top10_lan1.json"
+GHI_CHU_BO_DEM = "bộ đệm ấm, trừ lần gần nguội của bản cũ; bản mới chưa đo lúc nguội"
 CAU_THU = ["latent semantic indexing for document retrieval", "zebra giraffe savannah", "the of and 2024"]
+
+
+def doc_jsonl(duong):
+    if not os.path.exists(duong):
+        return []
+    with open(duong, encoding="utf8") as g:
+        return [json.loads(x) for x in g if x.strip()]
+
+
+def gop_mo_demo(compose="results/demo/mo_demo.jsonl", trang="results/demo/mo_demo_trinh_duyet.jsonl"):
+    """Ghép dòng của ``_do_mo_demo.sh`` với dòng đo trang theo số ``lan``, rồi tóm tắt từng nhóm (trung vị, nhỏ nhất,
+    lớn nhất). Lần 1–3 (ngày 18) không có ``tong_ms`` nên tổng là health + trang. Lần 4: gần nguội. Lần 5–14 (đợt 1) và
+    từ 15 (đợt 2): đo xen kẽ cũ/mới; giữa hai đợt, cách mới tắt thêm việc theo dõi file mã của Streamlit."""
+    t = {x["lan"]: x for x in doc_jsonl(trang)}
+    lan = []
+    for x in doc_jsonl(compose):
+        y = t.get(x["lan"], {})
+        x = {**x, **{k: y.get(k) for k in ("trang_co_du_lieu_ms", "tong_ms", "ket_qua_dau_ms")}}
+        if x["tong_ms"] is None and None not in (x["health_ms"], x["trang_co_du_lieu_ms"]):
+            x["tong_ms"] = x["health_ms"] + x["trang_co_du_lieu_ms"]
+        x["cach"] = x.get("cach", "cu")
+        dot = "gan_nguoi" if x["bo_dem_he_dieu_hanh"] != "am" else "dot_1" if x["lan"] <= 14 else "dot_2"
+        x["nhom"] = "ngay_18_cu" if x["lan"] <= 3 else f"ngay_19_{dot}_{x['cach']}"
+        lan.append(x)
+    tom = {}
+    for n in dict.fromkeys(x["nhom"] for x in lan):
+        tom[n] = {"so_lan": sum(x["nhom"] == n for x in lan)}
+        for k in ("health_ms", "trang_co_du_lieu_ms", "tong_ms", "ket_qua_dau_ms", "nap_du_lieu_s", "doc_npz_s"):
+            v = [x[k] for x in lan if x["nhom"] == n and x[k] is not None]
+            if v:
+                tom[n][k] = {"trung_vi": statistics.median(v), "nho_nhat": min(v), "lon_nhat": max(v)}
+    return {"lan": lan, "tom_tat": tom, "muc_tieu_s": 10,
+            "cach_do": {
+                "health_ms": "từ `docker compose --profile demo up -d demo` đến khi /_stcore/health trả lời",
+                "trang_co_du_lieu_ms": "performance.now() trong trình duyệt khi trang hiện dòng 'Nạp dữ liệu' (gốc: lúc "
+                                       "bắt đầu mở trang). Ngày 18: đoạn mã chạy trong trang kiểm mỗi 50 ms; ngày 19: "
+                                       "_do_trang.mjs, trình duyệt headless, kiểm mỗi 20 ms",
+                "tong_ms": "ngày 18: health_ms + trang_co_du_lieu_ms; ngày 19: health_ms + thời gian từ lúc nhận HEALTH_MS "
+                           "tới lúc trang có dữ liệu và nút Tìm bấm được",
+                "ket_qua_dau_ms": "từ phím Enter tới khi trang hiện đủ 40 kết quả của câu đầu tiên",
+                "nap_du_lieu_s, doc_npz_s": "dòng DEMO_NAP_S trong log của app; cách cũ: chỉ nap_du_lieu, không tính import; "
+                                            "cách mới: tính cả import src.demo, việc đọc file chạy song song với import",
+                "cach": "cu: mã ngày 18 (commit 28aa428), nạp ở phiên đầu tiên; moi: nạp khi server khởi động, đọc song "
+                        "song, ánh xạ bộ nhớ cho U của LSA; từ đợt 2 tắt theo dõi file mã (fileWatcherType = none). "
+                        "moi_khong_mang: như moi, container không có đường ra Internet (_tat_mang.yaml)"}}
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--thu-muc", default=os.path.join(dm.THU_MUC_DEMO, dm.TAP_MAC_DINH))
     ap.add_argument("--lan", type=int, default=3)
-    ap.add_argument("--ra", default="results/demo/do_demo.json")
+    ap.add_argument("--ra", required=True, help="file kết quả, ví dụ results/demo/do_demo_ngay19.json")
+    ap.add_argument("--ghi-de", action="store_true", help="cho phép đè file --ra đã có")
     ap.add_argument("--ghi-chu-may", default="")
     a = ap.parse_args()
+    if os.path.exists(a.ra) and not a.ghi_de:
+        ap.error(f"--ra: {a.ra} đã có; chọn tên khác hoặc thêm --ghi-de")
     t_import = time.perf_counter() - T_BAT_DAU
-    ra = {"thu_muc": a.thu_muc, "ghi_chu_may": a.ghi_chu_may, "thoi_gian_import_src_demo_s": round(t_import, 2)}
+    ra = {"ghi_chu": GHI_CHU_BO_DEM, "thu_muc": a.thu_muc, "ghi_chu_may": a.ghi_chu_may,
+          "thoi_gian_import_src_demo_s": round(t_import, 2)}
 
     # 2. Lần chạy đầu của ứng dụng (trước mọi lần nạp khác trong tiến trình này, để bộ đệm Streamlit rỗng).
     from streamlit.testing.v1 import AppTest
@@ -97,27 +150,9 @@ def main():
                                                              for x in tv for ma in ("T2", "L1", "H2"))}
     ra["thoi_gian_tim_ms_trung_vi"] = thoi_gian
 
-    # 5. Số đo mở demo bằng compose (results/demo/_do_mo_demo.sh, mỗi lần một dòng) và thời gian tới khi trang có
-    #    dữ liệu (mở bằng trình duyệt, bấm giờ tay bằng performance.now() của trang). Bộ đệm hệ điều hành ấm.
-    def doc_jsonl(duong):
-        if not os.path.exists(duong):
-            return []
-        with open(duong, encoding="utf8") as g:
-            return [json.loads(x) for x in g if x.strip()]
-    compose = doc_jsonl("results/demo/mo_demo.jsonl")
-    # Ghép theo số `lan` (dòng ghi trước 19/12 15:30 không có thoi_diem; từ nay ghi bằng `_do_mo_demo.sh trang`).
-    trang = {x["lan"]: x["trang_co_du_lieu_ms"] for x in doc_jsonl("results/demo/mo_demo_trinh_duyet.jsonl")}
-    for x in compose:
-        x["trang_co_du_lieu_ms"] = trang.get(x["lan"])
-        x["tong_mo_s"] = (round((x["health_ms"] + trang[x["lan"]]) / 1000, 1)
-                          if x["lan"] in trang and x["health_ms"] is not None else None)
-    ra["mo_demo_compose"] = {"lan": compose, "bo_dem_he_dieu_hanh": "ấm; lần mở nguội chưa đo",
-                             "cach_do": "health_ms: từ `docker compose --profile demo up -d demo` đến khi "
-                                        "/_stcore/health trả lời; nap_du_lieu_s: dòng DEMO_NAP_S trong log app; "
-                                        "trang_co_du_lieu_ms: mở bằng trình duyệt, bấm giờ tay (performance.now "
-                                        "khi trang hiện dòng 'Nạp dữ liệu'); tong_mo_s = health + trang",
-                             "muc_tieu_s": 10}
-    os.makedirs(os.path.dirname(a.ra), exist_ok=True)
+    # 5. Số đo mở demo bằng compose.
+    ra["mo_demo_compose"] = gop_mo_demo()
+    os.makedirs(os.path.dirname(a.ra) or ".", exist_ok=True)
     with open(a.ra, "w", encoding="utf-8", newline="\n") as g:
         json.dump(ra, g, ensure_ascii=False, indent=1)
         g.write("\n")
