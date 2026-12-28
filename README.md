@@ -47,6 +47,29 @@ Tóm tắt bài báo có thể còn thuộc bản quyền của nhà xuất bả
 OPENALEX_KEY=...
 ```
 
+### Dựng dữ liệu từ đầu
+
+Chỉ cần khi chưa có các thư mục ở bảng trên. Bộ kiểm tra và các lệnh `--kiem` ở mục [Lệnh chạy](#lệnh-chạy) chạy được mà không cần tóm tắt.
+
+1. Tải bộ GIANT từ Harvard Dataverse (<https://doi.org/10.7910/DVN/LXQXAO>), giải nén vào `../DATA/part.../`, mỗi thư mục chứa các file `1 Billion Citation Dataset, v1 (*).csv`.
+2. Trích bản ghi bài báo, rồi chép `../tom_tat/docs.json` vào `../du_lieu_nho/`. Script in `trung_ban_khoa: true` khi file trùng bản trong `configs/khoa.json`:
+
+```
+docker compose run --rm lab python src/trich_docs.py --ra /data/tom_tat/docs.json
+```
+
+3. Thử tải tóm tắt với 200 DOI (2 lô, vài giây; không bắt buộc có `OPENALEX_KEY`). `--ket-qua` để log và thống kê không ghi đè số liệu trong `results/du_lieu/`:
+
+```
+docker compose run --rm lab python src/abstracts.py tai --so-lo 2 --ket-qua /data/tom_tat/ket_qua
+docker compose run --rm lab python src/abstracts.py lam-sach --ket-qua /data/tom_tat/ket_qua
+```
+
+4. Tải đủ: chạy lần lượt `tai`, `tai-crossref`, `lam-sach`, `bo-sung-crossref`, `lam-sach` (cùng `--ket-qua` như trên, bỏ `--so-lo`). Lô đã có thì được bỏ qua, nên có thể dừng và chạy tiếp.
+5. Chỉ cho thí nghiệm trên toàn bộ 103 GB: `docker compose run --rm lab python src/extract.py --log /data/tom_tat/ket_qua/extract.jsonl` tạo 55 file Parquet.
+
+OpenAlex và Crossref thay đổi theo thời gian, nên tóm tắt tải lại có thể khác bản đã khoá (SHA-256 trong `configs/khoa.json`). Khi đó demo báo lỗi SHA-256, và các chỉ số tính lại có thể lệch nhẹ so với báo cáo. Danh sách truy vấn đã khoá nằm sẵn trong `configs/`, không cần tạo lại.
+
 ## Lệnh chạy
 
 Chạy mọi lệnh trong thư mục gốc của repo.
