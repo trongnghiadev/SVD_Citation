@@ -1,20 +1,20 @@
 {
  "nguon": {
   "bao_cao.tex": "ba980afc4d6f5356",
-  "chuong/00_dau.tex": "15d6c176ae42c44d",
+  "chuong/00_dau.tex": "15d04babb93846e1",
   "chuong/01_gioi_thieu.tex": "53bd1fb6d4252370",
   "chuong/02_co_so.tex": "82c2a9b43a96bda3",
   "chuong/03_du_lieu.tex": "373c0cb762b75ab8",
-  "chuong/04_phuong_phap.tex": "07ed0e40fd9983f4",
-  "chuong/05_danh_gia.tex": "86e95753328e996a",
-  "chuong/06_ket_qua.tex": "734d48fef4029b84",
+  "chuong/04_phuong_phap.tex": "8b6e552f4a2b16b5",
+  "chuong/05_danh_gia.tex": "0a5294d7a616a63d",
+  "chuong/06_ket_qua.tex": "99c415aac691e258",
   "chuong/07_tinh_toan_so.tex": "a2ea2a08c321058d",
   "chuong/08_phan_tich.tex": "72f0ac40ef0bdbf1",
   "chuong/09_tra_loi.tex": "a6bdd9a10c0ec561",
-  "chuong/10_han_che.tex": "caccd9699683113a",
-  "chuong/11_ket_luan.tex": "2664426df19b18f2",
+  "chuong/10_han_che.tex": "257d1a3fd9c98e3c",
+  "chuong/11_ket_luan.tex": "18980625716b354a",
   "chuong/90_tai_lieu.tex": "f45aa9d3506de595",
-  "chuong/91_phu_luc.tex": "8da011d68e88a214",
+  "chuong/91_phu_luc.tex": "0168c95f64131640",
   "bang/cap.tex": "525fbe8d0daa11b0",
   "bang/cham_tay.tex": "6c178b646e7e824a",
   "bang/chieu.tex": "ad84ce29e7d605f6",
@@ -23,6 +23,7 @@
   "bang/e1.tex": "1a3b07f390b0a223",
   "bang/gia_thuyet.tex": "b29580180b0bdd77",
   "bang/h4b.tex": "b818991a4d213eab",
+  "bang/k_lon.tex": "f03dd36ef127aa20",
   "bang/kappa.tex": "baaae0fe283dcbc4",
   "bang/kem.tex": "e1d89f8c0fd81467",
   "bang/kiem_thu_chinh.tex": "7608f00937f3d426",
@@ -38,6 +39,8 @@
   "bang/phep_toan.tex": "9799e01e58d3a4ba",
   "bang/pheu.tex": "f760e6d1a30b79c9",
   "bang/rieng.tex": "ec27ed52e69f90d3",
+  "bang/tach_bien_the.tex": "ba38412f14cf91a3",
+  "bang/tach_ca.tex": "f3315231a612f964",
   "bang/tap.tex": "f8aa72f163e1873b",
   "bang/tham_so_khoa.tex": "a577839905ccb90c",
   "bang/thang_thua.tex": "a70a7007add4ab49",
@@ -58,5 +61,5 @@
   "results/n4/n4_huong7_tang_toc.png": "d6d5f281424143d7",
   "results/phan_tich/pho_gia_tri_ky_di.png": "5fc8230bb46d8939"
  },
- "pdf_sha256": "5fbf50b0e4139dfb828b675b36c07a441064e19009718942e8586e7a64e78a9d"
+ "pdf_sha256": "478306cf60be11bef6f12086bbcd792791ca7ad452445471c7e3eea3f393d1d6"
 }

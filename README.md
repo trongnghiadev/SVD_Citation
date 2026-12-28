@@ -182,4 +182,5 @@ Mỗi chương báo cáo dẫn tới mã đo và số liệu trong `results/`. T
 | [`report/21_toi_uu_huong5_7.md`](report/21_toi_uu_huong5_7.md) | Tối ưu N4 hướng 5 (nhớ đệm stemming, feature hashing) và số luồng BLAS | `results/n4/` |
 | [`report/22_ket_qua_kiem_thu.md`](report/22_ket_qua_kiem_thu.md) | **Kết quả chính thức trên tập kiểm thử**: hai bảng kết quả, kiểm định, kết luận từng giả thuyết, so với truy vấn phát triển | `results/kiem_thu/` |
 | [`report/23_phan_tich_va_tra_loi_cau_hoi.md`](report/23_phan_tich_va_tra_loi_cau_hoi.md) | Phân tích lỗi, chiều ẩn, trả lời RQ1–RQ4, LSA và các cải tiến | `results/phan_tich/` |
+| [`report/24_tach_thanh_phan_ca.md`](report/24_tach_thanh_phan_ca.md) | Khảo sát thêm: phần nào của CA1 có công, LSA với *k* tới 4.000 | `results/ca_tach/` |
 | [`report/tong_hop/bao_cao.pdf`](report/tong_hop/bao_cao.pdf) | **Báo cáo cuối** (48 trang), rút gọn từ các chương 01–23 | `report/tong_hop/` |

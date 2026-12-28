@@ -37,3 +37,7 @@ L1 với *k* ∈ {800, 1.000, 1.500, 2.000, 3.000, 4.000} ở cả hai tập, SV
 - Một tác động được gọi là **rõ** khi CI không chứa 0 và cùng dấu ở **cả hai** tập. Ngược lại ghi "chưa rõ".
 - Không dùng chữ "đạt", không hiệu chỉnh đa so sánh. Đây là mô tả trên truy vấn đã dùng để chọn tham số, nên số có thể lạc quan.
 - Mọi kết quả đều được báo, kể cả khi không yếu tố nào nổi trội.
+
+## Thay đổi so với bản viết trước
+
+- 28/12/2026, sau khi mới có góc L1 của tập chính (trùng số cũ), chưa có biến thể nào khác: SVD của khảo sát A ở tập chính đổi từ S4 sang S5 (trị riêng của Gram đặc) vì S4 mất 190 giây mỗi biến thể. Tập mở rộng vẫn dùng S4. Hai cách cho cùng kết quả tới sai số làm tròn; phép kiểm hai góc L1, CA1 áp dụng như cũ.

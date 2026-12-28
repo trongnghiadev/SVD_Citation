@@ -9,7 +9,7 @@ Nếu chọn tham số và báo kết quả trên cùng truy vấn, kết quả 
 \end{itemize}
 Lưới gồm $k\in\{100;200;300;500;800\}$, $\alpha\in\{0;0{,}1;\dots;0{,}5\}$ và 20 cặp $(k_1,b)$. Sau khi chọn, tham số, danh sách truy vấn và mã chấm được khoá bằng một thẻ phiên bản (tag) trong kho mã. Trước khi khoá, toàn bộ 37 file kết quả được tạo lại trong một môi trường Docker mới và trùng khớp, trừ các trường ghi thời gian chạy. Tập kiểm thử được chấm một lần, ngày 28/12/2026. Bảng tham số đã khoá nằm ở Phụ lục~\ref{pl:thamso}.
 
-\textbf{Biên lưới.} Nhiều giá trị được chọn nằm ở biên: $\alpha=0{,}5$ là giá trị lớn nhất của lưới; $k=100$ là nhỏ nhất, $k=800$ là lớn nhất. Vì vậy kết quả là của cấu hình tốt nhất \emph{trong lưới}, không phải của giá trị tối ưu. Riêng L1 ở tập mở rộng dùng $k=800$ và nDCG@10 trên truy vấn phát triển vẫn còn tăng ở đó.
+\textbf{Biên lưới.} Nhiều giá trị được chọn nằm ở biên: $\alpha=0{,}5$ là giá trị lớn nhất của lưới; $k=100$ là nhỏ nhất, $k=800$ là lớn nhất. Vì vậy kết quả là của cấu hình tốt nhất \emph{trong lưới}, không phải của giá trị tối ưu. Riêng L1 ở tập mở rộng dùng $k=800$ và nDCG@10 trên truy vấn phát triển vẫn còn tăng ở đó; mục~\ref{sec:tachca} thử thêm tới $k=4.000$.
 
 \section{Ba chỉ số}
 Với $h_i=1$ nếu kết quả thứ $i$ liên quan và $R_q$ là số bài liên quan trong kho:

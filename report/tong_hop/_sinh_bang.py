@@ -102,7 +102,7 @@ def nguon():
     return {"kt": doc("kiem_thu/tong_hop_kiem_thu.json"), "tl": doc("phan_tich/tra_loi_cau_hoi.json"), "n1": doc("n1/n1.json"), "n2": doc("n2/n2.json"),
             "n5": doc("n5/n5.json"), "n9": doc("n9/n9.json"), "n10": doc("n10/n10.json"), "h1": {t: doc(f"n4/huong1_{t}.json") for t in TAP},
             "h2": doc("n4/huong2.json"), "h3": doc("n4/huong3.json"), "h4": doc("n4/huong4.json"), "h5": doc("n4/huong5_thoi_gian.json"),
-            "h7": doc("n4/huong7_luong.json"), "l1": doc("l1/l1_phat_trien.json"), "dw": doc("l1/deerwester_folding_in.json"), "quet": doc("ket_hop/quet_phat_trien.json"),
+            "h7": doc("n4/huong7_luong.json"), "tach": doc("ca_tach/tach_ca.json"), "l1": doc("l1/l1_phat_trien.json"), "dw": doc("l1/deerwester_folding_in.json"), "quet": doc("ket_hop/quet_phat_trien.json"),
             "td": doc("tap_du_lieu/tap_du_lieu.json"), "phu": doc("du_lieu/do_phu_tom_tat.json"), "gop": doc("du_lieu/extract_doi_chieu.json"), "tx": doc("tien_xu_ly/tien_xu_ly.json"),
             "ct": doc("cham_tay/chi_so_lan1.json"), "kp2": doc("cham_tay/kappa_cham_lai.json"), "kp3": doc("cham_tay/kappa_cham_lai_lan3.json"),
             "demo": doc("demo/do_demo_ngay19.json"), "chon": doc("demo/chon_truy_van.json"), "kho": doc("kiem_thu/kho_chung.json"), "khoa": json.loads((GOC / "configs/khoa.json").read_text(encoding="utf8"))}
@@ -449,7 +449,32 @@ def b_tham_so_khoa(d):
     return bang("llll", ["Phương pháp", "Tập chính", "Tập mở rộng", "Quy tắc chọn trên truy vấn phát triển"], [[m, *(tham_so(d, t, m) for t in TAP), q[m]] for m in MA])
 
 
-BANG = {"pheu": b_pheu, "tap": b_tap, "deerwester": b_deerwester, "theo_k": b_theo_k, "kiem_thu_chinh": lambda d: b_kiem_thu(d, "chinh"), "kiem_thu_mo_rong": lambda d: b_kiem_thu(d, "mo_rong"),
+YEU_TO = {"D": "Số đếm thô thay $1+\\ln tf$", "C": "Cân từ theo tổng cột thay idf", "H": "Cân tài liệu theo tổng hàng thay độ dài", "E": "Trừ kỳ vọng"}
+
+
+def b_tach_ca(d):
+    dong = [[YEU_TO[y] if i == 0 else "", TEN[t], *(chenh(d["tach"]["tap"][t]["tac_dong_chinh"]["k_rieng"][y][c]) for c in HAI)] for y in YEU_TO for i, t in enumerate(TAP)]
+    return bang("llrr", ["Thay đổi", "Tập", "nDCG@10", "R@100"], dong, ngat=(2, 4, 6))
+
+
+def b_tach_bien_the(d):
+    x = {t: d["tach"]["tap"][t]["bien_the"] for t in TAP}
+    ten = lambda m: {"0": "không (L1)", "DCHE": "cả bốn (CA1)"}.get(m, ", ".join(m))
+    ma = sorted(x["chinh"], key=lambda m: (len(m.replace("0", "")), ["DCHE".index(c) for c in m if c != "0"]))
+    dong = [[ten(m), *(o for t in TAP for o in (str(x[t][m]["k"]), so(x[t][m][HAI[0]], 4), so(x[t][m][HAI[1]], 4)))] for m in ma]
+    return bang("lrrrrrr", [["", "\\multicolumn{3}{c}{Tập chính}", "\\multicolumn{3}{c}{Tập mở rộng}"], ["Yếu tố lấy theo CA1", *(["$k$", *HAI] * 2)]], dong, ngat=(1, 5, 11, 15))
+
+
+def b_k_lon(d):
+    dong = []
+    for t in TAP:
+        x = d["tach"]["tap"][t]["k_lon"]
+        dong += [[TEN[t] if i == 0 else "", nguyen(int(k)), so(v[0], 4), so(v[1], 4), chenh(x["T2_tru_L1"][k][HAI[0]])] for i, (k, v) in enumerate(x["L1"].items())]
+        dong += [["", "TF-IDF", so(x["T1"][0], 4), so(x["T1"][1], 4), "--"], ["", "BM25", so(x["T2"][0], 4), so(x["T2"][1], 4), "--"]]
+    return bang("lrrrr", ["Tập", "$k$ của L1", "nDCG@10", "R@100", "BM25 − L1, nDCG@10"], dong, ngat=(len(dong) // 2,))
+
+
+BANG = {"tach_ca": b_tach_ca, "tach_bien_the": b_tach_bien_the, "k_lon": b_k_lon, "pheu": b_pheu, "tap": b_tap, "deerwester": b_deerwester, "theo_k": b_theo_k, "kiem_thu_chinh": lambda d: b_kiem_thu(d, "chinh"), "kiem_thu_mo_rong": lambda d: b_kiem_thu(d, "mo_rong"),
         "mach": b_mach, "cap": b_cap, "kem": b_kem, "rieng": b_rieng, "e1": b_e1, "p1": b_p1, "n1": b_n1, "n2": b_n2, "h4b": b_h4b, "n9": b_n9, "luu_tru": b_luu_tru, "xap_xi": b_xap_xi,
         "phep_toan": b_phep_toan, "n5": b_n5, "luong": b_luong, "thang_thua": b_thang_thua, "tieng_duc": b_tieng_duc, "chieu": b_chieu, "cham_tay": b_cham_tay, "kappa": b_kappa,
         "duoc_mat": b_duoc_mat, "gia_thuyet": b_gia_thuyet, "tham_so_khoa": b_tham_so_khoa}

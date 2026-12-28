@@ -49,7 +49,7 @@ Sx=Tx-\sqrt r\,(\sqrt c^{\,T}x),\qquad S^Ty=T^Ty-\sqrt c\,(\sqrt r^{\,T}y).
 \end{equation}
 Mỗi phép nhân chỉ thêm hai phép tính vector. Các thuật toán SVD ở mục~\ref{sec:svd} chỉ cần phép nhân, nên dùng lại được nguyên vẹn. Trên một ma trận nhỏ 800 tài liệu, dạng thưa và dạng đặc trùng nhau tới sai số làm tròn.
 
-CA1 khác L1 ở \emph{nhiều điểm cùng lúc}: đầu vào là số đếm chứ không phải tf×idf, có bước trừ kỳ vọng, có chuẩn hoá theo hai tổng. Kết quả vì vậy nói về cả gói thay đổi, không nói phần nào mang lại lợi ích.
+CA1 khác L1 ở \emph{nhiều điểm cùng lúc}: đầu vào là số đếm chứ không phải tf×idf, có bước trừ kỳ vọng, có chuẩn hoá theo hai tổng. Kết quả vì vậy nói về cả gói thay đổi, không nói phần nào mang lại lợi ích. Mục~\ref{sec:tachca} tách từng phần trên truy vấn phát triển.
 
 \section{Cải tiến 2: kết hợp với so khớp từ (H1, H2, H3, CA2)}
 Cosine của LSA nằm trong $[-1;\,1]$, còn điểm BM25 không có chặn trên. Mỗi nguồn được đưa về $[0;\,1]$ trên từng truy vấn, rồi cộng có trọng số:

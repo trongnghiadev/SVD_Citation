@@ -1,7 +1,7 @@
 \chapter{Kết quả: từ LSA gốc đến các cải tiến}
 \traloi{LSA gốc có R@100 trung bình cao hơn BM25. Ở mười kết quả đầu, nó kém BM25 tại tập mở rộng (chỉ xét $k\le800$), còn tại tập chính chưa đủ bằng chứng. Kết hợp với BM25 tăng R@100 so với BM25 riêng mà không làm nDCG@10 giảm quá ngưỡng. Đổi ma trận trước SVD (phương pháp đã công bố) cho mức tăng so với LSA gốc ở cả hai tập.}
 
-Mọi số trong chương này, trừ mục~\ref{sec:chonk}, là \textbf{số chính thức trên tập kiểm thử}: 500 truy vấn của tập chính, 1.000 của tập mở rộng, chấm một lần. Các chỉ số đều thấp. Một lý do hợp lý là nhãn “cùng tạp chí” rất chặt: trong 5.496 bài thuộc 71 tạp chí, một bài đúng chủ đề nhưng khác tạp chí vẫn bị tính sai. Mọi kết luận gắn với nhãn này, với lưới tham số đã dùng, và với hai tập có phần chung lớn.
+Mọi số trong chương này, trừ mục~\ref{sec:chonk} và~\ref{sec:tachca}, là \textbf{số chính thức trên tập kiểm thử}: 500 truy vấn của tập chính, 1.000 của tập mở rộng, chấm một lần. Các chỉ số đều thấp. Một lý do hợp lý là nhãn “cùng tạp chí” rất chặt: trong 5.496 bài thuộc 71 tạp chí, một bài đúng chủ đề nhưng khác tạp chí vẫn bị tính sai. Mọi kết luận gắn với nhãn này, với lưới tham số đã dùng, và với hai tập có phần chung lớn.
 
 \section{Kết quả của mười phương pháp}
 \begin{table}[p]\centering
@@ -32,7 +32,7 @@ Bảng~\ref{tab:ktc} và \ref{tab:ktm} cho số của mười phương pháp, H�
 \section{Bước 1: LSA gốc so với so khớp từ}
 \textbf{Mốc so sánh.} BM25 hơn TF-IDF về nDCG@10: +0,0191 ở tập chính và +0,0092 ở tập mở rộng, cả hai đạt. Vậy BM25 là mốc đáng dùng. So với TF-IDF (mô tả), nDCG@10 trung bình của LSA cao hơn ở tập chính (0,1971 so với 0,1823) và thấp hơn ở tập mở rộng (0,1050 so với 0,1092), còn R@100 cao hơn ở cả hai tập (0,1800 so với 0,1179 và 0,1294 so với 0,1095).
 
-\textbf{Mười kết quả đầu: LSA gốc kém BM25 ở tập mở rộng, chưa đủ bằng chứng ở tập chính.} Ở tập mở rộng, BM25 hơn LSA 0,0134 nDCG@10, đạt. Kết luận này \emph{chỉ áp dụng cho $k\le800$}: L1 dùng $k=800$, biên trên của lưới, và có thể chưa đạt mức tốt nhất. Ở tập chính, chênh là +0,0044 với CI [−0,0088; +0,0173]: chưa đủ bằng chứng.
+\textbf{Mười kết quả đầu: LSA gốc kém BM25 ở tập mở rộng, chưa đủ bằng chứng ở tập chính.} Ở tập mở rộng, BM25 hơn LSA 0,0134 nDCG@10, đạt. Kết luận này \emph{chỉ áp dụng cho $k\le800$}: L1 dùng $k=800$, biên trên của lưới, và có thể chưa đạt mức tốt nhất. Khảo sát thêm trên truy vấn phát triển không thấy L1 khá lên khi $k$ tới 4.000 (mục~\ref{sec:tachca}). Ở tập chính, chênh là +0,0044 với CI [−0,0088; +0,0173]: chưa đủ bằng chứng.
 
 \textbf{Độ phủ: thứ tự đảo lại.} R@100 của LSA cao hơn BM25: 0,1800 so với 0,1228 (chính) và 0,1294 so với 0,1121 (mở rộng). Chênh là 0,0572 và 0,0173, CI đều không chứa 0. R@100 của cặp này không được chỉ định trước nên chỉ là mô tả (Bảng~\ref{tab:kem} ở phụ lục), nhưng đủ để thấy câu “LSA kém BM25” là sai nếu nói chung chung.
 
@@ -46,7 +46,7 @@ CA1 thay ma trận tf×idf bằng ma trận của phân tích tương ứng. So 
 Bốn điều cần nói kèm:
 \begin{itemize}\setlength\itemsep{1pt}
 \item Đây là kết quả \textbf{bổ trợ}, và là phương pháp của Qi và cộng sự \cite{qi2024}, không phải đề xuất của nhóm. Phần của đề tài là tự cài đặt dạng thưa, kiểm chứng và đánh giá trên dữ liệu này.
-\item CA1 đổi \textbf{cả gói}: số đếm thô, trừ kỳ vọng, chuẩn hoá theo tổng hàng và tổng cột. Không tách được phần nào có công.
+\item CA1 đổi \textbf{cả gói}: số đếm thô, trừ kỳ vọng, chuẩn hoá theo tổng hàng và tổng cột. Phép so này không cho biết phần nào có công; mục~\ref{sec:tachca} tách từng phần trên truy vấn phát triển.
 \item Ở tập mở rộng, $k$ cũng khác nhau (300 so với 800), và cảnh báo về biên lưới của L1 áp dụng cho cả cặp này.
 \item CA \textbf{không có người chấm tay} (mục~\ref{sec:chamtay}), nên lợi ích này mới chỉ thấy qua nhãn cùng tạp chí.
 \end{itemize}
@@ -126,5 +126,29 @@ Số trong mục này đo trên \textbf{truy vấn phát triển}, dùng để c
 \hinhve[width=0.94\linewidth]{so_phat_trien.png}
 \caption{Cùng cấu hình khoá trên truy vấn phát triển (chấm rỗng) và kiểm thử (chấm đặc). Màu như Hình~\ref{fig:chiso}. Chỉ có số trung bình, không có CI}\label{fig:ptkt}
 \end{figure}
+
+\section{Khảo sát thêm: phần nào của CA1 có công, và $k>800$}\label{sec:tachca}
+Khảo sát này làm \textbf{sau khi đã chấm tập kiểm thử}, chỉ trên \textbf{truy vấn phát triển}, theo thiết kế viết trước khi chạy. Nó không đổi cấu hình khoá và không thay kết luận nào ở trên. Số có thể lạc quan, vì các truy vấn này cũng dùng để chọn $k$.
+
+\textbf{Tách CA1.} CA1 khác L1 ở bốn yếu tố. Bật, tắt từng yếu tố cho 16 biến thể (Bảng~\ref{tab:bienthe} ở phụ lục). Bảng~\ref{tab:tachca} ghi chênh trung bình trên 8 cặp biến thể chỉ khác một yếu tố.
+
+\begin{table}[htbp]\centering\small
+\caption{Tác động của từng yếu tố khi chuyển từ L1 sang CA1, \textbf{truy vấn phát triển}, mô tả. Mỗi biến thể dùng $k$ tốt nhất của nó}\label{tab:tachca}
+\bangso{tach_ca}
+\end{table}
+
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Cân theo từ là phần đi kèm mức tăng.} Thay idf bằng một chia căn tổng cột làm cả hai chỉ số tăng, ở cả hai tập. Cách cân này giảm trọng số của từ phổ biến mạnh hơn idf. Nếu ép mọi biến thể dùng $k=100$, mức tăng nDCG@10 ở tập mở rộng chưa rõ.
+\item \textbf{Số đếm thô làm kết quả kém đi} so với $1+\ln tf$, ở cả hai tập.
+\item \textbf{Trừ kỳ vọng} hầu như không đổi kết quả. \textbf{Cân theo tài liệu} chưa rõ, và phụ thuộc $k$.
+\end{itemize}
+L1 chỉ đổi cách cân theo từ có số trung bình cao hơn cả CA1 ở hai tập. Phép so này không nằm trong thiết kế và chưa được kiểm trên truy vấn mới, nên chỉ là gợi ý cho hướng phát triển.
+
+\textbf{Tăng $k$ quá 800 không giúp LSA gốc.} Ở Bảng~\ref{tab:klon}, nDCG@10 của L1 gần như đứng yên tới $k=4.000$, còn R@100 giảm dần về phía TF-IDF. Ở tập mở rộng, BM25 vẫn hơn L1 về nDCG@10 tại mọi $k$, CI không chứa 0. Vậy trên truy vấn phát triển, việc $k=800$ nằm ở biên lưới không giải thích được khoảng cách này.
+
+\begin{table}[htbp]\centering\small
+\caption{LSA gốc với $k$ từ 800 tới 4.000, \textbf{truy vấn phát triển}, mô tả}\label{tab:klon}
+\bangso{k_lon}
+\end{table}
 
 \FloatBarrier

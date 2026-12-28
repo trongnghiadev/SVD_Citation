@@ -90,3 +90,28 @@ def test_truy_van_rong_va_loi(kho):
             kg.diem(X, 6)
     with pytest.raises(ValueError):
         KhongGian(sp.vstack([X, sp.csr_matrix((1, 40))]), BienThe(), 5, svd_dac)
+
+
+# ------------------------------------------------------------------- số đã ghi
+
+@pytest.mark.parametrize("t", ("chinh", "mo_rong"))
+def test_json_khop_csv_theo_truy_van(t):
+    """Tính lại số trung bình, tác động chính và CI từ chỉ số của từng truy vấn trong CSV."""
+    import csv
+    import json
+
+    from src import evaluation as ev
+    with open("results/ca_tach/tach_ca.json", encoding="utf8") as g:
+        r = json.load(g)["tap"][t]
+    with open(f"results/ca_tach/theo_truy_van_{t}.csv", encoding="utf8") as g:
+        dong = list(csv.DictReader(g))
+    assert len(dong) == r["so_truy_van"] and r["lech_lon_nhat_so_voi_ban_cu"] <= 1.0001e-4
+    nhan = [d["nhan"] for d in dong]
+    v = {(m, c): np.array([float(d[f"{m}_k{x['k']}_{c}"]) for d in dong]) for m, x in r["bien_the"].items() for c in ("nDCG@10", "R@100")}
+    for m, x in r["bien_the"].items():
+        assert x["k"] == max((100, 200, 300, 500, 800), key=lambda k: x["theo_k"][str(k)][0])
+        assert all(abs(v[m, c].mean() - x[c]) < 6e-5 for c in ("nDCG@10", "R@100"))
+    for y, x in r["tac_dong_chinh"]["k_rieng"].items():
+        for c, z in x.items():
+            b = ev.bootstrap_cum(np.mean([v[p, c] - v[q, c] for p, q in cap_theo_yeu_to(y)], axis=0), nhan)
+            np.testing.assert_allclose([b["trung_binh"], b["duoi"], b["tren"]], [z["chenh"], *z["ci"]], atol=6e-5)
