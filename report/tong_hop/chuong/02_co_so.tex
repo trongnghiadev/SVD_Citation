@@ -1,0 +1,65 @@
+\chapter{Cơ sở lý thuyết và nghiên cứu liên quan}
+\traloi{Tìm kiếm bằng túi từ là một phép nhân ma trận với vector. LSA thay ma trận đó bằng xấp xỉ tốt nhất hạng $k$, tính bằng SVD. Ở ví dụ chín tiêu đề, LSA tìm ra hai tài liệu liên quan không chứa từ nào của câu truy vấn.}
+
+\section{Ma trận từ--tài liệu và trọng số tf×idf}
+Cho $m$ từ và $n$ tài liệu. Ma trận $A\in\mathbb R^{m\times n}$ có một hàng cho mỗi từ và một cột cho mỗi tài liệu. Từ xuất hiện nhiều trong một bài thì quan trọng với bài đó; từ có ở ít bài thì phân biệt tốt \cite{salton1988}. Với $tf_{ij}$ là số lần từ $i$ có trong tài liệu $j$ và $df_i$ là số tài liệu chứa từ $i$:
+\begin{equation}
+a_{ij}=(1+\ln tf_{ij})\,\ln\frac{n}{df_i}\quad(tf_{ij}>0),\qquad a_{ij}=0\ \text{nếu}\ tf_{ij}=0.
+\end{equation}
+Sau đó mỗi cột được chia cho độ dài của nó, nên mỗi tài liệu là một vector đơn vị. Độ giống nhau giữa truy vấn và tài liệu là cosine của góc giữa hai vector, tức tích vô hướng khi cả hai có độ dài 1. Hầu hết phần tử của $A$ bằng 0 vì một bài chỉ dùng vài chục từ trong hàng nghìn từ; $A$ là \emph{ma trận thưa}.
+
+\section{BM25}
+BM25 \cite{robertson2009} cũng cộng trọng số của các từ chung, nhưng thay đổi hai điểm: ảnh hưởng của tần số từ \emph{bão hoà}, và tài liệu dài bị giảm điểm. Có nhiều biến thể, khác nhau chủ yếu ở idf \cite{kamphuis2020}. Đề tài dùng biến thể có idf không âm:
+\begin{equation}\label{eq:bm25}
+w_{ij}=\ln\!\left(1+\frac{n-df_i+0{,}5}{df_i+0{,}5}\right)\cdot\frac{tf_{ij}(k_1+1)}{tf_{ij}+k_1\left(1-b+b\,|d_j|/\mathrm{avgdl}\right)} .
+\end{equation}
+$|d_j|$ là số từ của tài liệu $j$, $\mathrm{avgdl}$ là trung bình của nó. $k_1$ quyết định tần số từ được đếm đến mức nào; $b$ quyết định mức phạt tài liệu dài. Với $q$ là vector 0/1 của các từ trong truy vấn, điểm của mọi tài liệu là $W^Tq$, một phép nhân ma trận thưa với vector.
+
+\section{SVD và xấp xỉ hạng thấp tốt nhất}
+Mọi ma trận $A$ viết được thành $A=U\Sigma V^T$. Các cột của $U$ vuông góc nhau và có độ dài 1, $V$ cũng vậy, còn $\Sigma$ là ma trận chéo chứa các \emph{giá trị kỳ dị} $\sigma_1\ge\sigma_2\ge\dots\ge0$. Giữ $k$ giá trị lớn nhất được
+\begin{equation}
+A_k=U_k\Sigma_kV_k^T .
+\end{equation}
+Định lý Eckart--Young \cite{eckart1936} nói rằng không ma trận nào hạng $k$ gần $A$ hơn $A_k$, và cho biết ngay sai số:
+\begin{equation}\label{eq:ey}
+\min_{\operatorname{rank}(B)\le k}\|A-B\|_F=\|A-A_k\|_F=\Big(\sum_{i>k}\sigma_i^2\Big)^{1/2}.
+\end{equation}
+Vế phải giảm khi $k$ tăng. Vì vậy phần đầu của GT1 là hệ quả của lý thuyết; phần cần đo là chất lượng tìm kiếm.
+
+\section{Phân tích ngữ nghĩa tiềm ẩn}\label{sec:lsa}
+LSA \cite{deerwester1990,berry1995} dùng $A_k$ thay cho $A$. Mỗi tài liệu $j$ có toạ độ $\Sigma_kv_j$ trong không gian $k$ chiều, với $v_j$ là hàng $j$ của $V_k$. Truy vấn không nằm trong ma trận. Để đặt vector tf×idf $q$ của nó vào cùng không gian, ta tìm toạ độ gần nó nhất theo bình phương tối thiểu:
+\begin{equation}\label{eq:fold}
+\hat q=\arg\min_x\|U_k\Sigma_kx-q\|_2=\Sigma_k^{-1}U_k^Tq,\qquad s_{\mathrm{LSA}}(q,d_j)=\cos(\Sigma_k\hat q,\ \Sigma_kv_j).
+\end{equation}
+Phép này gọi là \emph{folding-in}. Vì $\Sigma_k\hat q=U_k^Tq$, chương trình tính thẳng $U_k^Tq$, không phải chia cho $\sigma_i$ nhỏ rồi nhân lại.
+
+\textbf{Ví dụ.} Chín tiêu đề của Deerwester và cộng sự \cite{deerwester1990}: c1--c5 nói về tương tác người--máy, m1--m4 về lý thuyết đồ thị. Truy vấn là “human computer interaction”. Theo so khớp từ, c3 và c5 được 0 điểm vì không chứa “human” hay “computer” (Bảng~\ref{tab:deerwester}). LSA với $k=2$ cho chúng cosine 1,00 và 0,91, vì các từ “user”, “system”, “interface”, “response” của chúng hay đi cùng “human” và “computer” ở c1, c2, c4. Bốn tiêu đề về đồ thị vẫn ở gần 0.
+
+\begin{table}[htbp]\centering
+\caption{Điểm của chín tiêu đề với truy vấn “human computer interaction”. In đậm: hai tài liệu liên quan mà so khớp từ cho 0 điểm. BM25 dùng $k_1=1{,}2$, $b=0{,}75$}\label{tab:deerwester}
+\bangso{deerwester}
+\end{table}
+
+\section{Phân tích tương ứng}
+LSA dễ bị ảnh hưởng bởi độ dài tài liệu và độ phổ biến của từ. Phân tích tương ứng (correspondence analysis, CA) trừ phần này đi trước khi tính SVD. Qi và cộng sự \cite{qi2024} đề xuất dùng CA thay LSA trong tìm kiếm và báo cáo kết quả tốt hơn trên vài bộ dữ liệu nhỏ. Công thức ở mục~\ref{sec:ca}.
+
+\section{Kết hợp hai nguồn điểm}
+Hai cách phổ biến là cộng có trọng số sau khi đưa điểm về cùng thang, và hợp nhất theo hạng nghịch đảo (reciprocal rank fusion, RRF) \cite{cormack2009}, chỉ dùng thứ hạng. Đề tài thử cả hai.
+
+\section{Tính SVD rút gọn}\label{sec:svdlt}
+SVD đầy đủ của ma trận $m\times n$ tốn $O(mn\min(m,n))$ phép tính và cần ma trận đặc trong bộ nhớ. LSA chỉ cần $k$ giá trị lớn nhất, nên dùng được các thuật toán chỉ nhân $A$ và $A^T$ với vector:
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Golub--Kahan--Lanczos (GKL)} đưa $A$ về dạng hai đường chéo nhỏ \cite{golub1965}. Trên máy tính, sai số làm tròn làm các vector cơ sở mất dần tính vuông góc; cần tái trực giao \cite{larsen1998}.
+\item \textbf{SVD ngẫu nhiên} \cite{halko2011} nhân $A$ với một ma trận ngẫu nhiên để đoán không gian con chứa các hướng chính, rồi tinh chỉnh.
+\item \textbf{Krylov khối} \cite{musco2015} giữ lại mọi khối của quá trình lặp thay vì chỉ khối cuối, nên cần ít vòng hơn.
+\item \textbf{ARPACK} \cite{lehoucq1998} là thư viện chuẩn, khởi động lại quá trình Lanczos để tiết kiệm bộ nhớ.
+\end{itemize}
+
+\section{Nghiên cứu liên quan}
+\textbf{LSA trong tìm kiếm.} Deerwester và cộng sự \cite{deerwester1990} dùng 100 chiều. LSA hơn so khớp từ trên bộ MED (precision trung bình 0,51 so với 0,45) và ngang nhau trên bộ CISI (0,11). Dumais \cite{dumais1991} xét ảnh hưởng của trọng số từ. Lin \cite{lin2017} áp dụng LSA cho 13 triệu tóm tắt PubMed; trong khảo sát của tác giả, kết quả của PubMed được chọn 294 lần, của SVD 37 lần, ngang nhau 107 lần. Bradford \cite{bradford2008} khảo sát số chiều cần thiết cho kho lớn. Như vậy LSA không phải lúc nào cũng thắng.
+
+\textbf{So sánh với BM25.} Boyack và cộng sự \cite{boyack2011} so chín độ đo trên 2,15 triệu bài y sinh, tiêu đề kèm tóm tắt. Độ mạch lạc của cụm là 0,0980 với BM25, 0,0815 với LSA (một cấu hình, 100 chiều) và 0,0758 với tf-idf. Dữ liệu gần với đề tài, nhưng họ đo phân cụm chứ không đo tìm kiếm theo truy vấn, và không kết hợp hai phương pháp.
+
+\textbf{Tính toán.} Chen và Saad \cite{chen2009} dùng thẳng vector Lanczos thay vector kỳ dị. Clarkson và Woodruff \cite{clarkson2017} đưa ra phép phác thảo có chi phí tỉ lệ với số phần tử khác 0.
+
+\textbf{Chỗ trống.} Hai nghiên cứu về LSA mà đề tài dựa vào \cite{deerwester1990,lin2017} dùng tóm tắt, không so với BM25 và không đo việc thêm tóm tắt làm thay đổi điều gì. Đề tài đo hai điều đó trên cùng một kho, có kiểm định, và đi kèm phân tích số của phần SVD.

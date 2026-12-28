@@ -1,0 +1,12 @@
+\begin{tabular}{lrrrrrcc}
+\toprule
+Thuật toán & Giây & Nhanh hơn S0 (lần) & Sai số $\sigma$ & L1: $\Delta$nDCG@10 & L1: $\Delta$R@100 & L1 & H2 \\
+\midrule
+S0: SVD đặc & 153 & 1 & – & – & – & – & – \\
+S1, $\varepsilon=10^{-4}$ & 8,23 & 19 & $5{,}1\cdot10^{-4}$ & −0,0005 & −0,0002 & đạt & đạt \\
+S2: GKL có tái trực giao & 4,27 & 36 & $2{,}9\cdot10^{-15}$ & 0,0000 & 0,0000 & đạt & đạt \\
+S6, $b=20$, $q=18$ & 1,32 & 116 & $3{,}4\cdot10^{-3}$ & −0,0025 & −0,0003 & không & đạt \\
+S3, $q=2$ & 0,93 & 164 & $1{,}1\cdot10^{-1}$ & +0,0047 & −0,0042 & không & không \\
+S3, $q=0$ & 0,19 & 822 & $4{,}2\cdot10^{-1}$ & −0,0286 & −0,0667 & không & không \\
+\bottomrule
+\end{tabular}

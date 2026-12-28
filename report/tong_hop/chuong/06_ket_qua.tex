@@ -1,0 +1,130 @@
+\chapter{Kết quả: từ LSA gốc đến các cải tiến}
+\traloi{LSA gốc có R@100 trung bình cao hơn BM25. Ở mười kết quả đầu, nó kém BM25 tại tập mở rộng (chỉ xét $k\le800$), còn tại tập chính chưa đủ bằng chứng. Kết hợp với BM25 tăng R@100 so với BM25 riêng mà không làm nDCG@10 giảm quá ngưỡng. Đổi ma trận trước SVD (phương pháp đã công bố) cho mức tăng so với LSA gốc ở cả hai tập.}
+
+Mọi số trong chương này, trừ mục~\ref{sec:chonk}, là \textbf{số chính thức trên tập kiểm thử}: 500 truy vấn của tập chính, 1.000 của tập mở rộng, chấm một lần. Các chỉ số đều thấp. Một lý do hợp lý là nhãn “cùng tạp chí” rất chặt: trong 5.496 bài thuộc 71 tạp chí, một bài đúng chủ đề nhưng khác tạp chí vẫn bị tính sai. Mọi kết luận gắn với nhãn này, với lưới tham số đã dùng, và với hai tập có phần chung lớn.
+
+\section{Kết quả của mười phương pháp}
+\begin{table}[p]\centering
+\caption{Tập chính, 500 truy vấn kiểm thử. In đậm: số trung bình cao nhất của cột. CI 95\% theo cụm tạp chí, của từng phương pháp; không dùng hai CI này để so hai phương pháp}\label{tab:ktc}
+\bangso{kiem_thu_chinh}
+
+\vspace{0.6cm}
+\caption{Tập mở rộng, 1.000 truy vấn kiểm thử. Cách đọc như Bảng~\ref{tab:ktc}}\label{tab:ktm}
+\bangso{kiem_thu_mo_rong}
+
+\vspace{0.6cm}
+\caption{Sáu cặp chỉ định trước trên tập kiểm thử. $p$ đã hiệu chỉnh Holm trong từng họ và từng tập}\label{tab:cap}
+\bangso{cap}
+\end{table}
+
+Bảng~\ref{tab:ktc} và \ref{tab:ktm} cho số của mười phương pháp, Hình~\ref{fig:chiso} vẽ lại hai chỉ số chính. Kết luận không đọc từ hai bảng này mà từ Bảng~\ref{tab:cap}, nơi hai phương pháp được so trên \emph{cùng} truy vấn. Hình~\ref{fig:cap} vẽ sáu cặp đó.
+
+\begin{figure}[htbp]\centering
+\hinhve{chi_so.png}
+\caption{nDCG@10 (trên) và R@100 (dưới) của mười phương pháp trên tập kiểm thử. Chấm là số trung bình, vạch là CI 95\% theo cụm tạp chí. Màu: xám không dùng SVD, vàng LSA, hồng kết hợp với LSA, xanh phân tích tương ứng. Trục không bắt đầu từ 0}\label{fig:chiso}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\hinhve{chenh_cap.png}
+\caption{Chênh lệch của sáu cặp chỉ định trước, tập kiểm thử. Vạch là CI 95\% theo cụm tạp chí; vạch cắt đường 0 nghĩa là chưa phân biệt được hai bên. Xanh lá: cặp chính; xanh dương: cặp bổ trợ; chấm đặc: đạt; chấm rỗng: chưa đủ bằng chứng. Ô vuông xám: điều kiện nDCG@10 của GT3, vạch đen là ngưỡng −0,005}\label{fig:cap}
+\end{figure}
+
+\section{Bước 1: LSA gốc so với so khớp từ}
+\textbf{Mốc so sánh.} BM25 hơn TF-IDF về nDCG@10: +0,0191 ở tập chính và +0,0092 ở tập mở rộng, cả hai đạt. Vậy BM25 là mốc đáng dùng. So với TF-IDF (mô tả), nDCG@10 trung bình của LSA cao hơn ở tập chính (0,1971 so với 0,1823) và thấp hơn ở tập mở rộng (0,1050 so với 0,1092), còn R@100 cao hơn ở cả hai tập (0,1800 so với 0,1179 và 0,1294 so với 0,1095).
+
+\textbf{Mười kết quả đầu: LSA gốc kém BM25 ở tập mở rộng, chưa đủ bằng chứng ở tập chính.} Ở tập mở rộng, BM25 hơn LSA 0,0134 nDCG@10, đạt. Kết luận này \emph{chỉ áp dụng cho $k\le800$}: L1 dùng $k=800$, biên trên của lưới, và có thể chưa đạt mức tốt nhất. Ở tập chính, chênh là +0,0044 với CI [−0,0088; +0,0173]: chưa đủ bằng chứng.
+
+\textbf{Độ phủ: thứ tự đảo lại.} R@100 của LSA cao hơn BM25: 0,1800 so với 0,1228 (chính) và 0,1294 so với 0,1121 (mở rộng). Chênh là 0,0572 và 0,0173, CI đều không chứa 0. R@100 của cặp này không được chỉ định trước nên chỉ là mô tả (Bảng~\ref{tab:kem} ở phụ lục), nhưng đủ để thấy câu “LSA kém BM25” là sai nếu nói chung chung.
+
+Điều này khớp với cách LSA hoạt động. Nén về $k$ chiều làm các bài cùng lĩnh vực xích lại gần nhau, nên top 100 chứa nhiều bài cùng tạp chí hơn. Nhưng cũng vì nén, từ hiếm và cụ thể của câu truy vấn bị làm mờ, nên LSA không xếp chính xác hơn ở đầu danh sách. Đây là cách giải thích; các chiều ẩn ở mục~\ref{sec:chieu} ủng hộ vế đầu.
+
+\textbf{Trọng số BM25 cho SVD (L2).} Đưa ma trận BM25 vào SVD cho số thấp hơn LSA gốc ở cả hai chỉ số và cả hai tập (Bảng~\ref{tab:rieng}). Trọng số tốt cho so khớp từ không tự động tốt cho LSA. Đây là mô tả.
+
+\section{Bước 2: đổi ma trận trước SVD}
+CA1 thay ma trận tf×idf bằng ma trận của phân tích tương ứng. So với L1, nDCG@10 tăng +0,0580 (chính) và +0,0173 (mở rộng); cả hai cặp bổ trợ đạt. R@100 cũng cao hơn (mô tả): 0,2294 so với 0,1800, và 0,1670 so với 0,1294.
+
+Bốn điều cần nói kèm:
+\begin{itemize}\setlength\itemsep{1pt}
+\item Đây là kết quả \textbf{bổ trợ}, và là phương pháp của Qi và cộng sự \cite{qi2024}, không phải đề xuất của nhóm. Phần của đề tài là tự cài đặt dạng thưa, kiểm chứng và đánh giá trên dữ liệu này.
+\item CA1 đổi \textbf{cả gói}: số đếm thô, trừ kỳ vọng, chuẩn hoá theo tổng hàng và tổng cột. Không tách được phần nào có công.
+\item Ở tập mở rộng, $k$ cũng khác nhau (300 so với 800), và cảnh báo về biên lưới của L1 áp dụng cho cả cặp này.
+\item CA \textbf{không có người chấm tay} (mục~\ref{sec:chamtay}), nên lợi ích này mới chỉ thấy qua nhãn cùng tạp chí.
+\end{itemize}
+
+\section{Bước 3: kết hợp LSA với BM25}
+H2 so với BM25 riêng: R@100 tăng +0,0373 (chính) và +0,0261 (mở rộng), $p$ sau Holm 0,0004 ở cả hai. Điều kiện của GT3 là cận dưới CI của chênh nDCG@10 phải trên −0,005:
+\begin{itemize}\setlength\itemsep{1pt}
+\item Tập chính: chênh +0,0158, CI [+0,0070; +0,0247]. Thoả rộng.
+\item Tập mở rộng: chênh +0,0019, CI [−0,0031; +0,0070]. Thoả sát. CI chứa 0, nên chỉ nói được rằng H2 \emph{không làm nDCG@10 giảm quá mức cho phép}, không nói H2 làm tăng nDCG@10.
+\end{itemize}
+Vậy GT3 được xác nhận ở cả hai tập. Hai giới hạn đi kèm:
+
+\textbf{Chưa đủ bằng chứng rằng nên ghép LSA với BM25 thay vì với TF-IDF.} Cặp H2 − H1 có chênh +0,0093 (chính, $p$ sau Holm 0,1620) và −0,0005 (mở rộng, 0,8629). Trên truy vấn phát triển, cặp này ở tập mở rộng từng thoả quy tắc với +0,0066; tập kiểm thử không lặp lại điều đó. Kết quả đạt trên truy vấn phát triển chưa chắc lặp lại trên truy vấn khác.
+
+\textbf{H2 không phải cách tìm được nhiều bài liên quan nhất.} Ở tập chính, R@100 của H2 (0,1601) thấp hơn L1 (0,1800). H2 đổi một phần độ phủ của LSA lấy chất lượng đầu danh sách của BM25.
+
+\textbf{Hợp nhất theo hạng (H3)} cho R@100 cao hơn BM25 ở mức tương tự H2; chênh nDCG@10 so với BM25 có CI chứa 0 ở cả hai tập (Bảng~\ref{tab:rieng}). RRF không cần chọn $\alpha$, nhưng không cho thấy lợi thế về nDCG@10. Mô tả.
+
+\section{Bước 4: đổi ma trận rồi kết hợp}
+CA2 so với BM25: R@100 tăng +0,0787 (chính) và +0,0486 (mở rộng), cặp bổ trợ, đều đạt. Bảng~\ref{tab:mach} đặt các bước cạnh nhau. Kết hợp không phải lúc nào cũng tốt hơn: ở tập chính, CA1 dùng một mình cao hơn CA2 ở cả hai chỉ số; ở tập mở rộng, CA2 cao hơn về nDCG@10 và CA1 cao hơn về R@100. Hai so sánh này không chỉ định trước nên không kết luận.
+
+\begin{table}[htbp]\centering
+\caption{Từ LSA gốc đến các cải tiến, tập kiểm thử. Trong ngoặc là chênh so với L1. Chỉ để mô tả; kết luận kiểm định nằm ở Bảng~\ref{tab:cap}}\label{tab:mach}
+\bangso{mach}
+\end{table}
+
+\begin{table}[htbp]\centering
+\caption{Các so sánh báo riêng, tập kiểm thử: chênh và CI 95\%. Chỉ mô tả, không có kết luận đạt hay không}\label{tab:rieng}
+\bangso{rieng}
+\end{table}
+
+\textbf{Một đối chứng không cần SVD.} T3 làm trơn điểm BM25 trên đồ thị láng giềng. Nó cao hơn BM25 ở cả hai chỉ số và cả hai tập, CI trên 0. So số trung bình với H2, T3 cao hơn một chút về nDCG@10 và thấp hơn về R@100. Vậy một phần lợi ích của “tài liệu gần nhau thì điểm gần nhau” có thể đạt được mà không cần phân rã ma trận.
+
+\section{Thêm tóm tắt thay đổi điều gì}
+Bảng~\ref{tab:e1} so ba phương pháp khi tài liệu chỉ có tiêu đề và khi có thêm tóm tắt.
+\begin{table}[H]\centering
+\caption{Chỉ tiêu đề so với tiêu đề kèm tóm tắt, tập kiểm thử. T2 và H2 dùng tham số đã khoá; $k$ của L1 khoá riêng cho từng chế độ. Chấm trên các bài còn lại ở cả hai chế độ (5.446 và 11.517 bài), nên số khác nhẹ so với Bảng~\ref{tab:ktc} và \ref{tab:ktm}. Cột cuối dương nghĩa là LSA khá lên so với BM25 khi có tóm tắt}\label{tab:e1}
+\bangso{e1}
+\end{table}
+
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Cả T2, L1 và H2 đều có số trung bình cao hơn} khi có tóm tắt; L1 tăng nhiều hơn T2.
+\item \textbf{nDCG@10:} với $k$ đã khoá, khoảng cách BM25 − LSA hẹp lại 0,0187 ở tập mở rộng (CI trên 0) và 0,0111 ở tập chính, nhưng ở đây CI chứa 0. Nếu cố định $k=100$ cho L1 ở cả hai chế độ, mức hẹp lại là +0,0546 [+0,0325; +0,0773] ở tập chính và +0,0295 [+0,0170; +0,0423] ở tập mở rộng, CI trên 0 ở cả hai. Vậy kết luận ở tập chính \emph{phụ thuộc cách chọn $k$}. Khi chỉ có tiêu đề, $k$ được chọn là 800, biên trên của lưới, ở cả hai tập.
+\item \textbf{R@100:} chữ “hẹp lại” không đúng. Khi chỉ có tiêu đề, hai phương pháp chênh nhau ít (BM25 và LSA: 0,0850 và 0,0870 ở tập chính; 0,0775 và 0,0710 ở tập mở rộng). Có tóm tắt, LSA vượt lên trên ở cả hai tập.
+\item \textbf{Khi chỉ có tiêu đề}, số trung bình nDCG@10 của H2 thấp hơn T2. Lưu ý $k$ và $\alpha$ của H2 được chọn ở chế độ có tóm tắt.
+\end{itemize}
+Lý do hợp lý là SVD học mối liên hệ giữa các từ từ việc chúng xuất hiện cùng nhau; tiêu đề khoảng 8 từ cho quá ít cặp từ như vậy. Phép so này đổi cả từ vựng và ngưỡng bỏ từ phổ biến cùng lúc, nên không quy hết cho riêng tóm tắt. GT2c là giả thuyết bổ trợ, chỉ mô tả.
+
+\textbf{Stemming.} Bỏ bước stemming (thí nghiệm P1, Bảng~\ref{tab:p1} ở phụ lục) làm số trung bình giảm ở cả bốn phương pháp đã thử (T1, T2, L1, H2) và cả hai tập, mức giảm từ 0,0007 đến 0,0106. Phần lớn khoảng tin cậy của nDCG@10 chứa 0; với R@100 của T1 và T2, CI nằm hẳn dưới 0 ở cả hai tập. Giữ stemming là lựa chọn hợp lý.
+
+\FloatBarrier
+\section{Vì sao chọn các tham số đó (truy vấn phát triển)}\label{sec:chonk}
+Số trong mục này đo trên \textbf{truy vấn phát triển}, dùng để chọn cấu hình, không phải kết quả chính thức.
+
+\begin{table}[htbp]\centering
+\caption{Ảnh hưởng của số chiều $k$, \textbf{truy vấn phát triển}. Sai số Frobenius tương đối $\|A-A_k\|_F/\|A\|_F$ là của ma trận tf×idf, không áp dụng cho CA1}\label{tab:theok}
+\bangso{theo_k}
+\end{table}
+
+\textbf{Sai số giảm nhưng chất lượng không phải lúc nào cũng tăng theo.} Bảng~\ref{tab:theok} trả lời RQ1. Sai số giảm ở mọi bước, đúng như (\ref{eq:ey}). Nhưng R@100 của L1 ở tập chính tốt nhất tại $k=100$, nơi sai số \emph{lớn nhất}: hơn $k=800$ là +0,0434, CI [+0,0305; +0,0577]. Ngược lại, nDCG@10 của L1 ở tập mở rộng tăng đều tới $k=800$. Vậy phải chọn $k$ bằng chất lượng tìm kiếm, không chọn bằng sai số, và $k$ tốt nhất tuỳ chỉ số và tuỳ dữ liệu. Hình~\ref{fig:cak} cho thấy L1 và CA1 có hình dạng khác nhau.
+
+\begin{figure}[htbp]\centering
+\hinhve[width=0.94\linewidth]{ca_theo_k.png}
+\caption{L1 (xanh) và CA1 (cam) theo $k$, \textbf{truy vấn phát triển}. Đường chấm ngang: BM25 đã chọn. Vòng tròn: $k$ được chọn. Trục không bắt đầu từ 0, mỗi khung một thang}\label{fig:cak}
+\end{figure}
+
+\textbf{Trọng số $\alpha$.} R@100 của H2 tăng đều theo $\alpha$ ở mọi $k$ (Hình~\ref{fig:h2a}), nên giá trị chọn chạm biên 0,5. Lưới dừng ở 0,5 theo thiết kế ban đầu và không được nới sau khi khoá.
+
+\begin{figure}[htbp]\centering
+\hinhve[width=0.94\linewidth]{h2_theo_alpha.png}
+\caption{H2 theo trọng số $\alpha$ của LSA, \textbf{truy vấn phát triển}. Màu xanh càng đậm thì $k$ càng lớn. Đường chấm: BM25; đường đứt: ngưỡng chọn (BM25 trừ 0,002). Vòng tròn cam: cấu hình đã khoá}\label{fig:h2a}
+\end{figure}
+
+\textbf{Từ phát triển sang kiểm thử.} Hình~\ref{fig:ptkt} đặt hai phần cạnh nhau. Ở tập mở rộng, nDCG@10 của cả mười phương pháp đều thấp hơn trên kiểm thử. Có thể do tham số được chọn trên chính truy vấn phát triển, do truy vấn kiểm thử khó hơn, hoặc do dao động; phép đo không tách được. Ở tập chính, bảy trong mười phương pháp lại tăng.
+
+\begin{figure}[htbp]\centering
+\hinhve[width=0.94\linewidth]{so_phat_trien.png}
+\caption{Cùng cấu hình khoá trên truy vấn phát triển (chấm rỗng) và kiểm thử (chấm đặc). Màu như Hình~\ref{fig:chiso}. Chỉ có số trung bình, không có CI}\label{fig:ptkt}
+\end{figure}
+
+\FloatBarrier

@@ -1,0 +1,136 @@
+\chapter{Kết quả tính toán số}\label{ch:so}
+\traloi{Thuật toán Golub--Kahan--Lanczos chỉ dùng được khi có tái trực giao; khi đó nó đúng tới độ chính xác máy và nhanh hơn SVD đặc hàng chục lần ở $k=100$. Gộp cột trùng nhanh hơn hàng trăm lần mà không đổi kết quả. Nhiều tối ưu nghe hợp lý lại không giúp gì.}
+
+Phép đo chạy trên laptop Intel Core i5-10300H (4 nhân, 8 luồng), trong Docker trên WSL2, giới hạn 6 GB bộ nhớ, 4 luồng BLAS trừ khi ghi khác. Thời gian là trung vị nhiều lần chạy trừ khi ghi khác. \textbf{Mỗi bảng là một lượt đo riêng}; cùng một thuật toán có thể có số giây khác nhau giữa các bảng, và không nên so chéo. Chất lượng tìm kiếm trong chương này đo trên \textbf{truy vấn phát triển}.
+
+\section{Bảy thuật toán trên cùng ma trận (N1)}
+\begin{table}[htbp]\centering
+\caption{Thời gian (trung vị 5 lần) và sai số tương đối lớn nhất của $k$ giá trị kỳ dị đầu. Ma trận tf×idf của kho, ngưỡng bỏ từ phổ biến 10\%: 11.155 × 5.496 (chính) và 20.553 × 11.677 (mở rộng). Sai số tính so với một tham chiếu: ở tập chính là S0; ở tập mở rộng, nơi S0 không chạy được, là chính S2 với ngưỡng dừng chặt hơn ($10^{-10}$), nên sai số của dòng S2 ở cột này chỉ cho thấy S2 tự nhất quán}\label{tab:n1}
+\bangso{n1}
+\end{table}
+
+Bảng~\ref{tab:n1} và Hình~\ref{fig:n1} cho thấy hai nhóm rõ rệt:
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Đúng tới độ chính xác máy} (sai số cỡ $10^{-15}$): S0, S2, S4, S5. Trong các dòng của bảng, ARPACK nhanh nhất nhóm này, S2 tự cài đứng ngay sau ở $k=100$. S2 chậm dần khi $k$ lớn, vì chi phí tái trực giao tăng theo bình phương số bước.
+\item \textbf{Xấp xỉ}: S1, S3, S6. S3 rất nhanh nhưng giá trị kỳ dị lệch nhiều: 41\% với $q=0$, 11\% với $q=2$. S6 chính xác hơn S3 hẳn với cùng số phép nhân.
+\end{itemize}
+SVD đặc trên tập mở rộng cần hơn 6 GB nên không chạy được. S3 kém vì phổ của ma trận văn bản giảm rất chậm: các giá trị kỳ dị quanh vị trí thứ $k$ gần bằng nhau, nên phép nhân ngẫu nhiên khó tách chúng.
+
+\begin{figure}[htbp]\centering
+\hinhve{n1.png}
+\caption{Đánh đổi giữa chi phí và sai số, tập chính, $k=100$ (trên) và $k=300$ (dưới). Trục dọc: sai số tương đối lớn nhất của $\sigma$, thang log. Trục ngang: thời gian (trái), số cột đã nhân với $A$ và $A^T$ (phải). Càng gần góc dưới bên trái càng tốt. S5 có hai dạng: lập đặc $A^TA$ và chỉ dùng phép nhân (toán tử). Cột phải không có S0 và S5 đặc vì hai cách này không đi qua phép nhân theo cột; ở $k=100$, S4 gần trùng S5 toán tử nên bị che}\label{fig:n1}
+\end{figure}
+
+\section{Vì sao phải tái trực giao (N2, GT4a)}
+\begin{table}[htbp]\centering
+\caption{Golub--Kahan--Lanczos chạy 1.000 bước, có và không có tái trực giao. Tập chính, seed 0, ma trận như Bảng~\ref{tab:n1}; đếm trong 100 giá trị lớn nhất, so với SVD đặc}\label{tab:n2}
+\bangso{n2}
+\end{table}
+
+Không tái trực giao, thuật toán vẫn chạy, không báo lỗi, và nhanh hơn. Nhưng kết quả sai (Bảng~\ref{tab:n2}): sau 16 bước, các vector cơ sở đã lệch khỏi vuông góc quá 0,1; sau 1.000 bước, 98 trong 100 giá trị lớn nhất chỉ là \emph{bản sao} của hai giá trị thật. Hình~\ref{fig:n2} cho thấy trình tự: giá trị kỳ dị đầu hội tụ sau vài bước, ngay sau đó tính vuông góc mất rất nhanh. Chạy thêm bước làm kết quả \emph{tệ hơn}, vì bản sao đẩy giá trị thật ra ngoài. Lặp lại với bốn seed khác cho 97--98 bản sao.
+
+Có tái trực giao, cả 100 giá trị đều đúng từ bước 400. Giá phải trả là thời gian gấp khoảng 8 lần cho cùng số bước. GT4a đúng trong phép đo này, với điều kiện lấy thẳng 100 giá trị lớn nhất; đề tài không thử cách lọc bản sao sau khi chạy.
+
+\begin{figure}[htbp]\centering
+\hinh[width=0.95\linewidth]{n2/n2_mat_truc_giao.png}
+\caption{Trái: mức mất trực giao theo số bước (thang log); đỏ là không tái trực giao, xanh là có. Đường chấm gạch đen: sai số của giá trị kỳ dị đầu. Phải: trong 100 giá trị lớn nhất, bao nhiêu là thật (nét liền) và bao nhiêu là bản sao (nét đứt)}\label{fig:n2}
+\end{figure}
+
+\section{Sai số SVD ảnh hưởng gì đến tìm kiếm (GT4b)}
+\begin{table}[htbp]\centering
+\caption{Nhanh hơn SVD đặc bao nhiêu và chỉ số có đổi không. Tập chính, $k=100$, cấu hình khoá, \textbf{truy vấn phát triển}. $\Delta$ là chênh của seed xấu nhất so với S0. Hai cột cuối: chỉ số của L1 và H2 có giữ trong ngưỡng 0,002 ở mọi seed không. SVD đặc chạy một lần}\label{tab:h4b}
+\bangso{h4b}
+\end{table}
+Theo Bảng~\ref{tab:h4b}, S2 nhanh hơn SVD đặc 36 lần ở tập chính, chỉ số không đổi tới 4 chữ số thập phân. S1 nhanh hơn 19 lần và cũng đạt. Vậy GT4b đúng ở tập chính, $k=100$. Hai cách nhanh nhất không giữ được chất lượng ở mọi seed. Hai giới hạn: hệ số phụ thuộc $k$ (ở $k=300$ trong Bảng~\ref{tab:n1}, S2 chỉ nhanh hơn khoảng 6 lần); và ở tập mở rộng không có SVD đặc để làm mốc.
+
+Đáng chú ý là S3 với $q=2$ sai số $\sigma$ 11\% nhưng nDCG@10 của L1 lại \emph{tăng} ở seed xấu nhất, còn R@100 giảm quá ngưỡng. Xấp xỉ tốt hơn không đồng nghĩa tìm kiếm tốt hơn, cùng ý với GT1.
+
+\section{Gộp cột trùng trên toàn bộ 103 GB (N9, GT4c)}\label{sec:n9}
+Ở mục này mỗi hàng là một tài liệu, tức ma trận chuyển vị của Chương 4. Lấy mỗi dòng CSV là một tài liệu, chỉ dùng tiêu đề, ma trận có 232.005.846 hàng và 39.339 từ, chiếm 20,5 GB ở dạng CSR. Gộp các hàng trùng và nhân với $\sqrt{w_j}$ còn 157.173 hàng, 14,0 MB. Cùng một thuật toán ngẫu nhiên, cùng ma trận khởi đầu, được chạy trên cả hai.
+
+\begin{table}[htbp]\centering
+\caption{Không gộp và gộp có trọng số trên tiêu đề của toàn bộ 55 file. Cột cuối: số truy vấn có cùng tập mười kết quả đầu}\label{tab:n9}
+\bangso{n9}
+\end{table}
+Bảng~\ref{tab:n9}: giá trị kỳ dị lệch nhau cỡ $10^{-14}$, dưới ngưỡng $10^{-10}$ của GT4c. Truy vấn duy nhất khác tập top 10 là do hoà điểm. Đẳng thức ở mục~\ref{sec:toiuu} được \emph{kiểm bằng số}, trên dữ liệu thật và trên ma trận nhỏ trong bộ kiểm tra. Phép đo này kiểm “gộp có đúng không”, không kiểm “thuật toán ngẫu nhiên chính xác đến đâu”: ở $k=100$, chính nó còn lệch nghiệm đúng tới khoảng 16\%.
+
+\section{Lưu trữ gọn hơn (hướng 1)}
+\begin{table}[htbp]\centering
+\caption{Bộ nhớ (MiB) của ma trận và của toạ độ tài liệu ($k=100$ ở tập chính, $k=800$ ở tập mở rộng)}\label{tab:luutru}
+\bangso{luu_tru}
+\end{table}
+Dạng thưa CSR nhỏ hơn dạng đặc 129 và 221 lần (Bảng~\ref{tab:luutru}); không có nó thì không làm gì được trên laptop. Số thực 32 bit cho chỉ số không đổi. Nén toạ độ tài liệu xuống 8 bit giảm gần 8 lần bộ nhớ, chỉ số đổi không quá 0,0006. Ở quy mô này 71 MiB không phải vấn đề, nhưng tỉ lệ giữ nguyên khi kho lớn lên.
+
+\section{Xấp xỉ mạnh hơn (hướng 3)}
+Bảng~\ref{tab:xapxi} và Hình~\ref{fig:huong3} đặt thời gian cạnh mức thay đổi chỉ số.
+\begin{table}[htbp]\centering
+\caption{Các cách xấp xỉ so với S2 ở cùng $k$, \textbf{truy vấn phát triển}. $\Delta$ là chênh của L1 ở seed xấu nhất trong 5 seed. Cột L1 / H2: có giữ trong ngưỡng 0,002 ở mọi seed không. S6 dùng $b=20$ ở tập chính, $b=60$ ở tập mở rộng}\label{tab:xapxi}
+\bangso{xap_xi}
+\end{table}
+
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Chiếu ngẫu nhiên JL} rất nhanh nhưng làm chất lượng giảm mạnh, kém cả TF-IDF. JL chỉ giữ gần đúng góc giữa các vector, không gom từ cùng chủ đề. Điều này cho thấy lợi ích của LSA \emph{không} đến từ riêng việc giảm số chiều.
+\item \textbf{Lấy mẫu tài liệu} hầu như không nhanh hơn, vì số bước Lanczos gần như không giảm.
+\item \textbf{S3 với $q\ge2$ và S6} đạt ở tập mở rộng với $k=800$, nơi S2 đắt nhất: nhanh hơn S2 từ 8,9 đến 19 lần. Ở tập chính không cách nào trong bảng đạt cho cả L1 và H2.
+\end{itemize}
+
+\begin{figure}[htbp]\centering
+\hinhve{huong3.png}
+\caption{Thời gian (trục ngang, thang log) và chênh chỉ số của L1 so với bản khoá (trục dọc), \textbf{truy vấn phát triển}. Chấm là trung bình 5 seed, vạch là khoảng nhỏ nhất--lớn nhất. Dải xám: ngưỡng ±0,002. Nét đứt: thời gian của S2}\label{fig:huong3}
+\end{figure}
+
+\section{Phép toán ma trận và xử lý văn bản (hướng 4, 5)}
+\begin{table}[htbp]\centering
+\caption{Cách thường và cách tối ưu của từng phép tính. Hai cách cho kết quả tương đương}\label{tab:pheptoan}
+\bangso{phep_toan}
+\end{table}
+
+Theo Bảng~\ref{tab:pheptoan}, gộp nhiều truy vấn thành một phép nhân ma trận nhanh hơn hàng chục lần, vì bộ xử lý đọc dữ liệu một lần cho mọi truy vấn. Một phần của hệ số này là chi phí Python khi cắt từng cột; nếu truy vấn đã ở dạng đặc, lợi ích còn 12 đến 26 lần.
+
+\textbf{CholeskyQR2} thay phép QR thông thường bằng hai lần phân tích Cholesky của ma trận nhỏ $Y^TY$. Trên ma trận 157.173 hàng của N9, nó làm cùng một SVD ngẫu nhiên nhanh hơn 5,4 lần (từ 15,07 xuống 2,79 giây). Nhược điểm là không ổn định khi các cột gần phụ thuộc nhau, vì $Y^TY$ bình phương số điều kiện. Hình~\ref{fig:chol} cho thấy Cholesky thất bại khi số điều kiện từ khoảng $10^9$. Cách xử lý là kiểm tra và quay về QR Householder.
+
+\begin{figure}[htbp]\centering
+\hinh[width=0.68\linewidth]{n10/n10_qr_dieu_kien.png}
+\caption{Mất trực giao của ba cách làm QR theo số điều kiện của khối (hai trục thang log). Vàng: một lần Cholesky; hồng: hai lần; xanh: hai lần, có quay về Householder. Dấu × là Cholesky thất bại. Trước đó đường hồng trùng đường xanh nên bị che}\label{fig:chol}
+\end{figure}
+
+\textbf{Feature hashing} thay từ điển bằng hàm băm \cite{weinberger2009}. Trên hai tập này nó không có lợi: từ điển chỉ chiếm 1--2 MiB và dựng ma trận không nhanh hơn đáng kể. Ở tập chính cần $2^{18}$ ô mới giữ được chất lượng của mọi phương pháp đã đo. Ở tập mở rộng, cũng với $2^{18}$ ô, T1 và T2 đạt nhưng L1 và H2 không đạt; mức cao hơn chưa đo. \textbf{Nhớ đệm stemming} thì có lợi: 11 lần ở riêng bước đó.
+
+\section{Dùng nhiều luồng (hướng 7)}
+\begin{table}[htbp]\centering
+\caption{Thời gian SVD theo số luồng BLAS, lượt đo thứ hai. $S_p$ là thời gian 1 luồng chia thời gian $p$ luồng; dưới 1 nghĩa là chậm đi}\label{tab:luong}
+\bangso{luong}
+\end{table}
+Bốn luồng hầu như không làm SVD nhanh hơn (Bảng~\ref{tab:luong}). Riêng S2 ở $k=800$, lượt đo thứ nhất cho hệ số 1,45 còn lượt thứ hai 1,01, nên không kết luận cho trường hợp này. Một phần lý do là phép nhân ma trận thưa của SciPy chỉ chạy một luồng. Phần còn lại, tái trực giao bằng phép nhân ma trận với vector, có thể bị giới hạn bởi tốc độ đọc bộ nhớ; đây là \emph{giả thuyết}, đề tài chưa đo băng thông bộ nhớ. Phép nhân ma trận đặc với ma trận đặc thì được lợi rõ, khoảng 2 lần ở bốn luồng và còn nhanh thêm ở tám luồng (Hình~\ref{fig:luong}). Ngược lại, với mọi SVD đã đo và với cả quy trình chấm, tám luồng chậm hơn bốn. Trong phép đo này, đổi thuật toán có lợi hơn thêm luồng. Phần GPU chưa đo chính thức nên không báo số.
+
+\begin{figure}[htbp]\centering
+\hinh{n4/n4_huong7_tang_toc.png}
+\caption{Hệ số tăng tốc theo số luồng BLAS, lượt đo thứ hai. Trái và giữa: SVD và chấm điểm ở hai tập; phải: các phép tính cơ bản. Nét đứt: tăng tốc lý tưởng}\label{fig:luong}
+\end{figure}
+
+\section{Gộp các tối ưu lại (N5)}
+\begin{table}[H]\centering
+\caption{Mã chấm chính thức so với các cấu hình gộp tối ưu, \textbf{truy vấn phát triển}. Thời gian gồm SVD và chấm mọi truy vấn. Toạ độ: bộ nhớ toạ độ tài liệu của L1. Hai cột cuối: L1, H2 có giữ trong ngưỡng 0,002 ở mọi seed không}\label{tab:n5}
+\bangso{n5}
+\end{table}
+Bảng~\ref{tab:n5} đo cả đường đi từ ma trận đến danh sách kết quả. Ở tập chính, phần lớn mức giảm đến từ một thay đổi đơn giản: chỉ tính $k=100$ thay vì tính 800 rồi cắt. Ở tập mở rộng, nơi $k=800$ là cần thiết, đổi thuật toán mới là phần quyết định. Thuật toán nhanh nhất phụ thuộc $k$: ARPACK ở $k=100$, Krylov khối ở $k=800$. Các cấu hình này được đo sau khi khoá và \emph{không} thay mã chấm: tập kiểm thử vẫn chấm bằng S2 và số thực 64 bit.
+
+\section{Tối ưu nào đáng dùng}
+Bảng~\ref{tab:tongket} gom lại các kết quả trên.
+\begin{table}[H]\centering\small
+\caption{Tổng kết các tối ưu}\label{tab:tongket}
+\begin{tabular}{>{\raggedright}p{0.32\linewidth}>{\raggedright}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.39\linewidth}}\toprule
+Tối ưu & Nên dùng? & Lý do\\\midrule
+Tái trực giao trong GKL & Bắt buộc & Thiếu nó kết quả sai mà không báo lỗi\\
+Ma trận thưa CSR & Bắt buộc & Nhỏ hơn hàng trăm lần\\
+Tính đúng $k$ cần dùng & Có & Lợi lớn nhất ở tập chính\\
+Gộp cột trùng & Có & Cùng kết quả, nhanh hơn hàng trăm lần khi dữ liệu có nhiều bản sao\\
+Chấm theo lô, chọn top 100 không sắp xếp hết & Có & Cùng kết quả, nhanh hơn 10 lần trở lên\\
+Toạ độ 8 bit & Có & Bộ nhớ giảm gần 8 lần, chỉ số gần như không đổi\\
+CholeskyQR2 & Có, kèm kiểm tra & Nhanh nhưng thất bại khi số điều kiện lớn\\
+Krylov khối, SVD ngẫu nhiên & Khi $k$ lớn & Đạt ở $k=800$, không đạt cho mọi phương pháp ở $k=100$\\
+Chiếu JL, lấy mẫu & Không & Giảm chất lượng hoặc không nhanh hơn\\
+Feature hashing & Không ở quy mô này & Từ điển vốn đã nhỏ; ở tập mở rộng $2^{18}$ ô vẫn chưa đủ cho L1, H2\\
+Thêm luồng BLAS cho SVD & Lợi ích nhỏ & 4 luồng gần như 1 luồng; 8 luồng chậm hơn 4\\\bottomrule
+\end{tabular}
+\end{table}

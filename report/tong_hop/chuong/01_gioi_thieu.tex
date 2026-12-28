@@ -1,0 +1,59 @@
+\chapter{Giới thiệu}
+\traloi{Đề tài hỏi: LSA gốc tìm bài báo tốt đến đâu, và cải tiến nó thế nào? BM25 là mốc so sánh và là thành phần để kết hợp. Có bốn câu hỏi nghiên cứu, tám giả thuyết, và mọi kết luận về chất lượng tìm kiếm dựa trên một tập truy vấn chỉ chấm một lần.}
+
+\section{Bài toán}
+Người dùng nhập một câu, ví dụ tiêu đề một bài báo. Hệ thống trả về danh sách bài báo xếp theo độ giống nội dung. Cách thông dụng là so khớp từ: bài chứa nhiều từ của câu truy vấn, nhất là từ hiếm, được xếp cao. Cách này gặp hai khó khăn mà Deerwester và cộng sự \cite{deerwester1990} đã nêu:
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Đồng nghĩa:} “tumour” và “cancer” nói về cùng một thứ nhưng là hai từ khác nhau, nên bài dùng từ kia bị bỏ sót.
+\item \textbf{Đa nghĩa:} “cell” trong sinh học khác “cell” trong pin mặt trời, nên bài không liên quan có thể lọt vào.
+\end{itemize}
+
+\textbf{Phân tích ngữ nghĩa tiềm ẩn} (Latent Semantic Analysis, LSA) xử lý bằng đại số tuyến tính. Nó xếp mọi tài liệu thành một ma trận, tìm một số ít hướng chính bằng SVD, rồi so sánh theo các hướng đó thay vì theo từng từ. Hai từ hay đi cùng những từ giống nhau sẽ nằm gần nhau, kể cả khi không bao giờ xuất hiện chung một bài.
+
+LSA có ba điểm cần xem lại, và mỗi điểm mở ra một hướng cải tiến:
+\begin{enumerate}\setlength\itemsep{1pt}
+\item \textbf{Ma trận đưa vào SVD.} LSA gốc dùng trọng số tf×idf. Đổi ma trận này thì kết quả đổi.
+\item \textbf{Thông tin bị bỏ.} Rút về $k$ chiều làm mất các từ hiếm, vốn là chỗ mạnh của so khớp từ. Kết hợp với BM25 có thể bù lại.
+\item \textbf{Chi phí.} SVD đầy đủ của ma trận hàng nghìn hàng và cột tốn nhiều phút và nhiều GB bộ nhớ. Cần thuật toán chỉ tính $k$ giá trị lớn nhất, mà vẫn đúng.
+\end{enumerate}
+
+\section{Câu hỏi và giả thuyết}
+\begin{description}\setlength\itemsep{1pt}
+\item[RQ1.] Số chiều $k$ ảnh hưởng thế nào đến sai số xấp xỉ và chất lượng tìm kiếm của LSA?
+\item[RQ2.] Trên tiêu đề kèm tóm tắt, LSA so với TF-IDF và BM25 thế nào? Có khác khi chỉ dùng tiêu đề không?
+\item[RQ3.] Kết hợp LSA với BM25 có tốt hơn BM25 riêng không?
+\item[RQ4.] Thuật toán SVD và tối ưu tính toán nào giảm thời gian, bộ nhớ mà giữ được độ chính xác?
+\end{description}
+
+Đề cương gọi các giả thuyết là H1 đến H4c. Các phương pháp kết hợp cũng tên là H1, H2, H3. Để khỏi nhầm, báo cáo này gọi giả thuyết là \textbf{GT}; tên \textbf{H1, H2, H3 chỉ dùng cho phương pháp}. Bảng~\ref{tab:gt} đối chiếu hai cách gọi.
+
+\begin{table}[htbp]\centering\small
+\caption{Các giả thuyết và tên tương ứng trong đề cương}\label{tab:gt}
+\begin{tabular}{llp{0.70\linewidth}}\toprule
+Báo cáo & Đề cương & Nội dung\\\midrule
+GT1 & H1 & Sai số xấp xỉ luôn giảm khi $k$ tăng, nhưng chất lượng tìm kiếm không nhất thiết tốt nhất ở cấu hình có sai số nhỏ nhất\\
+GT2a & H2a & BM25 tốt hơn TF-IDF ở nDCG@10\\
+GT2b & H2b & LSA thuần kém BM25 ở nDCG@10\\
+GT2c & H2c & (Bổ trợ) Khoảng cách giữa BM25 và LSA hẹp hơn khi có tóm tắt\\
+GT3 & H3 & Kết hợp tăng R@100 mà không làm nDCG@10 giảm quá 0,005\\
+GT4a & H4a & Thuật toán GKL cần tái trực giao mới cho kết quả đúng\\
+GT4b & H4b & Có cấu hình nhanh hơn SVD đặc ít nhất 10 lần mà nDCG@10 và R@100 không giảm quá 0,002\\
+GT4c & H4c & SVD không gộp và gộp có trọng số cho cùng giá trị kỳ dị (lệch tương đối dưới $10^{-10}$), bản gộp nhanh hơn ít nhất 10 lần\\\bottomrule
+\end{tabular}
+\end{table}
+
+Các giả thuyết được viết sau khi xem kết quả thăm dò trên dữ liệu chỉ có tiêu đề, nhưng trước khi đo trên dữ liệu có tóm tắt. Vì vậy kết luận chính thức chỉ dựa trên tập truy vấn kiểm thử chưa từng dùng.
+
+\section{Đóng góp}
+Đề tài đóng góp ba điểm:
+\begin{enumerate}\setlength\itemsep{1pt}
+\item Đánh giá có kiểm soát LSA, BM25 và cách kết hợp, gồm ảnh hưởng của việc thêm tóm tắt.
+\item Cài đặt và phân tích ổn định số của các thuật toán SVD rút gọn trên ma trận văn bản thật.
+\item Định lượng từng tối ưu tính toán, kể cả những tối ưu không hiệu quả.
+\end{enumerate}
+Đề tài không đề xuất thuật toán mới và không tuyên bố là nghiên cứu đầu tiên về chủ đề này. Phân tích tương ứng, dùng ở hướng cải tiến thứ nhất, là phương pháp đã công bố \cite{qi2024}.
+
+\section{Phạm vi và cách đọc báo cáo}
+Đối tượng là tiêu đề và tóm tắt bài báo, chủ yếu tiếng Anh. Mọi phương pháp dùng mô hình túi từ: giữ số lần xuất hiện, bỏ thứ tự. Đề tài không huấn luyện mô hình ngôn ngữ và không dùng toàn văn.
+
+Số trong báo cáo thuộc ba loại, luôn được ghi rõ. Số \textbf{kiểm thử} là số chính thức, chấm một lần (Chương 6, 8, 9). Số \textbf{phát triển} đo trên truy vấn dùng để chọn tham số, chỉ mô tả. Số \textbf{đo tính toán} (Chương 7) là thời gian, sai số, bộ nhớ; máy có thể nhanh chậm khác nhau giữa các \emph{lượt đo}, nên chỉ so trong cùng một lượt.

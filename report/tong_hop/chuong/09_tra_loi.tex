@@ -1,0 +1,32 @@
+\chapter{Trả lời câu hỏi nghiên cứu}
+\traloi{Hai giả thuyết về chất lượng tìm kiếm được xác nhận trên tập kiểm thử (GT2a, GT3), một được xác nhận một phần (GT2b). Ba giả thuyết về tính toán số đúng trong phạm vi đã đo. GT1 và GT2c chỉ được mô tả. Bảng~\ref{tab:traloi} ghi đủ.}
+
+\section{RQ1: số chiều $k$, sai số và chất lượng}
+\textbf{Tăng $k$ luôn làm xấp xỉ chính xác hơn, nhưng không luôn làm tìm kiếm tốt hơn.} Trên truy vấn phát triển, R@100 của LSA ở tập chính tốt nhất tại $k=100$, nơi sai số lớn nhất trong lưới. Nhưng không phải lúc nào cũng vậy: nDCG@10 ở tập mở rộng tốt nhất tại $k=800$. Nên chọn $k$ bằng chất lượng tìm kiếm. Câu trả lời này chưa kiểm trên tập kiểm thử, vì ở đó mỗi phương pháp chỉ có một cấu hình.
+
+\section{RQ2: LSA so với TF-IDF và BM25}
+\textbf{So với TF-IDF} (mô tả), LSA có nDCG@10 trung bình cao hơn ở tập chính (0,1971 so với 0,1823), thấp hơn ở tập mở rộng (0,1050 so với 0,1092), và R@100 cao hơn ở cả hai tập (0,1800 so với 0,1179; 0,1294 so với 0,1095). \textbf{So với BM25,} mốc mạnh hơn TF-IDF: ở mười kết quả đầu, LSA gốc kém BM25 tại tập mở rộng (với $k\le800$); tại tập chính chưa đủ bằng chứng. Trong 100 kết quả đầu, LSA có số trung bình cao hơn BM25 ở cả hai tập (mô tả). Khi thêm tóm tắt, LSA khá lên so với BM25: về nDCG@10, khoảng cách hẹp lại rõ ở tập mở rộng, còn ở tập chính kết luận phụ thuộc cách chọn $k$ (chưa rõ với $k$ đã khoá, rõ khi cố định $k=100$); về R@100, LSA đi từ gần ngang BM25 lên cao hơn hẳn.
+
+\section{RQ3: kết hợp LSA với BM25}
+\textbf{Có ích, nếu mục tiêu là tìm được nhiều bài liên quan hơn trong top 100.} R@100 tăng +0,0373 và +0,0261 so với BM25, được xác nhận ở cả hai tập, và nDCG@10 không giảm quá 0,005. Chưa đủ bằng chứng rằng ghép với BM25 tốt hơn ghép với TF-IDF. Nếu chỉ cần R@100 ở tập chính, LSA riêng còn cao hơn bản kết hợp.
+
+\section{RQ4: thuật toán SVD và tối ưu tính toán}
+\textbf{Golub--Kahan--Lanczos có tái trực giao, tính đúng số chiều cần dùng}, cho cùng kết quả với SVD đặc và nhanh hơn 36 lần ở tập chính với $k=100$. Trên dữ liệu có nhiều bản sao, gộp có trọng số nhanh hơn 175 đến 339 lần mà không đổi giá trị kỳ dị quá mức làm tròn. ARPACK nhanh hơn nữa với cùng độ chính xác. Krylov khối là xấp xỉ: ở $k=800$ (tập mở rộng) nó nhanh nhất và giữ được chất lượng trong ngưỡng, ở $k=100$ (tập chính) thì không giữ được cho L1. Chiếu ngẫu nhiên JL, lấy mẫu, feature hashing và thêm luồng cho SVD không đáng dùng ở quy mô này.
+
+\begin{table}[H]\centering
+\caption{Trả lời từng giả thuyết. “Kiểm định”: cặp chính, tập kiểm thử, $p$ sau Holm. “Mô tả”: không kết luận đạt hay không}\label{tab:traloi}
+\bangso{gia_thuyet}
+\end{table}
+
+\section{LSA và các cải tiến: được gì, mất gì}
+Bảng~\ref{tab:duocmat} đặt chất lượng cạnh chi phí.
+\begin{table}[H]\centering
+\caption{Được và mất. Chất lượng: tập kiểm thử. Thời gian SVD: một lượt đo khi quét tham số, mã chính thức luôn tính 800 chiều rồi cắt. Bộ nhớ: các mảng số thực 64 bit cần khi tìm kiếm}\label{tab:duocmat}
+\bangso{duoc_mat}
+\end{table}
+\begin{enumerate}\setlength\itemsep{1pt}
+\item \textbf{LSA gốc} đổi thời gian SVD và bộ nhớ lấy độ phủ. Nó không thay được BM25 ở đầu danh sách tại tập mở rộng.
+\item \textbf{Đổi ma trận (CA)} cho chênh trung bình lớn nhất ở R@100, cùng cỡ bộ nhớ với LSA ở cùng $k$. Đây là phần bổ trợ, cần người chấm.
+\item \textbf{Kết hợp với BM25} giữ được chất lượng đầu danh sách của BM25 và thêm độ phủ. Đây là kết quả chính được xác nhận.
+\item \textbf{Cải tiến tính toán} trong các cấu hình gộp đã đo giữ chỉ số trong ngưỡng 0,002, trừ một seed của Krylov khối (L1, tập chính, $k=100$), và làm cho ba điều trên chạy được trên một laptop.
+\end{enumerate}

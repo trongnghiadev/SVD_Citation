@@ -1,0 +1,19 @@
+\begin{tabular}{lllrrr}
+\toprule
+Phép tính & Cách thường & Cách tối ưu & Thường (ms) & Tối ưu (ms) & Lần \\
+\midrule
+Chấm 500 truy vấn, $k=100$ (chính) & từng câu & cả lô & 1.508 & 15,0 & 100,5 \\
+Chấm 1.000 truy vấn, $k=800$ (mở rộng) & từng câu & cả lô & 16.398 & 252 & 64,9 \\
+Chấm 1.000 truy vấn, $k=100$ (mở rộng) & từng câu & cả lô & 2.532 & 52,3 & 48,4 \\
+\midrule
+Lấy top 100 (chính) & sắp xếp đủ & argpartition & 282 & 27,3 & 10,3 \\
+Lấy top 100 (mở rộng) & sắp xếp đủ & argpartition & 1.330 & 89,6 & 14,8 \\
+\midrule
+QR khối 120 cột (chính) & Householder & CholeskyQR2 & 121 & 42,7 & 2,8 \\
+QR khối 120 cột (mở rộng) & Householder & CholeskyQR2 & 298 & 58,0 & 5,1 \\
+QR khối 820 cột (mở rộng) & Householder & CholeskyQR2 & 1.928 & 1.062 & 1,8 \\
+\midrule
+Stemming toàn kho (chính) & từng từ & nhớ đệm & 5.451 & 492 & 11,1 \\
+Stemming toàn kho (mở rộng) & từng từ & nhớ đệm & 12.783 & 1.109 & 11,5 \\
+\bottomrule
+\end{tabular}

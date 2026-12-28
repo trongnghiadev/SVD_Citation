@@ -1,0 +1,14 @@
+\begin{tabular}{lrr}
+\toprule
+Biểu diễn (MiB) & Tập chính & Tập mở rộng \\
+\midrule
+Ma trận tf×idf, đặc, float64 & 470 & 1.837 \\
+Ma trận tf×idf, CSR, float64, chỉ số int64 & 4,9 & 11,1 \\
+Ma trận tf×idf, CSR, float64, chỉ số int32 & 3,6 & 8,3 \\
+Ma trận tf×idf, CSR, float32, chỉ số int32 & 2,4 & 5,6 \\
+\midrule
+Toạ độ tài liệu của L1, float64 & 4,19 & 71,27 \\
+Toạ độ tài liệu của L1, float32 & 2,10 & 35,64 \\
+Toạ độ tài liệu của L1, int8 kèm thang & 0,55 & 8,95 \\
+\bottomrule
+\end{tabular}

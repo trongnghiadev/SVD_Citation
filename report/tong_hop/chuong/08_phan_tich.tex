@@ -1,0 +1,84 @@
+\chapter{Phân tích lỗi, chiều ẩn, chấm tay và demo}
+\traloi{Kết hợp thắng BM25 ở nhiều truy vấn, không chỉ ở vài ca lớn. Các chiều đầu của LSA là lĩnh vực khoa học; các chiều đầu của CA là ngôn ngữ. Chấm tay sáu câu truy vấn chỉ là bằng chứng bổ sung, với độ nhất quán giữa các lần chấm không ổn định.}
+
+Mục~\ref{sec:thangthua} đến \ref{sec:duc} dùng điểm từng truy vấn của tập kiểm thử, không chấm lại và không đổi tham số. Tất cả là \textbf{mô tả}, làm sau khi đã biết kết quả.
+
+\section{Thắng, thua ở bao nhiêu truy vấn}\label{sec:thangthua}
+\begin{table}[htbp]\centering
+\caption{Số truy vấn kiểm thử mà phương pháp thứ nhất thắng, hoà, thua phương pháp thứ hai. TB: chênh trung bình trong nhóm đó}\label{tab:thangthua}
+\bangso{thang_thua}
+\end{table}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{H2 so với BM25} (Bảng~\ref{tab:thangthua}). Theo R@100, số thắng gấp hơn hai lần số thua ở cả hai tập, và trung bình mỗi lần thắng lớn hơn mỗi lần thua. Theo nDCG@10, lợi thế nhỏ hơn nhiều.
+\item \textbf{L1 so với BM25.} Hai chỉ số cho hai câu trả lời: LSA thắng nhiều hơn thua về R@100, thua nhiều hơn thắng về nDCG@10.
+\item \textbf{CA1 so với L1.} CA thắng nhiều hơn, nhưng vẫn thua ở 178 trên 500 và 299 trên 1.000 truy vấn theo R@100.
+\end{itemize}
+
+\section{Truy vấn nào được lợi}
+Truy vấn được chia ba nhóm theo từng đặc điểm (Hình~\ref{fig:nhom}). Về R@100, H2 hơn BM25 ở mọi nhóm của mọi đặc điểm đã xét, nên lợi ích không chỉ nằm ở một loại truy vấn. Đặc điểm rõ nhất, cùng chiều ở hai tập, là \emph{số từ chung} giữa truy vấn và bài liên quan: càng nhiều từ chung, phần R@100 mà H2 cộng thêm càng lớn. Quan hệ này yếu; tương quan hạng có trị tuyệt đối không quá 0,24.
+
+Điều đó nghe ngược với kỳ vọng “LSA giúp khi thiếu từ chung”. Cần phân biệt chênh tuyệt đối và tỉ số. Khi thiếu từ chung, mọi phương pháp đều thấp, nên chênh tuyệt đối nhỏ theo. Xếp ba nhóm từ nhiều đến ít từ chung, tỉ số R@100 như sau:
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{H2 so với BM25} không có chiều chung ở hai tập: tập chính tăng (1,28; 1,31; 1,35), tập mở rộng giảm (1,25; 1,21; 1,19).
+\item \textbf{L1 so với BM25} lớn nhất ở nhóm ít từ chung nhất tại cả hai tập, nhưng chỉ tăng đều ở tập chính (1,39; 1,47; 1,65), không đều ở tập mở rộng (1,14; 1,10; 1,31).
+\end{itemize}
+Vậy số liệu chỉ gợi ý rằng LSA riêng giúp tương đối nhiều hơn khi thiếu từ chung; điều đó chưa thấy ở bản kết hợp.
+
+\begin{figure}[htbp]\centering
+\hinhve{nhom_truy_van.png}
+\caption{Chênh R@100 theo ba nhóm truy vấn, tập kiểm thử. Chấm là trung bình của nhóm, vạch là CI 95\% theo cụm tạp chí, đường ngang là 0. Ba cột: tỉ lệ bài liên quan không có từ chung với truy vấn, độ hiếm trung bình (idf) của từ trong truy vấn, số từ của truy vấn}\label{fig:nhom}
+\end{figure}
+
+\section{Tiêu đề tiếng Đức}\label{sec:duc}
+Nhiều ca LSA thắng lớn là tiêu đề tiếng Đức. Nhóm này được lập sau khi thấy kết quả, nên Bảng~\ref{tab:duc} không dùng để đổi kết luận nào.
+\begin{table}[H]\centering
+\caption{R@100 ở nhóm tiêu đề tiếng Đức và phần còn lại, tập kiểm thử. Nhóm quá nhỏ nên không kèm CI}\label{tab:duc}
+\bangso{tieng_duc}
+\end{table}
+Ở tập mở rộng, 18 truy vấn này (1,8\%) đóng góp khoảng 31\% mức tăng R@100 của LSA so với BM25. Bỏ chúng ra, LSA vẫn hơn +0,0122 với CI trên 0. Điều LSA nhận ra ở đây có thể là \emph{ngôn ngữ} chứ không phải chủ đề: các bài tiếng Đức dùng chung nhóm từ và tập trung ở vài tạp chí. CA1 không giữ được mức tăng này. H2 ít phụ thuộc vào nhóm đó hơn.
+
+\section{Các chiều ẩn nói gì}\label{sec:chieu}
+\begin{table}[htbp]\centering
+\caption{Năm từ gốc có trọng số lớn nhất ở hai đầu của năm chiều đầu, tập chính. Cột “10 từ”: phần trọng số (bình phương) do mười từ mạnh nhất chiếm. Dấu của mỗi chiều là tuỳ ý. Từ gốc là đầu ra của bộ stemming nên có thể bị cụt đuôi}\label{tab:chieu}
+\bangso{chieu}
+\end{table}
+Bảng~\ref{tab:chieu} liệt kê các từ mạnh nhất. \textbf{LSA:} chiều 1 có mọi từ cùng dấu, là hướng chung của cả kho. Chiều 2 tách y sinh khỏi vật lý; các chiều sau tách tiếp phương pháp tính toán, vật liệu, hoá sinh. Từ chiều 10 trở đi khó đặt tên. Nên coi chúng là hướng toán học, không phải “chủ đề”.
+
+\textbf{CA:} các chiều đầu là ngôn ngữ. CA chia cho căn của tổng hàng và tổng cột, nên một nhóm nhỏ bài dùng chung từ hiếm được đẩy lên thành trục mạnh. Ở tập mở rộng, có chiều mà mười từ chiếm tới 86\% trọng số.
+
+Hình~\ref{fig:pho} cho thấy phổ giá trị kỳ dị giảm nhanh ở vài chiều đầu rồi rất chậm, không có điểm gãy. Phổ vì vậy không chỉ ra một $k$ tự nhiên, và cũng là lý do SVD ngẫu nhiên gặp khó ở Chương~\ref{ch:so}.
+\begin{figure}[htbp]\centering
+\hinh[width=0.94\linewidth]{phan_tich/pho_gia_tri_ky_di.png}
+\caption{Trái: 800 giá trị kỳ dị đầu của ma trận tf×idf. Giữa: của ma trận CA. Hai trục tung khác nhau nên không so $\sigma$ giữa hai hình. Phải: sai số tương đối của LSA khi giữ $k$ chiều. Nét liền: tập chính; nét đứt: tập mở rộng}\label{fig:pho}
+\end{figure}
+
+\section{Chấm tay}\label{sec:chamtay}
+Nhãn cùng tạp chí là nhãn thay thế, nên đề tài có thêm một lần chấm nhỏ bằng người. Sáu câu truy vấn ngắn được viết trước. Mười kết quả đầu của T2, L1 và H2 trên tập mở rộng được gộp lại, xáo trộn và ẩn tên phương pháp: 103 cặp truy vấn--bài. Thang điểm: 2 rất liên quan (9 cặp), 1 liên quan một phần (40), 0 không liên quan (54).
+
+\begin{table}[H]\centering
+\caption{Kết quả chấm tay. nDCG@10 dùng nhãn ba mức; P@10 tính nhãn từ 1 trở lên}\label{tab:chamtay}
+\bangso{cham_tay}
+\end{table}
+\begin{table}[H]\centering
+\caption{Độ nhất quán giữa ba lần chấm của cùng một người trên cùng 30 cặp. $\kappa=1$ là trùng hoàn toàn, 0 là như ngẫu nhiên}\label{tab:kappa}
+\bangso{kappa}
+\end{table}
+
+Theo Bảng~\ref{tab:chamtay}, H2 có nDCG@10 trung bình cao nhất (0,655), T2 và L1 gần như bằng nhau (0,607); theo P@10 thì L1 cao nhất. Thứ tự đổi theo từng câu, và phải đọc với nhiều dè dặt:
+\begin{itemize}\setlength\itemsep{1pt}
+\item Chỉ có sáu truy vấn, nên không kiểm định.
+\item \textbf{Sai lệch so với giao thức:} ở lần 1, mỗi cặp đã có sẵn một nhãn đề xuất, soạn từ câu truy vấn, tiêu đề và tóm tắt, không biết phương pháp nào trả về bài đó; người chấm xem lại rồi giữ nguyên cả 103 nhãn. Ở lần 2, người chấm tự gán, không có gợi ý, khoảng một giờ sau, có thêm bản dịch tiếng Việt. Lần 3 làm cùng ngày, \emph{khi đã biết kết quả của lần 2}. Các lần chấm lại vì vậy không cách ít nhất năm ngày như dự kiến.
+\item \textbf{Độ nhất quán không ổn định} (Bảng~\ref{tab:kappa}): $\kappa$ là 0,266; 0,745 và 0,248 tuỳ cặp lần chấm. Ba lần đều do \emph{cùng một người}, nên $\kappa$ ở đây là độ nhất quán của một người, không phải đồng thuận giữa nhiều người. $\kappa$ giữa lần 1 và 2 còn phản ánh khác biệt giữa nhãn đề xuất và cách người chấm tự áp thang; 0,745 có thể cao hơn thực tế vì lần 3 không độc lập với lần 2. Ranh giới giữa “không liên quan” và “liên quan một phần” không rõ.
+\item \textbf{CA1 và CA2 không được chấm tay.} Lợi ích của CA chưa có bằng chứng từ người chấm.
+\end{itemize}
+
+\section{Demo}
+Demo cho nhập một câu và xem kết quả của BM25, LSA, BM25 + LSA và BM25 + CA cạnh nhau, trên 11.677 bài của tập mở rộng, với đúng cấu hình đã khoá. Mỗi lần tìm mất 27 đến 65 mili giây. Lệnh mở mất 8,7 giây (từ 8,1 đến 8,9) khi dữ liệu đã nằm trong bộ đệm của máy. Demo chạy được khi không có mạng nếu đã có sẵn image Docker. Mười kết quả đầu của ba phương pháp T2, L1, H2 trùng danh sách đã dùng khi chấm tay ở cả sáu câu.
+
+Ba câu dưới đây được \emph{chọn sau khi xem kết quả} để minh hoạ ba tình huống. Chúng không phải bằng chứng.
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{LSA giúp: “heart attack treatment”.} BM25 chỉ có 3 bài liên quan trong mười kết quả đầu, vì nó đặt trọng số cao nhất vào từ “attack”, vốn cũng có trong bài về đột quỵ và đau đầu. LSA nghiêng về “heart” và có 7 bài, nhưng cả 7 chỉ ở mức liên quan một phần; bài rất liên quan duy nhất nằm ở hạng 3 của BM25.
+\item \textbf{BM25 tốt hơn: “superconductivity in copper oxides”.} Câu gồm thuật ngữ chính xác. BM25 có 6 bài, LSA có 5 và xếp kém hơn (nDCG@10 0,773 so với 0,586).
+\item \textbf{LSA sai: “malaria vaccine”.} Chỉ 12 bài trong kho có từ “malaria”. Không gian 800 chiều hầu như không giữ từ này: vector của nó chỉ còn dài 0,144 sau khi chiếu, so với 1 lúc đầu. LSA trả về các bài về vắc-xin nói chung, chỉ 1 bài về sốt rét, trong khi BM25 có 7.
+\end{itemize}
+Ca cuối cho thấy cái giá của việc giảm chiều: từ hiếm của câu truy vấn có thể gần như biến mất. Kết hợp không tự sửa được điều này: H2 cũng chỉ có 2 bài về sốt rét ở câu này. Cách đếm ở đây chỉ xét vế “sốt rét”; cả kho chỉ có hai bài nói về cả sốt rét lẫn vắc-xin, và H2 đặt đúng hai bài đó ở hạng 1 và 2.

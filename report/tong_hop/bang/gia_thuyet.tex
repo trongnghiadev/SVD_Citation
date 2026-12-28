@@ -1,0 +1,16 @@
+\begin{tabular}{l>{\raggedright}p{0.25\linewidth}>{\raggedright}p{0.53\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}}
+\toprule
+ & Trả lời & Số chính & Mức bằng chứng \\
+\midrule
+GT1 & Được số liệu phát triển ủng hộ, tuỳ chỉ số và tập; chưa kiểm trên tập kiểm thử & Sai số khi $k$ từ 100 lên 800: chính 0,9221 xuống 0,6979; mở rộng 0,9399 xuống 0,7783. L1, $k=100$ trừ $k=800$: R@100 chính +0,0434 [+0,0305; +0,0577]; nDCG@10 mở rộng −0,0166 [−0,0259; −0,0076] & Mô tả, phát triển \\
+\midrule
+GT2a & \textbf{Được xác nhận} ở cả hai tập & T2 − T1, nDCG@10: chính +0,0191 [+0,0073; +0,0312], $p$ Holm 0,0111; mở rộng +0,0092 [+0,0028; +0,0156], $p$ Holm 0,0128 & Kiểm định \\
+GT2b & \textbf{Một phần}: đạt ở tập mở rộng (với $k\le800$), chưa đủ bằng chứng ở tập chính & T2 − L1, nDCG@10: chính +0,0044 [−0,0088; +0,0173], $p$ Holm 0,5320; mở rộng +0,0134 [+0,0047; +0,0221], $p$ Holm 0,0084 & Kiểm định \\
+GT2c & Bổ trợ, không kết luận đạt hay không. nDCG@10: hẹp lại ở tập mở rộng; ở tập chính phụ thuộc cách chọn $k$. R@100: LSA vượt lên trên BM25, không phải hẹp lại & Mức giảm của T2 − L1 về nDCG@10 khi thêm tóm tắt. $k$ đã khoá: chính +0,0111 [−0,0067; +0,0285]; mở rộng +0,0187 [+0,0095; +0,0281]. Cố định $k=100$: chính +0,0546 [+0,0325; +0,0773]; mở rộng +0,0295 [+0,0170; +0,0423]. Chỉ có tiêu đề thì $k$ đã khoá là 800, biên lưới, ở cả hai tập & Mô tả, kiểm thử \\
+GT3 & \textbf{Được xác nhận} ở cả hai tập, so với BM25 riêng & H2 − T2, R@100: chính +0,0373 [+0,0281; +0,0468], $p$ Holm 0,0004; mở rộng +0,0261 [+0,0210; +0,0316], $p$ Holm 0,0004. Cận dưới CI của nDCG@10: chính +0,0070; mở rộng −0,0031 (ngưỡng −0,005) & Kiểm định \\
+\midrule
+GT4a & \textbf{Đúng} trong phép đo & 1.000 bước: không tái trực giao tìm đúng 2/100 giá trị; có tái trực giao 100/100 & Kiểm tra số học \\
+GT4b & \textbf{Đúng} ở tập chính, $k=100$; ở tập mở rộng không có mốc để kiểm & S2 4,27 giây so với SVD đặc 153 giây (36 lần); chỉ số trùng tới 4 chữ số & Mô tả, phát triển \\
+GT4c & \textbf{Đúng} trong phép đo & Lệch $\sigma$ lớn nhất $4{,}7\cdot10^{-14}$ (ngưỡng $10^{-10}$); nhanh hơn 175 lần ($k=100$) và 339 lần ($k=10$) & Kiểm tra số học \\
+\bottomrule
+\end{tabular}

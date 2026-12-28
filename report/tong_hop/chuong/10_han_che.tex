@@ -1,0 +1,28 @@
+\chapter{Hạn chế}
+\traloi{Hạn chế lớn nhất là nhãn: “cùng tạp chí” không phải “cùng chủ đề”. Tiếp theo là hai tập không độc lập và nhiều tham số nằm ở biên lưới.}
+
+\section{Dữ liệu và nhãn}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Nhãn thay thế.} Hai bài cùng chủ đề ở hai tạp chí bị tính là không liên quan. Phương pháp nhận ra nét riêng của tạp chí, kể cả ngôn ngữ, có thể được thưởng. Mọi kết luận về chất lượng gắn với nhãn này.
+\item \textbf{Hai tập không độc lập.} Kho có 4.631 bài chung, cả 71 tạp chí của tập chính đều nằm trong tập mở rộng.
+\item \textbf{Truy vấn là tiêu đề bài báo}, dài và đúng thuật ngữ hơn câu người dùng thường gõ.
+\item \textbf{Chọn mẫu theo tóm tắt.} Chỉ khoảng một nửa số bài có tóm tắt; các tạp chí không cung cấp tóm tắt bị loại.
+\end{itemize}
+
+\section{Đánh giá}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Biên lưới.} $\alpha=0{,}5$ của H1, H2, CA2 là biên trên. L1 ở tập mở rộng nằm ở $k=800$, nên cặp T2 − L1 (và cả CA1 − L1) ở đó có thể bất lợi cho LSA. Kết luận chỉ nói về $k\le800$.
+\item \textbf{Thiếu độ nhạy theo $k$ trên tập kiểm thử.} Đề cương dự kiến báo T2 − L1 ở mọi $k$ trên tập kiểm thử, nhưng mã chấm chỉ ghi cấu hình đã khoá. Độ nhạy theo $k$ chỉ có trên truy vấn phát triển. Tập kiểm thử không được chấm lại.
+\item \textbf{Tập chính chỉ có 71 tạp chí}, nên khoảng tin cậy rộng và khó phân biệt các chênh nhỏ.
+\item \textbf{CA không có người chấm tay}, và CA1 đổi cả gói nên không biết phần nào có công.
+\item \textbf{Chấm tay} chỉ có sáu truy vấn, do một người chấm từ nhãn đề xuất có sẵn, không đúng giao thức ban đầu, và độ nhất quán giữa các lần không ổn định.
+\item \textbf{Thời điểm viết giả thuyết.} Các giả thuyết được viết sau khi xem số thăm dò trên dữ liệu chỉ có tiêu đề, nhưng trước khi có số nào trên dữ liệu có tóm tắt.
+\item \textbf{Phân tích lỗi} làm sau khi có kết quả; các quan hệ tìm thấy đều yếu.
+\end{itemize}
+
+\section{Tính toán số}
+\begin{itemize}\setlength\itemsep{1pt}
+\item Đo trên một laptop. SVD đặc và vài cấu hình chỉ chạy một lần. Các lượt đo khác nhau có thể lệch đáng kể.
+\item SVD đặc không chạy được ở tập mở rộng, nên GT4b chưa kiểm được ở đó. Ở tập này, độ đúng của S2 dựa trên phần dư và đối chiếu với ARPACK.
+\item Đẳng thức gộp cột chỉ được kiểm bằng số. Phần GPU chưa đo chính thức.
+\end{itemize}

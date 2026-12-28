@@ -1,0 +1,15 @@
+\begin{tabular}{llrrcc}
+\toprule
+Tập & Cấu hình & SVD và chấm (giây) & Toạ độ (MiB) & L1 & H2 \\
+\midrule
+Chính & Mã chấm chính thức: S2, $k=800$ rồi cắt & 139 & 4,19 & mốc & mốc \\
+ & S2 đúng $k$, nén int8 & 3,59 & 0,55 & đạt & đạt \\
+ & S4 (ARPACK), nén int8 & 1,22 & 0,55 & đạt & đạt \\
+ & S6, nén int8 & 1,30 & 0,55 & không & đạt \\
+\midrule
+Mở rộng & Mã chấm chính thức: S2, $k=800$ rồi cắt & 258 & 71,27 & mốc & mốc \\
+ & S2 đúng $k$, nén int8 & 258 & 8,95 & đạt & đạt \\
+ & S4 (ARPACK), nén int8 & 157 & 8,95 & đạt & đạt \\
+ & S6, nén int8 & 19,5 & 8,95 & đạt & đạt \\
+\bottomrule
+\end{tabular}

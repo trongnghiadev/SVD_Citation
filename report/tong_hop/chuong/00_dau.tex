@@ -1,0 +1,45 @@
+\begin{titlepage}
+\centering
+{\large TRƯỜNG ĐẠI HỌC NGOẠI NGỮ -- TIN HỌC\\THÀNH PHỐ HỒ CHÍ MINH (HUFLIT)\par}
+\vspace{2.2cm}
+{\large BÁO CÁO CUỐI HỌC PHẦN\par}
+\vspace{0.3cm}
+{\large Khám phá tri thức và Khai thác dữ liệu (IT252KLDD)\par}
+\vspace{1.8cm}
+{\LARGE\bfseries\setstretch{1.25} KẾT HỢP PHÂN TÍCH NGỮ NGHĨA TIỀM ẨN (LSA) VÀ BM25 VỚI CÁC PHƯƠNG PHÁP TÍNH TOÁN SỐ TRONG TÌM KIẾM TÀI LIỆU KHOA HỌC TƯƠNG TỰ CÂU TRUY VẤN\par}
+\vspace{0.7cm}
+{\itshape Combining Latent Semantic Analysis and BM25 with Numerical Computing Methods for Retrieving Scientific Documents Similar to a Query\par}
+\vspace{2.2cm}
+\begin{tabular}{ll}
+Giảng viên: & PGS. TS. Trần Mạnh Hà\\[6pt]
+Nhóm thực hiện: & Mai Văn Trọng Nghĩa -- MIT26206\\
+ & Lê Huỳnh Thanh Ngân -- MIT26205
+\end{tabular}
+\vfill
+{\large Tháng 12 năm 2026\par}
+\end{titlepage}
+\pagenumbering{roman}
+
+\chapter*{Tóm tắt}
+\addcontentsline{toc}{chapter}{Tóm tắt}
+
+Tìm kiếm theo từ khoá bỏ sót tài liệu cùng nội dung nhưng dùng từ khác. Phân tích ngữ nghĩa tiềm ẩn (LSA) xử lý điều đó bằng cách tính phân tích giá trị kỳ dị (SVD) của ma trận từ--tài liệu rồi so sánh trong không gian ít chiều. Đề tài bắt đầu từ LSA gốc, đo điểm mạnh và điểm yếu của nó so với BM25, rồi xét ba hướng cải tiến: đổi ma trận trước khi tính SVD (phân tích tương ứng, một phương pháp đã công bố), kết hợp điểm với BM25, và tính SVD nhanh, đúng, ít bộ nhớ.
+
+Dữ liệu lấy từ bộ GIANT (103 GB) cộng tóm tắt từ OpenAlex và Crossref. Hai tập có 6.496 và 13.677 bài. Truy vấn là tiêu đề bài báo. Một bài được coi là liên quan khi cùng tạp chí với truy vấn; đây là nhãn thay thế. Tham số được chọn trên truy vấn phát triển, khoá lại, rồi tập kiểm thử được chấm đúng một lần.
+
+Kết quả trên tập kiểm thử:
+\begin{itemize}\setlength\itemsep{1pt}
+\item BM25 hơn TF-IDF về nDCG@10 ở cả hai tập.
+\item LSA gốc kém BM25 về nDCG@10 ở tập mở rộng (chỉ xét $k\le800$); ở tập chính chưa đủ bằng chứng. Về R@100, số trung bình của LSA lại cao hơn BM25 ở cả hai tập.
+\item Kết hợp BM25 với LSA tăng R@100 so với BM25 ở cả hai tập (0,1228 lên 0,1601 và 0,1121 lên 0,1381) mà nDCG@10 không giảm quá ngưỡng cho phép. Chưa đủ bằng chứng rằng dùng BM25 tốt hơn dùng TF-IDF trong cấu hình kết hợp.
+\item Hai so sánh bổ trợ với phân tích tương ứng đều đạt ở cả hai tập.
+\end{itemize}
+
+Về tính toán số, thuật toán Golub--Kahan--Lanczos cần tái trực giao: thiếu bước này, sau 1.000 bước chỉ còn 2 trong 100 giá trị kỳ dị đầu là đúng. Có tái trực giao, nó nhanh hơn SVD đặc 36 lần ở tập chính với $k=100$, sai số cỡ độ chính xác máy. Khi mỗi dòng dữ liệu là một tài liệu, gộp các tài liệu trùng (từ 232 triệu còn 157.173) cho cùng giá trị kỳ dị và nhanh hơn 175 lần. Có những tối ưu không hiệu quả: phép chiếu ngẫu nhiên làm giảm chất lượng, và dùng bốn luồng BLAS thay một luồng hầu như không làm SVD nhanh hơn.
+
+\medskip
+\noindent\textbf{Từ khoá:} phân tích ngữ nghĩa tiềm ẩn, BM25, SVD rút gọn, Lanczos, phân tích tương ứng, truy hồi thông tin.
+
+{\setstretch{0.98}\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\pagenumbering{arabic}

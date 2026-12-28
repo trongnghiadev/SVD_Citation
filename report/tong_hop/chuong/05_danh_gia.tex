@@ -1,0 +1,50 @@
+\chapter{Thiết kế đánh giá}
+\traloi{Chọn tham số trên truy vấn phát triển, khoá lại, rồi chấm tập kiểm thử đúng một lần. Kết luận dựa trên bốn cặp so sánh chính và hai cặp bổ trợ, đã ghi trước; khoảng tin cậy và kiểm định lấy tạp chí làm đơn vị.}
+
+\section{Hai phần truy vấn và khoá cấu hình}
+Nếu chọn tham số và báo kết quả trên cùng truy vấn, kết quả sẽ lạc quan. Vì vậy mọi lựa chọn làm trên truy vấn phát triển. Quy tắc chọn được viết trước:
+\begin{itemize}\setlength\itemsep{1pt}
+\item T2, L1, L2, CA1, T3: tham số có nDCG@10 cao nhất.
+\item H1, H2, H3, CA2: cấu hình có \emph{R@100 cao nhất} trong các cấu hình có nDCG@10 không thấp hơn phương pháp khớp từ tương ứng quá 0,002.
+\end{itemize}
+Lưới gồm $k\in\{100;200;300;500;800\}$, $\alpha\in\{0;0{,}1;\dots;0{,}5\}$ và 20 cặp $(k_1,b)$. Sau khi chọn, tham số, danh sách truy vấn và mã chấm được khoá bằng một thẻ phiên bản (tag) trong kho mã. Trước khi khoá, toàn bộ 37 file kết quả được tạo lại trong một môi trường Docker mới và trùng khớp, trừ các trường ghi thời gian chạy. Tập kiểm thử được chấm một lần, ngày 28/12/2026. Bảng tham số đã khoá nằm ở Phụ lục~\ref{pl:thamso}.
+
+\textbf{Biên lưới.} Nhiều giá trị được chọn nằm ở biên: $\alpha=0{,}5$ là giá trị lớn nhất của lưới; $k=100$ là nhỏ nhất, $k=800$ là lớn nhất. Vì vậy kết quả là của cấu hình tốt nhất \emph{trong lưới}, không phải của giá trị tối ưu. Riêng L1 ở tập mở rộng dùng $k=800$ và nDCG@10 trên truy vấn phát triển vẫn còn tăng ở đó.
+
+\section{Ba chỉ số}
+Với $h_i=1$ nếu kết quả thứ $i$ liên quan và $R_q$ là số bài liên quan trong kho:
+\begin{equation}
+\mathrm{nDCG@10}=\frac{\sum_{i=1}^{10}h_i/\log_2(i+1)}{\sum_{i=1}^{\min(10,R_q)}1/\log_2(i+1)},\quad
+\mathrm{R@100}=\frac{\sum_{i=1}^{100}h_i}{\min(100,R_q)} .
+\end{equation}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{nDCG@10} \cite{jarvelin2002} đo chất lượng mười kết quả đầu; bài liên quan đứng càng cao càng được nhiều điểm.
+\item \textbf{R@100} đo độ phủ: trong 100 kết quả đầu có bao nhiêu phần bài liên quan.
+\item \textbf{P@10} là chỉ số phụ: số bài liên quan trong mười kết quả đầu, chia cho 10.
+\end{itemize}
+Người đọc lướt trang đầu quan tâm nDCG@10. Người làm tổng quan tài liệu, hoặc hệ thống dùng danh sách này làm đầu vào cho bước xếp hạng sau, quan tâm R@100.
+
+\section{Khoảng tin cậy và kiểm định}
+Các truy vấn cùng tạp chí dùng chung tập bài liên quan, nên không độc lập. Vì vậy đơn vị lấy mẫu là \textbf{tạp chí}, gọi là \emph{cụm}.
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Bootstrap theo cụm:} lấy lại ngẫu nhiên các tạp chí 10.000 lần, mỗi lần tính lại chênh lệch trung bình. Khoảng tin cậy (CI) 95\% là khoảng chứa 95\% giá trị ở giữa.
+\item \textbf{Kiểm định hoán vị theo cặp:} nếu hai phương pháp như nhau thì đổi tên chúng cho nhau ở cả một tạp chí không làm kết quả lạ đi. Đổi dấu ngẫu nhiên $B=10.000$ lần và đếm số lần $m$ mà chênh lệch có trị tuyệt đối lớn hơn hoặc bằng chênh quan sát được. Kiểm định là hai phía, với $p=(1+m)/(B+1)$. Smucker và cộng sự \cite{smucker2007} so sánh các kiểm định dùng trong truy hồi thông tin.
+\item \textbf{Hiệu chỉnh Holm:} kiểm nhiều cặp thì dễ có một cặp “trúng” do ngẫu nhiên. Holm nâng $p$ lên để giữ xác suất sai trong cả họ. Bốn cặp chính là một họ, hai cặp bổ trợ là một họ; mỗi tập hiệu chỉnh riêng.
+\end{itemize}
+
+\section{Quy tắc kết luận}\label{sec:quytac}
+Bảng~\ref{tab:capdinh} ghi sáu cặp được so và chỉ số của từng cặp, cố định trước khi chấm.
+\begin{table}[htbp]\centering\small
+\caption{Các cặp so sánh đã chỉ định trước}\label{tab:capdinh}
+\begin{tabular}{lllp{0.5\linewidth}}\toprule
+Cặp & Chỉ số & Vai trò & Câu hỏi\\\midrule
+T2 − T1 & nDCG@10 & chính & GT2a: BM25 có hơn TF-IDF không?\\
+T2 − L1 & nDCG@10 & chính & GT2b: LSA gốc có kém BM25 không?\\
+H2 − T2 & R@100 & chính & GT3: kết hợp có hơn BM25 riêng không? Kèm điều kiện: cận dưới CI của chênh nDCG@10 phải trên −0,005\\
+H2 − H1 & nDCG@10 & chính & Trong cấu hình kết hợp, BM25 có hơn TF-IDF không?\\
+CA1 − L1 & nDCG@10 & bổ trợ & Phân tích tương ứng có hơn LSA gốc không?\\
+CA2 − T2 & R@100 & bổ trợ & BM25 + CA có hơn BM25 riêng không?\\\bottomrule
+\end{tabular}
+\end{table}
+
+Một cặp \textbf{đạt} khi chênh lệch dương và $p$ sau Holm không quá 0,05. Ngược lại ghi \textbf{chưa đủ bằng chứng}: dữ liệu này không phân biệt được hai phương pháp, \emph{không} có nghĩa là hai phương pháp như nhau. Mọi so sánh khác (H3, L2, T3, có và không có tóm tắt, có và không stemming) chỉ là \textbf{mô tả}: báo chênh và CI, không kết luận đạt hay không. Bốn cặp chính là kết quả chính của đề tài; hai cặp có CA là bổ trợ, dù chúng nằm trên trục kể chuyện của báo cáo.

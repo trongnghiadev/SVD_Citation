@@ -1,0 +1,152 @@
+\chapter{Phương pháp}
+\traloi{Có mười phương pháp tìm kiếm, xếp theo trục: mốc so khớp từ, LSA gốc, đổi ma trận, kết hợp, rồi cả hai. Phần tính SVD dùng thuật toán Golub--Kahan--Lanczos tự cài, có tái trực giao, và được đối chiếu với sáu thuật toán khác.}
+
+\section{Tổng quan quy trình}
+Hình~\ref{fig:quytrinh} cho thấy đường đi từ văn bản đến điểm số.
+\begin{figure}[htbp]\centering
+\resizebox{0.98\linewidth}{!}{%
+\begin{tikzpicture}[o/.style={draw,rounded corners=2pt,align=center,minimum height=1.05cm,inner sep=5pt,font=\small},m/.style={-{Latex[length=2mm]},thick},node distance=0.7cm and 0.9cm]
+\node[o] (g) {Tiêu đề (GIANT)\\kèm tóm tắt};
+\node[o,right=of g] (t) {Tiền xử lý\\7 bước};
+\node[o,right=of t] (w) {Ma trận BM25};
+\node[o,above=of w] (a) {Ma trận tf×idf};
+\node[o,below=of w] (f) {Ma trận đếm\\đã trừ kỳ vọng};
+\node[o,right=of a,fill=black!8] (s) {SVD rút gọn\\hạng $k$ (S2)};
+\node[o,right=of f,fill=black!8] (sc) {SVD rút gọn\\hạng $k$ (S2)};
+\node[o,right=of s] (l) {L1: cosine\\trong $k$ chiều};
+\node[o] (b) at (l|-w) {T2: điểm BM25};
+\node[o] (c) at (l|-f) {CA1: cosine\\trong $k$ chiều};
+\node[o,right=of l,fill=black!8] (h) {H2: BM25 + LSA};
+\node[o,fill=black!8] (h2) at (h|-c) {CA2: BM25 + CA};
+\draw[m] (g)--(t); \draw[m] (t)--(w); \draw[m] (t)|-(a); \draw[m] (t)|-(f);
+\draw[m] (a)--(s); \draw[m] (s)--(l); \draw[m] (l)--(h);
+\draw[m] (f)--(sc); \draw[m] (sc)--(c); \draw[m] (c)--(h2);
+\draw[m] (w)--(b); \draw[m] (b)-|(h); \draw[m] (b)-|(h2);
+\end{tikzpicture}}
+\caption{Từ văn bản đến điểm số. Ô nền xám là phần đề tài tập trung: tính SVD và kết hợp. Truy vấn đi qua cùng tiền xử lý, dùng thống kê của kho, và không bao giờ nằm trong ma trận}\label{fig:quytrinh}
+\end{figure}
+
+Mọi phương pháp cho mỗi tài liệu một điểm, rồi lấy 100 tài liệu điểm cao nhất. Tài liệu hoà điểm được xếp theo một hoán vị ngẫu nhiên cố định, không theo DOI, vì DOI gợi ý nhà xuất bản.
+
+\section{Mốc so khớp từ và LSA gốc}
+\begin{description}\setlength\itemsep{1pt}
+\item[T1 (TF-IDF).] Cosine giữa truy vấn và tài liệu trong không gian từ.
+\item[T2 (BM25).] Công thức (\ref{eq:bm25}). Đây là mốc so sánh chính.
+\item[L1 (LSA gốc).] SVD của ma trận tf×idf, giữ $k$ chiều, folding-in và cosine theo (\ref{eq:fold}).
+\item[L2.] Như L1 nhưng SVD trên ma trận trọng số BM25. Dùng để hỏi: trọng số tốt cho so khớp từ có tốt cho LSA không?
+\end{description}
+
+\section{Cải tiến 1: đổi ma trận trước SVD (CA1)}\label{sec:ca}
+CA1 dùng phân tích tương ứng \cite{qi2024}. Gọi $F$ là ma trận tài liệu × từ chứa số đếm thô, $P=F/\sum F$, $r$ và $c$ là tổng hàng và tổng cột của $P$. Nếu từ và tài liệu độc lập, ô $(i,j)$ của $P$ sẽ bằng $r_ic_j$. CA lấy phần lệch khỏi giá trị kỳ vọng đó và chia cho căn của hai tổng:
+\begin{equation}\label{eq:ca}
+S=D_r^{-1/2}\,(P-rc^T)\,D_c^{-1/2},\qquad S\approx U_k\Sigma_kV_k^T .
+\end{equation}
+Như vậy tài liệu dài và từ phổ biến không còn được lợi chỉ vì chúng lớn. Truy vấn $q$ được chiếu bằng cùng công thức mà mỗi tài liệu tuân theo, $f_q=\frac{q^T}{\sum q}D_c^{-1/2}V_k$, rồi so cosine với toạ độ tài liệu $D_r^{-1/2}U_k\Sigma_k$.
+
+\textbf{Vấn đề tính toán.} $rc^T$ là ma trận đặc, nên lập $S$ sẽ mất tính thưa. Đề tài không lập $S$. Đặt $T=D_r^{-1/2}PD_c^{-1/2}$, vẫn thưa như $F$; khi đó
+\begin{equation}
+Sx=Tx-\sqrt r\,(\sqrt c^{\,T}x),\qquad S^Ty=T^Ty-\sqrt c\,(\sqrt r^{\,T}y).
+\end{equation}
+Mỗi phép nhân chỉ thêm hai phép tính vector. Các thuật toán SVD ở mục~\ref{sec:svd} chỉ cần phép nhân, nên dùng lại được nguyên vẹn. Trên một ma trận nhỏ 800 tài liệu, dạng thưa và dạng đặc trùng nhau tới sai số làm tròn.
+
+CA1 khác L1 ở \emph{nhiều điểm cùng lúc}: đầu vào là số đếm chứ không phải tf×idf, có bước trừ kỳ vọng, có chuẩn hoá theo hai tổng. Kết quả vì vậy nói về cả gói thay đổi, không nói phần nào mang lại lợi ích.
+
+\section{Cải tiến 2: kết hợp với so khớp từ (H1, H2, H3, CA2)}
+Cosine của LSA nằm trong $[-1;\,1]$, còn điểm BM25 không có chặn trên. Mỗi nguồn được đưa về $[0;\,1]$ trên từng truy vấn, rồi cộng có trọng số:
+\begin{equation}\label{eq:kh}
+\tilde s=\frac{s-\min s}{\max s-\min s},\qquad s_{\mathrm{KH}}=\alpha\,\tilde s_{\mathrm{LSA}}+(1-\alpha)\,\tilde s_{\mathrm{khớp\ từ}} .
+\end{equation}
+\textbf{H1} dùng TF-IDF làm nguồn khớp từ, \textbf{H2} dùng BM25. $\alpha=0$ cho đúng thứ hạng của phương pháp khớp từ, nên quy trình chọn tham số có thể tự kết luận rằng LSA không giúp ích. \textbf{CA2} là H2 với CA thay LSA. \textbf{H3} hợp nhất theo hạng nghịch đảo (RRF) \cite{cormack2009}:
+\begin{equation}
+s_{\mathrm{RRF}}(d)=\frac1{60+r_{\mathrm{LSA}}(d)}+\frac1{60+r_{\mathrm{BM25}}(d)},
+\end{equation}
+với $r(d)$ là hạng của tài liệu; các tài liệu hoà điểm nhận cùng hạng.
+
+\textbf{Đối chứng không dùng SVD (T3).} Làm trơn điểm BM25 trên đồ thị 20 láng giềng gần nhất: giải $(I-aS_G)x=b$ với $b$ là điểm BM25 và $S_G$ là ma trận kề đã chuẩn hoá, bằng phương pháp gradient liên hợp. Tài liệu giống một tài liệu điểm cao cũng được cộng điểm. Ý tưởng này gần với điều chuẩn điểm truy hồi của Diaz \cite{diaz2007}, không phải chép lại công thức của tác giả.
+
+\section{Tính SVD}\label{sec:svd}
+\subsection{Bảy cách tính}
+Bảng~\ref{tab:svd} liệt kê bảy cách tính SVD. Ba cách lấy từ thư viện làm mốc đối chiếu, bốn cách là mã của đề tài.
+\begin{table}[htbp]\centering\small
+\caption{Các thuật toán SVD. $l=k+p$ là số cột có dư ($p=20$), $t$ số vòng, $j$ số bước, $q$ số lần lặp luỹ thừa, $b$ số cột một khối, nnz là số phần tử khác 0}\label{tab:svd}
+\begin{tabular}{llll}\toprule
+Mã & Thuật toán & Nguồn & Chi phí chính\\\midrule
+S0 & SVD đặc, toàn phổ & Thư viện LAPACK & $mn\min(m,n)$\\
+S1 & Lặp không gian con & Tự cài & $t[\mathrm{nnz}\cdot l+(m+n)l^2]$\\
+S2 & Golub--Kahan--Lanczos, tái trực giao & Tự cài, thuật toán chính & $j\,\mathrm{nnz}+(m+n)j^2$\\
+S3 & SVD ngẫu nhiên & Tự cài & $(q+1)[\mathrm{nnz}\cdot l+(m+n)l^2]$\\
+S4 & Lanczos khởi động lại & Thư viện ARPACK \cite{lehoucq1998} & tuỳ số lần khởi động lại\\
+S5 & Trị riêng của $A^TA$ hoặc $AA^T$ & Thư viện & $\min(m,n)^3$ nếu lập đặc\\
+S6 & Krylov khối ngẫu nhiên & Tự cài & $bq\,\mathrm{nnz}+(m+n)(bq)^2$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{S1: lặp không gian con}
+Nhân nhiều lần với $AA^T$ thì mọi vector nghiêng dần về hướng có $\sigma$ lớn. S1 làm điều đó cho $l$ cột một lúc, và trực giao hoá sau mỗi bước để các cột không cùng đổ về một hướng.
+\begin{algorithm}[H]
+\caption{S1: lặp không gian con}
+\begin{algorithmic}[1]
+\Require $A$, $k$, $p$, ngưỡng $\varepsilon$
+\State $Q\gets\operatorname{qr}(A\Omega)$, với $\Omega\in\mathbb R^{n\times(k+p)}$ ngẫu nhiên
+\State \textbf{lặp:} $Z\gets\operatorname{qr}(A^TQ)$;\quad $QR\gets\operatorname{qr}(AZ)$;\quad $\sigma\gets$ giá trị kỳ dị của $R$
+\State \textbf{dừng} khi $\max_{i\le k}|\sigma_i-\sigma_i^{\text{cũ}}|/\sigma_i\le\varepsilon$
+\State SVD ma trận nhỏ $Q^TA=W\Sigma Y^T$ (thêm một lần nhân với $A^T$);\quad trả về $QW$, $\Sigma$, $Y$, giữ $k$ cột đầu
+\end{algorithmic}
+\end{algorithm}
+Tốc độ hội tụ theo tỉ số $(\sigma_{l+1}/\sigma_k)^2$. Phổ của ma trận văn bản giảm chậm, tỉ số này gần 1, nên S1 cần nhiều vòng.
+
+\subsection{S2: Golub--Kahan--Lanczos có tái trực giao}
+S2 xây dần hai cơ sở vuông góc $U_j$, $V_j$ sao cho $AV_j=U_jB_j$ với $B_j$ là ma trận hai đường chéo cỡ $j\times j$ \cite{golub1965}. Giá trị kỳ dị lớn của $B_j$ hội tụ rất nhanh về giá trị kỳ dị lớn của $A$.
+\begin{algorithm}[H]
+\caption{S2: Golub--Kahan--Lanczos có tái trực giao hai lần}
+\begin{algorithmic}[1]
+\Require $A$, $k$, số bước tối đa $J$, ngưỡng tol
+\State $v_1\gets$ vector ngẫu nhiên độ dài 1;\quad $\beta_0\gets0$
+\For{$j=1,\dots,J$}
+\State $u\gets Av_j-\beta_{j-1}u_{j-1}$
+\State làm hai lần: $u\gets u-U(U^Tu)$ \Comment{tái trực giao}
+\State $\alpha_j\gets\|u\|$;\quad $u_j\gets u/\alpha_j$
+\State $w\gets A^Tu_j-\alpha_jv_j$
+\State làm hai lần: $w\gets w-V(V^Tw)$ \Comment{tái trực giao}
+\State $\beta_j\gets\|w\|$;\quad $v_{j+1}\gets w/\beta_j$
+\State định kỳ: $B_j=X\Theta Y^T$; dừng nếu $\beta_j|X_{ji}|\le\text{tol}\cdot\theta_1$ với mọi $i\le k$
+\EndFor
+\State trả về $U_jX$, $\Theta$, $V_jY$, giữ $k$ cột đầu
+\end{algorithmic}
+\end{algorithm}
+Hai điểm quan trọng:
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Dòng 4 và 7.} Về lý thuyết, $u$ tự vuông góc với mọi $u$ cũ. Trên máy tính, sai số làm tròn phá tính chất này ngay khi giá trị kỳ dị đầu tiên hội tụ. Khi đó thuật toán tìm lại các hướng đã tìm và trả về \emph{bản sao}. Trừ đi phần chiếu lên các vector cũ sẽ khôi phục tính vuông góc \cite{larsen1998}; làm hai lần để phần dư cũng được trừ.
+\item \textbf{Dòng 9.} Đại lượng $\beta_j|X_{ji}|$ là độ lớn phần dư của bộ ba thứ $i$, có sẵn mà không cần nhân thêm với $A$. Vì vậy biết khi nào nên dừng.
+\end{itemize}
+
+\subsection{S3 và S6: hai cách ngẫu nhiên}
+\begin{algorithm}[H]
+\caption{S3: SVD ngẫu nhiên \cite{halko2011}; S6: Krylov khối \cite{musco2015}}
+\begin{algorithmic}[1]
+\Statex \textbf{S3} (vào: $A$, $k$, $p$, $q$)
+\State $Q\gets\operatorname{qr}(A\Omega)$, $\Omega\in\mathbb R^{n\times(k+p)}$ ngẫu nhiên;\quad lặp $q$ lần: $Q\gets\operatorname{qr}(A\operatorname{qr}(A^TQ))$
+\Statex \textbf{S6} (vào: $A$, $k$, $b$, $q$)
+\State $X_0\gets\operatorname{qr}(A\Omega)$, $\Omega\in\mathbb R^{n\times b}$ ngẫu nhiên;\quad $Q\gets[X_0]$
+\State với $t=1,\dots,q$: $Y\gets A(A^TX_{t-1})$; trừ hai lần phần chiếu của $Y$ lên $Q$; $X_t\gets\operatorname{qr}(Y)$; $Q\gets[Q,X_t]$
+\Statex \textbf{Bước cuối chung}
+\State SVD ma trận nhỏ $Q^TA=W\Sigma Y^T$;\quad trả về $QW$, $\Sigma$, $Y$, giữ $k$ cột đầu
+\end{algorithmic}
+\end{algorithm}
+S3 chỉ giữ khối cuối cùng; S6 giữ \emph{mọi} khối nên khai thác được nhiều thông tin hơn từ cùng số phép nhân. Đề tài dùng S6 với $b<k$, nằm ngoài giả thiết của phân tích lý thuyết trong \cite{musco2015}, nên độ chính xác của nó ở đây là kết quả đo, không phải bảo đảm.
+
+\section{Cải tiến 3: tối ưu tính toán}\label{sec:toiuu}
+Đề tài đo bảy hướng, mỗi hướng so bản tối ưu với bản thường:
+\begin{enumerate}\setlength\itemsep{0pt}
+\item \textbf{Lưu trữ:} ma trận thưa CSR; số thực 32 bit; nén toạ độ xuống 8 bit.
+\item \textbf{Thuật toán SVD:} S1, S2, S3, S6 so với S0.
+\item \textbf{Xấp xỉ:} SVD ngẫu nhiên, chiếu Johnson--Lindenstrauss (JL), lấy mẫu tài liệu.
+\item \textbf{Phép toán:} chấm cả lô truy vấn; lấy top 100 không sắp xếp hết; CholeskyQR2 \cite{yamamoto2015}.
+\item \textbf{Xử lý văn bản:} nhớ đệm stemming; feature hashing \cite{weinberger2009} thay từ điển.
+\item \textbf{Hệ phương trình và trị riêng:} không lập $AA^T$; folding-in dạng đóng (\ref{eq:fold}).
+\item \textbf{Song song:} 1, 2, 4, 8 luồng BLAS (thư viện nhân ma trận).
+\end{enumerate}
+Một tối ưu “đạt” khi nDCG@10 và R@100 không giảm quá 0,002 ở mọi hạt giống đã thử, trên truy vấn phát triển.
+
+\textbf{Gộp cột trùng.} Ngoài bảy hướng trên, có một cách giảm kích thước mà không xấp xỉ gì. Trong GIANT, một bài lặp lại hàng nghìn lần với cùng tiêu đề, nên nếu mỗi dòng là một cột thì có rất nhiều cột giống hệt nhau. Gọi $A_g$ là ma trận chỉ giữ các cột khác nhau, $w_j$ là số lần cột $j$ lặp lại. Nhân cột $j$ với $\sqrt{w_j}$ thì
+$A_{\text{đủ}}A_{\text{đủ}}^T=\sum_jw_ja_ja_j^T=(A_gD_w^{1/2})(A_gD_w^{1/2})^T$. Hai ma trận có cùng $AA^T$ nên cùng giá trị kỳ dị và cùng $U$. Mục~\ref{sec:n9} kiểm đẳng thức này bằng số trên toàn bộ dữ liệu.

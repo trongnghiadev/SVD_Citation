@@ -1,0 +1,20 @@
+\chapter{Kết luận và hướng phát triển}
+\traloi{LSA gốc hữu ích như một nguồn tìm thêm bài liên quan bên cạnh BM25, chứ không thay BM25 ở đầu danh sách. Hai cách cải tiến chất lượng đều cho kết quả tốt trong phép đo này, và phần tính toán số quyết định việc chúng có chạy đúng và chạy được hay không.}
+
+\section{Kết luận}
+Đề tài đi từ LSA gốc đến các cải tiến, với BM25 làm mốc, trên hai tập bài báo khoa học có tóm tắt.
+\begin{enumerate}\setlength\itemsep{2pt}
+\item \textbf{Đánh giá có kiểm soát.} BM25 hơn TF-IDF. Về nDCG@10, LSA gốc kém BM25 ở tập mở rộng (với $k\le800$), chưa đủ bằng chứng ở tập chính; về R@100, số trung bình của nó cao hơn BM25 ở cả hai tập. Kết hợp hai bên tăng R@100 so với BM25 riêng ở cả hai tập mà nDCG@10 không giảm quá ngưỡng cho phép. Thêm tóm tắt giúp LSA nhiều hơn giúp BM25 (mô tả): về R@100, LSA đi từ gần ngang BM25 lên cao hơn; về nDCG@10, số trung bình của bản kết hợp chỉ cao hơn BM25 khi có tóm tắt. Phân tích tương ứng, một phương pháp đã công bố, cho kết quả bổ trợ tích cực ở cả hai tập.
+\item \textbf{Ổn định số.} Golub--Kahan--Lanczos không tái trực giao cho kết quả sai mà không báo lỗi. Có tái trực giao, nó đúng tới độ chính xác máy.
+\item \textbf{Tối ưu tính toán.} Những thay đổi giúp nhiều nhất là đơn giản: lưu ma trận thưa, tính đúng số chiều cần dùng, gộp cột trùng, chấm theo lô. Một số ý tưởng phổ biến không giúp: chiếu ngẫu nhiên, lấy mẫu, feature hashing, thêm luồng cho SVD.
+\end{enumerate}
+
+\section{Hướng phát triển}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Nhãn tốt hơn:} chấm tay nhiều truy vấn hơn, ít nhất hai người chấm độc lập, có cả CA1 và CA2; hoặc dùng quan hệ trích dẫn làm nhãn.
+\item \textbf{Tách gói thay đổi của CA:} thử từng phần (số đếm thô, trừ kỳ vọng, chuẩn hoá) để biết phần nào có công.
+\item \textbf{Mở rộng lưới:} $k>800$ và $\alpha>0{,}5$, với một bộ truy vấn kiểm thử mới, vì tập hiện tại đã dùng.
+\item \textbf{Xử lý ngôn ngữ:} tách các bài không phải tiếng Anh trước khi phân tích tương ứng, vì ở CA (không phải ở LSA) các chiều đầu bị dùng cho ngôn ngữ.
+\item \textbf{Thay vector kỳ dị bằng vector Lanczos} \cite{chen2009} để giảm thêm chi phí khi $k$ lớn.
+\item \textbf{GPU} cho các thuật toán dựa trên khối, vốn hợp với phần cứng này.
+\end{itemize}

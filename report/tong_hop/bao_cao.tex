@@ -1,0 +1,77 @@
+% Báo cáo cuối. Biên dịch bằng xelatex, chạy 3 lần, từ thư mục report/tong_hop:
+%   xelatex -disable-installer -output-directory=<thư mục tạm> bao_cao.tex
+% Bảng số trong bang/ do _sinh_bang.py sinh ra, không sửa tay. Hình lấy từ ../../results/ (\hinh)
+% và từ hinh/ do _ve_hinh.py vẽ lại cho vừa khổ giấy (\hinhve). Biên dịch và chép PDF về đây xong thì chạy _sinh_bang.py --ghi-ma-bam.
+\documentclass[12pt,a4paper,openany]{report}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont[Scale=0.85]{Consolas}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,left=3cm,right=2cm,top=2.3cm,bottom=2.3cm]{geometry}
+\usepackage{graphicx,booktabs,array,longtable,float,placeins}
+\usepackage[font=small,labelfont=bf,skip=5pt]{caption}
+\usepackage{setspace,indentfirst,titlesec,fancyhdr,xcolor}
+\usepackage{algorithm,algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xurl}
+\usepackage[hidelinks,unicode,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={Kết hợp LSA và BM25 với các phương pháp tính toán số trong tìm kiếm tài liệu khoa học}}
+
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\listtablename}{Danh sách bảng}
+\renewcommand{\listfigurename}{Danh sách hình}
+\renewcommand{\chaptername}{Chương}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\bibname}{Tài liệu tham khảo}
+\renewcommand{\appendixname}{Phụ lục}
+\floatname{algorithm}{Thuật toán}
+\algrenewcommand\algorithmicrequire{\textbf{Vào:}}
+\algrenewcommand\algorithmicensure{\textbf{Ra:}}
+\algrenewcommand\algorithmicfor{\textbf{với}}
+\algrenewcommand\algorithmicdo{}
+\algrenewcommand\algorithmicif{\textbf{nếu}}
+\algrenewcommand\algorithmicthen{\textbf{thì}}
+\algtext*{EndFor}
+\algtext*{EndIf}
+
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \emergencystretch=3em
+\onehalfspacing \setstretch{1.18}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\headheight}{15pt}
+\makeatletter\renewcommand*\l@section{\@dottedtocline{1}{1.5em}{2.3em}}\makeatother
+\setcounter{tocdepth}{1} \setcounter{secnumdepth}{2}
+\renewcommand{\topfraction}{0.9} \renewcommand{\bottomfraction}{0.8} \renewcommand{\textfraction}{0.08} \renewcommand{\floatpagefraction}{0.75}
+\titleformat{\chapter}{\normalfont\Large\bfseries}{\chaptertitlename\ \thechapter.}{0.5em}{}
+\titlespacing*{\chapter}{0pt}{-10pt}{12pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\pagestyle{fancy} \fancyhf{} \fancyhead[L]{\small Kết hợp LSA và BM25 trong tìm kiếm tài liệu khoa học} \fancyhead[R]{\small\thepage}
+
+% Bảng số: thu nhỏ khi rộng hơn dòng chữ, không phóng to.
+\newsavebox{\hopbang}
+\newcommand{\bangso}[1]{\sbox{\hopbang}{\small\input{bang/#1.tex}\unskip}\ifdim\wd\hopbang>\linewidth\resizebox{\linewidth}{!}{\usebox{\hopbang}}\else\usebox{\hopbang}\fi}
+\newcommand{\hinh}[2][]{\includegraphics[width=\linewidth,#1]{../../results/#2}}
+\newcommand{\hinhve}[2][]{\includegraphics[width=\linewidth,#1]{hinh/#2}}
+\newcommand{\traloi}[1]{\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\textbf{Ý chính.} #1}}\par\medskip}
+\newcommand{\lin}{\textbf}
+
+\begin{document}
+\input{chuong/00_dau.tex}
+\input{chuong/01_gioi_thieu.tex}
+\input{chuong/02_co_so.tex}
+\input{chuong/03_du_lieu.tex}
+\input{chuong/04_phuong_phap.tex}
+\input{chuong/05_danh_gia.tex}
+\input{chuong/06_ket_qua.tex}
+\input{chuong/07_tinh_toan_so.tex}
+\input{chuong/08_phan_tich.tex}
+\input{chuong/09_tra_loi.tex}
+\input{chuong/10_han_che.tex}
+\input{chuong/11_ket_luan.tex}
+\input{chuong/90_tai_lieu.tex}
+\input{chuong/91_phu_luc.tex}
+\end{document}

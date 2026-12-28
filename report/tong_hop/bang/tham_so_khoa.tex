@@ -1,0 +1,16 @@
+\begin{tabular}{llll}
+\toprule
+Phương pháp & Tập chính & Tập mở rộng & Quy tắc chọn trên truy vấn phát triển \\
+\midrule
+T1 & – & – & không có tham số \\
+T2 & $k_1=1{,}5$; $b=0{,}5$ & $k_1=0{,}9$; $b=0{,}75$ & nDCG@10 cao nhất của riêng BM25 \\
+L1 & $k=100$ & $k=800$ & nDCG@10 cao nhất của riêng L1 \\
+L2 & $k=200$ & $k=800$ & nDCG@10 cao nhất của riêng L2 \\
+CA1 & $k=100$ & $k=300$ & nDCG@10 cao nhất của riêng CA1 \\
+H1 & $k=100$; $\alpha=0{,}5$ & $k=100$; $\alpha=0{,}5$ & R@100 cao nhất với nDCG@10 không kém T1 quá 0,002 \\
+H2 & $k=100$; $\alpha=0{,}5$ & $k=100$; $\alpha=0{,}5$ & R@100 cao nhất với nDCG@10 không kém T2 quá 0,002 \\
+H3 & $k=100$ & $k=300$ & như H2; hằng số RRF là 60 \\
+CA2 & $k=100$; $\alpha=0{,}5$ & $k=300$; $\alpha=0{,}5$ & như H2 \\
+T3 & $a=0{,}7$ & $a=0{,}7$ & nDCG@10 cao nhất của riêng T3; 20 láng giềng \\
+\bottomrule
+\end{tabular}

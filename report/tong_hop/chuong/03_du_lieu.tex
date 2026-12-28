@@ -1,0 +1,46 @@
+\chapter{Dữ liệu và tiền xử lý}
+\traloi{Từ 249 triệu dòng trích dẫn (103 GB) còn lại 52.292 bài có tiêu đề, tên tạp chí và tóm tắt dùng được. Hai tập được lấy từ đó: tập chính 6.496 bài thuộc 71 tạp chí, tập mở rộng 13.677 bài thuộc 320 tạp chí. Tập chính nằm trong tập mở rộng, nên hai tập không độc lập.}
+
+\section{Nguồn dữ liệu}
+\textbf{GIANT} \cite{grennan2019} là bộ chuỗi trích dẫn được sinh tự động: mỗi bài báo được viết lại theo 1.564 kiểu trích dẫn. Phần đã tải gồm 55 file CSV, 103 GB, 249.063.179 dòng, trong đó 235.692.439 dòng tách được tiêu đề. Số dòng rất lớn nhưng số bài thì nhỏ: chỉ có 159.141 DOI khác nhau. File đầu tiên được đọc thử riêng, mất 46 giây với một tiến trình; 54 file còn lại mất 1.074 giây với 4 tiến trình. Kết quả là 55 file Parquet nhỏ, tổng 160.015 hàng.
+
+\textbf{Tóm tắt.} GIANT không có tóm tắt. Đề tài tải tóm tắt theo DOI từ OpenAlex và bổ sung từ Crossref. Kết quả: 53.959 bài có tóm tắt từ 20 từ trở lên, chiếm 50,7\% số bài sau khi khử trùng; Crossref góp thêm 714 bài. Tóm tắt có bản quyền nên không nằm trong kho mã công khai; người tái lập tự tải bằng script. Xem tay 100 tóm tắt ngẫu nhiên: 79 sạch, 5 có nhiễu nhỏ, 9 không phải tiếng Anh, 1 lẫn ngôn ngữ, 6 không phải tóm tắt. Mẫu này được rút trước các lần làm sạch cuối; những lỗi thấy trong mẫu là lý do bổ sung quy tắc làm sạch, còn văn bản của 100 bài đó không đổi.
+
+\section{Từ 103 GB đến hai tập}
+\begin{table}[htbp]\centering
+\caption{Phễu lọc tài liệu. Hai tập đều lấy từ 52.292 bài; vì ngưỡng 50 cao hơn 20, tập chính nằm trong tập mở rộng}\label{tab:pheu}
+\bangso{pheu}
+\end{table}
+
+Bảng~\ref{tab:pheu} ghi số bài còn lại sau từng bước, Bảng~\ref{tab:tap} mô tả hai tập. Mỗi tập lấy các tạp chí có đủ số bài, vì nhãn “cùng tạp chí” cần mỗi tạp chí có nhiều bài. Ngưỡng ban đầu của tập chính là 80 bài, nhưng sau khi bỏ bài không có tóm tắt chỉ còn 25 tạp chí. Theo quy tắc đã viết trước, ngưỡng được hạ xuống 50. Ngưỡng của tập mở rộng là 20. Bốn cặp tên chỉ cùng một tạp chí (ví dụ có và không có “The”) được gộp thành một nhãn trước khi khoá cấu hình. Các quy tắc tạo tập được cố định trước khi xem bất kỳ điểm tìm kiếm nào.
+
+\begin{table}[htbp]\centering
+\caption{Hai tập dữ liệu. Từ vựng và số phần tử khác 0 đo trên kho, ở cấu hình đã khoá}\label{tab:tap}
+\bangso{tap}
+\end{table}
+
+\textbf{Hai tập không độc lập.} Kho của hai tập (sau khi lấy truy vấn ra) có 4.631 bài chung, tức phần lớn kho của tập chính. Cả 71 tạp chí của tập chính đều có trong tập mở rộng. Riêng truy vấn kiểm thử của hai tập thì không trùng nhau. Vì vậy “đạt ở cả hai tập” yếu hơn hai lần xác nhận độc lập.
+
+\section{Truy vấn, kho và nhãn}
+Truy vấn là \emph{tiêu đề} của bài báo; tài liệu trong kho là \emph{tiêu đề kèm tóm tắt}. Bài dùng làm truy vấn bị lấy ra khỏi kho. Có hai phần truy vấn bằng nhau, chọn ngẫu nhiên với hạt giống (seed) cố định: phần \textbf{phát triển} để chọn tham số và phần \textbf{kiểm thử} để kết luận. Bài từng làm truy vấn trong lúc thăm dò, và bài thuộc phần phát triển của cả hai tập, không được làm truy vấn kiểm thử.
+
+\textbf{Nhãn liên quan:} một bài trong kho liên quan với truy vấn khi hai bài cùng tạp chí. Đây là \emph{nhãn thay thế}, vì không thể thuê người chấm từng cặp truy vấn--tài liệu. Hai bài cùng chủ đề ở hai tạp chí bị tính là không liên quan, và ngược lại. Hệ quả là các chỉ số đều thấp, và một phương pháp nhận ra nét riêng của một tạp chí có thể được lợi. Để giảm rò rỉ, tên tạp chí không bao giờ là đầu vào, còn dòng bản quyền, tên tạp chí và tên nhà xuất bản bị bỏ khỏi tóm tắt.
+
+\section{Bảy bước tiền xử lý}
+\begin{enumerate}\setlength\itemsep{0pt}
+\item Bỏ thẻ HTML/XML, email, URL, lệnh LaTeX và các câu khuôn mẫu của nhà xuất bản.
+\item Chuyển về chữ thường và tách từ.
+\item Chỉ giữ chuỗi chữ cái dài từ 3 ký tự.
+\item Bỏ 513 stop word (từ quá thông dụng), gồm tiếng Anh và tiếng Đức. Giữ lại 20 từ có nghĩa chuyên ngành mà danh sách có sẵn của thư viện bỏ nhầm, ví dụ “thin”, “system”.
+\item Stemming: đưa từ về gốc, ví dụ “superconductivity” thành “superconduct”.
+\item Bỏ từ chỉ có ở 1 tài liệu hoặc có ở hơn 50\% tài liệu.
+\item Bỏ tài liệu còn dưới 2 từ khác nhau.
+\end{enumerate}
+Bước 6 và 7 chỉ đếm trên kho. Truy vấn không tham gia tính $df$ và không bao giờ bị bỏ; truy vấn không còn từ nào thì cả ba chỉ số bằng 0. Ngưỡng 50\% được chọn khi đã có tóm tắt; các phép đo tính toán số làm trước đó dùng ngưỡng 10\% (Chương 7 ghi rõ).
+
+Hình~\ref{fig:dodai} cho thấy vì sao tóm tắt quan trọng: sau xử lý, một tiêu đề chỉ còn khoảng 8 từ, còn tóm tắt có khoảng 80 từ. Với 8 từ, hai bài cùng chủ đề rất dễ không có từ nào chung.
+
+\begin{figure}[htbp]\centering
+\hinh{kham_pha/do_dai.png}
+\caption{Số từ của tiêu đề (hàng trên) và tóm tắt (hàng dưới) trong kho của hai tập. Xanh: trước tiền xử lý; cam: sau bước 1--5. Trục ngang là số từ, trục dọc là số tài liệu; mỗi khung có thang riêng}\label{fig:dodai}
+\end{figure}
