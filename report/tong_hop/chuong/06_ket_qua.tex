@@ -268,6 +268,31 @@ Các số ở Bảng~\ref{tab:mu} được xem nhiều lần trong lúc khảo s
 \item \textbf{So với phân tích tương ứng} (mô tả), H4 và CA2 có số trung bình gần nhau ở kho mở rộng (R@100 là 0,1569 và 0,1563). H4 đạt mức đó mà không cần đổi sang số đếm, trừ kỳ vọng hay cân theo tài liệu.
 \end{itemize}
 
+\section{Lặp lại trên kho thứ ba, không trùng tạp chí}\label{sec:khoba}
+Hai tập của đề tài chung 4.631 bài, và bộ truy vấn mới vẫn tìm trong kho cũ. Để có một lần lặp lại thật sự tách biệt, đề tài lập kho thứ ba từ các tạp chí \emph{không} thuộc hai tập đó, theo thiết kế viết, khoá và đẩy lên GitHub trước khi chấm.
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Dữ liệu:} 7.993 bài của 590 tạp chí, mỗi tạp chí có từ 10 bài. Không chung bài nào, không chung tạp chí nào với hai tập cũ. Mỗi tạp chí góp 2 truy vấn, tổng 1.180; kho còn 6.813 bài.
+\item \textbf{Tham số:} không chọn lại. BM25 dùng giá trị đã khoá của tập mở rộng; mọi LSA dùng $k=100$; mọi bản kết hợp dùng $\alpha=0{,}5$.
+\item \textbf{Họ chính:} H2 > T2 về R@100; H4 > H2 về R@100 và nDCG@10. \textbf{Họ bổ trợ:} H6 > H4, với H6 là BM25 kết hợp \textbf{L5}, tức L3 có mức chuẩn hoá $\beta=0{,}5$ (mục~\ref{sec:mu}).
+\end{itemize}
+
+\begin{table}[htbp]\centering\small
+\caption{Kết quả trên kho thứ ba, 1.180 truy vấn, chấm một lần. “Tăng / giảm”: số tạp chí có tổng chênh dương / âm}\label{tab:khoba}
+\bangso{kho_ba}
+\end{table}
+\begin{table}[htbp]\centering
+\caption{Số trung bình trên kho thứ ba. In đậm: cao nhất cột}\label{tab:khobatb}
+\bangso{kho_ba_tb}
+\end{table}
+
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Cả ba phép thử chính đều đạt.} Kết hợp LSA với BM25 tăng độ phủ (+0,0511), và thay idf bằng idf² tăng thêm cả độ phủ (+0,0433) lẫn mười kết quả đầu (+0,0112). Hai kết luận chính của đề tài vì vậy không phụ thuộc vào riêng các tạp chí đã chọn lúc đầu.
+\item \textbf{$\beta=0{,}5$ chỉ giúp một nửa.} H6 hơn H4 về R@100 (+0,0081, đạt), nhưng về nDCG@10 thì chưa đủ bằng chứng. Đề tài giữ $\beta=1$ cho đơn giản.
+\item \textbf{LSA dùng riêng} (mô tả): L1 vẫn kém BM25 về nDCG@10 ($-$0,0125), đúng như ở tập mở rộng. L3 thì cao hơn BM25 ở cả hai chỉ số: nDCG@10 +0,0129, R@100 +0,1267, CI không chứa 0.
+\item \textbf{Phép đo không nhãn đoán đúng.} Nó được chạy và ghi lại trước khi chấm, và chọn $1+\ln tf$, $p=2$, $\beta=1$, tức đúng L3. Khi chấm cả 18 ma trận, L3 có nDCG@10 của LSA cao nhất và R@100 cao thứ hai. Tương quan hạng giữa MRR và chất lượng của LSA là 0,91 với nDCG@10 và 0,94 với R@100.
+\end{itemize}
+Giới hạn: nhãn vẫn là “cùng tạp chí”, và dữ liệu vẫn từ cùng một nguồn. Kho này xác nhận kết quả với tạp chí khác, không phải với loại văn bản khác.
+
 \section{Kiểm bằng nhãn trích dẫn}\label{sec:trich}
 Mọi kết luận ở trên dùng nhãn “cùng tạp chí”. Mục này hỏi: kết quả có còn khi đổi nhãn không? Nhãn thứ hai coi hai bài là liên quan khi chúng \emph{trích nhau hoặc có ít nhất một tài liệu tham khảo chung}, theo dữ liệu OpenAlex. Nhãn này không dùng tên tạp chí, tiêu đề hay tóm tắt. Nó thưa: chỉ 224 trong 500 truy vấn phát triển của tập chính và 487 trong 1.000 của tập mở rộng có bài liên quan, trung vị 3 bài mỗi truy vấn. Khoảng 20\% số bài không có danh sách tham khảo. Vì vậy phần này chỉ mô tả.
 

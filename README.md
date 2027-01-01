@@ -183,4 +183,6 @@ Mỗi chương báo cáo dẫn tới mã đo và số liệu trong `results/`. T
 | [`report/22_ket_qua_kiem_thu.md`](report/22_ket_qua_kiem_thu.md) | **Kết quả chính thức trên tập kiểm thử**: hai bảng kết quả, kiểm định, kết luận từng giả thuyết, so với truy vấn phát triển | `results/kiem_thu/` |
 | [`report/23_phan_tich_va_tra_loi_cau_hoi.md`](report/23_phan_tich_va_tra_loi_cau_hoi.md) | Phân tích lỗi, chiều ẩn, trả lời RQ1–RQ4, LSA và các cải tiến | `results/phan_tich/` |
 | [`report/24_tach_thanh_phan_ca.md`](report/24_tach_thanh_phan_ca.md) | Khảo sát thêm: phần nào của CA1 có công, LSA với *k* tới 4.000 | `results/ca_tach/` |
-| [`report/tong_hop/bao_cao.pdf`](report/tong_hop/bao_cao.pdf) | **Báo cáo cuối** (48 trang), rút gọn từ các chương 01–23 | `report/tong_hop/` |
+| [`results/xac_nhan/KET_QUA.md`](results/xac_nhan/KET_QUA.md) | LSA trên tf×idf²: vì sao, kiểm trên 892 truy vấn mới, nhãn trích dẫn, chọn ma trận không cần nhãn | `results/xac_nhan/` |
+| [`results/kho_ba/KET_QUA.md`](results/kho_ba/KET_QUA.md) | Lặp lại trên kho thứ ba, 590 tạp chí không trùng hai tập đầu | `results/kho_ba/` |
+| [`report/tong_hop/bao_cao.pdf`](report/tong_hop/bao_cao.pdf) | **Báo cáo cuối**, rút gọn từ các chương 01–23 | `report/tong_hop/` |

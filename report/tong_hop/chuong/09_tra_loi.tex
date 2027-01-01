@@ -27,7 +27,7 @@ Bảng~\ref{tab:duocmat} đặt chất lượng cạnh chi phí.
 \begin{enumerate}\setlength\itemsep{1pt}
 \item \textbf{LSA gốc} đổi thời gian SVD và bộ nhớ lấy độ phủ. Nó không thay được BM25 ở đầu danh sách tại tập mở rộng.
 \item \textbf{Đổi ma trận (CA)} cho chênh trung bình lớn nhất ở R@100, cùng cỡ bộ nhớ với LSA ở cùng $k$. Đây là phần bổ trợ, cần người chấm.
-\item \textbf{Nâng số mũ của idf (L3, H4)} không thêm chi phí: vẫn một ma trận tf×idf thưa, vẫn một SVD với $k=100$. Trên truy vấn mới, H4 hơn H2 ở cả hai chỉ số (mục~\ref{sec:xacnhan}).
+\item \textbf{Nâng số mũ của idf (L3, H4)} không thêm chi phí: vẫn một ma trận tf×idf thưa, vẫn một SVD với $k=100$. Trên truy vấn mới, H4 hơn H2 ở cả hai chỉ số (mục~\ref{sec:xacnhan}), và điều này lặp lại trên kho thứ ba (mục~\ref{sec:khoba}).
 \item \textbf{Kết hợp với BM25} giữ được chất lượng đầu danh sách của BM25 và thêm độ phủ. Đây là kết quả chính được xác nhận.
 \item \textbf{Cải tiến tính toán} trong các cấu hình gộp đã đo giữ chỉ số trong ngưỡng 0,002, trừ một seed của Krylov khối (L1, tập chính, $k=100$), và làm cho ba điều trên chạy được trên một laptop.
 \end{enumerate}

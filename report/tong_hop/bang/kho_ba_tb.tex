@@ -1,0 +1,15 @@
+\begin{tabular}{lrr}
+\toprule
+Phương pháp & nDCG@10 & R@100 \\
+\midrule
+T2: BM25 & 0,0846 & 0,2016 \\
+\midrule
+L1: LSA trên tf×idf, $k=100$ & 0,0721 & 0,2558 \\
+L3: LSA trên tf×idf² & 0,0975 & 0,3283 \\
+L5: như L3, $\beta=0{,}5$ & 0,0958 & \textbf{0,3352} \\
+\midrule
+H2: BM25 + LSA & 0,0901 & 0,2527 \\
+H4: BM25 + L3 & \textbf{0,1013} & 0,2960 \\
+H6: BM25 + L5 & 0,1005 & 0,3041 \\
+\bottomrule
+\end{tabular}
