@@ -1,0 +1,12 @@
+{
+ "mo_ta": "Ghi trước khi chấm bộ truy vấn mới",
+ "sha256": {
+  "THIET_KE.md": "a0cb4eba7c8e112d8ca876ae752119ca5d9af90d14f7a83c5f865a9be288df69",
+  "truy_van.csv": "69280011869957c122fc3befad613bd5fe85c992bbc2dee25de3276ae4e74873",
+  "_truy_van.py": "88558541adfcf34e9a1574568488790951a30dca9605cedb51a79977ad1d2679",
+  "_xac_nhan.py": "b1c3694b082495cbd87f1f738f7a115eefaaf11a219eb420c32f62e1e1400f9f",
+  "cap_moi_mo_rong.csv": "8dfc3febeb16851c8bd87994b5b988d181f8a4f78b45cd751870b7a6b1d8bdf5",
+  "cap_moi_chinh.csv": "15bea35b5cd93693ac53ae07d4f237b12d344e79985e8232450d1b6ba568f6e0",
+  "../../src/nhan_trich_dan.py": "621bb48d8c52fb010a32724c358b35d27353ffd95c1ca2c3258942e1458133b1"
+ }
+}

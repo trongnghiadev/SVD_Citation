@@ -1,0 +1,38 @@
+{
+ "phat_trien|chinh": {
+  "so_truy_van": 500,
+  "so_tai_lieu": 5496,
+  "ti_le_truy_van_co_tham_khao": 0.8,
+  "ti_le_tai_lieu_co_tham_khao": 0.8091,
+  "so_cap": 1685,
+  "so_truy_van_co_nhan": 224,
+  "trung_vi_bai_lien_quan": 3.0
+ },
+ "moi|chinh": {
+  "so_truy_van": 255,
+  "so_tai_lieu": 5496,
+  "ti_le_truy_van_co_tham_khao": 0.4667,
+  "ti_le_tai_lieu_co_tham_khao": 0.8091,
+  "so_cap": 301,
+  "so_truy_van_co_nhan": 35,
+  "trung_vi_bai_lien_quan": 1.0
+ },
+ "phat_trien|mo_rong": {
+  "so_truy_van": 1000,
+  "so_tai_lieu": 11677,
+  "ti_le_truy_van_co_tham_khao": 0.787,
+  "ti_le_tai_lieu_co_tham_khao": 0.7969,
+  "so_cap": 4563,
+  "so_truy_van_co_nhan": 487,
+  "trung_vi_bai_lien_quan": 3.0
+ },
+ "moi|mo_rong": {
+  "so_truy_van": 892,
+  "so_tai_lieu": 11677,
+  "ti_le_truy_van_co_tham_khao": 0.3946,
+  "ti_le_tai_lieu_co_tham_khao": 0.7969,
+  "so_cap": 760,
+  "so_truy_van_co_nhan": 99,
+  "trung_vi_bai_lien_quan": 2.0
+ }
+}
