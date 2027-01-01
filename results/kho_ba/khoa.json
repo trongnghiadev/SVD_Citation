@@ -1,0 +1,15 @@
+{
+ "mo_ta": "Ghi trước khi chấm kho thứ ba",
+ "sha256": {
+  "THIET_KE.md": "23966944ad892fbc61fa3a22ba08f2ae9b2fe8d91635add6158ed830c58ddf61",
+  "_lap_kho.py": "3de26d060a4a79ad1f413b205c31cdeb5645c9bd202f2cc139223eabdc0c322a",
+  "_kho_ba.py": "ffb1f3cd619de9ce7cd6ae82254ad1951017307bd69068cf79de9a2e7fac5c97",
+  "truy_van.csv": "c8f3b4c0fed48d008ed59ac5cceab88e21c25283d2c1491317ad8972598790cd",
+  "tap_chi.csv": "4a7b8c3d06ebb0772ef494cfdff4df9eb4adc0396aabae7f8f2290c095ce7bbf",
+  "kho.json": "e3bbaf0f483cbdea77039bb0418cdde2b0b1f935d3f29926205e895e0fa0ce96",
+  "khong_nhan.json": "4586b8f87d8b02995bd9375324f4f61c93a3bc8fe47c764cdce181fa5f5c243a",
+  "../xac_nhan/_chon_khong_nhan.py": "fb9b3674f72e3e4317cd267682d06797468708f3ed62ab5a05b32c2591485fc5",
+  "../xac_nhan/_tim_lai.py": "7aea6a9c5a74cafeef38f3600187cb4e8e7907440844f99f6cb7bdad88dcb6b5",
+  "../xac_nhan/_xac_nhan.py": "b1c3694b082495cbd87f1f738f7a115eefaaf11a219eb420c32f62e1e1400f9f"
+ }
+}
