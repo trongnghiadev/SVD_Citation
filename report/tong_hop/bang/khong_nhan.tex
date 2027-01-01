@@ -1,0 +1,18 @@
+\begin{tabular}{llrrrrr}
+\toprule
+ &  &  & \multicolumn{2}{c}{LSA} & \multicolumn{2}{c}{BM25 + LSA} \\
+Tập & Ma trận & MRR & nDCG@10 & R@100 & nDCG@10 & R@100 \\
+\midrule
+Chính & $p=1$, $\beta=1$ (tf×idf thường) & 0,6359 & 0,1931 & 0,1853 & 0,2141 & 0,1654 \\
+ & $p=2$, $\beta=1$ (L3) & 0,7197 & 0,2329 & 0,2262 & 0,2298 & 0,1886 \\
+ & MRR cao nhất: $1+\ln tf$, $p=2$, $\beta=0{,}5$ & 0,7457 & 0,2427 & 0,2202 & 0,2336 & 0,1889 \\
+ & Cao nhất từng cột trong lưới & 0,7457 & 0,2427 & 0,2262 & 0,2360 & 0,1999 \\
+ & Spearman với MRR &  & 0,81 & 0,82 & 0,62 & 0,53 \\
+\midrule
+Mở rộng & $p=1$, $\beta=1$ (tf×idf thường) & 0,5251 & 0,1010 & 0,1352 & 0,1372 & 0,1382 \\
+ & $p=2$, $\beta=1$ (L3) & 0,6503 & 0,1386 & 0,1823 & 0,1498 & 0,1652 \\
+ & MRR cao nhất: $1+\ln tf$, $p=2$, $\beta=0{,}5$ & 0,6674 & 0,1518 & 0,1985 & 0,1551 & 0,1769 \\
+ & Cao nhất từng cột trong lưới & 0,6674 & 0,1518 & 0,1985 & 0,1551 & 0,1819 \\
+ & Spearman với MRR &  & 0,92 & 0,83 & 0,90 & 0,74 \\
+\bottomrule
+\end{tabular}

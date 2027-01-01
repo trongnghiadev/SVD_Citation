@@ -1,4 +1,4 @@
-"""Vẽ lại tám hình và vẽ thêm một hình (``mu_idf``) cho báo cáo cuối ở đúng cỡ in (rộng 16 cm), từ các json đã lưu. Không tính lại số liệu nào.
+"""Vẽ lại tám hình và vẽ thêm hai hình (``mu_idf``, ``khong_nhan``) cho báo cáo cuối ở đúng cỡ in (rộng 16 cm), từ các json đã lưu. Không tính lại số liệu nào.
 
 Hình gốc trong ``results/`` vẽ ở khổ lớn hơn nên khi thu vào trang A4 thì chữ quá nhỏ, và vài hình dùng dấu chấm
 thập phân. Bản ở đây dùng cùng dữ liệu, chữ 7–9 pt khi in, dấu phẩy thập phân, ghi vào ``report/tong_hop/hinh/``.
@@ -323,6 +323,27 @@ def mu_idf():
     return fig
 
 
+def khong_nhan():
+    """Mỗi điểm một cách lập ma trận: MRR không dùng nhãn (ngang) và nDCG@10 thật của LSA (dọc)."""
+    mau = {1: "#9ec5f4", 2: LSA, 3: "#8a8a8a"}
+    fig, axs = plt.subplots(1, 2, figsize=(RONG, 2.75))
+    for a, t in zip(axs, TEN):
+        don(a, "both")
+        ds = doc(f"xac_nhan/chon_khong_nhan_{t}.json")["luoi"]
+        for p, m in mau.items():
+            v = [(r["MRR"], r["LSA"][0]) for r in ds if r["p"] == p]
+            a.plot(*zip(*v), ls="", marker="o", ms=6, color=m, label=f"p = {p}")
+        r = max(ds, key=lambda r: r["MRR"])
+        a.plot([r["MRR"]], [r["LSA"][0]], ls="", marker="o", ms=12, mfc="none", mec=CA, mew=1.8, label="MRR cao nhất")
+        a.set_title(TEN[t])
+        a.set_xlabel("MRR, không dùng nhãn")
+        truc_y(a, 2)
+        a.xaxis.set_major_formatter(FuncFormatter(lambda x, _: so(x, n=2)))
+    axs[0].set_ylabel("nDCG@10 của LSA")
+    chu_giai(fig, axs[0].get_legend_handles_labels()[0], 4, 0.08)
+    return fig
+
+
 # tên file mới: (hàm vẽ, hình gốc, cách gọi script gốc)
 HINH = {"chi_so": (chi_so, "kiem_thu/_ve_kiem_thu.py", lambda m: m.hinh_chi_so(doc("kiem_thu/tong_hop_kiem_thu.json"))),
         "chenh_cap": (chenh_cap, "kiem_thu/_ve_kiem_thu.py", lambda m: m.hinh_chenh(doc("kiem_thu/tong_hop_kiem_thu.json"))),
@@ -332,6 +353,7 @@ HINH = {"chi_so": (chi_so, "kiem_thu/_ve_kiem_thu.py", lambda m: m.hinh_chi_so(d
         "n1": (n1, "n1/_do_n1.py", lambda m: m.ve("chinh")),
         "huong3": (huong3, "n4/_ve_ngay17.py", lambda m: m.hinh_huong3()),
         "nhom_truy_van": (nhom_truy_van, "phan_tich/_ve_phan_tich.py", lambda m: m.ve_nhom(doc("phan_tich/phan_tich_loi.json"), "x.png")),
+        "khong_nhan": (khong_nhan, None, None),
         "mu_idf": (mu_idf, None, None)}           # chỉ có trong báo cáo, không có hình gốc để so
 
 

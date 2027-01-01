@@ -13,6 +13,8 @@ Tên trong mã và trong báo cáo: LB = L3 (LSA trên tf×idf², *k* = 100), HB
 | Chất lượng theo số mũ *p* | `_mu_idf.py --tap …` | `mu_idf_*.json` |
 | idf² giúp qua không gian con hay qua cosine | `_tach_mu.py --tap …` | `tach_mu_*.json` |
 | Chọn *p* không dùng nhãn | `_tim_lai.py --tap …` | `tim_lai_*.json` |
+| Phép đo không nhãn có xếp đúng 18 ma trận không | `_chon_khong_nhan.py --tap …` | `chon_khong_nhan_*.json` |
+| Ví dụ minh hoạ | `_vi_du.py` | `vi_du.json` |
 | Bỏ từng bước xử lý văn bản | `_bo_buoc.py --tap …` | `bo_buoc_*.json` |
 
 `cham` từ chối chạy lần thứ hai. Các file `*.npz` (SVD, điểm theo truy vấn) không commit vì nặng; điểm theo truy vấn có trong các file csv.

@@ -210,6 +210,20 @@ Bảng~\ref{tab:timlai}: MRR tăng theo $p$, cao nhất ở $p=2$ (riêng kho m�
 \bangso{idf_theo_k}
 \end{table}
 
+\textbf{Phép đo không nhãn có tin được không?} Bảng~\ref{tab:timlai} chỉ đổi $p$. Để thử kỹ hơn, đề tài lập 18 ma trận tf×idf khác nhau: ba dạng tần số (số đếm thô, $1+\ln tf$, có/không), $p$ bằng 1, 2, 3, và hai mức chuẩn hoá độ dài. Mức chuẩn hoá $\beta$ nghĩa là chia mỗi cột cho $\|a_j\|^{\beta}$ trước khi tính SVD; $\beta=1$ là cách đang dùng, $\beta=0{,}5$ cho bài dài ảnh hưởng nhiều hơn tới $A_k$. Mỗi ma trận được chấm hai lần: bằng MRR không nhãn, và bằng nhãn cùng tạp chí trên truy vấn phát triển.
+
+\begin{figure}[htbp]\centering
+\hinhve{khong_nhan.png}
+\caption{Mỗi điểm là một cách lập ma trận tf×idf, $k=100$. Ngang: MRR không dùng nhãn. Dọc: nDCG@10 của LSA, \textbf{truy vấn phát triển}}\label{fig:khongnhan}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\caption{Chọn ma trận bằng MRR không nhãn trong 18 ma trận, $k=100$. nDCG@10 và R@100: \textbf{truy vấn phát triển}, mô tả. Spearman: tương quan hạng giữa MRR và từng cột}\label{tab:khongnhan}
+\bangso{khong_nhan}
+\end{table}
+
+Bảng~\ref{tab:khongnhan} và Hình~\ref{fig:khongnhan} cho thấy hai thước đo xếp các ma trận gần giống nhau, rõ nhất với LSA ở tập mở rộng (Spearman 0,92) và yếu nhất với R@100 của bản kết hợp ở tập chính (0,53). Ở cả hai tập, MRR chọn cùng một ma trận: $1+\ln tf$, $p=2$, $\beta=0{,}5$. Ma trận này cũng có nDCG@10 của LSA cao nhất trong lưới ở cả hai tập. Như vậy người dùng một kho khác, không có nhãn, vẫn chọn được cách lập ma trận trước khi tính SVD. Đề tài không đổi L3 sang $\beta=0{,}5$: ý này nảy ra sau khi bộ truy vấn mới đã được chấm, nên không còn truy vấn nào để xác nhận nó.
+
 Tăng mức phạt từ phổ biến không phải ý tưởng mới: Dumais \cite{dumais1991} đã so nhiều cách cân theo từ cho LSA, trong đó có cách chia cho độ dài của hàng, gần với L4 bên dưới. Phần của đề tài là giải thích mức phạt này qua năng lượng mà $A_k$ giữ lại, đo nó trên bài báo khoa học có BM25 làm mốc, và kiểm trên truy vấn mới.
 
 \FloatBarrier
