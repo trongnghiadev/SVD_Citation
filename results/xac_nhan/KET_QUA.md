@@ -19,6 +19,7 @@ Tên trong mã và trong báo cáo: LB = L3 (LSA trên tf×idf², *k* = 100), HB
 | Năng lượng theo từ ở kho thứ ba, thứ tư (không nhãn) | `_nang_luong_kho_moi.py --kho …` | `nang_luong_kho_*.json` |
 | Thêm bài mới: gập thêm, cập nhật SVD, tính lại | `_them_bai.py --tap …` | `them_bai_*.json` |
 | Tìm bài không chung từ với truy vấn | `_khac_tu.py --tap …`, `_khong_chung_tu.py --tap …` | `khac_tu_*.json`, `khong_chung_tu_*.json` |
+| Xếp hạng hai tầng (không cần dùng) | `_hai_tang.py --tap …` | `hai_tang_*.json` |
 | Ví dụ minh hoạ | `_vi_du.py` | `vi_du.json` |
 | Bỏ từng bước xử lý văn bản | `_bo_buoc.py --tap …` | `bo_buoc_*.json` |
 

@@ -106,7 +106,7 @@ def nguon():
             "td": doc("tap_du_lieu/tap_du_lieu.json"), "phu": doc("du_lieu/do_phu_tom_tat.json"), "gop": doc("du_lieu/extract_doi_chieu.json"), "tx": doc("tien_xu_ly/tien_xu_ly.json"),
             "ct": doc("cham_tay/chi_so_lan1.json"), "kp2": doc("cham_tay/kappa_cham_lai.json"), "kp3": doc("cham_tay/kappa_cham_lai_lan3.json"),
             "demo": doc("demo/do_demo_ngay19.json"), "chon": doc("demo/chon_truy_van.json"), "kho": doc("kiem_thu/kho_chung.json"), "xn": doc("xac_nhan/xac_nhan.json"), "td_nhan": doc("xac_nhan/nhan_trich_dan.json"), "vi_du": doc("xac_nhan/vi_du.json"), "bo_buoc": {t: doc(f"xac_nhan/bo_buoc_{t}.json") for t in TAP}, "tach_mu": {t: doc(f"xac_nhan/tach_mu_{t}.json") for t in TAP}, "tim_lai": {t: doc(f"xac_nhan/tim_lai_{t}.json") for t in TAP}, "mu": {t: doc(f"xac_nhan/mu_idf_{t}.json") for t in TAP},
-            "khac_tu": {t: doc(f"xac_nhan/khac_tu_{t}.json") for t in TAP}, "khong_chung": {t: doc(f"xac_nhan/khong_chung_tu_{t}.json") for t in (*TAP, "ba", "tu")}, "them": {t: doc(f"xac_nhan/them_bai_{t}.json") for t in TAP}, "nl_moi": {t: doc(f"xac_nhan/nang_luong_kho_{t}.json") for t in ("ba", "tu")}, "cp_idf": {t: doc(f"xac_nhan/chi_phi_idf_{t}.json") for t in TAP}, "ngan": {t: doc(f"xac_nhan/truy_van_ngan_{t}.json") for t in TAP}, "ba": doc("kho_ba/kho_ba.json"), "ba_kho": doc("kho_ba/kho.json"), "tu": doc("kho_tu/kho_tu.json"), "tu_kho": doc("kho_tu/kho.json"), "khong_nhan": {t: doc(f"xac_nhan/chon_khong_nhan_{t}.json") for t in TAP},
+            "hai_tang": {t: doc(f"xac_nhan/hai_tang_{t}.json") for t in TAP}, "khac_tu": {t: doc(f"xac_nhan/khac_tu_{t}.json") for t in TAP}, "khong_chung": {t: doc(f"xac_nhan/khong_chung_tu_{t}.json") for t in (*TAP, "ba", "tu")}, "them": {t: doc(f"xac_nhan/them_bai_{t}.json") for t in TAP}, "nl_moi": {t: doc(f"xac_nhan/nang_luong_kho_{t}.json") for t in ("ba", "tu")}, "cp_idf": {t: doc(f"xac_nhan/chi_phi_idf_{t}.json") for t in TAP}, "ngan": {t: doc(f"xac_nhan/truy_van_ngan_{t}.json") for t in TAP}, "ba": doc("kho_ba/kho_ba.json"), "ba_kho": doc("kho_ba/kho.json"), "tu": doc("kho_tu/kho_tu.json"), "tu_kho": doc("kho_tu/kho.json"), "khong_nhan": {t: doc(f"xac_nhan/chon_khong_nhan_{t}.json") for t in TAP},
             "khoa": json.loads((GOC / "configs/khoa.json").read_text(encoding="utf8"))}
 
 
@@ -733,6 +733,8 @@ def so_loi_van(d):
     ra["kho thứ ba: số bài, tạp chí, truy vấn, kho sau tiền xử lý"] = " ".join(nguyen(v) for v in (d["ba_kho"]["so_bai"], d["ba_kho"]["so_tap_chi"], d["ba_kho"]["so_truy_van"], d["ba"]["kho"]["so_tai_lieu"]))
     for x in d["ba"]["mo_ta_cap"]:
         ra[f"kho thứ ba, mô tả: {x['cap']} {x['chi_so']}"] = f"{so(x['chenh'], 4, True)} {khoang(x['ci'])}"
+    for t, x in d["hai_tang"].items():
+        ra[f"hai tầng, {t}: R@100 với α sau 0,9; α sau 0,5; một tầng α 0,8; chênh"] = " ".join((*(so(x["theo_sau"][a]["R@100"], 4) for a in ("0.9", "0.5")), so(x["theo_sau"]["0.8"]["mot_tang"]["R@100"], 4), so(x["theo_sau"]["0.9"]["chenh_R@100"], 4, True)))
     for t, x in d["khac_tu"].items():
         ra[f"khác từ, {t}: Spearman với nDCG@10, R@100"] = " ".join(so(v, 2) for v in x["spearman"].values())
     for t, x in d["them"].items():

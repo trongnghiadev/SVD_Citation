@@ -294,6 +294,8 @@ Truy vấn càng ngắn thì mọi phương pháp càng kém, nhưng thứ tự 
 \item \textbf{Phép đo không nhãn không chọn được $\alpha$.} MRR cao nhất ở $\alpha$ bằng 0,3 và 0,4, thấp hơn mức tốt nhất thật. Lý do: bài đáp án dùng lại đúng từ của tiêu đề, nên phép đo này thiên về khớp từ, tức là thiên về BM25. Nó so được các ma trận với nhau khi mọi thứ khác giữ nguyên, không so được LSA với BM25.
 \end{itemize}
 
+\textbf{Có cần xếp hạng hai tầng không?} Một cách khác là giữ 10 kết quả đầu theo $\alpha=0{,}5$, từ hạng 11 mới dùng $\alpha=0{,}9$. nDCG@10 khi đó không đổi, còn R@100 tăng từ 0,1886 lên 0,2232 ở tập chính và từ 0,1652 lên 0,1834 ở tập mở rộng (mô tả). Nhưng chỉ dùng một $\alpha=0{,}8$ đã cho 0,2189 và 0,1826, và nDCG@10 cũng không thấp hơn. Vì vậy không cần thêm tầng thứ hai.
+
 \section{Khi kho có thêm bài mới}\label{sec:them}
 Kho thật luôn có bài mới. Tính lại SVD mỗi lần thêm bài thì tốn, nên có hai cách rẻ hơn.
 \begin{itemize}\setlength\itemsep{1pt}
