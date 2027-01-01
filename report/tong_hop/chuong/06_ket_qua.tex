@@ -210,6 +210,12 @@ Bảng~\ref{tab:timlai}: MRR tăng theo $p$, cao nhất ở $p=2$ (riêng kho m�
 \bangso{idf_theo_k}
 \end{table}
 
+\textbf{Cái giá về tính toán: nhỏ.} idf² lấy bớt năng lượng của vài hướng lớn nhất, nên các giá trị kỳ dị gần nhau hơn và Lanczos hội tụ chậm hơn. Bảng~\ref{tab:chiphiidf}: với $k=100$, S2 cần 410 bước thay vì 370, tức nhiều hơn khoảng 11\%, ở cả hai tập. Bù lại, L3 với $k=50$ (220 đến 230 bước) đã có nDCG@10 và R@100 cao hơn L1 với $k=100$ (Bảng~\ref{tab:idfk}).
+\begin{table}[htbp]\centering\small
+\caption{Phổ của ma trận tf×idf$^p$ và số bước S2. “Giữ”: phần năng lượng $\|A\|_F^2$ mà $A_k$ giữ lại}\label{tab:chiphiidf}
+\bangso{chi_phi_idf}
+\end{table}
+
 \textbf{Phép đo không nhãn có tin được không?} Bảng~\ref{tab:timlai} chỉ đổi $p$. Để thử kỹ hơn, đề tài lập 18 ma trận tf×idf khác nhau: ba dạng tần số (số đếm thô, $1+\ln tf$, có/không), $p$ bằng 1, 2, 3, và hai mức chuẩn hoá độ dài. Mức chuẩn hoá $\beta$ nghĩa là chia mỗi cột cho $\|a_j\|^{\beta}$ trước khi tính SVD; $\beta=1$ là cách đang dùng, $\beta=0{,}5$ cho bài dài ảnh hưởng nhiều hơn tới $A_k$. Mỗi ma trận được chấm hai lần: bằng MRR không nhãn, và bằng nhãn cùng tạp chí trên truy vấn phát triển.
 
 \begin{figure}[htbp]\centering

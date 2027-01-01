@@ -1,0 +1,47 @@
+{
+ "mo_ta": "Số bước S2 và phổ theo số mũ p của idf",
+ "theo_p": {
+  "1": {
+   "50": {
+    "so_buoc": 190,
+    "sigma_1": 13.834,
+    "sigma_k": 3.076,
+    "nang_luong_giu": 0.0811
+   },
+   "100": {
+    "so_buoc": 370,
+    "sigma_1": 13.834,
+    "sigma_k": 2.739,
+    "nang_luong_giu": 0.1166
+   }
+  },
+  "2": {
+   "50": {
+    "so_buoc": 220,
+    "sigma_1": 8.176,
+    "sigma_k": 2.447,
+    "nang_luong_giu": 0.0423
+   },
+   "100": {
+    "so_buoc": 410,
+    "sigma_1": 8.176,
+    "sigma_k": 2.235,
+    "nang_luong_giu": 0.0654
+   }
+  },
+  "3": {
+   "50": {
+    "so_buoc": 250,
+    "sigma_1": 5.265,
+    "sigma_k": 2.167,
+    "nang_luong_giu": 0.0277
+   },
+   "100": {
+    "so_buoc": 460,
+    "sigma_1": 5.265,
+    "sigma_k": 2.017,
+    "nang_luong_giu": 0.0462
+   }
+  }
+ }
+}
