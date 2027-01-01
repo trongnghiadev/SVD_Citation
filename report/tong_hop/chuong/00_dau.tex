@@ -23,7 +23,7 @@ Nhóm thực hiện: & Mai Văn Trọng Nghĩa -- MIT26206\\
 \chapter*{Tóm tắt}
 \addcontentsline{toc}{chapter}{Tóm tắt}
 
-Tìm kiếm theo từ khoá bỏ sót tài liệu cùng nội dung nhưng dùng từ khác. Phân tích ngữ nghĩa tiềm ẩn (LSA) xử lý điều đó bằng cách tính phân tích giá trị kỳ dị (SVD) của ma trận từ--tài liệu rồi so sánh trong không gian ít chiều. Đề tài bắt đầu từ LSA gốc, đo điểm mạnh và điểm yếu của nó so với BM25, rồi xét ba hướng cải tiến: đổi ma trận trước khi tính SVD (phân tích tương ứng, một phương pháp đã công bố), kết hợp điểm với BM25, và tính SVD nhanh, đúng, ít bộ nhớ.
+Tìm kiếm theo từ khoá bỏ sót tài liệu cùng nội dung nhưng dùng từ khác. Phân tích ngữ nghĩa tiềm ẩn (LSA) xử lý điều đó bằng cách tính phân tích giá trị kỳ dị (SVD) của ma trận từ--tài liệu rồi so sánh trong không gian ít chiều. Đề tài bắt đầu từ LSA gốc, đo điểm mạnh và điểm yếu của nó so với BM25, rồi xét ba hướng cải tiến: đổi ma trận trước khi tính SVD (nâng số mũ của idf trong tf×idf; phân tích tương ứng, một phương pháp đã công bố), kết hợp điểm với BM25, và tính SVD nhanh, đúng, ít bộ nhớ.
 
 Dữ liệu lấy từ bộ GIANT (103 GB) cộng tóm tắt từ OpenAlex và Crossref. Hai tập có 6.496 và 13.677 bài. Truy vấn là tiêu đề bài báo. Một bài được coi là liên quan khi cùng tạp chí với truy vấn; đây là nhãn thay thế. Tham số được chọn trên truy vấn phát triển, khoá lại, rồi tập kiểm thử được chấm đúng một lần.
 
@@ -34,7 +34,7 @@ Kết quả trên tập kiểm thử:
 \item Kết hợp BM25 với LSA tăng R@100 so với BM25 ở cả hai tập (0,1228 lên 0,1601 và 0,1121 lên 0,1381) mà nDCG@10 không giảm quá ngưỡng cho phép. Chưa đủ bằng chứng rằng dùng BM25 tốt hơn dùng TF-IDF trong cấu hình kết hợp.
 \item Hai so sánh bổ trợ với phân tích tương ứng đều đạt ở cả hai tập.
 \end{itemize}
-Một khảo sát thêm trên truy vấn phát triển cho thấy phần đi kèm mức tăng của phân tích tương ứng là cách cân trọng số theo từ, không phải bước trừ kỳ vọng.
+Khảo sát thêm trên truy vấn phát triển cho thấy phần đi kèm mức tăng của phân tích tương ứng là cách cân trọng số theo từ, không phải bước trừ kỳ vọng. Từ đó, đề tài thay idf bằng idf² trong ma trận tf×idf. Cách này làm ma trận hạng $k$ tối ưu dành chỗ cho từ mang chủ đề thay vì từ chung. Trên 892 truy vấn mới, chấm một lần theo thiết kế viết trước, kết hợp BM25 với LSA trên tf×idf² hơn bản dùng tf×idf ở cả R@100 (0,1289 lên 0,1569) và nDCG@10 (0,0970 lên 0,1063).
 
 Về tính toán số, thuật toán Golub--Kahan--Lanczos cần tái trực giao: thiếu bước này, sau 1.000 bước chỉ còn 2 trong 100 giá trị kỳ dị đầu là đúng. Có tái trực giao, nó nhanh hơn SVD đặc 36 lần ở tập chính với $k=100$, sai số cỡ độ chính xác máy. Khi mỗi dòng dữ liệu là một tài liệu, gộp các tài liệu trùng (từ 232 triệu còn 157.173) cho cùng giá trị kỳ dị và nhanh hơn 175 lần. Có những tối ưu không hiệu quả: phép chiếu ngẫu nhiên làm giảm chất lượng, và dùng bốn luồng BLAS thay một luồng hầu như không làm SVD nhanh hơn.
 

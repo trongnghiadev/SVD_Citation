@@ -1,0 +1,88 @@
+{
+ "mo_ta": "Ví dụ chọn để minh hoạ, truy vấn phát triển, tập chính",
+ "truy_van": {
+  "doi": "10.1103/physrevb.85.205418",
+  "tieu_de": "Interlayer binding energy of graphite: A mesoscopic determination from deformation"
+ },
+ "tai_lieu": {
+  "doi": "10.1063/1.3397985",
+  "tieu_de": "In situ x-ray diffraction study of graphitic carbon formed during heating and cooling of amorphous-C/Ni bilayers"
+ },
+ "tham_khao_chung": 2,
+ "tu_chung": [
+  "graphit"
+ ],
+ "hang": {
+  "T2": 11,
+  "L1": 1118,
+  "H2": 68,
+  "L3": 9,
+  "H4": 5
+ },
+ "ti_le_trong_so_truy_van": {
+  "1": {
+   "mesoscop": 0.302,
+   "interlay": 0.259,
+   "graphit": 0.209,
+   "deform": 0.116,
+   "bind": 0.061,
+   "energi": 0.029,
+   "determin": 0.025
+  },
+  "2": {
+   "mesoscop": 0.414,
+   "interlay": 0.304,
+   "graphit": 0.198,
+   "deform": 0.061,
+   "bind": 0.017,
+   "energi": 0.004,
+   "determin": 0.003
+  }
+ },
+ "do_dai_trong_U_k": {
+  "1": {
+   "bind": 0.443,
+   "deform": 0.382,
+   "determin": 0.252,
+   "energi": 0.642,
+   "graphit": 0.128,
+   "interlay": 0.077,
+   "mesoscop": 0.046
+  },
+  "2": {
+   "bind": 0.211,
+   "deform": 0.394,
+   "determin": 0.076,
+   "energi": 0.192,
+   "graphit": 0.262,
+   "interlay": 0.093,
+   "mesoscop": 0.114
+  }
+ },
+ "tu_hiem": {
+  "malaria vaccine": {
+   "tu": "malaria",
+   "so_bai_chua": 12,
+   "1": {
+    "do_dai_trong_U_k": 0.023,
+    "so_bai_chua_trong_10": 1
+   },
+   "2": {
+    "do_dai_trong_U_k": 0.037,
+    "so_bai_chua_trong_10": 1
+   }
+  },
+  "graphene electronic properties": {
+   "tu": "graphen",
+   "so_bai_chua": 62,
+   "1": {
+    "do_dai_trong_U_k": 0.237,
+    "so_bai_chua_trong_10": 6
+   },
+   "2": {
+    "do_dai_trong_U_k": 0.718,
+    "so_bai_chua_trong_10": 10
+   }
+  }
+ }
+}

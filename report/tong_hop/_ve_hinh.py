@@ -1,4 +1,4 @@
-"""Vẽ lại tám hình cho báo cáo cuối ở đúng cỡ in (rộng 16 cm), từ các json đã lưu. Không tính lại số liệu nào.
+"""Vẽ lại tám hình và vẽ thêm một hình (``mu_idf``) cho báo cáo cuối ở đúng cỡ in (rộng 16 cm), từ các json đã lưu. Không tính lại số liệu nào.
 
 Hình gốc trong ``results/`` vẽ ở khổ lớn hơn nên khi thu vào trang A4 thì chữ quá nhỏ, và vài hình dùng dấu chấm
 thập phân. Bản ở đây dùng cùng dữ liệu, chữ 7–9 pt khi in, dấu phẩy thập phân, ghi vào ``report/tong_hop/hinh/``.
@@ -301,6 +301,28 @@ def nhom_truy_van():
     return fig
 
 
+def mu_idf():
+    """LSA và BM25 + LSA theo số mũ p của idf; đường chấm là BM25."""
+    bm = doc("kiem_thu/tong_hop_kiem_thu.json")["phat_trien"]
+    fig, axs = luoi_k_alpha(4.15)
+    for i, t in enumerate(TEN):
+        d = doc(f"xac_nhan/mu_idf_{t}.json")["theo_p"]
+        p = [float(x) for x in d]
+        for j, c in enumerate(CS):
+            a = axs[i, j]
+            for m, mau, nhan in (("LSA", LSA, "LSA"), ("H", KET_HOP, "BM25 + LSA")):
+                a.plot(p, [x[m][j] for x in d.values()], marker="o", ms=4, lw=1.8, color=mau, label=nhan)
+                a.plot([2], [d["2"][m][j]], marker="o", ms=10, mfc="none", mec=mau, mew=1.8)
+            a.axhline(bm[t]["phuong_phap"]["T2"][c]["tb"], color="#191919", ls=":", lw=1.4, label="BM25")
+            a.axvline(1, color="#bbbbbb", lw=1)
+            a.xaxis.set_major_formatter(FuncFormatter(lambda x, _: so(x, n=0)))
+            a.xaxis.set_major_locator(MultipleLocator(1))
+            if i == 1:
+                a.set_xlabel("số mũ p của idf")
+    chu_giai(fig, axs[0, 0].get_legend_handles_labels()[0], 3, 0.055)
+    return fig
+
+
 # tên file mới: (hàm vẽ, hình gốc, cách gọi script gốc)
 HINH = {"chi_so": (chi_so, "kiem_thu/_ve_kiem_thu.py", lambda m: m.hinh_chi_so(doc("kiem_thu/tong_hop_kiem_thu.json"))),
         "chenh_cap": (chenh_cap, "kiem_thu/_ve_kiem_thu.py", lambda m: m.hinh_chenh(doc("kiem_thu/tong_hop_kiem_thu.json"))),
@@ -309,7 +331,8 @@ HINH = {"chi_so": (chi_so, "kiem_thu/_ve_kiem_thu.py", lambda m: m.hinh_chi_so(d
         "h2_theo_alpha": (h2_theo_alpha, "ket_hop/_ket_hop.py", lambda m: m.ve_quet(doc("ket_hop/quet_phat_trien.json")["ket_qua"], "phat_trien")),
         "n1": (n1, "n1/_do_n1.py", lambda m: m.ve("chinh")),
         "huong3": (huong3, "n4/_ve_ngay17.py", lambda m: m.hinh_huong3()),
-        "nhom_truy_van": (nhom_truy_van, "phan_tich/_ve_phan_tich.py", lambda m: m.ve_nhom(doc("phan_tich/phan_tich_loi.json"), "x.png"))}
+        "nhom_truy_van": (nhom_truy_van, "phan_tich/_ve_phan_tich.py", lambda m: m.ve_nhom(doc("phan_tich/phan_tich_loi.json"), "x.png")),
+        "mu_idf": (mu_idf, None, None)}           # chỉ có trong báo cáo, không có hình gốc để so
 
 
 def du_lieu(fig):
@@ -352,11 +375,12 @@ def kiem():
     loi, mo_dun = [], {}
     for ten, (ve, f, goi) in HINH.items():
         fig, thu = ve(), []
-        m = mo_dun.setdefault(f, None) or nap(f)
-        mo_dun[f] = m
-        with chan_ghi(thu):
-            goi(m)
-        if du_lieu(fig) != thu[0]:
+        if f:
+            m = mo_dun.setdefault(f, None) or nap(f)
+            mo_dun[f] = m
+            with chan_ghi(thu):
+                goi(m)
+        if f and du_lieu(fig) != thu[0]:
             loi.append(f"{ten}: dữ liệu khác hình gốc của results/{f}")
         p = DAY / "hinh" / f"{ten}.png"
         if not p.exists() or Image.open(p).info.get("du_lieu") != ma_bam(fig):

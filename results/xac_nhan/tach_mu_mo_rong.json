@@ -1,0 +1,128 @@
+{
+ "mo_ta": "Truy vấn phát triển, mô tả; khoá 'a, b': không gian con từ idf^a, trọng số khi chiếu idf^b",
+ "k": 100,
+ "trung_binh": {
+  "không SVD, 1": [
+   0.1117,
+   0.1097
+  ],
+  "không SVD, 2": [
+   0.0973,
+   0.1032
+  ],
+  "1, 1": [
+   0.101,
+   0.1352
+  ],
+  "1, 2": [
+   0.1235,
+   0.1595
+  ],
+  "2, 1": [
+   0.1312,
+   0.171
+  ],
+  "2, 2": [
+   0.1386,
+   0.1823
+  ]
+ },
+ "chenh": {
+  "không SVD: idf² − idf": {
+   "nDCG@10": {
+    "chenh": -0.0145,
+    "ci": [
+     -0.0185,
+     -0.0104
+    ]
+   },
+   "R@100": {
+    "chenh": -0.0065,
+    "ci": [
+     -0.0097,
+     -0.0037
+    ]
+   }
+  },
+  "LSA: idf² − idf": {
+   "nDCG@10": {
+    "chenh": 0.0376,
+    "ci": [
+     0.0236,
+     0.0528
+    ]
+   },
+   "R@100": {
+    "chenh": 0.0471,
+    "ci": [
+     0.0349,
+     0.0605
+    ]
+   }
+  },
+  "chỉ đổi không gian con": {
+   "nDCG@10": {
+    "chenh": 0.0302,
+    "ci": [
+     0.0182,
+     0.0428
+    ]
+   },
+   "R@100": {
+    "chenh": 0.0358,
+    "ci": [
+     0.0265,
+     0.0465
+    ]
+   }
+  },
+  "chỉ đổi trọng số khi chiếu": {
+   "nDCG@10": {
+    "chenh": 0.0225,
+    "ci": [
+     0.0161,
+     0.0292
+    ]
+   },
+   "R@100": {
+    "chenh": 0.0242,
+    "ci": [
+     0.0188,
+     0.0302
+    ]
+   }
+  }
+ },
+ "tu_nang_nhat": {
+  "1": {
+   "muoi_tu": [
+    "magnet",
+    "film",
+    "patient",
+    "cell",
+    "temperatur",
+    "electron",
+    "field",
+    "energi",
+    "crystal",
+    "optic"
+   ],
+   "ti_le_tai_lieu_trung_vi_50_tu": 0.0529
+  },
+  "2": {
+   "muoi_tu": [
+    "zno",
+    "alloy",
+    "neutrino",
+    "film",
+    "galaxi",
+    "nanowir",
+    "spin",
+    "collis",
+    "phonon",
+    "graphen"
+   ],
+   "ti_le_tai_lieu_trung_vi_50_tu": 0.0105
+  }
+ }
+}

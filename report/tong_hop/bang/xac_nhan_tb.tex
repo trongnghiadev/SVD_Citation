@@ -1,0 +1,19 @@
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Kho mở rộng} & \multicolumn{2}{c}{Kho chính (mô tả)} \\
+Phương pháp & nDCG@10 & R@100 & nDCG@10 & R@100 \\
+\midrule
+T2: BM25 & 0,0904 & 0,1068 & 0,1640 & 0,1177 \\
+\midrule
+L1: LSA gốc & 0,0817 & 0,1221 & 0,1715 & 0,1772 \\
+L3: LSA trên tf×idf² & 0,1031 & 0,1686 & 0,2160 & 0,2117 \\
+L4: LSA, chia căn tổng cột & 0,1013 & 0,1681 & 0,2078 & 0,2185 \\
+CA1: phân tích tương ứng & 0,0972 & 0,1617 & 0,1961 & 0,1951 \\
+\midrule
+H2: BM25 + LSA & 0,0970 & 0,1289 & 0,1868 & 0,1580 \\
+H4: BM25 + L3 & 0,1063 & 0,1569 & 0,2011 & 0,1832 \\
+H5: BM25 + L4 & 0,1061 & 0,1592 & 0,2002 & 0,1903 \\
+H5 với $\alpha=0{,}7$ & 0,1105 & 0,1716 & 0,2117 & 0,2100 \\
+CA2: BM25 + CA & 0,1034 & 0,1563 & 0,2010 & 0,1841 \\
+\bottomrule
+\end{tabular}

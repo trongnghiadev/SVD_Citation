@@ -1,7 +1,7 @@
 \chapter{Kết quả: từ LSA gốc đến các cải tiến}
-\traloi{LSA gốc có R@100 trung bình cao hơn BM25. Ở mười kết quả đầu, nó kém BM25 tại tập mở rộng (chỉ xét $k\le800$), còn tại tập chính chưa đủ bằng chứng. Kết hợp với BM25 tăng R@100 so với BM25 riêng mà không làm nDCG@10 giảm quá ngưỡng. Đổi ma trận trước SVD (phương pháp đã công bố) cho mức tăng so với LSA gốc ở cả hai tập.}
+\traloi{LSA gốc có R@100 trung bình cao hơn BM25. Ở mười kết quả đầu, nó kém BM25 tại tập mở rộng (chỉ xét $k\le800$), còn tại tập chính chưa đủ bằng chứng. Kết hợp với BM25 tăng R@100 so với BM25 riêng mà không làm nDCG@10 giảm quá ngưỡng. Đổi ma trận trước SVD (phương pháp đã công bố) cho mức tăng so với LSA gốc ở cả hai tập. Cải tiến đơn giản hơn là nâng idf lên bình phương trong ma trận tf×idf; trên một bộ truy vấn mới, nó làm bản kết hợp tốt lên ở cả hai chỉ số.}
 
-Mọi số trong chương này, trừ mục~\ref{sec:chonk} và~\ref{sec:tachca}, là \textbf{số chính thức trên tập kiểm thử}: 500 truy vấn của tập chính, 1.000 của tập mở rộng, chấm một lần. Các chỉ số đều thấp. Một lý do hợp lý là nhãn “cùng tạp chí” rất chặt: trong 5.496 bài thuộc 71 tạp chí, một bài đúng chủ đề nhưng khác tạp chí vẫn bị tính sai. Mọi kết luận gắn với nhãn này, với lưới tham số đã dùng, và với hai tập có phần chung lớn.
+Mọi số trong chương này, trừ mục~\ref{sec:chonk} và các mục từ~\ref{sec:tachca} trở đi, là \textbf{số chính thức trên tập kiểm thử}: 500 truy vấn của tập chính, 1.000 của tập mở rộng, chấm một lần. Các chỉ số đều thấp. Một lý do hợp lý là nhãn “cùng tạp chí” rất chặt: trong 5.496 bài thuộc 71 tạp chí, một bài đúng chủ đề nhưng khác tạp chí vẫn bị tính sai. Mọi kết luận gắn với nhãn này, với lưới tham số đã dùng, và với hai tập có phần chung lớn.
 
 \section{Kết quả của mười phương pháp}
 \begin{table}[p]\centering
@@ -142,7 +142,7 @@ Khảo sát này làm \textbf{sau khi đã chấm tập kiểm thử}, chỉ tr�
 \item \textbf{Số đếm thô làm kết quả kém đi} so với $1+\ln tf$, ở cả hai tập.
 \item \textbf{Trừ kỳ vọng} hầu như không đổi kết quả. \textbf{Cân theo tài liệu} chưa rõ, và phụ thuộc $k$.
 \end{itemize}
-L1 chỉ đổi cách cân theo từ có số trung bình cao hơn cả CA1 ở hai tập. Phép so này không nằm trong thiết kế và chưa được kiểm trên truy vấn mới, nên chỉ là gợi ý cho hướng phát triển.
+L1 chỉ đổi cách cân theo từ có số trung bình cao hơn cả CA1 ở hai tập. Phép so này không nằm trong thiết kế, nên hai mục tiếp theo xét riêng cách cân theo từ và kiểm nó trên truy vấn mới.
 
 \textbf{Tăng $k$ quá 800 không giúp LSA gốc.} Ở Bảng~\ref{tab:klon}, nDCG@10 của L1 gần như đứng yên tới $k=4.000$, còn R@100 giảm dần về phía TF-IDF. Ở tập mở rộng, BM25 vẫn hơn L1 về nDCG@10 tại mọi $k$, CI không chứa 0. Vậy trên truy vấn phát triển, việc $k=800$ nằm ở biên lưới không giải thích được khoảng cách này.
 
@@ -150,5 +150,124 @@ L1 chỉ đổi cách cân theo từ có số trung bình cao hơn cả CA1 ở 
 \caption{LSA gốc với $k$ từ 800 tới 4.000, \textbf{truy vấn phát triển}, mô tả}\label{tab:klon}
 \bangso{k_lon}
 \end{table}
+
+\section{Cải tiến ma trận tf×idf: nâng số mũ của idf}\label{sec:mu}
+Mục trước cho thấy phần có ích là cách cân theo từ. Mục này giữ nguyên quy trình của đề tài (tiền xử lý, ma trận tf×idf, SVD hạng $k$) và chỉ hỏi: idf nên mạnh đến mức nào? Ma trận được viết với một số mũ $p$:
+\begin{equation}\label{eq:mu}
+a_{ij}=(1+\ln tf_{ij})\,\Big(\ln\frac{n}{df_i}\Big)^{p},\qquad\text{rồi chia mỗi cột cho độ dài của nó.}
+\end{equation}
+$p=1$ là tf×idf thường, tức L1. $p=2$ gọi là \textbf{L3}; kết hợp L3 với BM25 theo (\ref{eq:kh}) gọi là \textbf{H4}.
+
+\textbf{Vì sao $p$ ảnh hưởng tới ma trận tối ưu.} Theo (\ref{eq:ey}), $A_k$ là ma trận hạng $k$ giữ được nhiều năng lượng $\|A\|_F^2$ nhất. Vì vậy $k$ chiều được dành trước hết cho những nhóm từ có năng lượng lớn. Bỏ qua tần số trong bài và bước chia độ dài, một từ có trong $df$ tài liệu có năng lượng
+\begin{equation}\label{eq:nl}
+E(df)\approx df\cdot\Big(\ln\frac{n}{df}\Big)^{2p},\qquad \frac{dE}{d\,df}=0\iff \ln\frac{n}{df}=2p\iff df=n\,e^{-2p}.
+\end{equation}
+Với $p=1$, từ có năng lượng lớn nhất là từ có trong khoảng 13,5\% số tài liệu. Với $p=2$, mức này còn khoảng 1,8\%. Trên ma trận thật, tần số và độ dài kéo cả hai mức xuống, nhưng hướng vẫn vậy: trong 50 từ nặng nhất của tập chính, từ ở giữa có mặt trong 6,2\% số tài liệu khi $p=1$ và 1,0\% khi $p=2$. Các từ nặng nhất đổi từ “magnetic”, “film”, “field”, “temperature” sang “neutrino”, “alloy”, “phonon”, “graphene”, tức là từ từ chung của một ngành sang từ của một chủ đề hẹp. Nói cách khác, SVD vẫn tìm đúng xấp xỉ tốt nhất; điều thay đổi là \emph{xấp xỉ tốt nhất của ma trận nào}.
+
+\begin{table}[htbp]\centering
+\caption{Số mũ $p$ của idf, $k=100$, \textbf{truy vấn phát triển}, mô tả. “Từ chung”: phần năng lượng của $A_k$ thuộc các từ có trong hơn 5\% số tài liệu. BM25 + LSA dùng $\alpha=0{,}5$}\label{tab:mu}
+\bangso{mu_idf}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\hinhve{mu_idf.png}
+\caption{Chất lượng theo số mũ $p$ của idf, $k=100$, \textbf{truy vấn phát triển}. Vòng tròn lớn: $p=2$. Đường dọc: $p=1$, tức tf×idf thường}\label{fig:mu}
+\end{figure}
+
+Bảng~\ref{tab:mu} và Hình~\ref{fig:mu} cho thấy ba điều.
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{$A_k$ bỏ bớt từ chung đúng như (\ref{eq:nl}) dự đoán.} Ở tập chính, từ chung chiếm 35,7\% năng lượng của $A_k$ khi $p=1$, chỉ còn 8,5\% khi $p=2$.
+\item \textbf{Chất lượng tăng đều rồi giảm}, đỉnh ở $p$ từ 2 đến 3, giống nhau ở hai tập và hai chỉ số. Không có idf ($p=0$) cho kết quả kém nhất.
+\item \textbf{Sai số xấp xỉ không phải thước đo chất lượng.} Ở tập chính, $A_k$ giữ 15,0\% năng lượng của $A$ khi $p=1$ và chỉ 9,5\% khi $p=2$, nhưng tìm kiếm với $p=2$ tốt hơn.
+\end{itemize}
+
+\textbf{Lợi ích đi qua SVD, không phải qua cách cân từ nói chung.} Nếu idf² chỉ đơn giản là cách cân từ tốt hơn thì TF-IDF cũng phải khá lên. Bảng~\ref{tab:tachmu} cho thấy điều ngược lại: không có SVD, idf² làm TF-IDF \emph{kém đi} ở cả hai tập; có SVD, nó làm LSA tốt lên. Hai dòng cuối tách tiếp hai việc mà $p$ làm trong LSA: chọn không gian con $U_k$, và cân từ khi chiếu. Riêng việc đổi không gian con đã mang lại phần lớn mức tăng. Điều này khớp với (\ref{eq:nl}): khi chỉ còn $k=100$ chiều, việc chiều nào được giữ quan trọng hơn hẳn.
+\begin{table}[htbp]\centering\small
+\caption{idf² có ích qua đâu, $k=100$, \textbf{truy vấn phát triển}, mô tả. “Không gian con”: $U_k$ lấy từ ma trận nào. “Trọng số khi chiếu”: trọng số của từ trong tài liệu và truy vấn được chiếu lên $U_k$}\label{tab:tachmu}
+\bangso{tach_mu}
+\end{table}
+
+\textbf{Một ví dụ.} Truy vấn “Interlayer binding energy of graphite: A mesoscopic determination from deformation” và bài “In situ x-ray diffraction study of graphitic carbon formed during heating and cooling of amorphous-C/Ni bilayers” khác tạp chí, nhưng có 2 tài liệu tham khảo chung. Chúng chỉ chung một từ gốc, \texttt{graphit}. BM25 xếp bài này hạng 11. LSA với idf xếp hạng 1.118, với idf² xếp hạng 9; bản kết hợp đi từ hạng 68 (H2) lên hạng 5 (H4). Bảng~\ref{tab:vidu} cho thấy vì sao. Trọng số của \texttt{graphit} trong truy vấn gần như không đổi. Cái đổi là không gian con: với idf, 100 chiều biểu diễn \texttt{energi} rất rõ (độ dài 0,64) còn \texttt{graphit} rất mờ (0,13), nên sau khi chiếu, truy vấn nói về “năng lượng” nhiều hơn “than chì”. Với idf², thứ tự đảo lại (0,19 và 0,26). Ví dụ này chọn để minh hoạ, không đại diện cho trung bình.
+\begin{table}[htbp]\centering\small
+\caption{Các từ của truy vấn ví dụ, tập chính, $k=100$. Độ dài trong $U_k$: bằng 1 nếu từ nằm trọn trong không gian con, bằng 0 nếu bị bỏ hẳn}\label{tab:vidu}
+\bangso{vi_du}
+\end{table}
+
+\textbf{Giới hạn: từ quá hiếm vẫn bị mất.} Theo (\ref{eq:nl}), từ chỉ có trong vài bài có ít năng lượng với mọi $p$ đã thử. Ở tập mở rộng, với câu “graphene electronic properties” (từ “graphene” có trong 62 bài), số bài chứa từ này trong mười kết quả đầu của LSA tăng từ 6 lên 10 khi đổi idf sang idf². Với “malaria vaccine” (từ “malaria” chỉ có trong 12 bài), số đó vẫn là 1: độ dài của từ trong $U_k$ chỉ tăng từ 0,02 lên 0,04. Vì vậy bản kết hợp vẫn cần BM25.
+
+\textbf{Một phép đo không dùng nhãn cho cùng câu trả lời.} Nếu $p$ phải chọn bằng nhãn thì khó áp dụng cho kho khác. Vì vậy đề tài thử một bài kiểm tự thân: lập ma trận chỉ từ \emph{tóm tắt}, lấy \emph{tiêu đề} của 1.000 bài trong kho làm truy vấn, rồi xem tóm tắt của chính bài đó đứng thứ mấy. Mỗi truy vấn có đúng một đáp án, không cần tên tạp chí hay người chấm. MRR là trung bình của một chia cho hạng của đáp án.
+\begin{table}[htbp]\centering
+\caption{Tiêu đề tìm lại tóm tắt của chính nó bằng LSA, MRR, 1.000 bài mỗi kho. In đậm: cao nhất của hàng}\label{tab:timlai}
+\bangso{tim_lai}
+\end{table}
+
+Bảng~\ref{tab:timlai}: MRR tăng theo $p$, cao nhất ở $p=2$ (riêng kho mở rộng với $k=50$ là $p=2{,}5$), rồi giảm. Vậy có thể chọn $p$ mà không cần nhãn nào. Phép đo này thưởng việc khớp đúng từ, nên nó luôn thích $k$ lớn; vì thế chỉ dùng nó để so các $p$ ở cùng một $k$, không dùng để chọn $k$.
+
+Đề tài chọn $p=2$ vì đó là số nguyên nhỏ nhất nằm trong vùng đỉnh, không phải vì nó có số cao nhất. Ở mọi $k$ từ 50 đến 300, $p=2$ đều hơn $p=1$ (Bảng~\ref{tab:idfk}), nên lợi ích không đến từ việc chọn $k$. Với $p=2$, $k$ nhỏ là đủ, nhờ đó SVD rẻ hơn.
+
+\begin{table}[htbp]\centering\small
+\caption{idf và idf² ở các số chiều khác nhau, \textbf{truy vấn phát triển}, mô tả}\label{tab:idfk}
+\bangso{idf_theo_k}
+\end{table}
+
+Tăng mức phạt từ phổ biến không phải ý tưởng mới: Dumais \cite{dumais1991} đã so nhiều cách cân theo từ cho LSA, trong đó có cách chia cho độ dài của hàng, gần với L4 bên dưới. Phần của đề tài là giải thích mức phạt này qua năng lượng mà $A_k$ giữ lại, đo nó trên bài báo khoa học có BM25 làm mốc, và kiểm trên truy vấn mới.
+
+\FloatBarrier
+
+\section{Bước xử lý văn bản nào còn cần?}\label{sec:bobuoc}
+Nếu idf² tự hạ từ phổ biến xuống thì việc lọc chúng bằng danh sách từ dừng có thể thừa. Bảng~\ref{tab:bobuoc} đổi từng bước của quy trình 7 bước, rồi dựng lại từ vựng, ma trận và SVD.
+\begin{table}[htbp]\centering\small
+\caption{Đổi một bước xử lý văn bản, $k=100$, \textbf{truy vấn phát triển}, mô tả. “Không lọc từ phổ biến”: bỏ cả danh sách từ dừng lẫn ngưỡng 50\%}\label{tab:bobuoc}
+\resizebox{\linewidth}{!}{\bangso{bo_buoc}}
+\end{table}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Lọc từ phổ biến không còn cần.} Bỏ hẳn bước này không làm R@100 kém đi ở cột nào; L3 và H4 còn nhỉnh hơn một chút ở cả hai tập. Trọng số idf đã làm thay việc của danh sách từ dừng.
+\item \textbf{Từ hiếm thì không được bỏ.} Bỏ các từ có trong dưới 10 bài làm R@100 giảm ở mọi cột, và L3 mất nhiều hơn L1. Điều này hợp với lý do ở mục~\ref{sec:mu}: idf² dựa vào từ hiếm để nhận ra chủ đề.
+\item \textbf{Stemming} không giúp L3 về R@100: bỏ bước này, L3 còn tăng ở tập mở rộng. Nó vẫn được giữ vì BM25 cần nó (Bảng~\ref{tab:p1}) và mọi phương pháp dùng chung một quy trình.
+\end{itemize}
+Quy trình 7 bước không đổi: các số này chỉ để hiểu, không để chọn lại.
+
+\FloatBarrier
+
+\section{Kiểm trên một bộ truy vấn mới}\label{sec:xacnhan}
+Các số ở Bảng~\ref{tab:mu} được xem nhiều lần trong lúc khảo sát nên có thể lạc quan. Vì vậy L3 và H4 được kiểm trên truy vấn chưa từng dùng, theo thiết kế viết và khoá bằng mã băm trước khi chấm.
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Truy vấn:} 892 tiêu đề của 208 tạp chí, chọn bằng quy tắc cố định. Đó là các bài không có tóm tắt, nên chưa từng nằm trong kho và chưa từng làm truy vấn. Chúng cũ hơn truy vấn phát triển (năm trung vị 1992 so với 2006).
+\item \textbf{Kho và tham số:} giữ nguyên kho đã khoá. L3 dùng $k=100$, H4 dùng $\alpha=0{,}5$, đúng bằng $k$ và $\alpha$ của H2. Không có tham số nào được chọn lại.
+\item \textbf{Họ chính:} H4 > H2 về R@100 và về nDCG@10, kho mở rộng, Holm với hai phép thử. \textbf{Họ bổ trợ:} H5 > H2, với H5 là BM25 kết hợp \textbf{L4}, tức L1 có idf thay bằng một chia căn tổng cột (mục~\ref{sec:tachca}).
+\item \textbf{Chấm một lần.} Tập kiểm thử chính thức không được chấm lại; bốn cặp chính và hai cặp bổ trợ ở Chương 5 giữ nguyên.
+\end{itemize}
+
+\begin{table}[htbp]\centering
+\caption{Kết quả trên bộ truy vấn mới, kho mở rộng, 892 truy vấn, chấm một lần. $p$ sau Holm trong từng họ}\label{tab:xacnhan}
+\bangso{xac_nhan}
+\end{table}
+\begin{table}[htbp]\centering
+\caption{Số trung bình trên bộ truy vấn mới. Kho chính chỉ có 255 truy vấn nên chỉ mô tả}\label{tab:xacnhantb}
+\bangso{xac_nhan_tb}
+\end{table}
+
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Cả hai phép thử chính đều đạt.} H4 hơn H2 về R@100 (+0,0280) và về nDCG@10 (+0,0093), CI không chứa 0. R@100 tăng ở 131 trong 208 tạp chí và giảm ở 28.
+\item \textbf{Hai phép thử bổ trợ cũng đạt.} H5 hơn H2 ở cả hai chỉ số. Trên bộ này L4 và L3 có số trung bình gần nhau, nên đề tài giữ L3: nó vẫn là ma trận tf×idf quen thuộc.
+\item \textbf{So với BM25} (mô tả), H4 tăng R@100 từ 0,1068 lên 0,1569 và nDCG@10 từ 0,0904 lên 0,1063 ở kho mở rộng. L3 dùng riêng, không có BM25, cũng có số trung bình cao hơn BM25 ở cả hai chỉ số và cả hai kho; L1 có nDCG@10 thấp hơn BM25 ở kho mở rộng.
+\item \textbf{So với phân tích tương ứng} (mô tả), H4 và CA2 có số trung bình gần nhau ở kho mở rộng (R@100 là 0,1569 và 0,1563). H4 đạt mức đó mà không cần đổi sang số đếm, trừ kỳ vọng hay cân theo tài liệu.
+\end{itemize}
+
+\section{Kiểm bằng nhãn trích dẫn}\label{sec:trich}
+Mọi kết luận ở trên dùng nhãn “cùng tạp chí”. Mục này hỏi: kết quả có còn khi đổi nhãn không? Nhãn thứ hai coi hai bài là liên quan khi chúng \emph{trích nhau hoặc có ít nhất một tài liệu tham khảo chung}, theo dữ liệu OpenAlex. Nhãn này không dùng tên tạp chí, tiêu đề hay tóm tắt. Nó thưa: chỉ 224 trong 500 truy vấn phát triển của tập chính và 487 trong 1.000 của tập mở rộng có bài liên quan, trung vị 3 bài mỗi truy vấn. Khoảng 20\% số bài không có danh sách tham khảo. Vì vậy phần này chỉ mô tả.
+
+\begin{table}[htbp]\centering\small
+\caption{Chênh giữa các phương pháp khi đổi nhãn, \textbf{truy vấn phát triển}, mô tả. Cột “khác tạp chí” chỉ tính các cặp có trích dẫn mà không cùng tạp chí. CI 95\% theo cụm tạp chí}\label{tab:trich}
+\resizebox{\linewidth}{!}{\bangso{nhan_trich}}
+\end{table}
+
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Kết hợp với BM25 vẫn tăng độ phủ.} H2, CA2 đều hơn BM25 về R@100 dưới cả ba cách gán nhãn của bảng, kể cả khi chỉ tính các cặp khác tạp chí. Vậy mức tăng này không chỉ do nhận ra nét riêng của tạp chí.
+\item \textbf{Mức tăng của H4 và H5 so với H2 cũng giữ nguyên.} R@100 tăng dưới cả ba cách gán nhãn, ở cả hai tập.
+\item \textbf{Mười kết quả đầu thì không chắc.} Với nhãn trích dẫn, chưa thấy H2 hơn BM25 về nDCG@10. Ở tập mở rộng, nếu chỉ tính các cặp khác tạp chí, H2 còn thấp hơn một chút: −0,009 [−0,017; −0,002].
+\item \textbf{Kết quả của CA1 phụ thuộc nhãn.} CA1 hơn L1 khi nhãn là cùng tạp chí, nhưng với nhãn trích dẫn khác tạp chí thì R@100 thấp hơn L1 ở cả hai tập. Vì vậy cặp bổ trợ CA1 − L1 chỉ nên hiểu là “hơn L1 trong việc tìm bài cùng tạp chí”.
+\end{itemize}
+
 
 \FloatBarrier

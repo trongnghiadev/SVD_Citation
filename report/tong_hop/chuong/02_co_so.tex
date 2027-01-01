@@ -6,7 +6,7 @@ Cho $m$ từ và $n$ tài liệu. Ma trận $A\in\mathbb R^{m\times n}$ có mộ
 \begin{equation}
 a_{ij}=(1+\ln tf_{ij})\,\ln\frac{n}{df_i}\quad(tf_{ij}>0),\qquad a_{ij}=0\ \text{nếu}\ tf_{ij}=0.
 \end{equation}
-Sau đó mỗi cột được chia cho độ dài của nó, nên mỗi tài liệu là một vector đơn vị. Độ giống nhau giữa truy vấn và tài liệu là cosine của góc giữa hai vector, tức tích vô hướng khi cả hai có độ dài 1. Hầu hết phần tử của $A$ bằng 0 vì một bài chỉ dùng vài chục từ trong hàng nghìn từ; $A$ là \emph{ma trận thưa}.
+Sau đó mỗi cột được chia cho độ dài của nó, nên mỗi tài liệu là một vector đơn vị. Độ giống nhau giữa truy vấn và tài liệu là cosine của góc giữa hai vector, tức tích vô hướng khi cả hai có độ dài 1. Hầu hết phần tử của $A$ bằng 0 vì một bài chỉ dùng vài chục từ trong hàng nghìn từ; $A$ là \emph{ma trận thưa}. Mục~\ref{sec:mu} xét việc nâng idf lên một số mũ $p$, và vì sao điều đó đổi ma trận tối ưu mà SVD tìm ra.
 
 \section{BM25}
 BM25 \cite{robertson2009} cũng cộng trọng số của các từ chung, nhưng thay đổi hai điểm: ảnh hưởng của tần số từ \emph{bão hoà}, và tài liệu dài bị giảm điểm. Có nhiều biến thể, khác nhau chủ yếu ở idf \cite{kamphuis2020}. Đề tài dùng biến thể có idf không âm:
