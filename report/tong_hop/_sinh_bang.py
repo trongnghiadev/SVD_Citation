@@ -106,7 +106,7 @@ def nguon():
             "td": doc("tap_du_lieu/tap_du_lieu.json"), "phu": doc("du_lieu/do_phu_tom_tat.json"), "gop": doc("du_lieu/extract_doi_chieu.json"), "tx": doc("tien_xu_ly/tien_xu_ly.json"),
             "ct": doc("cham_tay/chi_so_lan1.json"), "kp2": doc("cham_tay/kappa_cham_lai.json"), "kp3": doc("cham_tay/kappa_cham_lai_lan3.json"),
             "demo": doc("demo/do_demo_ngay19.json"), "chon": doc("demo/chon_truy_van.json"), "kho": doc("kiem_thu/kho_chung.json"), "xn": doc("xac_nhan/xac_nhan.json"), "td_nhan": doc("xac_nhan/nhan_trich_dan.json"), "vi_du": doc("xac_nhan/vi_du.json"), "bo_buoc": {t: doc(f"xac_nhan/bo_buoc_{t}.json") for t in TAP}, "tach_mu": {t: doc(f"xac_nhan/tach_mu_{t}.json") for t in TAP}, "tim_lai": {t: doc(f"xac_nhan/tim_lai_{t}.json") for t in TAP}, "mu": {t: doc(f"xac_nhan/mu_idf_{t}.json") for t in TAP},
-            "cp_idf": {t: doc(f"xac_nhan/chi_phi_idf_{t}.json") for t in TAP}, "ngan": {t: doc(f"xac_nhan/truy_van_ngan_{t}.json") for t in TAP}, "ba": doc("kho_ba/kho_ba.json"), "ba_kho": doc("kho_ba/kho.json"), "tu": doc("kho_tu/kho_tu.json"), "tu_kho": doc("kho_tu/kho.json"), "khong_nhan": {t: doc(f"xac_nhan/chon_khong_nhan_{t}.json") for t in TAP},
+            "them": {t: doc(f"xac_nhan/them_bai_{t}.json") for t in TAP}, "nl_moi": {t: doc(f"xac_nhan/nang_luong_kho_{t}.json") for t in ("ba", "tu")}, "cp_idf": {t: doc(f"xac_nhan/chi_phi_idf_{t}.json") for t in TAP}, "ngan": {t: doc(f"xac_nhan/truy_van_ngan_{t}.json") for t in TAP}, "ba": doc("kho_ba/kho_ba.json"), "ba_kho": doc("kho_ba/kho.json"), "tu": doc("kho_tu/kho_tu.json"), "tu_kho": doc("kho_tu/kho.json"), "khong_nhan": {t: doc(f"xac_nhan/chon_khong_nhan_{t}.json") for t in TAP},
             "khoa": json.loads((GOC / "configs/khoa.json").read_text(encoding="utf8"))}
 
 
@@ -563,6 +563,24 @@ def b_chi_phi_idf(d):
     return bang("lrrrrrrr", [["", "", "", "", "", "", "\\multicolumn{2}{c}{Số bước S2}"], ["Tập", "$p$", "$\\sigma_1$", "$\\sigma_{100}$", "$\\sigma_1/\\sigma_{100}$", "Giữ ở $k=100$", "$k=50$", "$k=100$"]], dong, ngat=(3,))
 
 
+def b_them_bai(d):
+    dong = []
+    for t in TAP:
+        for i, (cach, theo_f) in enumerate(d["them"][t]["theo_cach"].items()):
+            for j, (f, o) in enumerate(theo_f.items()):
+                c = [o[f"p=2 {ten} LSA {s}"] for ten in ("gập thêm", "cập nhật") for s in HAI]
+                dong.append([TEN[t] if i == j == 0 else "", cach if j == 0 else "", f"{round(100 * (1 - float(f)))}\\%", *(f"{so(x['chenh'], 3, True)} {khoang(x['ci'], 3)}" for x in c)])
+    return bang("lllrrrr", [["", "", "", "\\multicolumn{2}{c}{Gập thêm}", "\\multicolumn{2}{c}{Cập nhật SVD}"], ["Tập", "Bài mới", "Phần mới", *HAI * 2]], dong, ngat=(9,))
+
+
+def b_nang_luong_moi(d):
+    dong = []
+    for t, ten in (("ba", "Kho thứ ba"), ("tu", "Kho thứ tư")):
+        for i, (p, o) in enumerate(d["nl_moi"][t]["theo_p"].items()):
+            dong.append([ten if i == 0 else "", p, *(f"{so(100 * o[f'ti_le_tu_chung_{m}'], 1)}\\%" for m in ("A", "A_k")), f"{so(100 * o['df_trung_vi_tu_nang'], 1)}\\%", str(o["so_buoc"]), ", ".join(o["tu_nang_nhat"][:6])])
+    return bang("lrrrrrl", [["", "", "\\multicolumn{2}{c}{Phần của từ chung}", "Trung vị", "Số bước", ""], ["Kho", "$p$", "trong $A$", "trong $A_k$", "$df/n$", "S2", "Sáu từ gốc nặng nhất trong $A_k$"]], dong, ngat=(3,))
+
+
 def b_ngan(d):
     dong = []
     for t in TAP:
@@ -636,7 +654,7 @@ def b_k_lon(d):
 BANG = {"tach_ca": b_tach_ca, "tach_bien_the": b_tach_bien_the, "k_lon": b_k_lon, "pheu": b_pheu, "tap": b_tap, "deerwester": b_deerwester, "theo_k": b_theo_k, "kiem_thu_chinh": lambda d: b_kiem_thu(d, "chinh"), "kiem_thu_mo_rong": lambda d: b_kiem_thu(d, "mo_rong"),
         "mach": b_mach, "cap": b_cap, "kem": b_kem, "rieng": b_rieng, "e1": b_e1, "p1": b_p1, "n1": b_n1, "n2": b_n2, "h4b": b_h4b, "n9": b_n9, "luu_tru": b_luu_tru, "xap_xi": b_xap_xi,
         "phep_toan": b_phep_toan, "n5": b_n5, "luong": b_luong, "thang_thua": b_thang_thua, "tieng_duc": b_tieng_duc, "chieu": b_chieu, "cham_tay": b_cham_tay, "kappa": b_kappa,
-        "duoc_mat": b_duoc_mat, "gia_thuyet": b_gia_thuyet, "mu_idf": b_mu_idf, "idf_theo_k": b_idf_theo_k, "vi_du": b_vi_du, "bo_buoc": b_bo_buoc, "tach_mu": b_tach_mu, "tim_lai": b_tim_lai, "khong_nhan": b_khong_nhan, "ngan": b_ngan, "chi_phi_idf": b_chi_phi_idf, "alpha": b_alpha, "kho_ba": b_kho_ba, "kho_tu": b_kho_tu, "kho_tu_tb": b_kho_tu_tb, "kho_ba_tb": b_kho_ba_tb, "xac_nhan": b_xac_nhan, "xac_nhan_tb": b_xac_nhan_tb, "nhan_trich": b_nhan_trich, "tham_so_khoa": b_tham_so_khoa}
+        "duoc_mat": b_duoc_mat, "gia_thuyet": b_gia_thuyet, "mu_idf": b_mu_idf, "idf_theo_k": b_idf_theo_k, "vi_du": b_vi_du, "bo_buoc": b_bo_buoc, "tach_mu": b_tach_mu, "tim_lai": b_tim_lai, "khong_nhan": b_khong_nhan, "ngan": b_ngan, "nang_luong_moi": b_nang_luong_moi, "them_bai": b_them_bai, "chi_phi_idf": b_chi_phi_idf, "alpha": b_alpha, "kho_ba": b_kho_ba, "kho_tu": b_kho_tu, "kho_tu_tb": b_kho_tu_tb, "kho_ba_tb": b_kho_ba_tb, "xac_nhan": b_xac_nhan, "xac_nhan_tb": b_xac_nhan_tb, "nhan_trich": b_nhan_trich, "tham_so_khoa": b_tham_so_khoa}
 
 
 # ------------------------------------------------------------------- kiểm số trong lời văn
@@ -696,6 +714,12 @@ def so_loi_van(d):
     ra["kho thứ ba: số bài, tạp chí, truy vấn, kho sau tiền xử lý"] = " ".join(nguyen(v) for v in (d["ba_kho"]["so_bai"], d["ba_kho"]["so_tap_chi"], d["ba_kho"]["so_truy_van"], d["ba"]["kho"]["so_tai_lieu"]))
     for x in d["ba"]["mo_ta_cap"]:
         ra[f"kho thứ ba, mô tả: {x['cap']} {x['chi_so']}"] = f"{so(x['chenh'], 4, True)} {khoang(x['ci'])}"
+    for t, x in d["them"].items():
+        for c in HAI:
+            cac = [o for theo_f in x["theo_cach"].values() for o in theo_f.values()]
+            ra[f"thêm bài, {t} {c}: L3 gập thêm thấp nhất; L1 tính lại; mất nhiều nhất; mất nhiều nhất khi 10% mới"] = " ".join((
+                so(min(o[f"p=2 gập thêm LSA {c}"]["tb"] for o in cac), 4), so(x["tinh_lai"]["1"][f"LSA {c}"], 4), so(min(o[f"p=2 gập thêm LSA {c}"]["chenh"] for o in cac), 4, True),
+                so(min(theo_f["0.9"][f"p=2 gập thêm LSA {c}"]["chenh"] for theo_f in x["theo_cach"].values()), 4, True)))
     ra["kho thứ tư: số bài, tạp chí, kho"] = " ".join(nguyen(v) for v in (d["tu_kho"]["so_bai"], d["tu_kho"]["so_tap_chi"], d["tu"]["kho"]["so_tai_lieu"]))
     for x in d["tu"]["mo_ta_cap"]:
         ra[f"kho thứ tư, mô tả: {x['cap']} {x['chi_so']}"] = f"{so(x['chenh'], 4, True)} {khoang(x['ci'])}"

@@ -271,6 +271,31 @@ Truy vấn càng ngắn thì mọi phương pháp càng kém, nhưng thứ tự 
 \item \textbf{Phép đo không nhãn không chọn được $\alpha$.} MRR cao nhất ở $\alpha$ bằng 0,3 và 0,4, thấp hơn mức tốt nhất thật. Lý do: bài đáp án dùng lại đúng từ của tiêu đề, nên phép đo này thiên về khớp từ, tức là thiên về BM25. Nó so được các ma trận với nhau khi mọi thứ khác giữ nguyên, không so được LSA với BM25.
 \end{itemize}
 
+\section{Khi kho có thêm bài mới}\label{sec:them}
+Kho thật luôn có bài mới. Tính lại SVD mỗi lần thêm bài thì tốn, nên có hai cách rẻ hơn.
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Gập thêm (folding-in)} \cite{deerwester1990,berry1995}: giữ nguyên $U_k$, toạ độ của bài mới $d$ là $U_k^Td$, giống cách xử lý truy vấn. Mỗi bài chỉ cần một phép nhân, nhưng từ và chủ đề mới không được đưa vào $U_k$.
+\item \textbf{Cập nhật SVD} \cite{zha1999}: với lô bài mới $D$, đặt $W=U_k^TD$ và phần dư $R=D-U_kW=QT$. Khi đó
+\begin{equation}
+[\,U_k\Sigma_kV_k^T,\;D\,]=[\,U_k,\;Q\,]\begin{pmatrix}\Sigma_k&W\\0&T\end{pmatrix}\begin{pmatrix}V_k&0\\0&I\end{pmatrix}^{T},
+\end{equation}
+nên chỉ cần SVD của ma trận nhỏ ở giữa. $Q$ và $T$ lấy từ $R^TR=D^TD-W^TW$, không phải tạo ma trận đặc $m\times n_{\text{mới}}$.
+\end{itemize}
+
+Đề tài coi 50\%, 70\% hoặc 90\% kho là bài cũ, học idf và SVD từ phần đó, rồi thêm phần còn lại. Bài mới được chọn theo ba cách: ngẫu nhiên, các bài xuất bản muộn nhất, và trọn vẹn những tạp chí chưa từng có. Hai cách sau khó hơn vì chủ đề của bài mới khác bài cũ. Bảng~\ref{tab:them} cho kết quả của L3.
+
+\begin{table}[htbp]\centering\scriptsize
+\caption{L3 khi thêm bài mới: chênh so với tính lại từ đầu, $k=100$, \textbf{truy vấn phát triển}, mô tả. “Ngẫu nhiên” và “tạp chí mới” là trung bình ba lần bốc}\label{tab:them}
+\setlength{\tabcolsep}{3pt}
+\bangso{them_bai}
+\end{table}
+
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Thêm 10\% thì gập thêm là đủ.} Mất nhiều nhất là 0,0035 nDCG@10 và 0,0072 R@100.
+\item \textbf{Thêm 30\% trở lên thì nên cập nhật SVD}, nhất là khi bài mới khác chủ đề. Gập thêm làm mất tới 0,0369 nDCG@10. Ở mọi dòng có 30\% hoặc 50\% bài mới mà gập thêm làm giảm quá 0,003, cập nhật SVD lấy lại hơn một nửa phần giảm.
+\item \textbf{idf² nhạy với bài mới hơn idf.} Ở hầu hết các trường hợp có từ 30\% bài mới, L3 mất nhiều hơn L1, có lẽ vì $U_k$ của L3 dành cho các chủ đề hẹp đã thấy. Dù vậy, L3 gập thêm ở trường hợp xấu nhất vẫn có số trung bình cao hơn L1 tính lại từ đầu: nDCG@10 0,1960 so với 0,1931 ở tập chính, 0,1204 so với 0,1010 ở tập mở rộng.
+\end{itemize}
+
 \section{Kiểm trên một bộ truy vấn mới}\label{sec:xacnhan}
 Các số ở Bảng~\ref{tab:mu} được xem nhiều lần trong lúc khảo sát nên có thể lạc quan. Vì vậy L3 và H4 được kiểm trên truy vấn chưa từng dùng, theo thiết kế viết và khoá bằng mã băm trước khi chấm.
 \begin{itemize}\setlength\itemsep{1pt}
@@ -339,6 +364,13 @@ Bảng~\ref{tab:alpha} gợi ý $\alpha$ lớn hơn 0,5 thì tốt hơn, nhưng 
 \item \textbf{So với BM25} (mô tả), H7 tăng R@100 từ 0,2239 lên 0,3326 và nDCG@10 từ 0,0709 lên 0,0840.
 \item \textbf{LSA dùng riêng chưa chắc hơn BM25 ở mười kết quả đầu} (mô tả): L3 $-$ BM25 là +0,0024 với CI chứa 0, khác với kho thứ ba. Bản kết hợp vẫn cần thiết: H7 hơn L3 về nDCG@10 +0,0107, CI không chứa 0.
 \end{itemize}
+
+\textbf{Lời giải thích ở mục~\ref{sec:mu} có đúng ở dữ liệu mới không?} Mục đó nói idf² tốt hơn vì $A_k$ bớt giữ từ chung. Điều này kiểm được chỉ bằng ma trận của kho, không cần truy vấn hay nhãn. Bảng~\ref{tab:nangluongmoi} cho thấy cùng một xu hướng ở cả hai kho: từ chung chiếm gần một phần ba năng lượng của $A_k$ khi $p=1$, và chỉ khoảng một phần mười sáu khi $p=2$. Số bước S2 cũng tăng như đã thấy ở Bảng~\ref{tab:chiphiidf}.
+\begin{table}[htbp]\centering\footnotesize
+\caption{Năng lượng theo từ trên kho thứ ba và thứ tư, $k=100$, không dùng truy vấn hay nhãn. “Từ chung”: có trong hơn 5\% số tài liệu. “Trung vị $df/n$”: tính trên 50 từ nặng nhất của $A_k$}\label{tab:nangluongmoi}
+\setlength{\tabcolsep}{4pt}
+\bangso{nang_luong_moi}
+\end{table}
 
 \section{Kiểm bằng nhãn trích dẫn}\label{sec:trich}
 Mọi kết luận ở trên dùng nhãn “cùng tạp chí”. Mục này hỏi: kết quả có còn khi đổi nhãn không? Nhãn thứ hai coi hai bài là liên quan khi chúng \emph{trích nhau hoặc có ít nhất một tài liệu tham khảo chung}, theo dữ liệu OpenAlex. Nhãn này không dùng tên tạp chí, tiêu đề hay tóm tắt. Nó thưa: chỉ 224 trong 500 truy vấn phát triển của tập chính và 487 trong 1.000 của tập mở rộng có bài liên quan, trung vị 3 bài mỗi truy vấn. Khoảng 20\% số bài không có danh sách tham khảo. Vì vậy phần này chỉ mô tả.

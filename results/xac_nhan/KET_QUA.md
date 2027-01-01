@@ -16,6 +16,8 @@ Tên trong mã và trong báo cáo: LB = L3 (LSA trên tf×idf², *k* = 100), HB
 | Phép đo không nhãn có xếp đúng 18 ma trận không | `_chon_khong_nhan.py --tap …` | `chon_khong_nhan_*.json` |
 | Truy vấn 2, 3, 5 từ; α của BM25 + L3 | `_truy_van_ngan.py --tap …` | `truy_van_ngan_*.json` |
 | Phổ và số bước Lanczos theo *p* | `_chi_phi_idf.py --tap …` | `chi_phi_idf_*.json` |
+| Năng lượng theo từ ở kho thứ ba, thứ tư (không nhãn) | `_nang_luong_kho_moi.py --kho …` | `nang_luong_kho_*.json` |
+| Thêm bài mới: gập thêm, cập nhật SVD, tính lại | `_them_bai.py --tap …` | `them_bai_*.json` |
 | Ví dụ minh hoạ | `_vi_du.py` | `vi_du.json` |
 | Bỏ từng bước xử lý văn bản | `_bo_buoc.py --tap …` | `bo_buoc_*.json` |
 

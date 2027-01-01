@@ -1,0 +1,67 @@
+{
+ "mo_ta": "Chỉ dùng kho, không truy vấn, không nhãn",
+ "n": 7261,
+ "so_tu": 18941,
+ "theo_p": {
+  "1": {
+   "so_buoc": 400,
+   "ti_le_tu_chung_A": 0.0944,
+   "ti_le_tu_chung_A_k": 0.3079,
+   "df_trung_vi_tu_nang": 0.0532,
+   "tu_nang_nhat": [
+    "patient",
+    "cell",
+    "model",
+    "cancer",
+    "children",
+    "group",
+    "speci",
+    "system",
+    "temperatur",
+    "network",
+    "film",
+    "function"
+   ]
+  },
+  "2": {
+   "so_buoc": 430,
+   "ti_le_tu_chung_A": 0.0205,
+   "ti_le_tu_chung_A_k": 0.0607,
+   "df_trung_vi_tu_nang": 0.0109,
+   "tu_nang_nhat": [
+    "nurs",
+    "alloy",
+    "theorem",
+    "film",
+    "graph",
+    "student",
+    "network",
+    "children",
+    "hear",
+    "algebra",
+    "wave",
+    "cancer"
+   ]
+  },
+  "3": {
+   "so_buoc": 500,
+   "ti_le_tu_chung_A": 0.0038,
+   "ti_le_tu_chung_A_k": 0.0114,
+   "df_trung_vi_tu_nang": 0.0034,
+   "tu_nang_nhat": [
+    "graph",
+    "antenna",
+    "migrain",
+    "metric",
+    "hpv",
+    "neutron",
+    "alloy",
+    "theorem",
+    "algebra",
+    "teacher",
+    "nurs",
+    "advertis"
+   ]
+  }
+ }
+}

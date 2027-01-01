@@ -1,0 +1,67 @@
+{
+ "mo_ta": "Chỉ dùng kho, không truy vấn, không nhãn",
+ "n": 6813,
+ "so_tu": 16397,
+ "theo_p": {
+  "1": {
+   "so_buoc": 380,
+   "ti_le_tu_chung_A": 0.1003,
+   "ti_le_tu_chung_A_k": 0.311,
+   "df_trung_vi_tu_nang": 0.0569,
+   "tu_nang_nhat": [
+    "patient",
+    "cell",
+    "magnet",
+    "cancer",
+    "acid",
+    "group",
+    "temperatur",
+    "model",
+    "system",
+    "water",
+    "protein",
+    "imag"
+   ]
+  },
+  "2": {
+   "so_buoc": 420,
+   "ti_le_tu_chung_A": 0.0218,
+   "ti_le_tu_chung_A_k": 0.0629,
+   "df_trung_vi_tu_nang": 0.0099,
+   "tu_nang_nhat": [
+    "waveguid",
+    "hiv",
+    "alloy",
+    "film",
+    "laser",
+    "quantum",
+    "star",
+    "mir",
+    "algebra",
+    "magnet",
+    "aircraft",
+    "insulin"
+   ]
+  },
+  "3": {
+   "so_buoc": 500,
+   "ti_le_tu_chung_A": 0.0041,
+   "ti_le_tu_chung_A_k": 0.0117,
+   "df_trung_vi_tu_nang": 0.0033,
+   "tu_nang_nhat": [
+    "waveguid",
+    "aircraft",
+    "singular",
+    "concret",
+    "relay",
+    "hla",
+    "mirna",
+    "algebra",
+    "mir",
+    "fault",
+    "soliton",
+    "star"
+   ]
+  }
+ }
+}
