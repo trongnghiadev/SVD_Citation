@@ -273,19 +273,19 @@ BM25 và TF-IDF chỉ cho điểm khi truy vấn và tài liệu có từ chung.
 \bangso{khac_tu}
 \end{table}
 
-\textbf{Cách 2, truy vấn thật.} Đếm trong các cặp truy vấn--bài cùng tạp chí: bao nhiêu cặp không chung từ gốc nào, và mỗi phương pháp đưa được bao nhiêu cặp như vậy vào 100 kết quả đầu.
-\begin{table}[htbp]\centering\small
-\caption{Bài liên quan không chung từ gốc nào với truy vấn, \textbf{truy vấn phát triển}, mô tả. Vài cặp của BM25 có điểm 0, chỉ vào danh sách vì truy vấn có ít hơn 100 bài khớp từ}\label{tab:khongchung}
+\textbf{Cách 2, truy vấn thật.} Đếm các cặp truy vấn--bài liên quan: bao nhiêu cặp không chung từ gốc nào, và mỗi phương pháp đưa được bao nhiêu cặp như vậy vào 100 kết quả đầu. Vì nhãn cùng tạp chí rộng, bảng có thêm nhãn trích dẫn ở mục~\ref{sec:trich}, chặt hơn nhiều.
+\begin{table}[htbp]\centering\footnotesize
+\caption{Bài liên quan không chung từ gốc nào với truy vấn, \textbf{truy vấn phát triển}, mô tả. “Trích dẫn”: trích nhau hoặc có ít nhất một tài liệu tham khảo chung. “Mọi bài”: không xét nhãn. Vài cặp của BM25 có điểm 0, chỉ vào danh sách vì truy vấn có ít hơn 100 bài khớp từ}\label{tab:khongchung}
 \bangso{khong_chung}
 \end{table}
 
 \begin{itemize}\setlength\itemsep{1pt}
-\item \textbf{Hơn một nửa số cặp liên quan không chung từ nào} (Bảng~\ref{tab:khongchung}). BM25 không thể tìm ra chúng, dù chỉnh tham số thế nào. Đây là chỗ LSA bổ sung cho BM25.
-\item \textbf{idf² giúp đúng khả năng này.} Ở cả bốn kho, $p=2$ có H@100 cao nhất (Bảng~\ref{tab:khactu}). Với truy vấn thật, số cặp không chung từ trong top 100 tăng gần gấp đôi ở tập chính và hơn gấp đôi ở tập mở rộng khi L1 đổi thành L3.
+\item \textbf{Hơn một nửa số cặp cùng tạp chí, và khoảng một phần ba số cặp trích dẫn, không chung từ nào} (Bảng~\ref{tab:khongchung}). BM25 không thể tìm ra chúng, dù chỉnh tham số thế nào. Đây là chỗ LSA bổ sung cho BM25.
+\item \textbf{idf² giúp đúng khả năng này.} Ở cả bốn kho, $p=2$ có H@100 cao nhất (Bảng~\ref{tab:khactu}). Với truy vấn thật, số cặp không chung từ trong top 100 tăng gần gấp đôi ở tập chính và hơn gấp đôi ở tập mở rộng khi L1 đổi thành L3. Với nhãn trích dẫn, số cặp tăng từ 37 lên 76 và từ 21 lên 93.
 \item \textbf{Bản kết hợp giữ lại ít hơn LSA dùng riêng}, vì $\alpha=0{,}5$ vẫn ưu tiên bài khớp từ. Điều này hợp với việc $\alpha$ lớn hơn làm tăng R@100 (mục~\ref{sec:ngan}).
 \item \textbf{Chọn $p$ được, chọn $k$ thì chưa chắc.} Trên lưới 3 giá trị $p$ và 8 giá trị $k$ từ 25 đến 400, tương quan hạng giữa H@100 và R@100 thật là 0,93 ở tập chính và 0,81 ở tập mở rộng. Nhưng với $p=2$, H@100 cao nhất ở $k$ bằng 25 và 50, còn R@100 cao nhất ở 50 và 150.
 \end{itemize}
-Phần lớn cặp không chung từ vẫn nằm ngoài top 100 của mọi phương pháp. “Cùng tạp chí” cũng không bảo đảm hai bài thật sự gần nhau về nội dung.
+Cần đọc các số này cùng hai điều. \emph{Thứ nhất}, L3 tìm được nhiều hơn chủ yếu vì nó đưa nhiều bài không chung từ hơn vào danh sách, không phải vì nó chọn chính xác hơn hẳn. Trong số bài không chung từ được đưa vào, tỉ lệ cùng tạp chí là 18,1\% với L1 và 16,4\% với L3 ở tập chính, 6,0\% và 7,2\% ở tập mở rộng. Chọn ngẫu nhiên thì chỉ đúng 1,4\% và 0,4\%. \emph{Thứ hai}, những bài này thường chỉ cùng lĩnh vực. Với truy vấn về hai ghi nhận mới của một nhóm bọ xít ở bán đảo Triều Tiên, LSA đưa vào top 10 một bài về bọ cánh cứng ở Texas; nhưng với truy vấn về nứt vỡ thuỷ lực, nó đưa vào một bài về san hô, chỉ vì cùng tạp chí địa vật lý nên được tính là đúng. Phần lớn cặp không chung từ vẫn nằm ngoài top 100 của mọi phương pháp.
 
 \section{Truy vấn ngắn và trọng số kết hợp}\label{sec:ngan}
 \textbf{Truy vấn ngắn.} Truy vấn của đề tài là tiêu đề bài báo, dài khoảng 8 từ, trong khi người dùng thường gõ ngắn hơn. Bảng~\ref{tab:ngan} giữ lại ngẫu nhiên 2, 3 hoặc 5 từ gốc của mỗi tiêu đề rồi chấm lại.

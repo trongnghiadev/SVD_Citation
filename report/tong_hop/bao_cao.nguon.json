@@ -1,13 +1,13 @@
 {
  "nguon": {
   "bao_cao.tex": "ba980afc4d6f5356",
-  "chuong/00_dau.tex": "d93fd3e98b0eeff3",
+  "chuong/00_dau.tex": "a140fdb85bfbd03e",
   "chuong/01_gioi_thieu.tex": "53bd1fb6d4252370",
   "chuong/02_co_so.tex": "ce9a6b629690997c",
   "chuong/03_du_lieu.tex": "373c0cb762b75ab8",
   "chuong/04_phuong_phap.tex": "08937d63eb9b5b08",
   "chuong/05_danh_gia.tex": "074deccc702ce120",
-  "chuong/06_ket_qua.tex": "185688ba466eb28a",
+  "chuong/06_ket_qua.tex": "0a425bb8ba86df31",
   "chuong/07_tinh_toan_so.tex": "a2ea2a08c321058d",
   "chuong/08_phan_tich.tex": "72f0ac40ef0bdbf1",
   "chuong/09_tra_loi.tex": "b384ab85d7a82dc8",
@@ -35,7 +35,7 @@
   "bang/kho_ba_tb.tex": "5e4dc37c644f34a6",
   "bang/kho_tu.tex": "44663a3e7f26ff07",
   "bang/kho_tu_tb.tex": "fd0050ba510846db",
-  "bang/khong_chung.tex": "6a7df0493fd27c4f",
+  "bang/khong_chung.tex": "6dd66be001226f2f",
   "bang/khong_nhan.tex": "8015ae9ea410cc73",
   "bang/kiem_thu_chinh.tex": "7608f00937f3d426",
   "bang/kiem_thu_mo_rong.tex": "6dffc8f493292374",
@@ -84,5 +84,5 @@
   "results/n4/n4_huong7_tang_toc.png": "d6d5f281424143d7",
   "results/phan_tich/pho_gia_tri_ky_di.png": "5fc8230bb46d8939"
  },
- "pdf_sha256": "27b1e240b9630704157299d0a97e1a3d49b23ba85f028dded2924743410922a9"
+ "pdf_sha256": "27cebd61c8b60cc3441ea1152ab1c6a158f8a3785f2cf8db6e4a624858039011"
 }

@@ -13,6 +13,7 @@ import numpy as np
 
 sys.path.insert(0, ".")
 from src import preprocess as pp  # noqa: E402
+from src.nhan_trich_dan import ma_tran_nhan  # noqa: E402
 from src.retrieval import LSA, chuan_hoa_min_max, ket_hop_tuyen_tinh, top_k  # noqa: E402
 from src.weighting import dem_tf, trong_so_tf_idf  # noqa: E402
 
@@ -30,7 +31,8 @@ def dem_khong_chung(top, lq, chung):
     return int(can.sum()), int(np.take_along_axis(can, top, axis=1).sum())
 
 
-def truy_van_that(kb, ck, d):
+def truy_van_that(kb, ck, d, t):
+    """Hai nhãn: cùng tạp chí, và trích dẫn (trích nhau hoặc có ít nhất một tài liệu tham khảo chung)."""
     p = d["p"]
     tu_q = p.bien_doi_truy_van(d["tieu_de"])
     kh, lq, m1, m2 = ck.chuan_bi(p.tu_kho, p.tu_vung, tu_q, d["nhan_kho"], d["nhan_q"], d["k1b"])
@@ -41,11 +43,13 @@ def truy_van_that(kb, ck, d):
     for mu, l, h in ((1, "L1", "H2"), (2, "L3", "H4")):
         L = LSA.hoc(trong_so_tf_idf(m1.X, m1.idf ** mu), kb.K, thuat_toan="S4").diem(trong_so_tf_idf(Xq, m1.idf ** mu))
         diem[l], diem[h] = L, ket_hop_tuyen_tinh(chuan_hoa_min_max(L), chuan_hoa_min_max(B), kb.ALPHA, da_chuan_hoa=True)
-    ra = {"cap_lien_quan": int(lq.sum()), "trong_top_100": {}}
-    for m, S in diem.items():
-        t = top_k(S, 100, kh)
-        ra["cap_khong_chung_tu"], n = dem_khong_chung(t, lq, chung)
-        ra["trong_top_100"][m] = n
+    top = {m: top_k(S, 100, kh) for m, S in diem.items()}
+    moi = np.ones_like(lq)
+    ra = {"moi_bai": {"cap_khong_chung_tu": dem_khong_chung(top["T2"], moi, chung)[0], "trong_top_100": {m: dem_khong_chung(x, moi, chung)[1] for m, x in top.items()}}}
+    for ten, Y in (("tap_chi", lq), ("trich_dan", ma_tran_nhan(kb.xn.doc_cap("phat_trien", t, d["dq"], d["kho"]), *lq.shape, 1))):
+        dem = {m: dem_khong_chung(x, Y, chung) for m, x in top.items()}
+        ra[ten] = {"cap_lien_quan": int(Y.sum()), "cap_khong_chung_tu": dem["T2"][0], "trong_top_100": {m: v[1] for m, v in dem.items()},
+                   "ti_le_dung": {m: round(v[1] / max(1, ra["moi_bai"]["trong_top_100"][m]), 4) for m, v in dem.items()}, "ti_le_nen": round(dem["T2"][0] / ra["moi_bai"]["cap_khong_chung_tu"], 5)}
     return ra
 
 
@@ -70,7 +74,7 @@ def main(t):
     kb = nap_mo_dun("kho_ba", "results/kho_ba/_kho_ba.py")
     nguon = nap_mo_dun("kho_tu", "results/kho_tu/_kho_tu.py") if t == "tu" else kb
     ck, docs, d = nguon.nap(t)
-    ra = truy_van_that(kb, ck, d) if t in ("chinh", "mo_rong") else kho_moi(kb, nap_mo_dun("khac_tu", "results/xac_nhan/_khac_tu.py"), ck, docs, d)
+    ra = truy_van_that(kb, ck, d, t) if t in ("chinh", "mo_rong") else kho_moi(kb, nap_mo_dun("khac_tu", "results/xac_nhan/_khac_tu.py"), ck, docs, d)
     print(t, ra)
     kb.xn.ghi_json(f"results/xac_nhan/khong_chung_tu_{t}.json", ra)
 

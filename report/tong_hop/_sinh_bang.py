@@ -575,11 +575,14 @@ def b_khac_tu(d):
 
 
 def b_khong_chung(d):
-    dong = []
+    dong, pp = [], ("T2", "L1", "L3", "H2", "H4")
     for t in TAP:
         x = d["khong_chung"][t]
-        dong.append([TEN[t], nguyen(x["cap_lien_quan"]), f"{nguyen(x['cap_khong_chung_tu'])} ({so(100 * x['cap_khong_chung_tu'] / x['cap_lien_quan'], 1)}\\%)", *(nguyen(x["trong_top_100"][m]) for m in ("T2", "L1", "L3", "H2", "H4"))])
-    return bang("lrrrrrrr", [["", "Cặp", "Không chung", "\\multicolumn{5}{c}{Số cặp không chung từ có mặt trong top 100}"], ["Tập", "liên quan", "từ gốc nào", "BM25", "L1", "L3", "H2", "H4"]], dong)
+        for nhan, ten in (("tap_chi", "cùng tạp chí"), ("trich_dan", "trích dẫn")):
+            o = x[nhan]
+            dong.append([TEN[t] if nhan == "tap_chi" else "", ten, nguyen(o["cap_lien_quan"]), f"{nguyen(o['cap_khong_chung_tu'])} ({so(100 * o['cap_khong_chung_tu'] / o['cap_lien_quan'], 1)}\\%)", *(nguyen(o["trong_top_100"][m]) for m in pp)])
+        dong.append(["", "mọi bài", "–", nguyen(x["moi_bai"]["cap_khong_chung_tu"]), *(nguyen(x["moi_bai"]["trong_top_100"][m]) for m in pp)])
+    return bang("llrrrrrrr", [["", "", "Cặp", "Không chung", "\\multicolumn{5}{c}{Không chung từ, trong top 100}"], ["Tập", "Nhãn", "liên quan", "từ gốc nào", "BM25", "L1", "L3", "H2", "H4"]], dong, ngat=(3,))
 
 
 def b_them_bai(d):
@@ -733,6 +736,9 @@ def so_loi_van(d):
     ra["kho thứ ba: số bài, tạp chí, truy vấn, kho sau tiền xử lý"] = " ".join(nguyen(v) for v in (d["ba_kho"]["so_bai"], d["ba_kho"]["so_tap_chi"], d["ba_kho"]["so_truy_van"], d["ba"]["kho"]["so_tai_lieu"]))
     for x in d["ba"]["mo_ta_cap"]:
         ra[f"kho thứ ba, mô tả: {x['cap']} {x['chi_so']}"] = f"{so(x['chenh'], 4, True)} {khoang(x['ci'])}"
+    for t in TAP:
+        o = d["khong_chung"][t]["tap_chi"]
+        ra[f"không chung từ, {t}: tỉ lệ đúng của L1, L3 và tỉ lệ nền (%)"] = " ".join(so(100 * v, 1) for v in (o["ti_le_dung"]["L1"], o["ti_le_dung"]["L3"], o["ti_le_nen"]))
     for t, x in d["hai_tang"].items():
         ra[f"hai tầng, {t}: R@100 với α sau 0,9; α sau 0,5; một tầng α 0,8; chênh"] = " ".join((*(so(x["theo_sau"][a]["R@100"], 4) for a in ("0.9", "0.5")), so(x["theo_sau"]["0.8"]["mot_tang"]["R@100"], 4), so(x["theo_sau"]["0.9"]["chenh_R@100"], 4, True)))
     for t, x in d["khac_tu"].items():
