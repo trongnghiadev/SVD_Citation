@@ -1,0 +1,11 @@
+{
+ "mo_ta": "Ghi trước khi chấm kho thứ tư",
+ "sha256": {
+  "THIET_KE.md": "d9c9bb61f6f247fdd69ebbb508c6b289492b9d38dd1c4edaa6c79eb7c723e01c",
+  "_kho_tu.py": "6c612c7779733304d723d3b46fffa0f4a766811fe1cb65641dc13d4c1053d631",
+  "truy_van.csv": "e729b5b49236970008aca9fc29584fde4d07f71c507dc53c89c89fa0ce5dc497",
+  "kho.json": "89bc192f1e80ee3b02a9ea898117c434e781dec583877ec7165e11b037448719",
+  "../kho_ba/_kho_ba.py": "ffb1f3cd619de9ce7cd6ae82254ad1951017307bd69068cf79de9a2e7fac5c97",
+  "../kho_ba/_lap_kho.py": "3de26d060a4a79ad1f413b205c31cdeb5645c9bd202f2cc139223eabdc0c322a"
+ }
+}

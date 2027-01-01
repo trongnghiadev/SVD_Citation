@@ -14,6 +14,7 @@ Tên trong mã và trong báo cáo: LB = L3 (LSA trên tf×idf², *k* = 100), HB
 | idf² giúp qua không gian con hay qua cosine | `_tach_mu.py --tap …` | `tach_mu_*.json` |
 | Chọn *p* không dùng nhãn | `_tim_lai.py --tap …` | `tim_lai_*.json` |
 | Phép đo không nhãn có xếp đúng 18 ma trận không | `_chon_khong_nhan.py --tap …` | `chon_khong_nhan_*.json` |
+| Truy vấn 2, 3, 5 từ; α của BM25 + L3 | `_truy_van_ngan.py --tap …` | `truy_van_ngan_*.json` |
 | Ví dụ minh hoạ | `_vi_du.py` | `vi_du.json` |
 | Bỏ từng bước xử lý văn bản | `_bo_buoc.py --tap …` | `bo_buoc_*.json` |
 

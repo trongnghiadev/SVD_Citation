@@ -106,7 +106,7 @@ def nguon():
             "td": doc("tap_du_lieu/tap_du_lieu.json"), "phu": doc("du_lieu/do_phu_tom_tat.json"), "gop": doc("du_lieu/extract_doi_chieu.json"), "tx": doc("tien_xu_ly/tien_xu_ly.json"),
             "ct": doc("cham_tay/chi_so_lan1.json"), "kp2": doc("cham_tay/kappa_cham_lai.json"), "kp3": doc("cham_tay/kappa_cham_lai_lan3.json"),
             "demo": doc("demo/do_demo_ngay19.json"), "chon": doc("demo/chon_truy_van.json"), "kho": doc("kiem_thu/kho_chung.json"), "xn": doc("xac_nhan/xac_nhan.json"), "td_nhan": doc("xac_nhan/nhan_trich_dan.json"), "vi_du": doc("xac_nhan/vi_du.json"), "bo_buoc": {t: doc(f"xac_nhan/bo_buoc_{t}.json") for t in TAP}, "tach_mu": {t: doc(f"xac_nhan/tach_mu_{t}.json") for t in TAP}, "tim_lai": {t: doc(f"xac_nhan/tim_lai_{t}.json") for t in TAP}, "mu": {t: doc(f"xac_nhan/mu_idf_{t}.json") for t in TAP},
-            "ba": doc("kho_ba/kho_ba.json"), "ba_kho": doc("kho_ba/kho.json"), "khong_nhan": {t: doc(f"xac_nhan/chon_khong_nhan_{t}.json") for t in TAP},
+            "ngan": {t: doc(f"xac_nhan/truy_van_ngan_{t}.json") for t in TAP}, "ba": doc("kho_ba/kho_ba.json"), "ba_kho": doc("kho_ba/kho.json"), "khong_nhan": {t: doc(f"xac_nhan/chon_khong_nhan_{t}.json") for t in TAP},
             "khoa": json.loads((GOC / "configs/khoa.json").read_text(encoding="utf8"))}
 
 
@@ -555,6 +555,25 @@ def b_xac_nhan(d):
     return bang("lllrrl", ["Cặp", "Chỉ số", "Vai trò", "Chênh [CI 95\\%]", "$p$ Holm", "Kết luận"], dong, ngat=(2,))
 
 
+def b_ngan(d):
+    dong = []
+    for t in TAP:
+        for i, (m, o) in enumerate(d["ngan"][t]["theo_so_tu"].items()):
+            c = [o["chenh"][f"H4 − H2 {s}"] for s in HAI]
+            dong.append([TEN[t] if i == 0 else "", m, *(so(o["trung_binh"][x][s], 4) for s in HAI for x in ("T2", "H2", "H4")), *(f"{so(x['chenh'], 3, True)} {khoang(x['ci'], 3)}" for x in c)])
+    return bang("llrrrrrrrr", [["", "", "\\multicolumn{3}{c}{nDCG@10}", "\\multicolumn{3}{c}{R@100}", "\\multicolumn{2}{c}{H4 − H2}"], ["Tập", "Số từ", *("BM25", "H2", "H4") * 2, *HAI]], dong, ngat=(4,))
+
+
+def b_alpha(d):
+    dong = []
+    for t in TAP:
+        ds = d["ngan"][t]["theo_alpha"]
+        for i, (c, ten) in enumerate((("MRR", "MRR, không dùng nhãn"), ("nDCG@10", "nDCG@10"), ("R@100", "R@100"))):
+            cao = max(r[c] for r in ds)
+            dong.append([TEN[t] if i == 0 else "", ten, *(dam(so(r[c], 3)) if r[c] == cao else so(r[c], 3) for r in ds)])
+    return bang("ll" + "r" * 11, [["", "", "\\multicolumn{11}{c}{$\\alpha$}"], ["Tập", "Thước đo", *(so(r["alpha"], 1) for r in d["ngan"]["chinh"]["theo_alpha"])]], dong, ngat=(3,))
+
+
 def b_kho_ba(d):
     dong = [[x["cap"], x["chi_so"], vai, f"{so(x['chenh'], 4, True)} {khoang(x['ci'])}", "{} / {}".format(*x["tap_chi_tang_giam"]), so(x["p_holm"], 4), dam("đạt") if x["ket_luan"] == "đạt" else x["ket_luan"]]
             for ho, vai in (("chinh", "chính"), ("bo_tro", "bổ trợ")) for x in d["ba"][ho]]
@@ -596,7 +615,7 @@ def b_k_lon(d):
 BANG = {"tach_ca": b_tach_ca, "tach_bien_the": b_tach_bien_the, "k_lon": b_k_lon, "pheu": b_pheu, "tap": b_tap, "deerwester": b_deerwester, "theo_k": b_theo_k, "kiem_thu_chinh": lambda d: b_kiem_thu(d, "chinh"), "kiem_thu_mo_rong": lambda d: b_kiem_thu(d, "mo_rong"),
         "mach": b_mach, "cap": b_cap, "kem": b_kem, "rieng": b_rieng, "e1": b_e1, "p1": b_p1, "n1": b_n1, "n2": b_n2, "h4b": b_h4b, "n9": b_n9, "luu_tru": b_luu_tru, "xap_xi": b_xap_xi,
         "phep_toan": b_phep_toan, "n5": b_n5, "luong": b_luong, "thang_thua": b_thang_thua, "tieng_duc": b_tieng_duc, "chieu": b_chieu, "cham_tay": b_cham_tay, "kappa": b_kappa,
-        "duoc_mat": b_duoc_mat, "gia_thuyet": b_gia_thuyet, "mu_idf": b_mu_idf, "idf_theo_k": b_idf_theo_k, "vi_du": b_vi_du, "bo_buoc": b_bo_buoc, "tach_mu": b_tach_mu, "tim_lai": b_tim_lai, "khong_nhan": b_khong_nhan, "kho_ba": b_kho_ba, "kho_ba_tb": b_kho_ba_tb, "xac_nhan": b_xac_nhan, "xac_nhan_tb": b_xac_nhan_tb, "nhan_trich": b_nhan_trich, "tham_so_khoa": b_tham_so_khoa}
+        "duoc_mat": b_duoc_mat, "gia_thuyet": b_gia_thuyet, "mu_idf": b_mu_idf, "idf_theo_k": b_idf_theo_k, "vi_du": b_vi_du, "bo_buoc": b_bo_buoc, "tach_mu": b_tach_mu, "tim_lai": b_tim_lai, "khong_nhan": b_khong_nhan, "ngan": b_ngan, "alpha": b_alpha, "kho_ba": b_kho_ba, "kho_ba_tb": b_kho_ba_tb, "xac_nhan": b_xac_nhan, "xac_nhan_tb": b_xac_nhan_tb, "nhan_trich": b_nhan_trich, "tham_so_khoa": b_tham_so_khoa}
 
 
 # ------------------------------------------------------------------- kiểm số trong lời văn

@@ -243,6 +243,28 @@ Quy trình 7 bước không đổi: các số này chỉ để hiểu, không đ
 
 \FloatBarrier
 
+\section{Truy vấn ngắn và trọng số kết hợp}\label{sec:ngan}
+\textbf{Truy vấn ngắn.} Truy vấn của đề tài là tiêu đề bài báo, dài khoảng 8 từ, trong khi người dùng thường gõ ngắn hơn. Bảng~\ref{tab:ngan} giữ lại ngẫu nhiên 2, 3 hoặc 5 từ gốc của mỗi tiêu đề rồi chấm lại.
+\begin{table}[htbp]\centering\scriptsize
+\caption{Truy vấn bị cắt ngắn, $k=100$, $\alpha=0{,}5$, \textbf{truy vấn phát triển}, mô tả}\label{tab:ngan}
+\setlength{\tabcolsep}{3.5pt}
+\bangso{ngan}
+\end{table}
+
+Truy vấn càng ngắn thì mọi phương pháp càng kém, nhưng thứ tự không đổi: H4 cao hơn H2, và H2 cao hơn BM25, ở mọi độ dài, cả hai tập và cả hai chỉ số. Mức tăng R@100 của H4 so với H2 có CI không chứa 0 ở mọi dòng. Với nDCG@10, CI của tập mở rộng chứa 0 khi truy vấn chỉ có 2 từ.
+
+\textbf{Trọng số $\alpha$.} Cấu hình khoá dùng $\alpha=0{,}5$, giá trị lớn nhất của lưới cũ. Bảng~\ref{tab:alpha} xem điều gì xảy ra ngoài lưới đó với bản kết hợp BM25 + L3.
+\begin{table}[htbp]\centering\scriptsize
+\caption{BM25 + L3 theo $\alpha$; $\alpha=0$ là BM25, $\alpha=1$ là L3. \textbf{Truy vấn phát triển}, mô tả. In đậm: cao nhất của hàng}\label{tab:alpha}
+\setlength{\tabcolsep}{4pt}
+\bangso{alpha}
+\end{table}
+
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{$\alpha$ lớn hơn 0,5 còn tốt hơn.} nDCG@10 cao nhất ở $\alpha$ bằng 0,8 và 0,7; R@100 tiếp tục tăng tới 0,9 hoặc 1. Sau khi ma trận được cải tiến, LSA đáng được tin nhiều hơn mức 0,5. Mức này chưa được xác nhận trên truy vấn mới.
+\item \textbf{Phép đo không nhãn không chọn được $\alpha$.} MRR cao nhất ở $\alpha$ bằng 0,3 và 0,4, thấp hơn mức tốt nhất thật. Lý do: bài đáp án dùng lại đúng từ của tiêu đề, nên phép đo này thiên về khớp từ, tức là thiên về BM25. Nó so được các ma trận với nhau khi mọi thứ khác giữ nguyên, không so được LSA với BM25.
+\end{itemize}
+
 \section{Kiểm trên một bộ truy vấn mới}\label{sec:xacnhan}
 Các số ở Bảng~\ref{tab:mu} được xem nhiều lần trong lúc khảo sát nên có thể lạc quan. Vì vậy L3 và H4 được kiểm trên truy vấn chưa từng dùng, theo thiết kế viết và khoá bằng mã băm trước khi chấm.
 \begin{itemize}\setlength\itemsep{1pt}
