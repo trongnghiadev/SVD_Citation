@@ -1,9 +1,24 @@
 \chapter{Kết quả: từ LSA gốc đến các cải tiến}
-\traloi{LSA gốc có R@100 trung bình cao hơn BM25. Ở mười kết quả đầu, nó kém BM25 tại tập mở rộng (chỉ xét $k\le800$), còn tại tập chính chưa đủ bằng chứng. Kết hợp với BM25 tăng R@100 so với BM25 riêng mà không làm nDCG@10 giảm quá ngưỡng. Đổi ma trận trước SVD (phương pháp đã công bố) cho mức tăng so với LSA gốc ở cả hai tập. Cải tiến đơn giản hơn là nâng idf lên bình phương trong ma trận tf×idf; trên một bộ truy vấn mới, nó làm bản kết hợp tốt lên ở cả hai chỉ số.}
+\traloi{LSA gốc có R@100 trung bình cao hơn BM25. Ở mười kết quả đầu, nó kém BM25 tại tập mở rộng (chỉ xét $k\le800$), còn tại tập chính chưa đủ bằng chứng. Kết hợp với BM25 tăng R@100 so với BM25 riêng mà không làm nDCG@10 giảm quá ngưỡng. Đổi ma trận trước SVD (phương pháp đã công bố) cho mức tăng so với LSA gốc ở cả hai tập. Cải tiến đơn giản hơn là nâng idf lên bình phương trong ma trận tf×idf; trên một bộ truy vấn mới và hai kho khác, nó làm bản kết hợp tốt lên ở cả hai chỉ số.}
 
 Mọi số trong chương này, trừ mục~\ref{sec:chonk} và các mục từ~\ref{sec:tachca} trở đi, là \textbf{số chính thức trên tập kiểm thử}: 500 truy vấn của tập chính, 1.000 của tập mở rộng, chấm một lần. Các chỉ số đều thấp. Một lý do hợp lý là nhãn “cùng tạp chí” rất chặt: trong 5.496 bài thuộc 71 tạp chí, một bài đúng chủ đề nhưng khác tạp chí vẫn bị tính sai. Mọi kết luận gắn với nhãn này, với lưới tham số đã dùng, và với hai tập có phần chung lớn.
 
-\section{Kết quả của mười phương pháp}
+\begin{table}[H]\centering\small
+\caption{Chương này gồm những gì. “Xác nhận”: thiết kế viết trước, dữ liệu chưa từng chấm, chấm một lần. “Mô tả”: không dùng để kết luận}\label{tab:chiduong}
+\begin{tabular}{p{2.1cm}p{6.6cm}p{4.0cm}l}\toprule
+Mục & Câu hỏi & Dữ liệu & Loại\\\midrule
+\ref{sec:muoi}--\ref{sec:themtt} & LSA gốc, đổi ma trận, kết hợp: hơn BM25 không? & Tập kiểm thử & Xác nhận$^{*}$\\
+\ref{sec:chonk}, \ref{sec:tachca} & Chọn tham số; phần nào của CA có ích? & Truy vấn phát triển & Mô tả\\
+\ref{sec:mu}--\ref{sec:khactu} & Vì sao idf² giúp LSA? & Truy vấn phát triển; phép đo không nhãn & Mô tả\\
+\ref{sec:ngan}, \ref{sec:them} & Truy vấn ngắn, trọng số $\alpha$, bài mới & Truy vấn phát triển & Mô tả\\
+\ref{sec:xacnhan}--\ref{sec:khotu} & idf² và $\alpha=0{,}7$ có đúng trên dữ liệu mới? & 892 truy vấn mới; kho thứ ba, thứ tư & Xác nhận\\
+\ref{sec:trich} & Đổi sang nhãn trích dẫn thì sao? & Truy vấn phát triển & Mô tả\\\bottomrule
+\end{tabular}
+
+\vspace{2pt}\footnotesize $^{*}$Chỉ các cặp ghi trước ở Chương~\ref{ch:dg}. Số trung bình từng phương pháp là mô tả.
+\end{table}
+
+\section{Kết quả của mười phương pháp}\label{sec:muoi}
 \begin{table}[p]\centering
 \caption{Tập chính, 500 truy vấn kiểm thử. In đậm: số trung bình cao nhất của cột. CI 95\% theo cụm tạp chí, của từng phương pháp; không dùng hai CI này để so hai phương pháp}\label{tab:ktc}
 \bangso{kiem_thu_chinh}
@@ -80,7 +95,7 @@ CA2 so với BM25: R@100 tăng +0,0787 (chính) và +0,0486 (mở rộng), cặp
 
 \textbf{Một đối chứng không cần SVD.} T3 làm trơn điểm BM25 trên đồ thị láng giềng. Nó cao hơn BM25 ở cả hai chỉ số và cả hai tập, CI trên 0. So số trung bình với H2, T3 cao hơn một chút về nDCG@10 và thấp hơn về R@100. Vậy một phần lợi ích của “tài liệu gần nhau thì điểm gần nhau” có thể đạt được mà không cần phân rã ma trận.
 
-\section{Thêm tóm tắt thay đổi điều gì}
+\section{Thêm tóm tắt thay đổi điều gì}\label{sec:themtt}
 Bảng~\ref{tab:e1} so ba phương pháp khi tài liệu chỉ có tiêu đề và khi có thêm tóm tắt.
 \begin{table}[H]\centering
 \caption{Chỉ tiêu đề so với tiêu đề kèm tóm tắt, tập kiểm thử. T2 và H2 dùng tham số đã khoá; $k$ của L1 khoá riêng cho từng chế độ. Chấm trên các bài còn lại ở cả hai chế độ (5.446 và 11.517 bài), nên số khác nhẹ so với Bảng~\ref{tab:ktc} và \ref{tab:ktm}. Cột cuối dương nghĩa là LSA khá lên so với BM25 khi có tóm tắt}\label{tab:e1}
