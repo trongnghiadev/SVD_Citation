@@ -249,6 +249,29 @@ Quy trình 7 bước không đổi: các số này chỉ để hiểu, không đ
 
 \FloatBarrier
 
+\section{Tìm bài không chung từ nào với truy vấn}\label{sec:khactu}
+BM25 và TF-IDF chỉ cho điểm khi truy vấn và tài liệu có từ chung. LSA ra đời để vượt giới hạn đó \cite{deerwester1990}: hai từ chưa từng xuất hiện cùng nhau vẫn gần nhau nếu cùng đi với những từ khác \cite{kontostathis2006}. Mục này đo trực tiếp khả năng ấy bằng hai cách.
+
+\textbf{Cách 1, không dùng nhãn.} Bốc 1.000 bài có tóm tắt đủ dài, chia ngẫu nhiên các từ gốc của mỗi tóm tắt: 30\% làm truy vấn, 70\% ở lại kho. Hai phần của cùng một bài không chung từ nào, và SVD học trên kho đã bỏ phần truy vấn. H@100 là tỉ lệ bài đúng nằm trong 100 kết quả đầu, trung bình hai lần bốc.
+\begin{table}[htbp]\centering\small
+\caption{H@100 khi truy vấn và bài đúng không chung từ gốc nào, LSA $k=100$ trên tf×idf$^p$. Không dùng nhãn hay truy vấn của đề tài. BM25 luôn cho bài đúng điểm 0}\label{tab:khactu}
+\bangso{khac_tu}
+\end{table}
+
+\textbf{Cách 2, truy vấn thật.} Đếm trong các cặp truy vấn--bài cùng tạp chí: bao nhiêu cặp không chung từ gốc nào, và mỗi phương pháp đưa được bao nhiêu cặp như vậy vào 100 kết quả đầu.
+\begin{table}[htbp]\centering\small
+\caption{Bài liên quan không chung từ gốc nào với truy vấn, \textbf{truy vấn phát triển}, mô tả. Vài cặp của BM25 có điểm 0, chỉ vào danh sách vì truy vấn có ít hơn 100 bài khớp từ}\label{tab:khongchung}
+\bangso{khong_chung}
+\end{table}
+
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Hơn một nửa số cặp liên quan không chung từ nào} (Bảng~\ref{tab:khongchung}). BM25 không thể tìm ra chúng, dù chỉnh tham số thế nào. Đây là chỗ LSA bổ sung cho BM25.
+\item \textbf{idf² giúp đúng khả năng này.} Ở cả bốn kho, $p=2$ có H@100 cao nhất (Bảng~\ref{tab:khactu}). Với truy vấn thật, số cặp không chung từ trong top 100 tăng gần gấp đôi ở tập chính và hơn gấp đôi ở tập mở rộng khi L1 đổi thành L3.
+\item \textbf{Bản kết hợp giữ lại ít hơn LSA dùng riêng}, vì $\alpha=0{,}5$ vẫn ưu tiên bài khớp từ. Điều này hợp với việc $\alpha$ lớn hơn làm tăng R@100 (mục~\ref{sec:ngan}).
+\item \textbf{Chọn $p$ được, chọn $k$ thì chưa chắc.} Trên lưới 3 giá trị $p$ và 8 giá trị $k$ từ 25 đến 400, tương quan hạng giữa H@100 và R@100 thật là 0,93 ở tập chính và 0,81 ở tập mở rộng. Nhưng với $p=2$, H@100 cao nhất ở $k$ bằng 25 và 50, còn R@100 cao nhất ở 50 và 150.
+\end{itemize}
+Phần lớn cặp không chung từ vẫn nằm ngoài top 100 của mọi phương pháp. “Cùng tạp chí” cũng không bảo đảm hai bài thật sự gần nhau về nội dung.
+
 \section{Truy vấn ngắn và trọng số kết hợp}\label{sec:ngan}
 \textbf{Truy vấn ngắn.} Truy vấn của đề tài là tiêu đề bài báo, dài khoảng 8 từ, trong khi người dùng thường gõ ngắn hơn. Bảng~\ref{tab:ngan} giữ lại ngẫu nhiên 2, 3 hoặc 5 từ gốc của mỗi tiêu đề rồi chấm lại.
 \begin{table}[htbp]\centering\scriptsize
