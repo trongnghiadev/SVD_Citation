@@ -1,0 +1,14 @@
+\begin{tabular}{lrr}
+\toprule
+Phương pháp & nDCG@10 & R@100 \\
+\midrule
+T2: BM25 & 0,0709 & 0,2239 \\
+\midrule
+L1: LSA trên tf×idf, $k=100$ & 0,0549 & 0,2555 \\
+L3: LSA trên tf×idf² & 0,0733 & 0,3261 \\
+\midrule
+H2: BM25 + LSA & 0,0745 & 0,2656 \\
+H4: BM25 + L3, $\alpha=0{,}5$ & 0,0828 & 0,3125 \\
+H7: BM25 + L3, $\alpha=0{,}7$ & \textbf{0,0840} & \textbf{0,3326} \\
+\bottomrule
+\end{tabular}

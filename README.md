@@ -185,4 +185,5 @@ Mỗi chương báo cáo dẫn tới mã đo và số liệu trong `results/`. T
 | [`report/24_tach_thanh_phan_ca.md`](report/24_tach_thanh_phan_ca.md) | Khảo sát thêm: phần nào của CA1 có công, LSA với *k* tới 4.000 | `results/ca_tach/` |
 | [`results/xac_nhan/KET_QUA.md`](results/xac_nhan/KET_QUA.md) | LSA trên tf×idf²: vì sao, kiểm trên 892 truy vấn mới, nhãn trích dẫn, chọn ma trận không cần nhãn | `results/xac_nhan/` |
 | [`results/kho_ba/KET_QUA.md`](results/kho_ba/KET_QUA.md) | Lặp lại trên kho thứ ba, 590 tạp chí không trùng hai tập đầu | `results/kho_ba/` |
+| [`results/kho_tu/KET_QUA.md`](results/kho_tu/KET_QUA.md) | Trọng số α = 0,7 của BM25 + L3 trên kho thứ tư, 1.343 tạp chí khác | `results/kho_tu/` |
 | [`report/tong_hop/bao_cao.pdf`](report/tong_hop/bao_cao.pdf) | **Báo cáo cuối**, rút gọn từ các chương 01–23 | `report/tong_hop/` |

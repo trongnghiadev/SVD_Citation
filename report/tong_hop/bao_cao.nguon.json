@@ -1,18 +1,18 @@
 {
  "nguon": {
   "bao_cao.tex": "ba980afc4d6f5356",
-  "chuong/00_dau.tex": "eabcf3386a8e0f10",
+  "chuong/00_dau.tex": "1ca30ff46eb95997",
   "chuong/01_gioi_thieu.tex": "53bd1fb6d4252370",
   "chuong/02_co_so.tex": "ce9a6b629690997c",
   "chuong/03_du_lieu.tex": "373c0cb762b75ab8",
   "chuong/04_phuong_phap.tex": "08937d63eb9b5b08",
-  "chuong/05_danh_gia.tex": "1dcb56838b86c8c0",
-  "chuong/06_ket_qua.tex": "eba93d1ea953df36",
+  "chuong/05_danh_gia.tex": "8c52ea91678ddf7e",
+  "chuong/06_ket_qua.tex": "3889b51d80912730",
   "chuong/07_tinh_toan_so.tex": "a2ea2a08c321058d",
   "chuong/08_phan_tich.tex": "72f0ac40ef0bdbf1",
-  "chuong/09_tra_loi.tex": "93596a0d60cf5501",
-  "chuong/10_han_che.tex": "b41f4f56eb465655",
-  "chuong/11_ket_luan.tex": "e8c8bbe3f90fd9f9",
+  "chuong/09_tra_loi.tex": "bea3ed0d09ee3f24",
+  "chuong/10_han_che.tex": "6954a50ad0bfc6de",
+  "chuong/11_ket_luan.tex": "b17c4be7ac39585d",
   "chuong/90_tai_lieu.tex": "f45aa9d3506de595",
   "chuong/91_phu_luc.tex": "0168c95f64131640",
   "bang/alpha.tex": "41ee856ddd0dd37d",
@@ -31,6 +31,8 @@
   "bang/kem.tex": "e1d89f8c0fd81467",
   "bang/kho_ba.tex": "b577d464cbc2f49c",
   "bang/kho_ba_tb.tex": "5e4dc37c644f34a6",
+  "bang/kho_tu.tex": "44663a3e7f26ff07",
+  "bang/kho_tu_tb.tex": "fd0050ba510846db",
   "bang/khong_nhan.tex": "8015ae9ea410cc73",
   "bang/kiem_thu_chinh.tex": "7608f00937f3d426",
   "bang/kiem_thu_mo_rong.tex": "6dffc8f493292374",
@@ -77,5 +79,5 @@
   "results/n4/n4_huong7_tang_toc.png": "d6d5f281424143d7",
   "results/phan_tich/pho_gia_tri_ky_di.png": "5fc8230bb46d8939"
  },
- "pdf_sha256": "b20e65cdf5c91a45fc8319ee9ba8446035fa220d48dca88a698538a3b9b9418f"
+ "pdf_sha256": "73f2f7c02dfef2ba187b065111f8f1ea7b4f0837079b00d184fb29554c0b45e0"
 }

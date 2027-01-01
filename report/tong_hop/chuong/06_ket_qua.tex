@@ -261,7 +261,7 @@ Truy vấn càng ngắn thì mọi phương pháp càng kém, nhưng thứ tự 
 \end{table}
 
 \begin{itemize}\setlength\itemsep{1pt}
-\item \textbf{$\alpha$ lớn hơn 0,5 còn tốt hơn.} nDCG@10 cao nhất ở $\alpha$ bằng 0,8 và 0,7; R@100 tiếp tục tăng tới 0,9 hoặc 1. Sau khi ma trận được cải tiến, LSA đáng được tin nhiều hơn mức 0,5. Mức này chưa được xác nhận trên truy vấn mới.
+\item \textbf{$\alpha$ lớn hơn 0,5 còn tốt hơn.} nDCG@10 cao nhất ở $\alpha$ bằng 0,8 và 0,7; R@100 tiếp tục tăng tới 0,9 hoặc 1. Sau khi ma trận được cải tiến, LSA đáng được tin nhiều hơn mức 0,5. Mức $\alpha=0{,}7$ được kiểm trên dữ liệu mới ở mục~\ref{sec:khotu}.
 \item \textbf{Phép đo không nhãn không chọn được $\alpha$.} MRR cao nhất ở $\alpha$ bằng 0,3 và 0,4, thấp hơn mức tốt nhất thật. Lý do: bài đáp án dùng lại đúng từ của tiêu đề, nên phép đo này thiên về khớp từ, tức là thiên về BM25. Nó so được các ma trận với nhau khi mọi thứ khác giữ nguyên, không so được LSA với BM25.
 \end{itemize}
 
@@ -314,6 +314,25 @@ Hai tập của đề tài chung 4.631 bài, và bộ truy vấn mới vẫn tì
 \item \textbf{Phép đo không nhãn đoán đúng.} Nó được chạy và ghi lại trước khi chấm, và chọn $1+\ln tf$, $p=2$, $\beta=1$, tức đúng L3. Khi chấm cả 18 ma trận, L3 có nDCG@10 của LSA cao nhất và R@100 cao thứ hai. Tương quan hạng giữa MRR và chất lượng của LSA là 0,91 với nDCG@10 và 0,94 với R@100.
 \end{itemize}
 Giới hạn: nhãn vẫn là “cùng tạp chí”, và dữ liệu vẫn từ cùng một nguồn. Kho này xác nhận kết quả với tạp chí khác, không phải với loại văn bản khác.
+
+\section{Kho thứ tư: trọng số $\alpha$}\label{sec:khotu}
+Bảng~\ref{tab:alpha} gợi ý $\alpha$ lớn hơn 0,5 thì tốt hơn, nhưng đó là truy vấn phát triển. Đề tài kiểm $\alpha=0{,}7$ trên một kho nữa, cũng theo thiết kế viết, khoá và đẩy lên GitHub trước khi chấm. Kho này gồm các tạp chí có 5 đến 9 bài: 8.604 bài, 1.343 tạp chí, không trùng bài hay tạp chí với ba kho trước. Mỗi tạp chí góp một truy vấn; kho còn 7.261 bài. \textbf{H7} là BM25 + L3 với $\alpha=0{,}7$.
+
+\begin{table}[htbp]\centering\small
+\caption{Kết quả trên kho thứ tư, 1.343 truy vấn, chấm một lần. “Tăng / giảm”: số truy vấn có chênh dương / âm}\label{tab:khotu}
+\bangso{kho_tu}
+\end{table}
+\begin{table}[htbp]\centering
+\caption{Số trung bình trên kho thứ tư. In đậm: cao nhất cột}\label{tab:khotutb}
+\bangso{kho_tu_tb}
+\end{table}
+
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{$\alpha=0{,}7$ tăng độ phủ} (+0,0201, đạt). Về mười kết quả đầu thì chưa đủ bằng chứng (+0,0012, CI chứa 0). Ai cần độ phủ, như người làm tổng quan tài liệu, nên dùng 0,7.
+\item \textbf{H4 lại hơn H2 ở cả hai chỉ số.} Đây là lần thứ ba kết quả này đạt trên dữ liệu chưa từng chấm: 892 truy vấn mới, kho thứ ba, kho thứ tư.
+\item \textbf{So với BM25} (mô tả), H7 tăng R@100 từ 0,2239 lên 0,3326 và nDCG@10 từ 0,0709 lên 0,0840.
+\item \textbf{LSA dùng riêng chưa chắc hơn BM25 ở mười kết quả đầu} (mô tả): L3 $-$ BM25 là +0,0024 với CI chứa 0, khác với kho thứ ba. Bản kết hợp vẫn cần thiết: H7 hơn L3 về nDCG@10 +0,0107, CI không chứa 0.
+\end{itemize}
 
 \section{Kiểm bằng nhãn trích dẫn}\label{sec:trich}
 Mọi kết luận ở trên dùng nhãn “cùng tạp chí”. Mục này hỏi: kết quả có còn khi đổi nhãn không? Nhãn thứ hai coi hai bài là liên quan khi chúng \emph{trích nhau hoặc có ít nhất một tài liệu tham khảo chung}, theo dữ liệu OpenAlex. Nhãn này không dùng tên tạp chí, tiêu đề hay tóm tắt. Nó thưa: chỉ 224 trong 500 truy vấn phát triển của tập chính và 487 trong 1.000 của tập mở rộng có bài liên quan, trung vị 3 bài mỗi truy vấn. Khoảng 20\% số bài không có danh sách tham khảo. Vì vậy phần này chỉ mô tả.
